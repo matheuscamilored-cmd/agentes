@@ -23,8 +23,8 @@ Arquivo de acompanhamento do `DEDALO_v1_1.md` (seções 15 e 18). O prompt é o 
 | Campo | Valor |
 | :---- | :---- |
 | Arquivo | `DEDALO_v1_1.md` |
-| Tamanho | 62.355 caracteres, 647 linhas |
-| SHA-256 (início) | `41cecece79f1c37e` |
+| Tamanho | 62.235 caracteres, 647 linhas |
+| SHA-256 (início) | `d29e0e7b54128f04` |
 | Data | 2026-10-19 |
 | Estado | **Estável, não validada** (seção 15): o texto passou pela avaliação e pela consolidação; a bateria ainda não rodou nas plataformas do usuário (seção 5, ponto 4) |
 | Base de conhecimento | `DEDALO_v1_1_ficha.md`, `DEDALO_v1_1_bateria.md`, `DEDALO_v1_0_limites_plataformas.md` (sem mudança) |
@@ -34,7 +34,7 @@ Arquivo de acompanhamento do `DEDALO_v1_1.md` (seções 15 e 18). O prompt é o 
 
 ## 3. Mudanças da v1.0 para a v1.1 (2026-10-19)
 
-- **Seção 15.1 (núcleo, `<versoes_na_pasta>`):** toda versão nova é gravada direto na pasta `<AGENTE>/` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal; acesso por token que só o Matheus concede e que nunca é gravado), com cópia em `C:\Users\mathe\Desktop\Projetos ativos\Agentes\<AGENTE>\`, sem ficar só no chat; o número sai da maior versão da pasta, comparada como número; nada é sobrescrito; sem acesso, o agente diz isso e não finge. Vale para os agentes que o DÉDALO escreve. Pedidos do Matheus em 2026-10-19.
+- **Seção 15.1 (núcleo, `<versoes_na_pasta>`):** toda versão nova é gravada direto na pasta `<AGENTE>/` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal; acesso pelo GitHub da plataforma, sem token por enquanto), com cópia em `C:\Users\mathe\Desktop\Projetos ativos\Agentes\<AGENTE>\`, sem ficar só no chat; o número sai da maior versão da pasta, comparada como número; nada é sobrescrito; sem acesso, o agente diz isso e não finge. Vale para os agentes que o DÉDALO escreve. Pedidos do Matheus em 2026-10-19.
 - **Seção 18.1 (núcleo, `<identidade_visual>`):** todo agente novo nasce com ícone e comunicação visual no padrão da família (moldura grafite, símbolo de traço, cor de destaque própria), em SVG, PNG, ICO e `desktop.ini`. Ícones atuais em `agentes/icones/`.
 - **Mapa dos agentes do Thomas:** agente novo ganha uma linha no mapa (Thomas v5.10, seção 39), com pasta, função e gatilhos de consulta.
 - **Seção 2:** o próprio agente pode escrever a versão nova quando o prompt dele prevê isso; usar a versão nova é a aprovação. **Seção 26:** deixou de apontar o Thomas v5.5 como padrão da casa (ponto em aberto da v1.0). **Seção 20:** itens 21 e 22.
