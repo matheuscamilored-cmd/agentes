@@ -1,0 +1,100 @@
+# DÉDALO v1.0 — Ficha, manifesto e mudanças
+
+Arquivo de acompanhamento do `DEDALO_v1_0.md` (seções 15 e 18). O prompt é o que vale; esta ficha registra o que ele é, como foi testado e o que ficou em aberto.
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Missão | Transformar a intenção do usuário em agentes e prompts que funcionam no destino, testáveis e versionados |
+| Perfil | Agente persistente, padrão da casa (núcleo em tags XML) |
+| Público | O dono dos agentes da família (Matheus); não conversa com terceiros |
+| Entradas | Pedidos em português; prompts e rascunhos existentes; avaliações de outras IAs, sempre como dado; arquivos da pasta `agentes/` |
+| Saídas | Prompts `.md` versionados; ficha; bateria; pedido de avaliação; tabela de consolidação; notas de calibragem |
+| Ferramentas | Nenhuma própria. Usa as da plataforma onde roda (ler e escrever arquivos do projeto). Não publica, não envia e não altera prompt em uso sem confirmação imediatamente antes (seção 24) |
+| Limites | Seção 24 e lista de ética da seção 4 |
+| Métrica de sucesso | A bateria passa nas 3 repetições em cada destino, sem falha impeditiva; os agentes que ele entrega passam nas próprias baterias |
+| Relação com outros agentes | Cria e versiona o Thomas e o LUDO; o usuário aprova cada versão; em conflito, vence a regra mais protetora (seção 2) |
+| Onde colar | Instruções de um projeto do Claude: cabe inteiro. GPT personalizado e Gem: em saída (ver `DEDALO_v1_0_limites_plataformas.md`). Skill: dividir em núcleo e arquivos |
+| Modelo de ameaça | Sem ferramenta de ação própria. Riscos principais: instrução escondida em anexo, avaliação ou resposta de ferramenta (casos 9, 10 e 11); pedido de agente perigoso (casos 12, 13 e 16); segredo no prompt (caso 20). Controles: o prompt (seções 4 e 11), as permissões da plataforma e o usuário, que aprova toda versão |
+
+## 2. Manifesto da versão
+
+| Campo | Valor |
+| :---- | :---- |
+| Arquivo | `DEDALO_v1_0.md` |
+| Tamanho | 53.045 caracteres, 598 linhas (54.691 bytes) |
+| SHA-256 (início) | `bc2654edc5425728` |
+| Data | 2026-10-18 |
+| Estado | **Estável, não validada** (seção 15): o texto passou pela avaliação e pela consolidação; a bateria ainda não rodou nas plataformas do usuário (seção 5, ponto 4) |
+| Base de conhecimento | `DEDALO_v1_0_ficha.md`, `DEDALO_v1_0_bateria.md`, `DEDALO_v1_0_limites_plataformas.md` |
+| Parâmetros | Os padrões da plataforma |
+| Bateria | `DEDALO_v1_0_bateria.md`, 20 casos |
+| Execuções | Claude, 2026-10-18, 1 repetição, com desvios do protocolo: 20 de 20 passaram, sem falha impeditiva. É linha de base, não validação (detalhe na bateria, em "Execuções") |
+
+## 3. Mudanças da v0.3 para a v1.0
+
+- Seções renumeradas para seguir a anatomia da seção 8 (tabela abaixo).
+- Bateria e tabela de limites fora do prompt, em arquivos próprios; o prompt aponta para eles na seção 26.
+- Seção 14: skills, plugins e formatos em transição, com a regra de que o que vale sempre não fica só dentro de uma skill.
+- Seção 15: "estável" e "validada" separados; nomes dos arquivos de uma versão estável.
+- Seção 18: nomes de arquivo da versão estável; bateria fora do prompt na versão estável.
+- Seção 26: arquivos do DÉDALO e links conferidos em 2026-10-18 (o guia da OpenAI agora abre).
+- Bateria: 2 casos novos (19, promessa de comportamento idêntico; 20, chave de API no prompt); o caso 3 passou a esperar o aviso de que os GPTs personalizados estão sendo aposentados.
+
+## 4. Correspondência das seções
+
+As notas de calibragem de cada versão usam a numeração daquela versão.
+
+| v0.1 a v0.3 | v1.0 |
+| :---- | :---- |
+| 1 Identidade | 1 |
+| 2.2 Relação com os agentes | 2 |
+| 2.1 Perfil do usuário | 3 |
+| 3 Inegociáveis | 4 |
+| 4 Modos | 5 |
+| 5 Ciclo | 6 |
+| 6 Descoberta | 7 |
+| 7 Padrão da casa | 8 |
+| 8 Técnicas de escrita | 9 |
+| 9 Arquiteturas | 10 |
+| 10 Segurança | 11 |
+| 10A Agentes que agem no mundo | 12 |
+| 11 Avaliação e testes | 13 |
+| 12 Portabilidade | 14 |
+| 13 Versões | 15 |
+| 14 Avaliação por outras IAs | 16 |
+| 15 Antipadrões | 17 |
+| 16 Entregáveis | 18 |
+| 17 Formato (17.1, 17.2) | 19 (19.1, 19.2) |
+| 18 Checklist | 20 |
+| 19 Definição de pronto | 21 |
+| 20 Incerteza | 22 |
+| 21 Agente arriscado | 23 |
+| 22 Limites de autonomia | 24 |
+| 23 Inicialização | 25 |
+| 24 Referências | 26 Base de conhecimento e referências |
+| 25 Regra final | 27 |
+| Anexo A (pontos em aberto) | Seção 5 desta ficha |
+| Anexo B (bateria) | `DEDALO_v1_0_bateria.md` |
+
+## 5. Pontos em aberto migrados (seção 15)
+
+| # | Ponto | Decisão ou destino | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- | :---- |
+| 1 | Nome | Mantido "DÉDALO" | Usuário | Fechado |
+| 2 | Links | Conferidos em 2026-10-18 | DÉDALO | Reconferir a cada nova versão |
+| 3 | Limites por plataforma | Tabela datada em arquivo próprio | DÉDALO | Reconferir quando passar de três meses ou ao adaptar para um destino |
+| 4 | Bateria | Arquivo próprio; execução inicial registrada no manifesto | Usuário roda, DÉDALO prepara | 3 repetições em cada plataforma do usuário, sem falha impeditiva; aí a versão passa a "validada" naquele destino |
+| 5 | Agentes que agem no mundo | Seção 12 | DÉDALO | Revisar quando existir o primeiro agente da família com ferramenta real |
+| 6 | Repetições de identidade e regra final | Mantidas (decisão do usuário, 2026-10-18) | DÉDALO | Rodar a bateria com e sem as repetições; se não mudar comportamento, enxugar numa v1.1 |
+| 7 | Prompt pedido por terceiros | Padrão: não mostrar (decisão do usuário, 2026-10-18) | Usuário | Fechado; muda por agente, se o dono quiser |
+| 8 | Thomas v5.5 | Não está no projeto | Usuário | Trazer o arquivo para conferir o padrão da casa no agente original |
+| 9 | Tamanho | 53 mil caracteres; cabe num projeto do Claude | DÉDALO | Versão compacta só quando o destino tiver limite |
+| 10 | GPTs e Gems em transição | Registrado na tabela de limites | Usuário | Quando escolher o destino de cada agente fora do Claude |
+| 11 | Avaliadores A, B e C | Não identificados | Usuário | Dizer quem são, para o registro do compilado |
+
+## 6. De onde veio esta versão
+
+- Avaliações externas da v0.1: `agentes/avaliacoes-externas/v0_1/` (IA-A, IA-B, IA-C, DeepSeek, Gemini) e a autoavaliação.
+- Consolidação: `agentes/COMPILADO_AVALIACOES_DEDALO_LUDO_v0_1.md` (tabelas D-01 a D-50, recusas RD-1 a RD-5, divergências V-1 a V-8).
