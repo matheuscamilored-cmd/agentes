@@ -330,7 +330,7 @@ const AGENTS = [
     ["Relatório de gratificação do LifeFit","Código conferido; o relatório não está no repositório","Matheus","Trazer o relatório, se ainda existir","parcial"],
     ["Legislação","ECA Digital e Código de Defesa do Consumidor","Matheus","Parecer jurídico sobre os apps","aberto"],
     ["Repetições de identidade e regra final","Mantidas por decisão do Matheus","DÉDALO","Rodar a bateria com e sem as repetições","aberto"],
-    ["Contrato com o Thomas","Só existe do lado do LUDO","Matheus","Thomas com a relação com o LUDO, ou decisão de deixar","aberto"],
+    ["Contrato com o Thomas","Agora dos dois lados: Thomas v6.0, seção 1.1 (decisão do Matheus, 19/10/2026)","Matheus","","fechado"],
     ["GPTs e Gems em transição","Registrado no DÉDALO","Matheus","Escolher o destino do LUDO fora do Claude","aberto"],
     ["Achados no LifeFit","Sequência que zera sem perdão (bloqueante), harmônicos acima de 3,3 kHz, escada fixa 5, ranking marcado","Matheus decide, Thomas executa","Correção no app ou decisão registrada","aberto"],
     ["Nome","Mantido \"LUDO\"","Matheus","","fechado"],
@@ -339,14 +339,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"5.14", data:"19/10/2026",
-  estado:{t:"Em uso, sem bateria", k:"info"},
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.0", data:"19/10/2026",
+  estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
-  resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Tem biblioteca de casos do ERP com NF-e, do Zelo, do LifeFit e da Central de Lojas, kit de arranque de projeto e o mapa dos agentes da família (seção 39).",
+  resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES e o 3D MAKER pelos gatilhos do mapa.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
-  promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[],
-  tamanho:"202.625 bytes · 39 seções", hash:"", bateria:"12 casos (preparada para a v5.9)",
+  promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
+  tamanho:"170.753 bytes (documento) + 87.232 bytes (biblioteca) · 39 seções", hash:"264c30890b4ecfeb", bateria:"18 casos (reservados: 12 e 17)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -358,24 +358,28 @@ const AGENTS = [
     {v:"v5.0 a v5.6",d:"ago a out/2026",t:"Unificação e base",x:"Três módulos viram um Thomas; SEO e Core Web Vitals; remoção de .env.example; árvore e arquitetura; pasta publicar/; biblioteca do ERP com NF-e.",s:"histórico"},
     {v:"v5.7",d:"18/10/2026",t:"Kit de arranque e biblioteca de apps",x:"Seções 35 e 36, a partir dos CHANGELOGs de Zelo, LifeFit, Central de Lojas e Hygge.",s:"histórico"},
     {v:"v5.8",d:"18/10/2026",t:"Biblioteca que cresce sozinha",x:"Protocolo de evolução (37) e registro de versões (38).",s:"substituída"},
-    {v:"v5.9",d:"18/10/2026",t:"Rascunho do DÉDALO",x:"Contrato com o LUDO, conteúdo externo como dado, identidade e inegociáveis em XML. Espera a sua decisão; nada entrou na v5.10.",s:"aguardando decisão"},
+    {v:"v5.9",d:"18/10/2026",t:"Rascunho do DÉDALO",x:"Contrato com o LUDO, conteúdo externo como dado, identidade e inegociáveis em XML. Não entrou na v5.10; entrou inteiro na v6.0.",s:"histórico"},
     {v:"v5.10",d:"19/10/2026",t:"Pasta, mapa e software instalável",x:"Versões gravadas na pasta (37.8), mapa dos agentes da família (39) e todo software instalável com atalho na área de trabalho (35.1).",s:"substituída"},
     {v:"v5.11 a v5.13",d:"19/10/2026",t:"Ajustes do uso",x:"Melhorias registradas na seção 38 a partir do trabalho nos softwares.",s:"substituída"},
-    {v:"v5.14",d:"19/10/2026",t:"HERMES no mapa",x:"Linha do HERMES no mapa dos agentes (39): anúncios, tráfego pago, Pixel, API de Conversões, clique para WhatsApp e quanto investir.",s:"atual"}
+    {v:"v5.14",d:"19/10/2026",t:"HERMES no mapa",x:"Linha do HERMES no mapa dos agentes (39): anúncios, tráfego pago, Pixel, API de Conversões, clique para WhatsApp e quanto investir.",s:"substituída"},
+    {v:"v6.0",d:"19/10/2026",t:"Biblioteca separada e contrato com o LUDO",x:"Seções 34 a 36 num arquivo próprio, palavra por palavra, sem corte (34.0); contrato detalhado com o LUDO (1.1); conteúdo externo é dado; identidade e inegociáveis no XML; bateria a cada versão; biblioteca conferida contra os 5 repositórios, com 25 aprendizados novos.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
-    {t:"v5.10 a v5.14",d:"19/10/2026",dest:"",estado:"não executado",resumoSo:"As versões desde a v5.10 partiram da v5.8 e ainda não têm bateria própria.",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Execução 1 · v6.0",d:"19/10/2026",dest:"Simulada pelo DÉDALO em subagentes, 1 repetição",estado:"simulado",resumoSo:"18 de 18 casos passaram, sem falha impeditiva. O caso 13 achou a seção 8 ainda falando só do GitHub Actions; corrigido na própria v6.0. Mesmo modelo respondeu e avaliou: conferência de coerência, não validação.",tot:{p:18,q:0,f:0},casos:[]}
   ],
-  falta:"Bateria própria da versão atual e 3 repetições por plataforma.",
+  falta:"3 repetições por caso nos destinos reais que o Matheus escolher, com o documento nas instruções e a biblioteca anexada.",
   pontos:[
-    ["Adotar ou não o rascunho v5.9","v5.9 enxuta, v6.0 com biblioteca separada ou deixar como está","Matheus","Escolha registrada","aberto"],
-    ["Contrato com o LUDO","Desde a v5.10, o LUDO aparece só no mapa (39); o contrato detalhado da v5.9 não entrou","Matheus decide, DÉDALO escreve","Thomas com as proteções que executa","aberto"],
-    ["Conteúdo externo como dado","Sem regra explícita (veio da v5.8)","DÉDALO","Regra na próxima versão aceita","aberto"],
-    ["Identidade e inegociáveis fora do XML","Herdado da v5.8, tags escapadas da exportação","DÉDALO","Núcleo em tags na próxima versão aceita","aberto"],
-    ["Bateria nas plataformas","Nenhuma execução desde a v5.10","Matheus roda, DÉDALO prepara","3 repetições por caso em cada destino","aberto"],
-    ["Tamanho","181 mil caracteres e crescendo pela seção 37","Matheus e DÉDALO","Separar a biblioteca quando atrapalhar","aberto"],
-    ["Seção 36 desatualizada","Descreve o LifeFit na v0.9.1; o código está na v0.20.1","Thomas","Biblioteca conferida contra os repositórios","aberto"]
+    ["Adotar ou não o rascunho v5.9","Tudo da v5.9 entrou na v6.0, com a biblioteca separada (decisão do Matheus, 19/10/2026)","Matheus","","fechado"],
+    ["Contrato com o LUDO","Contrato detalhado na seção 1.1, espelho da seção 2 do LUDO v1.2 (decisão do Matheus)","Matheus","","fechado"],
+    ["Conteúdo externo como dado","Seção 3, com a ordem de quem manda; 1.1 item 8, 37.1 e 37.7","DÉDALO","","fechado"],
+    ["Identidade e inegociáveis fora do XML","No núcleo XML, sem as barras de escape","DÉDALO","","fechado"],
+    ["Bateria nas plataformas","Bateria de 18 casos pronta e simulada (18 de 18)","Matheus decide e roda, DÉDALO prepara","3 repetições por caso em cada destino escolhido","aberto"],
+    ["Tamanho","Biblioteca separada palavra por palavra, sem corte; tamanho não é problema (Matheus)","Matheus","","fechado"],
+    ["Seção 36 desatualizada","Conferida contra os 5 repositórios em 19/10/2026 (Zelo v1.64, LifeFit v0.21.2, Central v1.15.0, Hygge v1.41.0, Linktor v5.2.6)","DÉDALO","","fechado"],
+    ["Itens [CONFERIR] novos da biblioteca","Plano da Vercel do Zelo, decisões da Central lidas no código, IBS/CBS","Thomas com o Matheus","Confirmação em produção ou pelo Matheus","aberto"],
+    ["Seção 23 sem remissões","Contexto de empilhamento e migração tolerada só na biblioteca","DÉDALO ou Thomas","Remissão na próxima versão que mexer na 23","aberto"],
+    ["CLAUDE.md do Zelo e da Central","Citados no Thomas, mas não estão nos repositórios","Matheus","Dizer se ficam só no computador ou entram no repositório","aberto"]
   ]
 },
 {
