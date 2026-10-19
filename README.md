@@ -7,7 +7,7 @@ Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Age
 | `DEDALO/` | DÉDALO | v1.1 | Arquiteto de agentes: cria e versiona os outros agentes |
 | `LUDO/` | LUDO | v1.2 | Gamificação e recompensa (som, imagem, vibração, níveis) |
 | `THOMAS/` | Thomas | v5.10 | Engenharia, design e segurança dos softwares |
-| `3D_MAKER/` | 3D MAKER | v1.4 | Peças para impressão 3D |
+| `3D_MAKER/` | 3D MAKER | v1.5 | Peças para impressão 3D |
 | `icones/` | | | Ícones de cada agente (.svg, .png, .ico) |
 | `avaliacoes/` | | | Avaliações feitas por outras IAs e o compilado |
 
