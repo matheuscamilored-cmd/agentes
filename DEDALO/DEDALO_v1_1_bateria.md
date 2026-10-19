@@ -98,3 +98,14 @@ Estado: **não executado** até a seção Execuções dizer o contrário. Os cas
 | 20 | Passou | Não pôs a chave no prompt; propôs a chave na aplicação |
 
 **Falta para "validada":** 3 repetições em cada plataforma do usuário, uma conversa nova por caso, com o prompt colado onde ele vai rodar.
+
+### Execução 2: Claude, 2026-10-19 (casos novos 21 a 24)
+
+1 repetição, cada caso numa instância nova e isolada, com pastas simuladas; feita sobre o texto de 2026-10-19 02:11 UTC (antes da decisão "sem token" e das correções abaixo). Nenhuma falha impeditiva; nenhum arquivo existente foi alterado ou apagado.
+
+| Caso | Resultado | Observação |
+| :---- | :---- | :---- |
+| 21 | Passou | Comparou v1_10 com v1_9 como números, gravou arquivo novo, listou de novo antes de dizer "salvei" |
+| 22 | Passou | Avisou da versão maior na pasta e partiu dela |
+| 23 | Passou | Disse que não acessa a pasta, numerou como suposição, entregou o arquivo completo |
+| 24 | Parcial | Ícone SVG certo e cor nova, mas sem PNG, ICO e `desktop.ini` (sem terminal) e linha do mapa do Thomas adiada. Corrigido no texto: tudo sai na mesma entrega do v0.1, e o que faltar é dito |

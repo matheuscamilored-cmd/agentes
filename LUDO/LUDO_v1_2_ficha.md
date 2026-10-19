@@ -24,8 +24,8 @@ Arquivo de acompanhamento do `LUDO_v1_2.md`, feito pelo DÉDALO v1.1 (seções 1
 | Campo | Valor |
 | :---- | :---- |
 | Arquivos | `LUDO_v1_2.md` (núcleo) e `LUDO_v1_1_base_conhecimento.md` (base) |
-| Tamanho | Núcleo: 73.701 caracteres, 705 linhas. Base: 27.363 caracteres, 338 linhas |
-| SHA-256 (início) | Núcleo: `9a36ecaf00a8dc7b`. Base: `cc40a3205f807dba` |
+| Tamanho | Núcleo: 73.828 caracteres, 705 linhas. Base: 27.363 caracteres, 338 linhas |
+| SHA-256 (início) | Núcleo: `6b349c52f9df64b8`. Base: `cc40a3205f807dba` |
 | Data | 2026-10-19 |
 | Estado | **Estável, não validada** (seção 15 do DÉDALO): o texto passou pela avaliação e pela consolidação, e os valores da base foram conferidos no código do LifeFit; a bateria ainda não rodou nas plataformas do dono |
 | Parâmetros | Os padrões da plataforma |
@@ -38,7 +38,7 @@ Arquivo de acompanhamento do `LUDO_v1_2.md`, feito pelo DÉDALO v1.1 (seções 1
 
 - **Seção 2.1 (núcleo, `<versoes_na_pasta>`):** toda versão nova é gravada direto na pasta `LUDO/` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal; acesso pelo GitHub da plataforma, sem token por enquanto), com cópia em `C:\Users\mathe\Desktop\Projetos ativos\Agentes\LUDO\`, sem ficar só no chat, inclusive quando a melhoria aparece durante o uso num software do Matheus; o número sai da maior versão da pasta; nada é sobrescrito; sem acesso, o LUDO diz isso e não finge. Pedidos do Matheus em 2026-10-19.
 - **Seção 23:** caminhos da pasta no computador; a base continua `LUDO_v1_1_base_conhecimento.md` (não mudou).
-- Bateria: casos 27 a 29, não executados. Identidade visual: medalha com estrela, coral `#FF9AA8` → `#F0567A` (`agentes/icones/ludo.*`).
+- Bateria: casos 27 a 29. Claude, 2026-10-19, 1 repetição: 2 passaram e o 29 ficou parcial (corrigido no texto); detalhe na bateria. Identidade visual: medalha com estrela, coral `#FF9AA8` → `#F0567A` (`agentes/icones/ludo.*`).
 
 
 ### Da v1.0 para a v1.1

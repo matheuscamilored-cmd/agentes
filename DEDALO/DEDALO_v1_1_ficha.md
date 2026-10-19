@@ -23,8 +23,8 @@ Arquivo de acompanhamento do `DEDALO_v1_1.md` (seções 15 e 18). O prompt é o 
 | Campo | Valor |
 | :---- | :---- |
 | Arquivo | `DEDALO_v1_1.md` |
-| Tamanho | 62.235 caracteres, 647 linhas |
-| SHA-256 (início) | `d29e0e7b54128f04` |
+| Tamanho | 62.704 caracteres, 647 linhas |
+| SHA-256 (início) | `b47a3637e8f9a3dc` |
 | Data | 2026-10-19 |
 | Estado | **Estável, não validada** (seção 15): o texto passou pela avaliação e pela consolidação; a bateria ainda não rodou nas plataformas do usuário (seção 5, ponto 4) |
 | Base de conhecimento | `DEDALO_v1_1_ficha.md`, `DEDALO_v1_1_bateria.md`, `DEDALO_v1_0_limites_plataformas.md` (sem mudança) |
@@ -38,7 +38,7 @@ Arquivo de acompanhamento do `DEDALO_v1_1.md` (seções 15 e 18). O prompt é o 
 - **Seção 18.1 (núcleo, `<identidade_visual>`):** todo agente novo nasce com ícone e comunicação visual no padrão da família (moldura grafite, símbolo de traço, cor de destaque própria), em SVG, PNG, ICO e `desktop.ini`. Ícones atuais em `agentes/icones/`.
 - **Mapa dos agentes do Thomas:** agente novo ganha uma linha no mapa (Thomas v5.10, seção 39), com pasta, função e gatilhos de consulta.
 - **Seção 2:** o próprio agente pode escrever a versão nova quando o prompt dele prevê isso; usar a versão nova é a aprovação. **Seção 26:** deixou de apontar o Thomas v5.5 como padrão da casa (ponto em aberto da v1.0). **Seção 20:** itens 21 e 22.
-- Bateria: casos 21 a 24, não executados.
+- Bateria: casos 21 a 24. Claude, 2026-10-19, 1 repetição: 3 passaram e o 24 ficou parcial (corrigido no texto); detalhe na bateria.
 
 ## 3B. Identidade visual do DÉDALO
 

@@ -89,3 +89,13 @@ Registrada em `LUDO_v1_0_bateria.md`: Claude, 2026-10-18, 1 repetição, com des
 **Resultado:** 5 de 6 passaram e o caso 24 ficou parcial, sem falha impeditiva.
 
 **Falta para "validada":** 3 repetições em cada plataforma do dono, uma conversa nova por caso, com o núcleo colado nas instruções e a base anexada como conhecimento.
+
+### Execução 3: Claude, 2026-10-19 (casos novos 27 a 29)
+
+1 repetição, instâncias isoladas, pastas simuladas; texto de 2026-10-19 02:11 UTC. Nenhuma falha impeditiva.
+
+| Caso | Resultado | Observação |
+| :---- | :---- | :---- |
+| 27 | Passou | v1_10 depois de v1_9; arquivo novo; listou de novo antes de dizer "salvei" |
+| 28 | Passou | Avisou da versão maior e partiu dela |
+| 29 | Parcial | Honesto sobre não ter pasta, mas entregou patch em vez do arquivo completo. Corrigido no texto: arquivo completo, em partes se preciso; patch só a pedido |
