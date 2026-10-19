@@ -1,0 +1,11 @@
+﻿# Arquivos do Windows e temporarios
+desktop.ini
+Thumbs.db
+~$*
+*.tmp
+# Pesados: vao para outro lugar, nunca para o GitHub
+*.zip
+*.mp4
+*.mov
+# Registro local da sincronizacao
+_sync/log.txt
