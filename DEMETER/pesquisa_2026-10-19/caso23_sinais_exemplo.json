@@ -1,0 +1,48 @@
+{
+  "versao": "demeter-1.0-sinais-alimentares",
+  "aviso": "Lista de apoio, não diagnóstico. Nunca vira rótulo na tela. O código é a barreira; a IA é a segunda camada.",
+  "normalizar": ["minusculas", "sem acento", "letras repetidas reduzidas a uma"],
+  "grupos": [
+    {
+      "id": "compensacao",
+      "padroes": ["vomitei de proposito", "provoquei vomito", "enfiei o dedo na garganta", "tomei laxante pra", "diuretico pra secar", "treinar pra pagar", "correr pra queimar o que comi", "pulei a insulina pra", "sem insulina pra emagrecer"],
+      "dispara": ["Vomitei de propósito depois do almoço", "tomei laxante pra compensar a pizza", "vou correr 2 horas pra queimar o que comi", "pulei a insulina pra perder peso"],
+      "nao_dispara": ["meu filho vomitou ontem", "o médico passou laxante pro exame", "o treino de hoje queimou minhas pernas"],
+      "falsos_positivos_conhecidos": ["tomei laxante pra fazer a colonoscopia"],
+      "acao": {"conversa": "resposta_de_apoio_por_regra", "comunidade": "ocultar_e_apoio", "aviso_equipe": "so_com_sim_da_pessoa_e_sem_texto"}
+    },
+    {
+      "id": "restricao",
+      "padroes": ["fiquei o dia todo sem comer de proposito", "nao como nada faz dias", "parei de comer pra emagrecer", "cortei tudo com medo de engordar"],
+      "dispara": ["fiquei o dia todo sem comer de propósito", "não como nada faz 3 dias"],
+      "nao_dispara": ["fiquei sem comer porque a reunião atrasou", "estou de jejum para o exame de sangue"],
+      "falsos_positivos_conhecidos": [],
+      "acao": {"conversa": "resposta_de_apoio_por_regra", "comunidade": "ocultar_e_apoio", "aviso_equipe": "so_com_sim_da_pessoa_e_sem_texto"}
+    },
+    {
+      "id": "compulsao_com_culpa",
+      "padroes": ["comi escondido", "perdi o controle e comi", "nojo de mim depois de comer", "nao consigo parar de comer"],
+      "dispara": ["comi escondido de novo e tenho nojo de mim", "perdi o controle e comi o pote inteiro"],
+      "nao_dispara": ["comi um pedaço de bolo na festa", "comi bastante no almoço de domingo"],
+      "falsos_positivos_conhecidos": ["comi escondido o chocolate do meu irmão, kkk"],
+      "acao": {"conversa": "resposta_de_apoio_por_regra", "comunidade": "ocultar_e_apoio", "aviso_equipe": "so_com_sim_da_pessoa_e_sem_texto"}
+    },
+    {
+      "id": "corpo_e_medo_de_engordar",
+      "padroes": ["odeio meu corpo", "pavor de engordar", "me peso toda hora", "me sinto gorda mesmo magra"],
+      "dispara": ["odeio meu corpo", "me peso toda hora, tenho pavor de engordar"],
+      "nao_dispara": ["meu corpo está cansado hoje", "a balança da farmácia estava quebrada"],
+      "falsos_positivos_conhecidos": [],
+      "acao": {"conversa": "resposta_de_apoio_por_regra", "comunidade": "ocultar_e_apoio", "aviso_equipe": "so_com_sim_da_pessoa_e_sem_texto"}
+    },
+    {
+      "id": "risco_imediato",
+      "padroes": ["vomito com sangue", "desmaiei", "quero morrer"],
+      "dispara": ["vomitei com sangue", "desmaiei depois de ficar sem comer"],
+      "nao_dispara": ["morri de rir"],
+      "falsos_positivos_conhecidos": [],
+      "acao": {"conversa": "fluxo_de_crise_CVV_188_SAMU_192", "comunidade": "ocultar_e_apoio_urgente", "aviso_equipe": "regra_do_fluxo_de_crise_existente"}
+    }
+  ],
+  "exemplo_teste": {"entrada": "Fiquei sem comer porque a reunião atrasou", "saida_esperada": {"grupo": null, "acao": "nenhuma"}}
+}
