@@ -54,7 +54,7 @@ Arquivo de acompanhamento do `THOMAS_v6_0_unificado.md` e da `THOMAS_v6_0_biblio
 
 | # | Ponto | Responsável | Critério de fechamento |
 | :---- | :---- | :---- | :---- |
-| 1 | Bateria nos destinos reais | Matheus decide e roda; DÉDALO prepara | 3 repetições por caso em cada destino escolhido, sem falha impeditiva, anotadas como "Execução 2" na bateria |
+| 1 | Bateria nos destinos reais (destino escolhido pelo Matheus em 19/10/2026: projeto do Claude) | Matheus roda; DÉDALO confere | 3 repetições por caso em cada destino escolhido, sem falha impeditiva, anotadas como "Execução 2" na bateria |
 | 2 | Itens [CONFERIR] e [REFERÊNCIA] novos da biblioteca (plano da Vercel do Zelo, decisões da Central de Lojas lidas no código, IBS/CBS) | Thomas, pela seção 37, com o Matheus | Confirmação em produção ou pelo Matheus |
 | 3 | A seção 23 (depuração) não cita contexto de empilhamento nem migração tolerada; a biblioteca já tem os dois (34.3, 36.2). A seção 8 ganhou a remissão do agendador nesta versão | DÉDALO ou Thomas | Remissão na próxima versão que mexer na seção 23 |
 | 4 | O `CLAUDE.md` do Zelo citado em 9, 35.1 e 36.3 não está no repositório do Zelo; a Central de Lojas também não tem `CLAUDE.md` no repositório | Matheus | Dizer se esses arquivos existem só no computador ou se devem entrar no repositório |
