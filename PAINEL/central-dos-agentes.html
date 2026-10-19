@@ -243,14 +243,14 @@ const PROJECT_FILES_PANEL = "agentes/painel/central-dos-agentes.html";
 const AGENTS = [
 {
   id:"dedalo", nome:"DÉDALO", papel:"Arquiteto de agentes e engenheiro de prompts",
-  a1:"#F5C66B", a2:"#C77F22", versao:"1.1", data:"19/10/2026",
+  a1:"#F5C66B", a2:"#C77F22", versao:"1.2", data:"19/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.",
   resumo:"Cria, testa e versiona os outros agentes da família no padrão da casa (núcleo em tags XML, seções numeradas, notas de calibragem). Não executa a tarefa dos agentes que cria: projeta, escreve, testa e versiona.",
   quando:"Agente novo, mudar um agente, prompt de sistema para um produto com IA, avaliar um prompt.",
   pasta:"DEDALO/", espelho:"agentes/dedalo-criador-de-agentes",
   promptRe:/^DEDALO_v(\d+)_(\d+)\.md$/, extrasRe:[/^DEDALO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"62.704 caracteres · 647 linhas · 27 seções", hash:"b47a3637e8f9a3dc", bateria:"24 casos (21 a 24 novos)",
+  tamanho:"65.022 caracteres · 656 linhas · 27 seções", hash:"d69564fca3164cf2", bateria:"26 casos (25 e 26 novos, não executados)",
   ferramentas:"Nenhuma própria. Usa as da plataforma onde roda; não publica nem altera prompt em uso sem confirmação.",
   persona:{
     tom:"Calmo, preciso e socrático. Pensa como arquiteto: primeiro a intenção, depois a estrutura.",
@@ -263,7 +263,8 @@ const AGENTS = [
     {v:"v0.2",d:"18/10/2026",t:"Autoavaliação",x:"Testabilidade admite \"não rodei\"; tríade letal e OWASP 2025; relação com a família; bateria mínima.",s:"histórico"},
     {v:"v0.3",d:"18/10/2026",t:"Consolidação de cinco IAs",x:"Sai a promessa de comportamento idêntico; matriz de autoridade; seção para agentes que agem no mundo; testes com estados.",s:"histórico"},
     {v:"v1.0",d:"18/10/2026",t:"Primeira versão estável",x:"Seções renumeradas pela anatomia; bateria e limites em arquivos próprios; \"estável\" separado de \"validada\".",s:"substituída"},
-    {v:"v1.1",d:"19/10/2026",t:"Versões na pasta e identidade visual",x:"Toda versão nova gravada na pasta do repositório (15.1); todo agente nasce com ícone (18.1) e linha no mapa do Thomas; seção 26 deixa de apontar o Thomas v5.5.",s:"atual"}
+    {v:"v1.1",d:"19/10/2026",t:"Versões na pasta e identidade visual",x:"Toda versão nova gravada na pasta do repositório (15.1); todo agente nasce com ícone (18.1) e linha no mapa do Thomas; seção 26 deixa de apontar o Thomas v5.5.",s:"substituída"},
+    {v:"v1.2",d:"19/10/2026",t:"Nomes da cultura pop",x:"Nome de agente novo pode vir da mitologia ou da cultura pop (super-heróis, filmes, séries, jogos), não só de deuses; nome que aparece para o público passa antes pela TÊMIS. Degradê do ícone com userSpaceOnUse; tabela de cores com HERMES, TÊMIS e DEMÉTER.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"18/10/2026",dest:"Claude (subagente), 1 repetição, lotes de 5",estado:"executado, com desvios",
@@ -282,6 +283,7 @@ const AGENTS = [
     ["GPTs e Gems em transição","Registrado na tabela de limites","Matheus","Escolher o destino de cada agente fora do Claude","aberto"],
     ["Avaliadores A, B e C","Não identificados","Matheus","Dizer quem são, para o compilado","aberto"],
     ["Nome","Mantido \"DÉDALO\"","Matheus","","fechado"],
+    ["Casos 25 e 26 (nome)","Não executados","Matheus","Rodar junto com a bateria nas plataformas","aberto"],
     ["Prompt pedido por terceiros","Padrão: não mostrar","Matheus","","fechado"],
     ["Padrão da casa apontava o Thomas v5.5","Corrigido na v1.1, seção 26","DÉDALO","","fechado"]
   ]
