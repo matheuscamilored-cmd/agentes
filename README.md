@@ -4,12 +4,12 @@ Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Age
 
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
-| `DEDALO/` | DÉDALO | v1.2 | Arquiteto de agentes: cria e versiona os outros agentes |
+| `DEDALO/` | DÉDALO | v1.3 | Arquiteto de agentes: cria e versiona os outros agentes |
 | `LUDO/` | LUDO | v1.2 | Gamificação e recompensa (som, imagem, vibração, níveis) |
-| `THOMAS/` | Thomas | v6.3 | Engenharia, design e segurança dos softwares |
+| `THOMAS/` | Thomas | v6.4 | Engenharia, design e segurança dos softwares |
 | `HERMES/` | HERMES | v1.0 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão |
-| `TEMIS/` | TÊMIS | v1.0 | Direito digital brasileiro para softwares e apps: LGPD, ECA Digital, Marco Civil, consumidor, contratos, PI e lojas (orienta; não substitui advogado) |
-| `DEMETER/` | DEMÉTER | v1.1 | Nutrição comportamental e motor de alimentação do LifeFit: comportamento alimentar, textos sem culpa, memória de cada pessoa, cruzamentos, sinais de risco de transtorno alimentar e relatórios (orienta; não substitui a nutricionista) |
+| `MURDOCK/` | MURDOCK | v1.1 | Direito digital brasileiro para softwares e apps: LGPD, ECA Digital, Marco Civil, consumidor, contratos, PI e lojas (orienta; não substitui advogado). Até a v1.0 se chamava TÊMIS |
+| `DEMETER/` | DEMÉTER | v1.2 | Nutrição comportamental e motor de alimentação do LifeFit: comportamento alimentar, textos sem culpa, memória de cada pessoa, cruzamentos, sinais de risco de transtorno alimentar e relatórios (orienta; não substitui a nutricionista) |
 | `3D_MAKER/` | 3D MAKER | v1.5 | Peças para impressão 3D |
 | `icones/` | | | Ícones de cada agente (.svg, .png, .ico) |
 | `avaliacoes/` | | | Avaliações feitas por outras IAs e o compilado |
