@@ -40,6 +40,7 @@ Ficha do `MIDAS_v1_0.md`, feita pelo DÉDALO v1.5. Não faz parte do prompt.
 3. Pesquisa em 20/10/2026, em três frentes, com as fontes abertas na data: A, ciência da persuasão, do preço e da comunicação (meta-análises, estudos de campo, mitos); B, regras do Brasil (CDC no Planalto, Lei 14.181, Lei 5.768 e portarias de 2026, Anatel, LGPD, CADE, CONAR, reforma tributária, decisões do STJ e do TJ-MG); C, canais e números (Baymard, Pix, parcelamento, WhatsApp, tarifas de marketplace, venda para empresas, indicação). Notas em `pesquisa_2026-10-20/`.
 4. Fatos que mudam rápido foram para a base datada, com rótulo e força da evidência; o núcleo guarda o método e as regras.
 5. Contas da base e da bateria feitas por script. Conferência de mesa da bateria e dois ajustes no prompt (seção 8.6 e segredo comercial na seção 4).
+6. Na mesma entrega, partindo das versões gravadas pela conversa do PARKER: HERMES v1.3 (contrato de recebimento do brief comercial e abertura das seções 11 e 12), DÉDALO v1.7 (nota sobre a família, cor do MIDAS na 18.1 e abertura da 9.1), Thomas v6.7 (linha do MIDAS no mapa dos agentes), README, ícone central com o nono raio (índigo) e a Central dos Agentes com o bot do MIDAS.
 
 ## 4. Identidade visual
 
@@ -56,7 +57,8 @@ Etiqueta de preço com um furo, em traço, e uma pequena faísca preenchida no c
 | 5 | Leis e portarias de 2026 | Portaria SPA/MF 1.818/2026, guia do CONAR 2026, regras da Anatel e decisões de 2026 lidas por escritórios e imprensa | DÉDALO e MURDOCK | Conferir o texto oficial e marcar [LEI] ou corrigir |
 | 6 | Período do preço anterior em promoção | Sem regra brasileira encontrada | MURDOCK | Confirmar se há norma ou entendimento de Procon; senão, manter o critério mais seguro |
 | 7 | Contrato com o MURDOCK | Escrito do lado do MIDAS (seção 2) | DÉDALO | Linha recíproca na próxima versão do MURDOCK; o PR #7 (TÊMIS → MURDOCK) ainda está aberto e a pasta na `main` continua `TEMIS/` |
-| 8 | HERMES seções 11 e 12 | A estratégia comercial e o roteiro de WhatsApp do HERMES se sobrepõem ao MIDAS | DÉDALO | Próxima versão do HERMES aponta oferta, preço e roteiro de conversa para o MIDAS e usa o brief comercial |
+| 8 | HERMES seções 11 e 12 | A estratégia comercial e o roteiro de WhatsApp do HERMES se sobrepõem ao MIDAS. **Resolvido no HERMES v1.3** (20/10/2026): contrato de recebimento do brief comercial na seção 2 e abertura das seções 11 e 12 apontando oferta, preço e roteiro de conversa para o MIDAS | DÉDALO | Fechado no texto; falta rodar o caso de fronteira da ficha do HERMES v1.3 junto com o caso 25 desta bateria |
 | 9 | Números dos negócios | O prompt traz só referências (LifeFit R$ 49,90, taxa 4,99%, imposto 6%); o resto vem do Matheus | Matheus | Na primeira conversa de cada negócio, os números reais entram na memória da plataforma |
 | 10 | Ícone da pasta no computador | O `.gitignore` ignora `desktop.ini`; a sincronização não aplica o ícone sozinha | Matheus | `desktop.ini` com `IconResource=midas.ico,0` na pasta `Agentes\MIDAS\`, oculto, e a pasta como somente leitura |
 | 11 | Nome | MIDAS, escolhido pelo DÉDALO, só para uso interno | Matheus | Manter ou trocar; se for aparecer para clientes, o MURDOCK confere marca antes |
+| 12 | Contrato com o PARKER | Conferido pelo PARKER contra a seção 20 em 20/10/2026 (ponto 8 da ficha dele) | DÉDALO | Se o formato do brief comercial mudar numa versão nova do MIDAS, avisar e conferir de novo a seção 2 do PARKER e do HERMES |

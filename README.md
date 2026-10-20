@@ -4,11 +4,12 @@ Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Age
 
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
-| `DEDALO/` | DÉDALO | v1.6 | Arquiteto de agentes: cria e versiona os outros agentes |
+| `DEDALO/` | DÉDALO | v1.7 | Arquiteto de agentes: cria e versiona os outros agentes |
 | `LUDO/` | LUDO | v1.2 | Gamificação e recompensa (som, imagem, vibração, níveis) |
-| `THOMAS/` | Thomas | v6.6 | Engenharia, design e segurança dos softwares |
-| `HERMES/` | HERMES | v1.2 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão |
+| `THOMAS/` | Thomas | v6.7 | Engenharia, design e segurança dos softwares |
+| `HERMES/` | HERMES | v1.3 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão (oferta e preço vêm do brief comercial do MIDAS) |
 | `PARKER/` | PARKER | v1.0 | Instagram comercial: crescimento da página, perfil, conteúdo orgânico com posts prontos, comunidade e Direct, metas de seguidores com o investimento e quais posts turbinar no app (a campanha no Gerenciador fica com o HERMES) |
+| `MIDAS/` | MIDAS | v1.0 | Estratégia comercial: oferta, preço e pacotes, margem e custo máximo por cliente, psicologia da venda, textos e roteiros de venda em qualquer canal, objeções, negociação e pós-venda, pelo lucro que fica, sem dar problema (entrega o brief comercial ao HERMES e ao PARKER) |
 | `TEMIS/` | TÊMIS | v1.0 | Direito digital brasileiro para softwares e apps: LGPD, ECA Digital, Marco Civil, consumidor, contratos, PI e lojas (orienta; não substitui advogado) |
 | `DEMETER/` | DEMÉTER | v1.1 | Nutrição comportamental e motor de alimentação do LifeFit: comportamento alimentar, textos sem culpa, memória de cada pessoa, cruzamentos, sinais de risco de transtorno alimentar e relatórios (orienta; não substitui a nutricionista) |
 | `3D_MAKER/` | 3D MAKER | v1.5 | Peças para impressão 3D |
