@@ -9,3 +9,5 @@ Thumbs.db
 *.mov
 # Registro local da sincronizacao
 _sync/log.txt
+TESEU/kit/node_modules/
+TESEU/kit/relatorios/

@@ -1,0 +1,57 @@
+{
+  "software": "Zelo",
+  "versao_testada": "site publicado",
+  "base": "https://agendazelo.com.br",
+  "servir": "../../../../Zelo",
+  "nota_base": "--local serve a pasta do repositório Zelo (só as telas; sem o servidor, o que depende da API fica sem dados).",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro"],
+  "seguranca": { "permite_escrita": false, "escrita_permitida": [], "login_permitido": [], "palavras_liberadas": [] },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44 },
+  "familia": { "sempre": ["THOMAS", "MIDAS"], "nota": "Página de venda para psicólogos: MIDAS julga se convence; MURDOCK entra pelos gatilhos (termos, consentimento, dado de saúde)." },
+  "jornadas": [
+    {
+      "nome": "Visitante conhece o Zelo",
+      "passos": [
+        { "abrir": "/" },
+        { "print": "inicio" },
+        { "clicar": "Como funciona", "opcional": true },
+        { "print": "como-funciona", "tela_cheia": false },
+        { "rolar": "fim" },
+        { "print": "rodape", "tela_cheia": false }
+      ]
+    },
+    {
+      "nome": "Psicólogo começa o cadastro e erra os campos",
+      "passos": [
+        { "abrir": "/" },
+        { "clicar": { "papel": "link", "nome": "Criar grátis" }, "opcional": true },
+        { "abrir": "/cadastro-psicologo.html" },
+        { "print": "cadastro-vazio" },
+        { "digitar": { "campo": { "placeholder": "Nome completo" }, "texto": "Teste TESEU" } },
+        { "digitar": { "campo": { "placeholder": "(00) 00000-0000" }, "texto": "119" } },
+        { "digitar": { "campo": { "placeholder": "voce@email.com" }, "texto": "teseu-sem-arroba" } },
+        { "digitar": { "campo": { "placeholder": "Crie uma senha" }, "texto": "123" } },
+        { "print": "cadastro-erros", "nota": "Esperado: a tela diz o que corrigir em cada campo, sem apagar o que foi escrito." },
+        { "conferir": { "desativado": { "seletor": "#btnCriar" } }, "nota": "Com dados inválidos e sem aceitar os termos, o botão Criar fica desativado." },
+        { "conferir": { "campo_valor": { "campo": { "placeholder": "Nome completo" }, "valor": "Teste TESEU" } }, "nota": "O nome escrito continua no campo depois do erro." }
+      ]
+    },
+    {
+      "nome": "Entrar (sem enviar)",
+      "passos": [
+        { "abrir": "/login.html" },
+        { "print": "login" },
+        { "clicar": { "seletor": "#linkEsqueciSenha" } },
+        { "print": "esqueci-senha" }
+      ]
+    },
+    {
+      "nome": "Usuário curioso na página inicial",
+      "passos": [
+        { "abrir": "/" },
+        { "explorar": { "max_cliques": 20 } }
+      ]
+    }
+  ]
+}

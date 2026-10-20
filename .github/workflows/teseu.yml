@@ -1,0 +1,73 @@
+# TESEU na nuvem: testa os softwares publicados como um usuário (Playwright) e guarda o relatório e os prints.
+# Rodar à mão: aba Actions > "TESEU · teste de telas" > Run workflow (escolha os roteiros).
+# Roda sozinho quando o kit ou um roteiro do TESEU muda num branch de trabalho.
+# Conta de teste: segredos do repositório com nome TESEU_<SOFTWARE>_EMAIL e TESEU_<SOFTWARE>_SENHA (nunca no roteiro).
+name: "TESEU · teste de telas"
+
+on:
+  workflow_dispatch:
+    inputs:
+      roteiros:
+        description: "Roteiros separados por vírgula (nome do arquivo em TESEU/kit/roteiros, sem .json)"
+        default: "zelo,lifefit"
+      aparelhos:
+        description: "celular, computador ou os dois"
+        default: "celular,computador"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "TESEU/kit/**"
+      - ".github/workflows/teseu.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teseu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: TESEU/kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: TESEU/kit/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Contas de teste (só os segredos que começam com TESEU_)
+        env:
+          SEGREDOS: ${{ toJSON(secrets) }}
+        run: |
+          echo "$SEGREDOS" | jq -r 'to_entries[] | select(.key|startswith("TESEU_")) | "\(.key)<<FIM_TESEU\n\(.value)\nFIM_TESEU"' >> "$GITHUB_ENV"
+      - name: Testar
+        env:
+          ROTEIROS: ${{ github.event.inputs.roteiros || 'zelo,lifefit' }}
+          APARELHOS: ${{ github.event.inputs.aparelhos || 'celular,computador' }}
+        run: |
+          set +e
+          falhou=0
+          for r in $(echo "$ROTEIROS" | tr ',' ' '); do
+            echo "::group::$r"
+            node teseu.mjs "roteiros/$r.json" --aparelhos "$APARELHOS" --saida "relatorios/$r" || falhou=1
+            node familia.mjs "relatorios/$r" --repo ../.. || true
+            echo "::endgroup::"
+            { echo; cat "relatorios/$r/relatorio.md"; echo; echo "---"; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "falhou=$falhou" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teseu-relatorios-${{ github.run_number }}
+          path: TESEU/kit/relatorios/
+          retention-days: 30
+      - name: Resultado
+        run: |
+          if [ "$falhou" = "1" ]; then echo "Há jornada quebrada ou defeito S1: veja o resumo e os prints."; exit 1; fi
