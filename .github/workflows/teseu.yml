@@ -58,6 +58,7 @@ jobs:
             echo "::group::$r"
             node teseu.mjs "roteiros/$r.json" --aparelhos "$APARELHOS" --saida "relatorios/$r" || falhou=1
             node familia.mjs "relatorios/$r" --repo ../.. || true
+            echo "----- relatorio.md -----"; cat "relatorios/$r/relatorio.md"
             echo "::endgroup::"
             { echo; cat "relatorios/$r/relatorio.md"; echo; echo "---"; } >> "$GITHUB_STEP_SUMMARY"
           done

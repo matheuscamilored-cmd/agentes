@@ -3,7 +3,7 @@
 // e escreve um relatório que o Thomas consegue usar. Uso:
 //   node teseu.mjs roteiros/central-dos-agentes.json
 //   node teseu.mjs roteiros/zelo.json --base https://agendazelo.com.br --aparelhos celular --temas claro
-// Opções: --base URL · --local (usa a pasta "servir" do roteiro em vez do site publicado) · --aparelhos celular,computador · --temas claro,escuro · --jornada "nome"
+// Opções: --navegador chromium|edge|chrome · --base URL · --local (usa a pasta "servir" do roteiro em vez do site publicado) · --aparelhos celular,computador · --temas claro,escuro · --jornada "nome"
 //         --saida pasta · --nova-base (aceita os prints como linha de base) · --sem-axe · --mostrar (abre a janela)
 
 import { chromium } from 'playwright';
@@ -369,7 +369,11 @@ dossie.aparelhos = aparelhos;
 dossie.temas = temas;
 dossie.familia = roteiro.familia || null;
 console.log(`TESEU testando ${software} em ${base}`);
-const navegador = await chromium.launch({ headless: !opc.mostrar, executablePath: process.env.TESEU_CHROMIUM || undefined });
+// No computador do Matheus não precisa baixar navegador: usa o Edge (todo Windows tem) ou o Chrome.
+const qual = opc.navegador || process.env.TESEU_NAVEGADOR || 'chromium';
+const canal = { edge: 'msedge', chrome: 'chrome' }[qual];
+const navegador = await chromium.launch({ headless: !opc.mostrar, slowMo: opc.mostrar ? 150 : 0, channel: canal, executablePath: canal ? undefined : process.env.TESEU_CHROMIUM || undefined });
+dossie.navegador = canal || 'chromium';
 try {
   for (const ap of aparelhos) for (const te of temas) {
     console.log(`  ${ap} · ${te}`);
