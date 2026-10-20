@@ -296,10 +296,22 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
           if (c.campo_valor) { const v = await localizar(page, c.campo_valor.campo).inputValue(); if (v !== c.campo_valor.valor) throw new Error(`O campo tem "${mascarar(v)}"`); }
         } else if (p.print !== undefined) {
           evid = await tirarPrint(p.print, p.tela_cheia !== false);
+          // Página longa: o print inteiro fica ilegível para quem avalia (a imagem é reduzida). Corta em partes
+          // da altura da tela, até 4, para os agentes da família lerem (aprendido na primeira rodada com o MIDAS).
+          const partes = [];
+          const vp = page.viewportSize();
+          const alt = await page.evaluate(() => document.documentElement.scrollHeight).catch(() => 0);
+          if (p.tela_cheia !== false && vp && alt > vp.height * 1.6) {
+            for (let k = 0; k < Math.min(4, Math.ceil(alt / vp.height)); k++) {
+              const arq = evid.replace(/\.png$/, `-parte${k + 1}.png`);
+              const ok = await page.screenshot({ path: arq, fullPage: true, animations: 'disabled', clip: { x: 0, y: k * vp.height, width: vp.width, height: Math.min(vp.height, alt - k * vp.height) } }).then(() => true).catch(() => false);
+              if (ok) partes.push(path.relative(saida, arq));
+            }
+          }
           const nomeBase = path.basename(evid).replace(/^.*?-\d\d-/, '');
           const comp = comparar(evid, nomeBase);
           const txt = await textoVisivel(page);
-          dossie.telas.push({ print: path.relative(saida, evid), nome: p.print, jornada: j.nome, aparelho, tema, url: page.url(), titulo: await page.title(), texto_visivel: mascarar(txt), comparacao: comp });
+          dossie.telas.push({ print: path.relative(saida, evid), partes, nome: p.print, jornada: j.nome, aparelho, tema, url: page.url(), titulo: await page.title(), texto_visivel: mascarar(txt), comparacao: comp });
           if (comp.estado === 'mudou' || comp.estado === 'tamanho mudou') achados.push({ sev: 'S4', tipo: 'visual', titulo: `Tela "${p.print}" mudou desde a linha de base`, onde: onde(desc), passos: [...feitos], esperado: 'Igual à linha de base, ou mudança de propósito nesta versão.', obtido: comp.estado === 'mudou' ? `${comp.pct}% dos pontos mudaram; diferença em ${comp.dif}` : `Tamanho era ${comp.antes}, agora ${comp.agora}`, evidencia: evid });
           if (p.checar !== false) for (const a of await checarTela(page, { onde: onde(desc), celular: aparelho === 'celular', regras, axe: !opc['sem-axe'] })) achados.push({ ...a, passos: [...feitos], evidencia: evid });
         } else if (p.explorar !== undefined) {
