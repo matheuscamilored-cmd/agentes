@@ -71,4 +71,8 @@ jobs:
           retention-days: 30
       - name: Resultado
         run: |
-          if [ "$falhou" = "1" ]; then echo "Há jornada quebrada ou defeito S1: veja o resumo e os prints."; exit 1; fi
+          # Defeito do app não deixa o PR do kit vermelho: no push só avisa; quando o Matheus roda à mão, o vermelho vale.
+          if [ "$falhou" = "1" ]; then
+            echo "::warning::Há jornada quebrada ou defeito S1: veja o resumo e os prints."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then exit 1; fi
+          fi

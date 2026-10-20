@@ -75,7 +75,8 @@ export async function checarTela(page, ctx) {
   if (m.overflow) achados.push({ sev: 'S3', tipo: 'layout', titulo: `Página rola para o lado em ${m.overflow.largura} px`, onde, obtido: `Conteúdo com ${m.overflow.conteudo} px numa tela de ${m.overflow.largura} px. Quem empurra: ${m.overflow.culpados.join('; ') || 'não achei'}`, esperado: 'Nenhuma rolagem lateral na página (só dentro de carrossel ou tabela).' });
   for (const src of m.imagensQuebradas) achados.push({ sev: 'S3', tipo: 'imagem', titulo: 'Imagem não carregou', onde, obtido: src, esperado: 'Imagem aparece.' });
   if (m.alvosPequenos.length) achados.push({ sev: 'S4', tipo: 'toque', titulo: `${m.alvosPequenos.length} alvo(s) de toque menores que ${ctx.regras.alvo_toque_min ?? 44} px no celular`, onde, obtido: m.alvosPequenos.slice(0, 8).join('; '), esperado: 'Botões e links com pelo menos 44 x 44 px no celular (dedo de idoso).' });
-  if (m.semNome.length) achados.push({ sev: 'S3', tipo: 'acessibilidade', titulo: 'Botão ou link sem nome (leitor de tela diz só "botão")', onde, obtido: m.semNome.slice(0, 6).join('; '), esperado: 'Todo botão com texto ou aria-label.' });
+  // Com o axe ligado, a regra button-name/link-name dele já cobre (sem achado em dobro).
+  if (m.semNome.length && ctx.axe === false) achados.push({ sev: 'S3', tipo: 'acessibilidade', titulo: 'Botão ou link sem nome (leitor de tela diz só "botão")', onde, obtido: m.semNome.slice(0, 6).join('; '), esperado: 'Todo botão com texto ou aria-label.' });
   if (m.emojis.length) achados.push({ sev: 'S4', tipo: 'regra-da-casa', titulo: 'Emoji na tela (regra da casa: ícone só em SVG)', onde, obtido: m.emojis.join('; '), esperado: 'Ícones vetoriais, nunca emoji (Thomas).' });
   if (m.textoCortado.length) achados.push({ sev: 'S4', tipo: 'texto', titulo: 'Texto cortado', onde, obtido: m.textoCortado.join('; '), esperado: 'Texto inteiro visível ou com forma de ver o resto.' });
   if (ctx.axe !== false) {
