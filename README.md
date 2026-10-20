@@ -4,7 +4,7 @@ Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Age
 
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
-| `DEDALO/` | DÉDALO | v1.4 | Arquiteto de agentes: cria e versiona os outros agentes |
+| `DEDALO/` | DÉDALO | v1.5 | Arquiteto de agentes: cria e versiona os outros agentes |
 | `LUDO/` | LUDO | v1.2 | Gamificação e recompensa (som, imagem, vibração, níveis) |
 | `THOMAS/` | Thomas | v6.5 | Engenharia, design e segurança dos softwares |
 | `HERMES/` | HERMES | v1.0 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão |
