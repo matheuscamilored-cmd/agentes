@@ -1,0 +1,97 @@
+{
+  "software": "Linktor (repositório mobpad)",
+  "versao_testada": "v5.2.9 (rascunho, não rodado)",
+  "estado": "rascunho, não rodado (2026-10-20)",
+  "nota": "Escrito em 2026-10-20 a partir das rotas em app/ e do MASCOTE.md do repositório mobpad (só leitura), sem ver a tela. Não roda sem o Matheus confirmar: (1) o endereço publicado (linktor.app.br aparece só no código; o registro do repositório não foi lido pela API); (2) os rótulos dos campos de login (E-mail e Senha são palpite); (3) um slug de vitrine de teste para a jornada pública /c/<slug> e um id de imóvel para /imovel/<id>, que ficaram de fora para não gerar 404 falso. Jornadas logadas pedem os segredos TESEU_LINKTOR_EMAIL e TESEU_LINKTOR_SENHA. Nenhum passo grava; qualquer passo futuro que grave leva \"autorizado\": false até o Matheus liberar.",
+  "base": "https://linktor.app.br",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "seguranca": {
+    "permite_escrita": false,
+    "escrita_permitida": [],
+    "login_permitido": ["/auth/v1/token"],
+    "palavras_liberadas": []
+  },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44, "nota": "Regras da casa do Thomas; o repositório mobpad não tem CLAUDE.md lido nesta revisão." },
+  "ignorar_erros_de": [],
+  "lcp_max_ms": 2500,
+  "familia": { "sempre": ["THOMAS"], "nunca": ["3D_MAKER", "DEDALO"], "so": null, "minimo_gatilhos": 2 },
+  "jornadas": [
+    {
+      "nome": "Página inicial",
+      "passos": [
+        { "abrir": "/" },
+        { "print": "inicio" },
+        { "rolar": "fim" },
+        { "print": "inicio-fim", "tela_cheia": false }
+      ]
+    },
+    {
+      "nome": "Planos e corretores (páginas comerciais)",
+      "passos": [
+        { "abrir": "/planos" },
+        { "print": "planos" },
+        { "abrir": "/corretores" },
+        { "print": "corretores" }
+      ]
+    },
+    {
+      "nome": "Começar (cadastro, sem enviar)",
+      "passos": [
+        { "abrir": "/comecar" },
+        { "print": "comecar" },
+        { "rolar": "fim" },
+        { "print": "comecar-fim", "tela_cheia": false }
+      ]
+    },
+    {
+      "nome": "Termos e privacidade",
+      "passos": [
+        { "abrir": "/termos" },
+        { "print": "termos" },
+        { "abrir": "/privacidade" },
+        { "print": "privacidade" }
+      ]
+    },
+    {
+      "nome": "Entrar no painel (tela) e recuperar senha (sem enviar)",
+      "passos": [
+        { "abrir": "/painel/login" },
+        { "print": "painel-login" },
+        { "abrir": "/painel/recuperar" },
+        { "print": "painel-recuperar" }
+      ]
+    },
+    {
+      "nome": "Rota protegida manda para o login",
+      "passos": [
+        { "abrir": "/painel/visao-geral" },
+        { "conferir": { "url_contem": "/painel/login" }, "opcional": true, "nota": "O middleware protege /painel/*; quem não entrou deve cair no login. Opcional até confirmar na tela." },
+        { "print": "painel-protegido" }
+      ]
+    },
+    {
+      "nome": "Usuário curioso na página inicial",
+      "passos": [
+        { "abrir": "/" },
+        { "explorar": { "max_cliques": 12 } }
+      ]
+    },
+    {
+      "nome": "Corretor de teste entra e vê o painel",
+      "requer_env": ["TESEU_LINKTOR_EMAIL", "TESEU_LINKTOR_SENHA"],
+      "passos": [
+        { "abrir": "/painel/login" },
+        { "digitar": { "campo": { "rotulo": "E-mail" }, "texto": "{{env:TESEU_LINKTOR_EMAIL}}" }, "nota": "Rótulo a confirmar na tela." },
+        { "digitar": { "campo": { "rotulo": "Senha" }, "texto": "{{env:TESEU_LINKTOR_SENHA}}" }, "nota": "Rótulo a confirmar na tela." },
+        { "clicar": { "papel": "button", "nome": "Entrar" }, "nota": "Texto do botão a confirmar na tela." },
+        { "conferir": { "url_contem": "/painel", "ate_ms": 10000 } },
+        { "print": "painel" },
+        { "clicar": "Visão geral", "opcional": true },
+        { "print": "painel-visao-geral" },
+        { "clicar": "Plano", "opcional": true },
+        { "print": "painel-plano" }
+      ]
+    }
+  ]
+}

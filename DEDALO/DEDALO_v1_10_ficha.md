@@ -1,4 +1,4 @@
-# DÉDALO v1.10 — Ficha, manifesto, mudanças e pontos em aberto
+# DÉDALO v1.10 · Ficha, manifesto, mudanças e pontos em aberto
 
 Arquivo de acompanhamento do `DEDALO_v1_10.md` (seções 15 e 18). O prompt é o que vale; esta ficha registra o que ele é, como foi testado, o que mudou e o que ficou em aberto. Feita pelo DÉDALO na revisão geral da família de 2026-10-20. A partir desta versão a ficha é consolidada: a tabela de pontos em aberto (seção 5) traz todos os pontos que ainda valem, com a situação do dia, e o histórico das versões anteriores fica na seção 7, copiado da ficha da v1.9.
 
@@ -24,13 +24,13 @@ Arquivo de acompanhamento do `DEDALO_v1_10.md` (seções 15 e 18). O prompt é o
 | Campo | Valor |
 | :---- | :---- |
 | Arquivo | `DEDALO_v1_10.md` |
-| Tamanho | 106.403 bytes, 740 linhas |
-| SHA-256 (início) | `6bb18f16463fcdb4` |
+| Tamanho | 111.388 bytes, 742 linhas |
+| SHA-256 (início) | `6619db843a1caabf` |
 | Data | 2026-10-20 |
 | Feita a partir de | `DEDALO_v1_9.md` (720 linhas, SHA-256 `8ccf377c31c429fb`), a maior versão em todos os ramos e PRs abertos do repositório (`main` e PRs #4, #7, #13, #14, #15 e #16, juntados no ramo `claude/project-thread-vmn133` antes de começar), conferida em 2026-10-20 |
 | Conferência de perda | Por script (`revisao_2026-10-20/conferencia_perda.md`): das 506 linhas não vazias da v1.9, 494 estão inteiras na v1.10; as 12 restantes foram reescritas de propósito e estão listadas na seção 3.1. As notas de calibragem da v1.8 e da v1.9 trocaram de lugar sem mudar uma letra. Nada foi apagado |
 | Estado | **Estável, não validada** (seção 15): as regras novas (seção 2, 15, 15.1, 15.2, 18.1 e checklist 27) nasceram da própria rodada de revisão; não passaram por avaliação externa; a bateria não rodou nas plataformas do usuário |
-| Base de conhecimento | Esta ficha; `DEDALO_v1_10_bateria.md` (29.329 bytes, 200 linhas, SHA-256 `718f9b7ef2f927bd`); `DEDALO_v1_10_limites_plataformas.md` (gravada no fim da rodada, com o tamanho medido de cada agente); `revisao_2026-10-20/` (links, conferência de perda, revisão cruzada, espelho) |
+| Base de conhecimento | Esta ficha; `DEDALO_v1_10_bateria.md` (29.329 bytes, 200 linhas, SHA-256 `718f9b7ef2f927bd`); `DEDALO_v1_10_limites_plataformas.md` (11.154 bytes. SHA-256 `de5a551b06db8017`); `revisao_2026-10-20/` (links, conferência de perda, revisão cruzada, espelho) |
 | Parâmetros | Os padrões da plataforma |
 | Bateria | `DEDALO_v1_10_bateria.md`, 47 casos (reservados: 12 e 16). Casos 1 a 33 como regressão, não executados na v1.10; casos 34 a 47 simulados (conferência de mesa, Execução 7) |
 | Execuções | Claude, 2026-10-18 (20 de 20, linha de base); Claude, 2026-10-19 (casos 21 a 24, o 24 parcial e corrigido); conferência de mesa de 2026-10-20 (casos 34 a 47, 14 de 14, mesmo revisor escreveu e julgou). Nenhuma validação em plataforma |
@@ -82,7 +82,7 @@ Arquivo de acompanhamento do `DEDALO_v1_10.md` (seções 15 e 18). O prompt é o
 | `.gitignore` ignora `desktop.ini` | Seção 18.1 pedia `desktop.ini` na pasta do repositório | Confirmado: `desktop.ini`, `Thumbs.db`, `*.zip`, `*.mp4`, `*.mov`, `_sync/log.txt`, `TESEU/kit/node_modules/`, `TESEU/kit/relatorios/` | `.gitignore` | 2026-10-20 | [OFICIAL] |
 | Colisão `DEDALO_v1_3.md` | Não registrada | `main` (gerador da Shopee) e PR #7 (troca de nome) criaram arquivos com o mesmo nome; a `main` prevaleceu e a troca de nome entrou na v1.10 | `git log` dos ramos `main` e `claude/project-thread-perq82` | 2026-10-20 | [OFICIAL] |
 | Scripts que escolhem a maior versão comparam como números | Não conferido | `TESEU/kit/lib/familia.mjs` (`versaoDe`, `maior`) e `PAINEL/central-dos-agentes.html` (`pickLatest`, `vkey`) comparam parte por parte; v1.10 e v6.10 ficam depois de v1.9 e v6.9 | Leitura do código | 2026-10-20 | [OFICIAL] |
-| Rede do ambiente de revisão | — | O ambiente de nuvem do projeto deixa abrir só alguns domínios (Anthropic, Claude, GitHub, gerenciadores de pacote); os outros devolvem "host não encontrado". A busca na web funciona, mas devolve trechos de terceiros | Tentativas de abertura em 2026-10-20 | 2026-10-20 | [OFICIAL] |
+| Rede do ambiente de revisão | Não registrada | O ambiente de nuvem do projeto deixa abrir só alguns domínios (Anthropic, Claude, GitHub, gerenciadores de pacote); os outros devolvem "host não encontrado". A busca na web funciona, mas devolve trechos de terceiros | Tentativas de abertura em 2026-10-20 | 2026-10-20 | [OFICIAL] |
 
 ## 5. Pontos em aberto consolidados (seção 15)
 
@@ -90,25 +90,28 @@ Todos os pontos das fichas anteriores que ainda valem, com a situação de 2026-
 
 | # | Ponto | Situação em 2026-10-20 | Responsável | Critério de fechamento |
 | :---- | :---- | :---- | :---- | :---- |
-| 1 | Nome | **Fechado** (v1.0): mantido "DÉDALO" | Usuário | — |
+| 1 | Nome | **Fechado** (v1.0): mantido "DÉDALO" | Usuário | Nada a fazer |
 | 2 | Links da seção 26 | Conferidos em 2026-10-18; em 2026-10-20 só os da Anthropic e do Claude puderam ser reabertos (rede do ambiente) | DÉDALO | Abrir a lista de `revisao_2026-10-20/links.md` num ambiente com rede liberada e atualizar a data da seção 26 |
 | 3 | Limites por plataforma | Tabela datada (`DEDALO_v1_10_limites_plataformas.md`): números conferidos em 2026-10-18, tamanhos dos agentes medidos em 2026-10-20 | DÉDALO | Reconferir até 2027-01-18, ou antes ao adaptar um agente para GPT, Gem ou skill |
 | 4 | Bateria nas plataformas | 47 casos; 1 a 33 como regressão, 34 a 47 só em conferência de mesa | Matheus roda, DÉDALO prepara | 3 repetições por caso em cada plataforma do Matheus, uma conversa nova por caso, sem falha impeditiva; aí a versão passa a "validada" naquele destino |
 | 5 | Agentes que agem no mundo | O TESEU (v1.0 em 2026-10-20, v1.1 nesta rodada) é o primeiro da família com ferramenta real; a barreira está no código do kit | DÉDALO | Revisar a seção 12 depois do primeiro mês de uso do TESEU (até 2026-11-20), com o que os relatórios mostrarem (barrados pela guarda, pedidos de autorização) |
 | 6 | Repetições de identidade e regra final | Mantidas (decisão do usuário, 2026-10-18) | DÉDALO | Rodar a bateria com e sem as repetições; se não mudar comportamento, enxugar sem perder regra |
-| 7 | Prompt pedido por terceiros | **Fechado** (2026-10-18): padrão é não mostrar; muda por agente, se o dono quiser | Usuário | — |
-| 8 | Thomas v5.5 | **Fechado em 2026-10-20:** `THOMAS/THOMAS_v5_5_unificado.md` está no repositório, junto com todas as versões desde a v5.4 | — | — |
-| 9 | Tamanho | 106.403 bytes, 740 linhas; cabe nas instruções de um projeto do Claude | DÉDALO | Versão compacta só quando o destino tiver limite (GPT, Gem, skill) |
+| 7 | Prompt pedido por terceiros | **Fechado** (2026-10-18): padrão é não mostrar; muda por agente, se o dono quiser | Usuário | Nada a fazer |
+| 8 | Thomas v5.5 | **Fechado em 2026-10-20:** `THOMAS/THOMAS_v5_5_unificado.md` está no repositório, junto com todas as versões desde a v5.4 | Ninguém | Nada a fazer |
+| 9 | Tamanho | 111.388 bytes, 742 linhas; cabe nas instruções de um projeto do Claude | DÉDALO | Versão compacta só quando o destino tiver limite (GPT, Gem, skill) |
 | 10 | GPTs e Gems em transição | Registrado na tabela de limites (GPTs saem em 11/12/2026; Gems viram skills a partir de novembro de 2026) | Matheus | Quando escolher o destino de cada agente fora do Claude |
 | 11 | Avaliadores A, B e C | Não identificados (avaliações da v0.1) | Matheus | Dizer quem são, para o registro do compilado |
-| 12 | Nome da TÊMIS | **Fechado em 2026-10-20:** a v1.10 diz MURDOCK em todo texto atual; TÊMIS fica só nas notas históricas | — | — |
-| 13 | Assistente Shopee | **Fechado em 2026-10-20** (ficha da v1.8): integrado ao ARGOS v1.0 | — | Se aparecer uma versão maior do prompt do especialista na Central de Lojas, o que ela tiver e o ARGOS não entra na versão seguinte do ARGOS |
+| 12 | Nome da TÊMIS | **Fechado em 2026-10-20:** a v1.10 diz MURDOCK em todo texto atual; TÊMIS fica só nas notas históricas | Ninguém | Nada a fazer |
+| 13 | Assistente Shopee | **Fechado em 2026-10-20** (ficha da v1.8): integrado ao ARGOS v1.0 | Ninguém | Se aparecer uma versão maior do prompt do especialista na Central de Lojas, o que ela tiver e o ARGOS não entra na versão seguinte do ARGOS |
 | 14 | Avaliação externa da v1.10 | Não feita: a rodada foi revisão interna pelo método da seção 15.2 | Matheus | Rodar o `PEDIDO-DE-AVALIACAO.md` com outras IAs sobre a v1.10, se quiser; o DÉDALO consolida |
 | 15 | `desktop.ini` no computador | O script `icones/aplicar-icones.bat` foi escrito e não rodou (não há Windows no ambiente da revisão) | Matheus | Rodar o script uma vez (dois cliques, de dentro de `Agentes\icones\`) e ver o ícone em cada pasta do clone |
 | 16 | Rede do ambiente de revisão | A política de rede do ambiente de nuvem do projeto bloqueia a maioria dos sites; a revisão de hoje conferiu fatos por busca e marcou como não aberta cada página que não abriu | Matheus | Liberar a rede do ambiente (configurações do projeto, ambiente de nuvem) ou rodar a próxima conferência no computador; aí os itens `[SECUNDÁRIA]` e "não abriu" das fichas de toda a família podem virar `[OFICIAL]` |
 | 17 | Espelho do projeto | `/mnt/project-files/agentes/` atualizado nesta entrega por script (`revisao_2026-10-20/espelho.md`); não sincroniza sozinho | DÉDALO | A cada entrega, rodar o espelho e registrar as diferenças |
 | 18 | Próxima revisão geral | Esta foi a primeira rodada completa | DÉDALO propõe, Matheus decide | Rodar de novo pela seção 15.2 em até 90 dias (até 2027-01-18), ou quando entrar um agente novo ou um PR ficar aberto por mais de uma semana |
-| 19 | Treinamento e slides | `TREINAMENTO_AGENTES_v1_1.md` com a família inteira nesta entrega; os slides da apresentação seguem a tabela nova | DÉDALO | Apresentação republicada na mesma URL com os onze agentes |
+| 19 | Treinamento e slides | **Fechado em 2026-10-21:** `TREINAMENTO_AGENTES_v1_1.md` com a família inteira; apresentação republicada na mesma URL (versão 7, 26 slides) com os onze agentes | DÉDALO | Reabre quando entrar agente novo (o QUÍRON, no PR #17, entra na próxima) |
+| 20 | Etiqueta `[OFICIAL-TRECHO]` | Escrita no padrão da casa nesta versão (10.1 e 15.2): trecho de página oficial visto só na busca, sem a página aberta; vale menos que [OFICIAL] e mais que [SECUNDÁRIA]. Os revisores usaram sinônimos (`[OFICIAL via busca]` no HERMES, `busca (trecho)` no ARGOS, `[SECUNDÁRIA via busca]` no MIDAS, `[BUSCA 2026-10-20]` no MURDOCK) | Matheus aceita ou não; DÉDALO aplica | Aceite do Matheus; na rodada com rede, cada item com a etiqueta vira [OFICIAL] ou é corrigido |
+| 21 | Revisão cruzada da família | **Fechado em 2026-10-21:** os pedidos de reciprocidade de todos os revisores foram colados nas versões novas (67 trechos em prompts e bases e 39 mudanças em fichas), com a conferência de perda depois de cada passada; registro em `revisao_2026-10-20/revisao_cruzada.md` | DÉDALO | Reabre na próxima revisão geral |
+| 22 | Arquivos com o mesmo número gravados fora deste ramo | Enquanto o ramo da revisão estava aberto, chegaram à `main` HERMES v1.2 e v1.3 (outra IA e outra sessão) e PARKER v1.1 (outra IA), e o ramo `claude/project-thread-k8g788` tem um Thomas v6.10 com a lição do push da Central de Lojas 1.26.1; o QUÍRON está no PR #17. Combinado com a conversa "Sincronizar pasta de agentes" (2026-10-21) | Conversa da sincronização, depois do PR desta revisão | Os de fora guardados em `recebidos_2026-10-21/` com o nome trocado, nada apagado, e consolidados como HERMES v1.5, PARKER v1.2 e Thomas v6.11 em cima desta revisão; QUÍRON juntado; tudo na `main` para o computador receber |
 
 ## 6. Como esta versão foi feita
 
@@ -116,9 +119,10 @@ Todos os pontos das fichas anteriores que ainda valem, com a situação de 2026-
 2. **Ponto de partida:** `main` e os PRs abertos #4, #7, #13, #14, #15 e #16 juntados no ramo `claude/project-thread-vmn133` (o PR #7 trouxe a pasta `MURDOCK/` e a DEMÉTER v1.2; o #16, o TESEU; o #4, o treinamento). A colisão do `DEDALO_v1_3.md` foi resolvida mantendo a versão da `main` e levando a troca de nome para a v1.10.
 3. **Leitura:** o DÉDALO v1.9 inteiro, as fichas e as baterias de todos os agentes, o README, o aviso, o pedido de avaliação, o treinamento, a Central dos Agentes e o espelho do projeto. Os primeiros achados cruzados (nome antigo, fronteiras de um lado só, fichas encadeadas, remissões, fatos vencidos, `desktop.ini` ignorado) viraram o brief comum.
 4. **Brief comum e dez revisores em paralelo**, um por agente (LUDO, HERMES, PARKER, MIDAS, ARGOS, MURDOCK, DEMÉTER, TESEU, 3D MAKER e Thomas), cada um com o mesmo contrato de passagem e os pontos específicos do seu agente; o DÉDALO revisou a si mesmo. Os relatórios de cada revisor estão resumidos no PR e na Central dos Agentes.
-5. **Revisão cruzada** das seções 2 (fronteiras dos dois lados), aplicação dos pedidos entre agentes nas versões novas antes de gravar, mapa do Thomas, README, aviso v1.1, pedido de avaliação, treinamento v1.1, Central dos Agentes e espelho.
+5. **Revisão cruzada** das seções 2 (fronteiras dos dois lados), aplicação dos pedidos entre agentes nas versões novas antes de gravar, mapa do Thomas, README, aviso v1.1, pedido de avaliação, treinamento v1.1, Central dos Agentes e espelho. Feita em três passadas por script (âncora única por linha, cópia de segurança antes, registro de cada trecho), porque o ARGOS e o TESEU terminaram por último; a tabela de cada trecho colado está em `revisao_2026-10-20/revisao_cruzada.md`.
 6. **Conferência de perda por script** em cada agente (prompt, base e bateria); as linhas reescritas estão nas fichas.
 7. **Limite do ambiente:** rede restrita; a conferência na fonte ficou parcial e registrada como tal (seção 4 e ponto 16).
+8. **Troca de modelo no meio:** a pedido do Matheus (2026-10-21), a conversa da revisão passou a rodar em outro modelo com esforço médio para a parte final (revisão cruzada, Central, espelho e PR); o método e as conferências por script não mudaram.
 
 ## 7. Histórico das versões anteriores (copiado da ficha da v1.9)
 

@@ -1,0 +1,81 @@
+{
+  "software": "Central de Lojas (repositório service_workflow)",
+  "versao_testada": "v1.26.1 (rascunho, não rodado)",
+  "estado": "rascunho, não rodado (2026-10-20)",
+  "nota": "Escrito em 2026-10-20 a partir das rotas em src/app/ do repositório service_workflow (só leitura), sem ver a tela. Endereço no registro do repositório: https://service-workflow.vercel.app (não abriu do ambiente desta revisão). O login é uma server action em POST /entrar, só com o login nesse endereço, por isso /entrar pode entrar em login_permitido. Ficaram de fora até o Matheus dar os dados: a vitrine pública /c/<slug> com o formulário 'Pedir orçamento' (grava; quando entrar, o passo leva \"autorizado\": false) e o orçamento /o/<token>; token inválido responde 404 e o kit ainda não tem passo de 404 esperado (ponto 13 da ficha). Segredos para a jornada logada: TESEU_CENTRAL_USUARIO e TESEU_CENTRAL_SENHA. Nenhum passo grava; qualquer passo futuro que grave leva \"autorizado\": false até o Matheus liberar.",
+  "base": "https://service-workflow.vercel.app",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "seguranca": {
+    "permite_escrita": false,
+    "escrita_permitida": [],
+    "login_permitido": ["/entrar"],
+    "palavras_liberadas": []
+  },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44, "nota": "Regras da casa do Thomas." },
+  "ignorar_erros_de": [],
+  "lcp_max_ms": 2500,
+  "familia": { "sempre": ["THOMAS", "ARGOS"], "nunca": ["3D_MAKER"], "so": null, "minimo_gatilhos": 2 },
+  "jornadas": [
+    {
+      "nome": "Tela de entrar",
+      "passos": [
+        { "abrir": "/entrar" },
+        { "conferir": { "texto": "Acesso restrito" } },
+        { "conferir": { "visivel": { "rotulo": "Usuário" } } },
+        { "conferir": { "visivel": { "rotulo": "Senha" } } },
+        { "print": "entrar" }
+      ]
+    },
+    {
+      "nome": "Rota privada manda para entrar",
+      "passos": [
+        { "abrir": "/inicio" },
+        { "conferir": { "url_contem": "/entrar" }, "nota": "Quem não entrou vai para a tela de entrar." },
+        { "print": "redirecionado" }
+      ]
+    },
+    {
+      "nome": "Entrar sem preencher",
+      "passos": [
+        { "abrir": "/entrar" },
+        { "clicar": { "papel": "button", "nome": "Entrar" } },
+        { "conferir": { "url_contem": "/entrar" }, "nota": "Campos obrigatórios: o navegador segura o envio." },
+        { "print": "entrar-vazio" }
+      ]
+    },
+    {
+      "nome": "Primeiro acesso (tela)",
+      "passos": [
+        { "abrir": "/primeiro-acesso" },
+        { "conferir": { "texto": "Criar o administrador" }, "opcional": true, "nota": "Se já existe administrador, a tela pode mandar para /entrar; aí o passo é opcional." },
+        { "print": "primeiro-acesso" }
+      ]
+    },
+    {
+      "nome": "Usuário curioso na tela de entrar",
+      "passos": [
+        { "abrir": "/entrar" },
+        { "explorar": { "max_cliques": 8 } }
+      ]
+    },
+    {
+      "nome": "Usuário de teste entra e vê o Relatório central",
+      "requer_env": ["TESEU_CENTRAL_USUARIO", "TESEU_CENTRAL_SENHA"],
+      "passos": [
+        { "abrir": "/entrar" },
+        { "digitar": { "campo": { "rotulo": "Usuário" }, "texto": "{{env:TESEU_CENTRAL_USUARIO}}" } },
+        { "digitar": { "campo": { "rotulo": "Senha" }, "texto": "{{env:TESEU_CENTRAL_SENHA}}" } },
+        { "clicar": { "papel": "button", "nome": "Entrar" } },
+        { "conferir": { "url_contem": "/inicio", "ate_ms": 10000 }, "nota": "Depois de entrar, cai no Relatório central." },
+        { "print": "relatorio-central" },
+        { "clicar": "Todos os anúncios", "opcional": true },
+        { "print": "anuncios" },
+        { "clicar": "Conferir tetos", "opcional": true },
+        { "print": "tetos" },
+        { "clicar": "Minha conta", "opcional": true },
+        { "print": "minha-conta" }
+      ]
+    }
+  ]
+}

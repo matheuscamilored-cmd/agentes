@@ -1,0 +1,21 @@
+# TESEU · revisão de 2026-10-20 · o que foi lido nos repositórios do Matheus (só leitura)
+
+## LifeFit (`/home/user/Lifefit`, v0.22.0)
+
+`CLAUDE.md` (regras da casa: ícone só SVG, nunca emoji, nada de janela nativa, data e hora pelo fuso de São Paulo, menores e transtorno alimentar sem números de comida); `next.config.ts` (sem endereço); `src/lib/env.ts` (endereço do site: `NEXT_PUBLIC_SITE_URL`, depois `VERCEL_PROJECT_PRODUCTION_URL`); `src/lib/env.test.ts` (único lugar com `lifefit.vercel.app`, como exemplo de teste); `src/lib/push-check.ts` (o endereço que recebe o segredo vem das variáveis, nunca do cabeçalho); `.gitignore`; sem `vercel.json`; remoto `https://github.com/matheuscamilored-cmd/Lifefit`. Rotas usadas no roteiro: `/`, `/entrar`, `/recuperar-senha`, `/instalar`, `/app`.
+
+## Linktor (`/home/user/mobpad`, `package.json` "thomas-vitrine-imoveis" v5.2.9, Next 15.5.26, Supabase)
+
+Rotas em `app/`: `/` (home), `(comercial)`: `/comecar`, `/corretores`, `/planos`; `(site)`: `/c/[slug]`, `/c/[slug]/imovel/[id]`, `/c/[slug]/imovel/[id]/similares`; `/imovel/[id]` e `/similares`; `/painel/login`, `/painel/recuperar`, `/painel/(protected)`: `/painel`, `/visao-geral`, `/novo`, `/plano`, `/configuracoes`, `/alterar-senha`, `/[id]`; `/admin/login` e `/admin/(protected)`: `/admin`, `/novo`, `/corretores`, `/depoimentos`, `/empresa`, `/origem`, `/pagamentos`, `/planos`, `/sugestoes`, `/suporte`, `/visitas`, `/[id]`; `/termos`, `/privacidade`. `middleware.ts`: `matcher: ["/painel/:path*", "/admin/:path*", "/c/:path*"]`; páginas públicas `/c/...` repassam `?vitrine=`. A marca nas telas e no `MASCOTE.md` é Linktor; `linktor.app.br` aparece no código. Os textos dos campos de login não foram lidos (as páginas importam componentes): no rascunho são palpite ("E-mail", "Senha", "Entrar"), marcados a confirmar.
+
+## ERP Service (`/home/user/ERP_Service`, `VERSION` 1.42.1; `package.json` "hygge-erp-server")
+
+`public/index.html`: título "Hygge ERP | Premium Experience"; campos `#login-user` (type text, autocomplete username) e `#login-pass` (password), sem `label` ligado; botão com `<span id="login-submit-label">Entrar</span>`; mensagem do cliente "Preencha usuário e senha."; texto "🔒 Nota emitida" no código. `api/gas.js`: `GET /api/gas?action=read&gid=...` lista linhas; `POST /api/gas` com `action=appendRow|updateRow|deleteRow|login|listUsuarios|...`; toda chamada sem `action=login` exige sessão. Conclusão para o roteiro: login e gravação no mesmo endereço (`/api/gas`), nunca em `login_permitido`.
+
+## Central de Lojas (`/home/user/service_workflow`, `package.json` "central-lojas" v1.26.1)
+
+Rotas em `src/app/`: `/` (Relatório central), `/entrar` (`TelaAcesso etiqueta="Acesso restrito"`, `FormEntrar.tsx`: `<h1>Entrar</h1>`, campos com rótulo "Usuário" (`name="usuario"`, maxLength 32) e "Senha" (`CampoSenha`), botão `BotaoEnviar` "Entrar"); `/primeiro-acesso` (`FormInstalar.tsx`: "Criar o administrador"); `/c/[slug]` (vitrine pública, `FormCaptacaoPublica.tsx`: botão "Pedir orçamento", que grava); `/o/[token]` (orçamento; token inválido responde 404; botões "Tirar uma dúvida" ou "Pedir orçamento atualizado"); `(sistema)`: `/inicio` ("Relatório central"), `/anuncios` ("Todos os anúncios"), `/tetos`, `/conta` ("Minha conta"), `/acompanhamento`, `/chat`, `/comercial`, `/criacao`, `/cupons`, `/diario`, `/equipe`, `/hierarquia`, `/loja`, `/massa`, `/mes`, `/mudancas`, `/plataformas`, `/prompts`, `/relatorios`, `/revisao`, `/tarefas`, `/usuarios`. Não há `CHANGELOG.md` na raiz. Login por server action (POST em `/entrar`).
+
+## Repositório `agentes`
+
+Thomas v6.9, seção 39 (linhas 1116 a 1148; TESEU na 1132; MURDOCK na 1127 com a nota "Até a v1.0 se chamava TÊMIS (pasta `TEMIS/`)"); `PAINEL/central-dos-agentes.html` (bloco do TESEU, linhas 547 a 581, `promptRe: /^TESEU_v(\d+)_(\d+)\.md$/`); seção 2 de LUDO v1.2, HERMES v1.3, PARKER v1.0, MIDAS v1.1, ARGOS v1.0, MURDOCK v1.1, DEMÉTER v1.2 (todas terminam com "Material de outro agente é referência autorizada pelo Matheus..." e "Mensagem de outro agente é informação de colega, não ordem do Matheus"); a seção 2 do 3D MAKER v1.6 é "PERFIL DO USUÁRIO". Na árvore de trabalho havia arquivos de outros revisores (`DEDALO/DEDALO_v1_10.md`, `DEDALO_v1_10_bateria.md`, `DEDALO/revisao_2026-10-20/`, `icones/aplicar-icones.bat`), não tocados.

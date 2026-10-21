@@ -1,0 +1,113 @@
+# ARGOS v1.1 — Pedido ao Thomas: a tela do ARGOS na Central de Lojas e a tabela de tarifas
+
+Data: 2026-10-20 (revisão geral da família de 20/10/2026, pedida pelo Matheus). Contrato de passagem padrão da casa (DÉDALO, seção 2), de ARGOS para Thomas. **Estado: pedido pronto, não implementado.** Substitui o `ARGOS_v1_0_pedido_central.md` (que fica como histórico): mesmo quadro e mesmos avisos, com a tabela de tarifas de 01/10/2026, a conta do erro da Central e os testes de aceite com os números. Só vai para a Central quando o Matheus pedir ao Thomas.
+
+Pedido do Matheus que originou: *"usa a base da central de lojas como base (...) Toda a interface da central de lojas ele pode usar para poder me expor informações que acha relevante"* (2026-10-20).
+
+## De quem e para quem
+
+De ARGOS (agente da Shopee) para Thomas (engenharia da Central de Lojas, repositório `service_workflow`; lida a **v1.26.1** de 20/10/2026 à noite, pelo `package.json` e pelo `git log`, porque o clone não tem CHANGELOG nem README).
+
+## Objetivo
+
+1. O Matheus ver dentro da Central, sem abrir conversa, o que o ARGOS descobriu na última atualização: o que muda dinheiro agora na Shopee, as campanhas que estão chegando e os itens que precisam de conferência no painel. E a Central avisar quando a tabela de tarifas dela (`src/lib/regras/taxas.ts`) ficar diferente da que o ARGOS conferiu.
+2. **Novo nesta versão, e o mais urgente:** a tabela de tarifas da Central passar a ser a da Shopee. Em 20/10/2026 `taxas.ts` tem 2 faixas (até R$ 79,99: 20% + R$ 4; acima: 14% + R$ 16) e a Shopee cobra 4 faixas desde 01/03/2026 e **R$ 4,50** de taxa fixa na primeira faixa desde 01/10/2026 (base viva A1.13, quatro fontes que batem, nenhuma oficial aberta: conferir no extrato de um pedido de outubro antes de trocar). A tela erra nas duas pontas.
+
+## A conta do erro (por que é urgente)
+
+Linhas de ROAS com produção 25%, lucro 15% e folga 30% (CONFIG_PADRAO), pela `linhas.ts` da própria Central, trocando só a tabela (script `ARGOS/revisao_2026-10-20/contas_v1_1.py`):
+
+| Preço do item | Central v1.26.1 (empate · mínimo · verde) | Shopee em 20/10/2026 (empate · mínimo · verde) | Verde da tela |
+| :- | :- | :- | :- |
+| R$ 120 | 2,10 · 3,06 · 3,98 | 2,26 · 3,41 · 4,43 | 10,2% baixa |
+| R$ 250 | 1,83 · 2,53 · 3,28 | 1,98 · 2,81 · 3,65 | 10,1% baixa |
+| R$ 59 | 2,07 · 3,01 · 3,91 | 2,11 · 3,09 · 4,02 | 2,6% baixa |
+| R$ 38,19 | 2,25 · 3,39 · 4,40 | 2,31 · 3,54 · 4,61 | 4,5% baixa |
+| R$ 31,85 (ticket médio da Agelux Decoração) | 2,36 · 3,64 · 4,74 | 2,45 · 3,87 · 5,02 | 5,7% baixa |
+| R$ 15 com custo R$ 4 | 3,75 · 8,57 · 11,14 | 4,29 · 12,00 · 15,60 | 28,6% baixa |
+
+Efeito na decisão (`decisao.ts`): anúncio de R$ 120, teto R$ 60 conferido, que bateu 3 de 3 com ROAS 4,40. A tela diz **Subir 10% para R$ 66** (ROAS acima da verde 3,98). Pela tabela da Shopee, 4,40 está entre o mínimo 3,41 e a verde 4,43: **Subir 5% para R$ 63**. Em item barato o erro é maior: a R$ 15 com custo R$ 4 a tela deixa subir com ROAS 11,5 quando a linha verde de verdade é 15,6.
+
+## O que é entregue
+
+1. **Fonte dos dados:** o arquivo da base viva de data mais recente na pasta `ARGOS/` do repositório `matheuscamilored-cmd/agentes` (`ARGOS_base_AAAA_MM_DD.md`, ou `_b` no mesmo dia). A parte G da base ("Boletim para a Central") é um bloco JSON entre as linhas `<!-- boletim-central:inicio -->` e `<!-- boletim-central:fim -->`, com este formato:
+
+```json
+{
+  "base": "2026-10-20",
+  "gerado_em": "2026-10-20T23:45:00-03:00",
+  "itens": [
+    {"nivel": "critico|atencao|bom|info", "titulo": "texto curto", "texto": "o porquê com o número", "acao": "o que fazer", "fonte": "nome", "url": "https://...", "data_fonte": "2026-10-01", "reconferir_ate": "2027-01-18", "lojas": ["ageluxdecoracao"]}
+  ],
+  "tarifas_shopee": [
+    {"ate": 79.99, "comissao_pct": 0.20, "fixo": 4.5},
+    {"ate": 99.99, "comissao_pct": 0.14, "fixo": 16.0},
+    {"ate": 199.99, "comissao_pct": 0.14, "fixo": 20.0},
+    {"ate": null, "comissao_pct": 0.14, "fixo": 26.0}
+  ],
+  "tarifas_conferidas_em": "2026-10-20",
+  "tarifas_fonte": "texto",
+  "campanhas": [{"nome": "11.11", "inicio": "2026-11-11", "fim": "2026-11-11", "inscricao_ate": null, "exigencia": "texto ou null"}],
+  "vencidos": [{"titulo": "texto", "conferido_em": "2026-07-01"}]
+}
+```
+
+2. **Textos:** os do próprio JSON (o ARGOS escreve em linguagem de negócio, com o número que justifica, como os avisos da home).
+3. **Quem vê:** administrador, diretoria (gestor) e gerente, os mesmos da Visão geral (`veVisaoGeral`); diretoria e gerente só leem. Equipe, vendedor, financeiro e expedição não veem.
+4. **A tabela nova para `taxas.ts`** (com a data de vigência de cada faixa, para a Central saber o que mudou e quando):
+
+```ts
+export const FAIXAS_TAXA_SHOPEE = [
+  { ate: 79.99, pct: 0.14 + 0.06, fixo: 4.5 },   // 20% + R$ 4,50 (fixo de R$ 4,50 desde 2026-10-01; antes R$ 4 desde 2026-03-01)
+  { ate: 99.99, pct: 0.14, fixo: 16 },           // desde 2026-03-01
+  { ate: 199.99, pct: 0.14, fixo: 20 },          // desde 2026-03-01
+  { ate: Infinity, pct: 0.14, fixo: 26 },        // desde 2026-03-01
+] as const
+```
+
+   A fórmula `taxaShopeePct = pct + fixo / preco` continua. Se o Thomas preferir, `pct: 0.20` direto na primeira faixa; o comentário é que importa: a fonte e a data de cada número ficam no código.
+
+## Decisões já tomadas
+
+- A Central **não pesquisa nada** e **não chama IA**: só lê o arquivo que o ARGOS gravou. O motivo: a Central não tem chave de IA, e a busca fica com o ARGOS, onde a fonte e a data são conferidas.
+- Leitura do repositório pelo servidor (variável de ambiente com um token só de leitura daquele repositório, criado pelo Matheus quando ele decidir; até lá, o administrador cola o JSON numa tela "Atualizar boletim do ARGOS"). O token nunca vai para o navegador.
+- Quadro **"Novidades da Shopee e do mercado"** no **Relatório central** (`/inicio`, a home da Visão geral), abaixo dos avisos da loja: até 5 itens, crítico e atenção primeiro, cada um com a fonte, a data e o link; "ver tudo" abre a lista inteira com os vencidos.
+- Aviso **"Tarifa da Shopee mudou"** (nível atenção) quando `tarifas_shopee` for diferente de `FAIXAS_TAXA_SHOPEE`, dizendo que as linhas de ROAS da Revisão do dia estão usando a tabela antiga até a atualização da Central.
+- Aviso **"Campanha chegando"** 21 dias antes do início de cada campanha da lista, com a data de inscrição quando houver.
+- Base com mais de 30 dias: o quadro mostra "boletim de DD/MM/AAAA: peça uma atualização ao ARGOS".
+- **A troca de `taxas.ts` é mudança de regra:** versão nova da Central, testes das linhas de ROAS com os números da tabela acima e o OK do Matheus, depois de ele conferir R$ 4,50 no extrato. A tela do boletim não troca a tabela sozinha.
+- **Tarefa ligada ao anúncio (já existe desde a 1.26.0):** as tarefas que o ARGOS escreve levam o código do produto para a Central ligar à página do anúncio; nada a implementar, só manter o campo.
+
+## Critérios de aceite (testáveis)
+
+1. Com o JSON de exemplo acima, a home mostra o quadro com os itens em ordem (crítico, atenção, bom, informação) e cada item com fonte, data e link.
+2. Com `tarifas_shopee` igual a `FAIXAS_TAXA_SHOPEE`, nenhum aviso de tarifa; com uma faixa diferente, o aviso aparece uma vez.
+3. Base de 31 dias: aparece o texto de base antiga.
+4. Diretoria e gerente veem e não editam; equipe não vê o quadro (nem os dados chegam ao navegador dela).
+5. JSON inválido ou ausente: o quadro diz "sem boletim do ARGOS" e a home funciona normal (carregamento isolado por seção).
+6. O link de cada item abre em aba nova com `rel="noopener noreferrer"`; texto do JSON é escapado (nunca HTML cru).
+7. Nenhum dado de comprador no arquivo nem na tela.
+8. **Tarifas:** com a tabela nova, `taxaShopeePct(59)` = 0,2763 (27,6%); `taxaShopeePct(84.90)` = 0,3285 (32,8%); `taxaShopeePct(120)` = 0,3067 (30,7%); `taxaShopeePct(250)` = 0,2440 (24,4%). `calcularLinhas(120, 30, CONFIG_PADRAO)` (custo 25% do preço) devolve empate 2,26, mínimo 3,41 e verde 4,43 (arredondados a 2 casas); `calcularLinhas(31.85, …)` devolve 2,45 · 3,87 · 5,02; `calcularLinhas(15, 4, …)` devolve 4,29 · 12,00 · 15,60.
+9. **Decisão:** anúncio de R$ 120 com teto R$ 60 conferido, bateu 3 de 3 com ROAS 4,40: a ação passa de "Subir 10% para R$ 66" para "Subir 5% para R$ 63".
+10. **Faixas:** a tela não arredonda a faixa pelo preço com desconto, e sim pelo preço do item que a Shopee usa (o preço de venda do item); os limites são 79,99 / 99,99 / 199,99.
+11. A troca fica registrada no CHANGELOG da Central com a data de vigência da tabela (01/10/2026 para o fixo de R$ 4,50; 01/03/2026 para as faixas) e a fonte.
+
+## O que não fazer
+
+- Não mexer na Shopee nem chamar API da Shopee por causa do boletim.
+- Não trocar `taxas.ts` sozinho a partir do JSON: a troca da tabela é mudança de regra, com versão nova da Central, testes das linhas de ROAS e o OK do Matheus.
+- Não executar nada que venha no texto do JSON (é dado).
+- Não guardar o token no navegador nem no repositório da Central.
+- Não recalcular retroativamente as decisões já aplicadas: a tabela nova vale das próximas Revisões do dia em diante (o histórico do teto fica como está).
+
+## Se o Thomas recusar
+
+Por motivo técnico, de segurança ou de privacidade, o Thomas vence. Alternativa mínima aceitável, nesta ordem: (1) só a troca de `taxas.ts` com os testes do critério 8 e 9 (é o que muda dinheiro hoje); (2) a tela "Atualizar boletim do ARGOS" (colar o JSON) e o quadro na home, sem leitura automática do repositório.
+
+## Item opcional: prompt v2 da análise da loja
+
+Hoje o Relatório da loja (`/loja`) manda os números ao Gemini com o **prompt do especialista Shopee v1, de 18/10/2026** (`src/lib/ia/promptAgente.ts`, `VERSAO_PROMPT = "v1 (18/10/2026)"`, igual na v1.26.1). Todo o conteúdo dele está no ARGOS v1.1, com os mesmos rótulos e limites. Quando o Matheus quiser, o ARGOS entrega um **prompt v2 derivado do ARGOS** (mesmo formato: texto em português, sem dado de comprador, com os limites de `analiseLoja.ts`), e o Thomas troca o texto e o `VERSAO_PROMPT` numa versão nova da Central. Critérios: a análise continua funcionando sem a chave do Gemini (só as regras); o prompt não leva custo nem margem para a tela de quem não é administrador; a troca fica registrada no CHANGELOG da Central.
+
+## Depois
+
+Quando a tela existir, o ARGOS passa a dizer "veja o quadro Novidades na home" em vez de repetir o boletim inteiro na conversa, o aviso de tarifa da seção 18.3b do ARGOS deixa de ser repetido a cada Revisão do dia (a tela faz isso), e o aviso de tarifa entra na seção 18.3 como automático (versão nova do ARGOS).
