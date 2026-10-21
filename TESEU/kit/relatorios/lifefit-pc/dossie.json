@@ -1,0 +1,301 @@
+{
+  "software": "LifeFit",
+  "roteiro": "lifefit.json",
+  "versao_testada": "site publicado",
+  "quando": "2026-10-20T16:45:04.633Z",
+  "base": "https://lifefit.vercel.app",
+  "telas": [
+    {
+      "print": "prints\\esqueci-minha-senha-sem-enviar-01-recuperar-senha-celular-claro.png",
+      "nome": "recuperar-senha",
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/recuperar-senha",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::czb6l-1792514707713-218657c1162b\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-01-instalar-celular-claro.png",
+      "nome": "instalar",
+      "jornada": "Instalar o app",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::6fpp9-1792514709949-c40a287a0765\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-02-instalar-fim-celular-claro.png",
+      "nome": "instalar-fim",
+      "jornada": "Instalar o app",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::6fpp9-1792514709949-c40a287a0765\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-tela-de-entrar-03-fim-celular-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na tela de entrar",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/entrar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::8qkkj-1792514715428-e9c8ab20a562\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT\nCopied NOT_FOUND debugging instructions to clipboard"
+    },
+    {
+      "print": "prints\\esqueci-minha-senha-sem-enviar-01-recuperar-senha-celular-escuro.png",
+      "nome": "recuperar-senha",
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "aparelho": "celular",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/recuperar-senha",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::8lhqd-1792514717896-4161cbf0a169\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-01-instalar-celular-escuro.png",
+      "nome": "instalar",
+      "jornada": "Instalar o app",
+      "aparelho": "celular",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::5rf2d-1792514719521-5a80907f67af\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-02-instalar-fim-celular-escuro.png",
+      "nome": "instalar-fim",
+      "jornada": "Instalar o app",
+      "aparelho": "celular",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::5rf2d-1792514719521-5a80907f67af\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-tela-de-entrar-03-fim-celular-escuro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na tela de entrar",
+      "aparelho": "celular",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/entrar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::hhfbx-1792514723501-713e79fa8f4f\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT\nCopied NOT_FOUND debugging instructions to clipboard"
+    },
+    {
+      "print": "prints\\esqueci-minha-senha-sem-enviar-01-recuperar-senha-computador-claro.png",
+      "nome": "recuperar-senha",
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/recuperar-senha",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::mvncz-1792514726177-f6f5c5162f78\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-01-instalar-computador-claro.png",
+      "nome": "instalar",
+      "jornada": "Instalar o app",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::r9k4q-1792514728149-1209c5ab0081\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-02-instalar-fim-computador-claro.png",
+      "nome": "instalar-fim",
+      "jornada": "Instalar o app",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::r9k4q-1792514728149-1209c5ab0081\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-tela-de-entrar-03-fim-computador-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na tela de entrar",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/entrar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::v4jf8-1792514732513-93bd15b0fea6\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT\nCopied NOT_FOUND debugging instructions to clipboard"
+    },
+    {
+      "print": "prints\\esqueci-minha-senha-sem-enviar-01-recuperar-senha-computador-escuro.png",
+      "nome": "recuperar-senha",
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "aparelho": "computador",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/recuperar-senha",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::5plmk-1792514735031-8118c492dc03\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-01-instalar-computador-escuro.png",
+      "nome": "instalar",
+      "jornada": "Instalar o app",
+      "aparelho": "computador",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::vzhxj-1792514737326-e7268e7ccb63\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\instalar-o-app-02-instalar-fim-computador-escuro.png",
+      "nome": "instalar-fim",
+      "jornada": "Instalar o app",
+      "aparelho": "computador",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/instalar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::vzhxj-1792514737326-e7268e7ccb63\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-tela-de-entrar-03-fim-computador-escuro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na tela de entrar",
+      "aparelho": "computador",
+      "tema": "escuro",
+      "url": "https://lifefit.vercel.app/entrar",
+      "titulo": "404: NOT_FOUND",
+      "texto_visivel": "This page doesn’t exist\n\nIt may have been moved, removed, or never existed.\n\nGo back\n\n404 NOT_FOUND\n\ngru1::84c6r-1792514741474-7bdfdc3d4141\n\nVIEW DOCUMENTATION\nCOPY DEBUG PROMPT\nCopied NOT_FOUND debugging instructions to clipboard"
+    }
+  ],
+  "jornadas": [],
+  "explorados": [
+    {
+      "texto": "Go back",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    {
+      "texto": "View NOT_FOUND documentation",
+      "resultado": "link externo, não segui: https://vercel.com/docs/errors/not_found"
+    },
+    {
+      "texto": "Copy NOT_FOUND debugging instructions to clipboard",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Copied NOT_FOUND debugging instructions to clipboard",
+      "resultado": "ok",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Go back",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    {
+      "texto": "View NOT_FOUND documentation",
+      "resultado": "link externo, não segui: https://vercel.com/docs/errors/not_found"
+    },
+    {
+      "texto": "Copy NOT_FOUND debugging instructions to clipboard",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Copied NOT_FOUND debugging instructions to clipboard",
+      "resultado": "ok",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Go back",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    {
+      "texto": "View NOT_FOUND documentation",
+      "resultado": "link externo, não segui: https://vercel.com/docs/errors/not_found"
+    },
+    {
+      "texto": "Copy NOT_FOUND debugging instructions to clipboard",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Copied NOT_FOUND debugging instructions to clipboard",
+      "resultado": "ok",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Go back",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    {
+      "texto": "View NOT_FOUND documentation",
+      "resultado": "link externo, não segui: https://vercel.com/docs/errors/not_found"
+    },
+    {
+      "texto": "Copy NOT_FOUND debugging instructions to clipboard",
+      "resultado": "2 erro(s)",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    {
+      "texto": "Copied NOT_FOUND debugging instructions to clipboard",
+      "resultado": "ok",
+      "url": "https://lifefit.vercel.app/entrar"
+    }
+  ],
+  "aparelhos": [
+    "celular",
+    "computador"
+  ],
+  "temas": [
+    "claro",
+    "escuro"
+  ],
+  "familia": {
+    "sempre": [
+      "THOMAS",
+      "LUDO",
+      "DEMETER",
+      "MURDOCK"
+    ]
+  },
+  "navegador": "msedge"
+}

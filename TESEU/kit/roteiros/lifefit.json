@@ -1,0 +1,69 @@
+{
+  "software": "LifeFit",
+  "versao_testada": "site publicado",
+  "base": "https://lifefit.vercel.app",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "movimento_reduzido": false,
+  "seguranca": {
+    "permite_escrita": false,
+    "login_permitido": ["/auth/v1/token"],
+    "palavras_liberadas": []
+  },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44, "nota": "CLAUDE.md do LifeFit: ícone só SVG, carinhas só em 'Como você está se sentindo agora?', nada de janela nativa, idosos usam." },
+  "familia": { "sempre": ["THOMAS", "LUDO", "DEMETER", "MURDOCK"] },
+  "jornadas": [
+    {
+      "nome": "Primeira visita",
+      "passos": [
+        { "abrir": "/" },
+        { "conferir": { "url_contem": "/entrar" }, "nota": "Quem não entrou vai para a tela de entrar." },
+        { "print": "entrar" },
+        { "conferir": { "visivel": { "rotulo": "E-mail" } } },
+        { "conferir": { "visivel": { "rotulo": "Senha" } } }
+      ]
+    },
+    {
+      "nome": "Esqueci minha senha (sem enviar)",
+      "passos": [
+        { "abrir": "/recuperar-senha" },
+        { "print": "recuperar-senha" }
+      ]
+    },
+    {
+      "nome": "Instalar o app",
+      "passos": [
+        { "abrir": "/instalar" },
+        { "print": "instalar" },
+        { "rolar": "fim" },
+        { "print": "instalar-fim", "tela_cheia": false }
+      ]
+    },
+    {
+      "nome": "Usuário curioso na tela de entrar",
+      "passos": [
+        { "abrir": "/entrar" },
+        { "explorar": { "max_cliques": 15 } }
+      ]
+    },
+    {
+      "nome": "Paciente de teste entra e vê a Conversa",
+      "requer_env": ["TESEU_LIFEFIT_EMAIL", "TESEU_LIFEFIT_SENHA"],
+      "passos": [
+        { "abrir": "/entrar" },
+        { "digitar": { "campo": { "rotulo": "E-mail" }, "texto": "{{env:TESEU_LIFEFIT_EMAIL}}" } },
+        { "digitar": { "campo": { "rotulo": "Senha" }, "texto": "{{env:TESEU_LIFEFIT_SENHA}}" } },
+        { "tecla": "Enter" },
+        { "esperar": 3000 },
+        { "conferir": { "url_contem": "/app" } },
+        { "print": "conversa" },
+        { "clicar": "Alimentação", "opcional": true },
+        { "print": "alimentacao" },
+        { "clicar": "Treino", "opcional": true },
+        { "print": "treino" },
+        { "clicar": "Progresso", "opcional": true },
+        { "print": "progresso" }
+      ]
+    }
+  ]
+}

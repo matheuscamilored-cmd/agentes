@@ -1,0 +1,16 @@
+{
+  "software": "Central dos Agentes",
+  "roteiro": "central-dos-agentes.json",
+  "roteiro_sha256": "b46dc87212f6",
+  "base": "http://127.0.0.1:59910",
+  "quando": "2026-10-20T16:42:13.621Z",
+  "linha": "Central dos Agentes: 8/8 jornadas passaram · S1 0 · S2 1 · S3 4 · S4 1 · barrados pela guarda 0",
+  "s1": 0,
+  "s2": 1,
+  "s3": 4,
+  "s4": 1,
+  "jornadas": 8,
+  "jornadas_falharam": 0,
+  "barrados": 0,
+  "veredito": "LIBERAR SÓ DEPOIS de corrigir os graves (S2)"
+}

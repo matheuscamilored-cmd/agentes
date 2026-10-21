@@ -1,0 +1,62 @@
+{
+  "software": "Central dos Agentes",
+  "versao_testada": "PAINEL/central-dos-agentes.html do repositório",
+  "servir": "../../../PAINEL",
+  "inicio": "/central-dos-agentes.html",
+  "nota_base": "Fora do Claude a página abre sem o runtime (window.claude): a conversa com o bot não responde, e isso é esperado. No Claude, use a versão publicada.",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "seguranca": { "permite_escrita": false, "palavras_liberadas": [] },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44 },
+  "ignorar_erros_de": [],
+  "familia": { "so": ["THOMAS", "MIDAS", "LUDO"], "nota": "A Central descreve todos os agentes, então os gatilhos batem em todos; aqui a família é fixa: Thomas (design, cores e acessibilidade), MIDAS (a tela convence a usar?) e LUDO (vontade de voltar)." },
+  "jornadas": [
+    {
+      "nome": "Visão geral",
+      "passos": [
+        { "abrir": "" },
+        { "esperar_texto": "DÉDALO" },
+        { "print": "visao-geral" },
+        { "rolar": "fim" },
+        { "print": "visao-geral-fim" }
+      ]
+    },
+    {
+      "nome": "Abrir um agente e ver as abas",
+      "passos": [
+        { "abrir": "" },
+        { "clicar": { "seletor": "button.ag[data-go=\"argos\"], button.acard[data-go=\"argos\"]" } },
+        { "conferir": { "texto": "ARGOS" } },
+        { "print": "argos-resumo" },
+        { "clicar": { "papel": "tab", "nome": "Pontos em aberto" } },
+        { "print": "argos-pontos" },
+        { "clicar": { "papel": "tab", "nome": "Testes" } },
+        { "print": "argos-testes" },
+        { "clicar": { "papel": "tab", "nome": "Arquivos" } },
+        { "print": "argos-arquivos" },
+        { "clicar": { "papel": "tab", "nome": "Conversar" } },
+        { "conferir": { "texto": "conversa direta indisponível" }, "nota": "Fora do Claude o bot avisa que não conversa e oferece a apresentação para copiar." },
+        { "print": "argos-conversa" }
+      ]
+    },
+    {
+      "nome": "Buscar ponto em aberto",
+      "passos": [
+        { "abrir": "" },
+        { "clicar": { "seletor": "button[data-go=\"dedalo\"]" } },
+        { "clicar": { "papel": "tab", "nome": "Pontos em aberto" } },
+        { "digitar": { "campo": { "placeholder": "Buscar" }, "texto": "bateria" } },
+        { "print": "busca-bateria" },
+        { "digitar": { "campo": { "placeholder": "Buscar" }, "texto": "zzzz-nada" } },
+        { "print": "busca-vazia", "nota": "Estado vazio precisa dizer que não achou nada." }
+      ]
+    },
+    {
+      "nome": "Usuário curioso",
+      "passos": [
+        { "abrir": "" },
+        { "explorar": { "max_cliques": 25 } }
+      ]
+    }
+  ]
+}

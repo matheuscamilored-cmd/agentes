@@ -1,0 +1,43 @@
+{
+  "software": "Nome do software",
+  "versao_testada": "v0.0.0 ou 'site publicado'",
+  "base": "https://endereco-publicado",
+  "servir": "caminho/da/pasta/local (opcional; usado com --local)",
+  "inicio": "/ (opcional; tela de partida quando o passo é { \"abrir\": \"\" })",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "seguranca": {
+    "permite_escrita": false,
+    "escrita_permitida": ["só host de teste, ex.: staging.meuapp.com"],
+    "login_permitido": ["/auth/v1/token"],
+    "palavras_liberadas": ["só se o roteiro precisar tocar num botão como 'Salvar' com conta de teste"]
+  },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44 },
+  "ignorar_erros_de": ["trecho de URL de terceiro que sempre falha e não é do app"],
+  "lcp_max_ms": 2500,
+  "familia": { "sempre": ["THOMAS"], "nunca": [], "so": null, "minimo_gatilhos": 2 },
+  "jornadas": [
+    {
+      "nome": "Uma tarefa de verdade que o usuário faz",
+      "requer_env": ["TESEU_SOFTWARE_EMAIL", "TESEU_SOFTWARE_SENHA"],
+      "passos": [
+        { "abrir": "/entrar" },
+        { "digitar": { "campo": { "rotulo": "E-mail" }, "texto": "{{env:TESEU_SOFTWARE_EMAIL}}" } },
+        { "digitar": { "campo": { "rotulo": "Senha" }, "texto": "{{env:TESEU_SOFTWARE_SENHA}}" } },
+        { "clicar": { "papel": "button", "nome": "Entrar" } },
+        { "conferir": { "url_contem": "/app" }, "nota": "Depois de entrar, cai na tela inicial do app." },
+        { "print": "inicio" },
+        { "clicar": "Texto visível do botão" },
+        { "escolher": { "campo": { "rotulo": "Plano" }, "opcao": "Mensal" } },
+        { "marcar": { "rotulo": "Li e aceito" } },
+        { "tecla": "Escape" },
+        { "rolar": "fim" },
+        { "esperar_texto": "Texto que precisa aparecer" },
+        { "conferir": { "texto": "Mensagem de sucesso", "ate_ms": 8000 } },
+        { "conferir": { "desativado": { "papel": "button", "nome": "Enviar" } } },
+        { "print": "resultado" },
+        { "explorar": { "max_cliques": 20 } }
+      ]
+    }
+  ]
+}

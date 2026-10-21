@@ -1,0 +1,19 @@
+{
+  "name": "teseu-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kit do TESEU: testa as telas dos softwares do Matheus como um usuário (Playwright) e prepara os pareceres dos outros agentes.",
+  "type": "module",
+  "scripts": {
+    "testar": "node teseu.mjs",
+    "familia": "node familia.mjs",
+    "consolidar": "node consolidar.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "pixelmatch": "7.1.0",
+    "playwright": "1.56.1",
+    "pngjs": "7.0.0"
+  },
+  "engines": { "node": ">=20" }
+}
