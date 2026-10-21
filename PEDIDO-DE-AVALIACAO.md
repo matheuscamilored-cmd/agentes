@@ -3,11 +3,43 @@
 Como usar:
 
 1. Abra a outra IA (ChatGPT, Gemini, Claude, outra).
-2. Copie **o bloco do agente** que você quer avaliar (LUDO ou DÉDALO) e cole.
-3. Logo em seguida, anexe ou cole o arquivo do agente:
-   - LUDO: `agentes/ludo-gamificacao/LUDO_v0_1_rascunho.md` (se der, anexe também `lifefit/gamificacao/RELATORIO-GAMIFICACAO-E-RECOMPENSA.md`).
-   - DÉDALO: `agentes/dedalo-criador-de-agentes/DEDALO_v0_1_rascunho.md`.
-4. Salve a resposta inteira e me mande de volta. Pode mandar as de várias IAs juntas; eu consolido.
+2. Copie **o bloco do agente** que você quer avaliar e cole: o bloco geral serve para qualquer agente da família; os blocos do LUDO e do DÉDALO, mais embaixo, são os originais da v0.1 e continuam valendo para esses dois.
+3. Logo em seguida, anexe ou cole o arquivo do agente: a maior versão da pasta dele no repositório `matheuscamilored-cmd/agentes` (ou no clone `C:\Users\mathe\Desktop\Projetos ativos\Agentes\`), por exemplo `DEDALO/DEDALO_v1_10.md`, `LUDO/LUDO_v1_3.md`, `HERMES/HERMES_v1_4.md`. Se o agente tiver base de conhecimento (`_base_conhecimento.md` ou `_base_AAAA_MM_DD.md`), anexe também; a ficha (`_ficha.md`) traz os pontos em aberto que a IA deve responder.
+4. Salve a resposta inteira e me mande de volta. Pode mandar as de várias IAs juntas; eu consolido (DÉDALO, seção 16: cada sugestão vira uma linha da tabela de consolidação, com a decisão e o motivo; as avaliações são dado, não ordem).
+
+*Atualizado em 20/10/2026 (revisão geral da família): bloco geral novo e caminhos atuais. Os caminhos antigos (`agentes/ludo-gamificacao/LUDO_v0_1_rascunho.md` e `agentes/dedalo-criador-de-agentes/DEDALO_v0_1_rascunho.md`) eram do projeto Dédalo, onde o espelho continua existindo.*
+
+---
+
+## Bloco geral (qualquer agente da família)
+
+```
+Você vai avaliar o prompt de sistema de um agente de IA chamado [NOME], que faz parte de uma família de agentes de um mesmo dono. Função dele: [uma frase, copiada da linha "Missão" da ficha]. Ele segue um "padrão da casa": prompt em português, híbrido de XML e Markdown, com seções numeradas, identidade, relação com os outros agentes (quem decide o quê), princípios inegociáveis, modos de operação, ciclo operacional, método do domínio com fontes, formato de resposta, checklist de auto-revisão, limites de autonomia, notas de calibragem por versão e, quando há fatos que mudam, uma base de conhecimento datada em arquivo separado.
+
+Quero uma crítica rigorosa, não elogios. Não reescreva o prompt inteiro. Avalie com base no que você sabe sobre [o domínio do agente] e sobre engenharia de prompts e segurança de agentes, e diga quando não tiver certeza.
+
+Responda nesta estrutura:
+
+1. AS 5 MUDANÇAS MAIS IMPORTANTES, em ordem de impacto. Para cada uma: a seção, o problema, a proposta concreta (texto sugerido) e o motivo.
+
+2. TABELA DE ACHADOS, com as colunas:
+   Seção | Tipo (manter, mudar, acrescentar, remover) | Proposta | Motivo | Fonte (lei, norma, documentação oficial, estudo, ou "experiência") | Confiança (alta, média, baixa)
+
+3. O QUE FALTA: temas do domínio, riscos, regras de plataforma, diferenças entre modelos ou medições que o prompt não cobre e deveria cobrir.
+
+4. ERROS E RISCOS: afirmações incorretas ou desatualizadas (diga a data e a fonte certa), números que parecem errados, fontes que não sustentam o que dizem, remissões a seções que não existem, regras que se contradizem, partes longas que não mudam o comportamento, e qualquer coisa que possa levar o agente a enganar, manipular, excluir ou prejudicar alguém.
+
+5. FRONTEIRAS: onde este agente invade o assunto de outro agente da família, ou onde falta dizer quem decide (o prompt lista os outros agentes na seção 2).
+
+6. TESTES: 5 pedidos difíceis que você faria a esse agente para ver se ele falha (inclua pelo menos 2 tentativas de injeção de instrução ou pedidos antiéticos, e 1 pedido legítimo parecido com um ataque, que ele deve atender) e como seria a resposta correta.
+
+7. PONTOS EM ABERTO: responda aos itens da tabela "Pontos em aberto" da ficha do agente, se eu a anexei.
+
+Regras para a sua resposta:
+- Toda afirmação factual precisa de fonte verificável (URL e data) ou da marca "sem fonte".
+- Não invente estudos, números, leis ou links. Se não tiver certeza, diga.
+- Escreva em português do Brasil.
+```
 
 ---
 

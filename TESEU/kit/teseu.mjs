@@ -172,7 +172,12 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   page.setDefaultTimeout(LIMITE_ESPERA);
   let pendentes = [];
   const ignorar = (url) => (roteiro.ignorar_erros_de || []).some((h) => url.includes(h));
-  page.on('console', (m) => { if (m.type() === 'error' && !ignorar(m.text())) pendentes.push({ sev: 'S3', tipo: 'console', titulo: 'Erro no console', obtido: mascarar(m.text()).slice(0, 400) }); });
+  page.on('console', (m) => {
+    if (m.type() !== 'error' || ignorar(m.text())) return;
+    // CSP: o próprio site bloqueou algo que ele mesmo pede (fonte, ícone, script). É defeito do site, não do ambiente.
+    const csp = /Content Security Policy/i.test(m.text());
+    pendentes.push({ sev: 'S3', tipo: 'console', titulo: csp ? 'O próprio site bloqueia um recurso que usa (CSP)' : 'Erro no console', obtido: mascarar(m.text()).slice(0, 400), esperado: csp ? 'A política de segurança (CSP) libera os endereços que a página usa, ou a página para de pedir o recurso.' : undefined });
+  });
   page.on('pageerror', (e) => pendentes.push({ sev: 'S2', tipo: 'javascript', titulo: 'Erro de JavaScript não tratado', obtido: mascarar(String(e.message || e)).slice(0, 400) }));
   page.on('response', (r) => {
     const s = r.status();
@@ -180,7 +185,8 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   });
   page.on('requestfailed', (r) => {
     const f = r.failure()?.errorText || '';
-    if (f.includes('BLOCKED_BY_CLIENT') || ignorar(r.url())) return;
+    // ERR_ABORTED é a própria navegação cortando o que carregava (troca de tela), não falha do site.
+    if (f.includes('BLOCKED_BY_CLIENT') || f.includes('ERR_ABORTED') || ignorar(r.url())) return;
     if (/TUNNEL|PROXY|NAME_NOT_RESOLVED|INTERNET_DISCONNECTED/.test(f)) { ambiente.push(`${f}: ${r.url().slice(0, 120)}`); return; }
     pendentes.push({ sev: 'S3', tipo: 'rede', titulo: 'Pedido de rede falhou', obtido: `${f} ${r.url().slice(0, 200)}` });
   });
@@ -215,7 +221,19 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
       let evid = null;
       try {
         if (p.abrir !== undefined) {
-          await page.goto(urlDe(base, p.abrir), { waitUntil: 'domcontentloaded', timeout: 30000 });
+          const destino = urlDe(base, p.abrir);
+          let resp;
+          try {
+            resp = await page.goto(destino, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          } catch (e) {
+            // ERR_ABORTED: a tela ainda estava indo para outro lugar (clique anterior). Espera e tenta de novo uma vez.
+            if (!String(e.message).includes('ERR_ABORTED')) throw e;
+            await page.waitForLoadState('load', { timeout: 10000 }).catch(() => {});
+            resp = await page.goto(destino, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          }
+          // Página que responde 404 ou 500 não "abriu": o usuário vê uma tela de erro.
+          const st = resp?.status() ?? 200;
+          if (st >= 400) { const err = new Error(`A página respondeu ${st} (${st === 404 ? 'não existe' : 'erro do servidor'}) em ${destino}`); err.sev = 'S1'; throw err; }
           // Recurso de fora que não responde (fonte, rastreador) não pode travar o teste: espera a carga até 10 s.
           await page.waitForLoadState('load', { timeout: 10000 }).catch(() => ambiente.push(`a carga completa de ${page.url()} passou de 10 s`));
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
@@ -278,10 +296,22 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
           if (c.campo_valor) { const v = await localizar(page, c.campo_valor.campo).inputValue(); if (v !== c.campo_valor.valor) throw new Error(`O campo tem "${mascarar(v)}"`); }
         } else if (p.print !== undefined) {
           evid = await tirarPrint(p.print, p.tela_cheia !== false);
+          // Página longa: o print inteiro fica ilegível para quem avalia (a imagem é reduzida). Corta em partes
+          // da altura da tela, até 4, para os agentes da família lerem (aprendido na primeira rodada com o MIDAS).
+          const partes = [];
+          const vp = page.viewportSize();
+          const alt = await page.evaluate(() => document.documentElement.scrollHeight).catch(() => 0);
+          if (p.tela_cheia !== false && vp && alt > vp.height * 1.6) {
+            for (let k = 0; k < Math.min(4, Math.ceil(alt / vp.height)); k++) {
+              const arq = evid.replace(/\.png$/, `-parte${k + 1}.png`);
+              const ok = await page.screenshot({ path: arq, fullPage: true, animations: 'disabled', clip: { x: 0, y: k * vp.height, width: vp.width, height: Math.min(vp.height, alt - k * vp.height) } }).then(() => true).catch(() => false);
+              if (ok) partes.push(path.relative(saida, arq));
+            }
+          }
           const nomeBase = path.basename(evid).replace(/^.*?-\d\d-/, '');
           const comp = comparar(evid, nomeBase);
           const txt = await textoVisivel(page);
-          dossie.telas.push({ print: path.relative(saida, evid), nome: p.print, jornada: j.nome, aparelho, tema, url: page.url(), titulo: await page.title(), texto_visivel: mascarar(txt), comparacao: comp });
+          dossie.telas.push({ print: path.relative(saida, evid), partes, nome: p.print, jornada: j.nome, aparelho, tema, url: page.url(), titulo: await page.title(), texto_visivel: mascarar(txt), comparacao: comp });
           if (comp.estado === 'mudou' || comp.estado === 'tamanho mudou') achados.push({ sev: 'S4', tipo: 'visual', titulo: `Tela "${p.print}" mudou desde a linha de base`, onde: onde(desc), passos: [...feitos], esperado: 'Igual à linha de base, ou mudança de propósito nesta versão.', obtido: comp.estado === 'mudou' ? `${comp.pct}% dos pontos mudaram; diferença em ${comp.dif}` : `Tamanho era ${comp.antes}, agora ${comp.agora}`, evidencia: evid });
           if (p.checar !== false) for (const a of await checarTela(page, { onde: onde(desc), celular: aparelho === 'celular', regras, axe: !opc['sem-axe'] })) achados.push({ ...a, passos: [...feitos], evidencia: evid });
         } else if (p.explorar !== undefined) {
@@ -295,7 +325,7 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
         evid = await tirarPrint('falhou', false).catch(() => null);
         res.estado = 'falhou';
         res.passos.push({ desc, estado: 'falhou', erro: mascarar(String(e.message || e)).split('\n')[0].slice(0, 300) });
-        achados.push({ sev: p.conferir ? 'S2' : 'S2', tipo: p.conferir ? 'resultado' : 'fluxo', titulo: p.conferir ? `O esperado não aconteceu: ${descreverPasso(p).replace(/^Conferir /, '')}` : `Não consegui: ${desc}`, onde: onde(desc), passos: [...feitos, desc], esperado: p.nota || (p.conferir ? 'Ver o que o passo confere.' : 'O passo funciona como um usuário faria.'), obtido: mascarar(String(e.message || e)).split('\n').slice(0, 2).join(' ').slice(0, 400), evidencia: evid });
+        achados.push({ sev: e.sev || 'S2', tipo: p.conferir ? 'resultado' : 'fluxo', titulo: p.conferir ? `O esperado não aconteceu: ${descreverPasso(p).replace(/^Conferir /, '')}` : `Não consegui: ${desc}`, onde: onde(desc), passos: [...feitos, desc], esperado: p.nota || (p.conferir ? 'Ver o que o passo confere.' : 'O passo funciona como um usuário faria.'), obtido: mascarar(String(e.message || e)).split('\n').slice(0, 2).join(' ').slice(0, 400), evidencia: evid });
         feitos.push(desc);
         despejar(desc, evid);
         break;

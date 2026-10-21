@@ -25,8 +25,13 @@ for (const c of indice.chamados) {
   let r;
   try {
     const bruto = fs.readFileSync(arq, 'utf8');
-    r = JSON.parse((bruto.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+    // Resposta sem nenhum objeto JSON (texto solto) não vira parecer vazio: é "sem parecer" (corrigido em 2026-10-20).
+    const m = bruto.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('sem JSON');
+    r = JSON.parse(m[0]);
   } catch (e) { faltaram.push({ ...c, erro: 'resposta não é JSON válido' }); continue; }
+  // Fora do formato (sem a lista "achados"): também "sem parecer", sem o TESEU completar no lugar do agente.
+  if (!Array.isArray(r.achados)) { faltaram.push({ ...c, erro: 'resposta fora do formato (sem a lista "achados")' }); continue; }
   const sigla = c.pasta.slice(0, 3).toUpperCase();
   pareceres.push({
     agente: c.nome, pasta: c.pasta, versao: limpa(r.versao || c.versao, 20), nota: limpa(r.nota_geral, 800),

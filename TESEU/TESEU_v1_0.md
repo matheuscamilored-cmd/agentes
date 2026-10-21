@@ -221,7 +221,7 @@ O kit fica em `TESEU/kit/` no repositório `matheuscamilored-cmd/agentes`. É No
 
 **Onde roda, do mais simples ao mais completo:**
 
-1. **Nuvem do GitHub (padrão para site publicado):** aba Actions do repositório `agentes` → "TESEU · teste de telas" → Run workflow → escolher os roteiros. Também roda sozinho quando um roteiro ou o kit muda num branch de trabalho. O resumo aparece na própria página da execução e a pasta com os prints fica em "Artifacts". Não precisa de nada instalado.
+1. **Nuvem do GitHub (padrão para site publicado):** aba Actions do repositório `agentes` → "TESEU · teste de telas" → Run workflow → escolher os roteiros. Também roda sozinho quando um roteiro ou o kit muda num branch de trabalho; aí só avisa, sem deixar o PR vermelho por defeito do app. O resumo aparece na própria página da execução e a pasta com os prints fica em "Artifacts". Não precisa de nada instalado.
 2. **Sessão do Claude Code na nuvem ou no computador:** `cd TESEU/kit && npm ci && node teseu.mjs roteiros/<software>.json`. Na nuvem do Claude, a rede pode bloquear sites de fora: o kit avisa em "limite do ambiente"; para app estático, `--local` serve a pasta do repositório.
 3. **Computador do Matheus:** seção 10.
 

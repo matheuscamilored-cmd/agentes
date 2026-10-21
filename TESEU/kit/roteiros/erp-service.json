@@ -1,0 +1,59 @@
+{
+  "software": "ERP Service (Hygge ERP / OlwBear)",
+  "versao_testada": "v1.42.1 (rascunho, não rodado)",
+  "estado": "rascunho, não rodado (2026-10-20)",
+  "nota": "Escrito em 2026-10-20 a partir de public/index.html e api/gas.js do repositório ERP_Service (só leitura), sem ver a tela. Página única em /, com login e TODAS as gravações em POST para /api/gas (action=login, appendRow, updateRow, deleteRow...). Por isso /api/gas NUNCA entra em login_permitido: liberaria toda gravação. A jornada logada só roda num ambiente de teste separado, com base apontando para ele, permite_escrita true e escrita_permitida só com esse host (não existe hoje: ponto 15 da ficha). As leituras também são POST: fora do ambiente de teste a guarda barra tudo depois do login, e isso deve ir para 'o que não deu para testar', não para achado. O campo de usuário e o de senha não têm rótulo ligado (label sem for): usa-se o seletor #login-user e #login-pass, e isso mesmo é um achado de acessibilidade a confirmar na tela. O código tem o texto '🔒 Nota emitida': o kit vai apontar emoji; a casa decide se a regra vale para o ERP. Endereço no registro do repositório: https://erp-service-tau.vercel.app (não abriu do ambiente desta revisão). Segredos para a jornada logada: TESEU_ERP_USUARIO e TESEU_ERP_SENHA. Nenhum passo grava; qualquer passo futuro que grave leva \"autorizado\": false até o Matheus liberar.",
+  "base": "https://erp-service-tau.vercel.app",
+  "aparelhos": ["celular", "computador"],
+  "temas": ["claro", "escuro"],
+  "seguranca": {
+    "permite_escrita": false,
+    "escrita_permitida": [],
+    "login_permitido": [],
+    "palavras_liberadas": []
+  },
+  "regras_da_casa": { "sem_emoji": true, "sem_janela_nativa": true, "alvo_toque_min": 44, "nota": "Regras da casa do Thomas; o ERP tem emoji no código (ver nota geral)." },
+  "ignorar_erros_de": [],
+  "lcp_max_ms": 2500,
+  "familia": { "sempre": ["THOMAS"], "nunca": ["3D_MAKER", "DEDALO"], "so": null, "minimo_gatilhos": 2 },
+  "jornadas": [
+    {
+      "nome": "Tela de entrar",
+      "passos": [
+        { "abrir": "/" },
+        { "conferir": { "texto": "Entrar" }, "nota": "O botão de entrar tem o texto 'Entrar' (span #login-submit-label)." },
+        { "conferir": { "visivel": { "seletor": "#login-user" } } },
+        { "conferir": { "visivel": { "seletor": "#login-pass" } } },
+        { "print": "entrar" }
+      ]
+    },
+    {
+      "nome": "Entrar sem preencher",
+      "passos": [
+        { "abrir": "/" },
+        { "clicar": { "papel": "button", "nome": "Entrar" } },
+        { "conferir": { "texto": "Preencha usuário e senha." }, "nota": "Mensagem do próprio JavaScript da página, sem pedido de rede." },
+        { "print": "entrar-vazio" }
+      ]
+    },
+    {
+      "nome": "Usuário curioso na tela de entrar",
+      "passos": [
+        { "abrir": "/" },
+        { "explorar": { "max_cliques": 8 } }
+      ]
+    },
+    {
+      "nome": "Usuário de teste entra (só em ambiente de teste separado)",
+      "requer_env": ["TESEU_ERP_USUARIO", "TESEU_ERP_SENHA"],
+      "passos": [
+        { "abrir": "/" },
+        { "digitar": { "campo": { "seletor": "#login-user" }, "texto": "{{env:TESEU_ERP_USUARIO}}" } },
+        { "digitar": { "campo": { "seletor": "#login-pass" }, "texto": "{{env:TESEU_ERP_SENHA}}" } },
+        { "clicar": { "papel": "button", "nome": "Entrar" }, "nota": "O login é POST /api/gas: fora do ambiente de teste a guarda responde no lugar do servidor e a jornada para aqui, de propósito." },
+        { "esperar": 3000 },
+        { "print": "depois-de-entrar" }
+      ]
+    }
+  ]
+}

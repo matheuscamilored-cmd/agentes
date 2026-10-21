@@ -1,27 +1,59 @@
 # Agentes do Matheus
 
-Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Agentes\` no computador é a cópia de segurança.
+Fonte principal dos agentes. A pasta `C:\Users\mathe\Desktop\Projetos ativos\Agentes\` no computador é um clone git deste
+repositório, sincronizado sozinho a cada 15 minutos pela tarefa do Windows "Agentes - sincronizar GitHub" (`_sync/`):
+só o que está na `main` chega ao computador. Trabalho que ainda está num ramo (PR não juntado) aparece no computador em `_sync/PENDENTE.txt`; quem cria ou versiona um agente junta o próprio PR na `main` ao terminar. Versão feita em outra IA e colocada direto na pasta do computador: se o número já existir num ramo, ela vai para `<AGENTE>/recebidos_AAAA-MM-DD/` e o conteúdo entra na próxima versão (nada é apagado). O espelho `/mnt/project-files/agentes/` do projeto no Claude não sincroniza
+sozinho: o DÉDALO copia a cada versão nova (`DEDALO/revisao_2026-10-20/espelho.md` diz como).
 
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
-| `DEDALO/` | DÉDALO | v1.5 | Arquiteto de agentes: cria e versiona os outros agentes |
-| `LUDO/` | LUDO | v1.2 | Gamificação e recompensa (som, imagem, vibração, níveis) |
-| `THOMAS/` | Thomas | v6.5 | Engenharia, design e segurança dos softwares |
-| `HERMES/` | HERMES | v1.3 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão |
-| `TEMIS/` | TÊMIS | v1.0 | Direito digital brasileiro para softwares e apps: LGPD, ECA Digital, Marco Civil, consumidor, contratos, PI e lojas (orienta; não substitui advogado) |
-| `DEMETER/` | DEMÉTER | v1.1 | Nutrição comportamental e motor de alimentação do LifeFit: comportamento alimentar, textos sem culpa, memória de cada pessoa, cruzamentos, sinais de risco de transtorno alimentar e relatórios (orienta; não substitui a nutricionista) |
-| `3D_MAKER/` | 3D MAKER | v1.5 | Peças para impressão 3D |
-| `icones/` | | | Ícones de cada agente (.svg, .png, .ico) |
+| `DEDALO/` | DÉDALO | v1.10 | Arquiteto de agentes: cria, revisa e versiona os outros agentes (método da casa; revisão geral da família na seção 15.2) |
+| `THOMAS/` | Thomas | v6.11 | Engenharia, design e segurança dos softwares (documento unificado e biblioteca com o mesmo número) |
+| `LUDO/` | LUDO | v1.3 | Gamificação e recompensa (som, imagem, vibração, níveis), por constância, nunca por peso |
+| `3D_MAKER/` | 3D MAKER | v1.7 | Peças para impressão 3D na Bambu Lab P1S que encaixam na primeira impressão |
+| `HERMES/` | HERMES | v1.5 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão (oferta e preço vêm do brief comercial do MIDAS) |
+| `PARKER/` | PARKER | v1.2 | Instagram comercial: crescimento da página, perfil, conteúdo orgânico com posts prontos, comunidade e Direct, metas de seguidores com o investimento e quais posts turbinar no app (a campanha no Gerenciador fica com o HERMES) |
+| `MIDAS/` | MIDAS | v1.2 | Estratégia comercial: oferta, preço e pacotes, margem e custo máximo por cliente, psicologia da venda, textos e roteiros de venda em qualquer canal, objeções, negociação e pós-venda, pelo lucro que fica, sem dar problema (entrega o brief comercial ao HERMES, ao PARKER e ao ARGOS) |
+| `ARGOS/` | ARGOS | v1.1 | Shopee: anúncio e busca, Shopee Ads pelo método da Central de Lojas (teto, linhas de ROAS, previsão, sugestões), campanhas, reputação, logística, vídeo, live e afiliados, relatórios, mercado e tendências. Base viva datada (`ARGOS_base_AAAA_MM_DD.md`, a mais recente; sufixo `_b` quando o dia já tem uma) que ele oferece atualizar a cada conversa (preço e desconto vêm do MIDAS) |
+| `MURDOCK/` | MURDOCK | v1.2 | Direito digital brasileiro para softwares e apps: LGPD, ECA Digital, Marco Civil, consumidor, contratos, PI e lojas (orienta; não substitui advogado). Nasceu como TÊMIS (v1.0, 19/10/2026) e mudou de nome na v1.1 |
+| `DEMETER/` | DEMÉTER | v1.3 | Nutrição comportamental e motor de alimentação do LifeFit: comportamento alimentar, textos sem culpa, memória de cada pessoa, cruzamentos, sinais de risco de transtorno alimentar e relatórios (orienta; não substitui a nutricionista) |
+| `TESEU/` | TESEU | v1.1 | Testes das telas como usuário (QA): abre, toca, digita, rola, confere e tira print em cada passo, no celular e no computador; acessibilidade, console, rede e regras da casa; guarda em código contra compra, envio e exclusão. Roda na nuvem do GitHub (Actions "TESEU · teste de telas", `.github/workflows/teseu.yml`) e no computador (`TESEU/kit/testar-no-computador.bat`); chama os outros agentes para avaliar o que é deles e entrega a lista única para o Thomas. Como rodar: `TESEU/kit/LEIA-ME.md` |
+| `QUIRON/` | QUÍRON | v1.0 | Educação de 0 a 17 anos em três faixas (desenvolvimento, alfabetização, estudo e escolhas); plano de leitura e escrita para 4 anos |
+| `PAINEL/` | | | A Central dos Agentes (`central-dos-agentes.html`, publicada em https://claude.ai/artifact/9X2VyrHXxMDtcBNt9uP8RN): um bot de cada agente, versões, testes e pontos em aberto |
+| `TREINAMENTO/` | | | Apresentação e treino dos agentes (`TREINAMENTO_AGENTES_v1_1.md`; slides em https://claude.ai/artifact/9DQeMyqvW81ZZDCUjoE2pP, fonte em `slides/`) |
+| `icones/` | | | Ícones de cada agente (.svg, .png, .ico) e `aplicar-icones.bat`, que aplica os ícones às pastas no computador (o `desktop.ini` não vai para o git) |
 | `avaliacoes/` | | | Avaliações feitas por outras IAs e o compilado |
+| `_sync/` | | | Scripts da sincronização automática do computador com o GitHub |
 
-`PEDIDO-DE-AVALIACAO.md`: o pedido padrão para outras IAs avaliarem um agente.
+Arquivos na raiz:
+
+- `AVISO_AGENTES_v1_1.md`: o texto para colar nas instruções de cada projeto que usa os agentes (substitui o `AVISO_AGENTES_v1_0.md`, que fica como histórico).
+- `PEDIDO-DE-AVALIACAO.md`: o pedido padrão para outras IAs avaliarem um agente (bloco geral mais os blocos do LUDO e do DÉDALO).
+- `ACESSO.md`: como outras IAs acessam o repositório (por ora, sem token: decisão do Matheus de 19/10/2026).
 
 ## Regra de versões
 
-- Cada versão nova vai para a pasta do agente, com o número seguinte ao da última versão que já está lá.
-- Uma versão = prompt + ficha + bateria (+ base de conhecimento, quando houver).
+- Cada versão nova vai para a pasta do agente, com o número seguinte ao da maior versão que já existe, comparando como
+  número e não como texto (v1.9 → v1.10; v6.9 → v6.10). Antes de numerar, olhe também os ramos e os PRs abertos:
+  a mesma versão criada em dois ramos ao mesmo tempo colide (aconteceu com a DÉDALO v1.3, guardada em
+  `DEDALO/colisao_v1_3_2026-10-19/`).
+- Uma versão = prompt + ficha + bateria (+ base de conhecimento, quando houver). A ficha consolida: traz todos os pontos
+  em aberto das fichas anteriores com a situação de hoje, e a conferência de perda por script (nenhuma linha da versão
+  anterior some sem estar na lista de "reescritas de propósito").
+- Base viva (agente com fatos que mudam, como o ARGOS): cada atualização é um arquivo novo com a data no nome, sem mudar
+  o número do prompt; o prompt usa sempre o de data mais recente (DÉDALO 10.1). Fato que mudou vira "SUBSTITUÍDO em
+  AAAA-MM-DD por ...", nunca é apagado.
 - Versão antiga não se apaga: o histórico fica no próprio repositório.
-- Depois de gravar aqui, copiar para a pasta do computador (backup).
+- Agente novo nasce com ícone próprio em `icones/`, entra no mapa dos agentes do Thomas (seção 39), na Central e no
+  treinamento, e tem a fronteira escrita dos dois lados (no prompt dele e no do agente com quem divide o assunto).
+- Depois de gravar aqui (push na `main`), a pasta do computador se atualiza sozinha em até 15 minutos; para os ícones
+  das pastas, rode `icones/aplicar-icones.bat` uma vez no computador.
+
+## Revisões gerais
+
+- 20/10/2026: revisão geral da família pedida pelo Matheus (DÉDALO 15.2). Cada agente ganhou uma versão nova com ficha
+  consolidada, bateria completa e notas da pesquisa em `<AGENTE>/revisao_2026-10-20/`; a revisão cruzada está em
+  `DEDALO/revisao_2026-10-20/`.
 
 ## Acesso de outras IAs
 

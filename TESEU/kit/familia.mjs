@@ -137,13 +137,13 @@ for (const a of familia) {
   // Dois gatilhos diferentes na tela, no mínimo: um só costuma ser coincidência de palavra.
   else if (bateram.length >= MINIMO) motivo = `gatilhos na tela: ${bateram.slice(0, 5).join('; ')}`;
   if (motivo) escolhidos.push({ ...a, id, motivo, bateram });
-  else deFora.push({ nome: a.nome, versao: a.versao, motivo: bateram.length ? `só ${bateram.length} gatilho na tela (${bateram[0]})` : 'nenhum gatilho dele aparece nestas telas' });
+  else deFora.push({ nome: a.nome, versao: a.versao, motivo: so ? `fora da lista desta rodada${bateram.length ? `; ${bateram.length} gatilho(s) na tela, ex.: ${bateram[0]}` : ''}` : bateram.length ? `só ${bateram.length} gatilho(s) na tela, ex.: ${bateram[0]}; o mínimo é ${MINIMO}` : 'nenhum gatilho dele aparece nestas telas' });
 }
 
 // ---------- pedidos de parecer (contrato de passagem padrão, DÉDALO seção 2) ----------
 const dirP = path.join(rodada, 'pareceres');
 fs.mkdirSync(dirP, { recursive: true });
-const listaTelas = dossie.telas.map((t, i) => `${i + 1}. \`${t.print}\` · ${t.jornada} · ${t.nome} · ${t.aparelho}/${t.tema} · ${t.url}`).join('\n');
+const listaTelas = dossie.telas.map((t, i) => `${i + 1}. \`${t.print}\` · ${t.jornada} · ${t.nome} · ${t.aparelho}/${t.tema} · ${t.url}${t.partes?.length ? `\n   Página longa: leia pelas partes, de cima para baixo: ${t.partes.map((x) => `\`${x}\``).join(', ')}` : ''}`).join('\n');
 const textos = dossie.telas.filter((t, i, arr) => arr.findIndex((x) => x.texto_visivel === t.texto_visivel) === i)
   .map((t) => `<tela print="${t.print}" nome="${t.nome}" aparelho="${t.aparelho}">\n${t.texto_visivel.slice(0, 2500)}\n</tela>`).join('\n\n');
 const resumoTeseu = achadosTeseu.slice(0, 25).map((a) => `- ${a.id} · ${a.sev} · ${a.titulo}`).join('\n') || '- nenhum';
@@ -224,7 +224,7 @@ ${escolhidos.map((a) => `| ${a.nome} | ${a.versao} | \`${a.arquivo}\` | \`parece
 Agentes que ficaram de fora: ${deFora.map((d) => `${d.nome} (${d.motivo})`).join('; ') || 'nenhum'}.
 
 Os subagentes rodam em paralelo, porque um não depende do outro. Sem subagentes, o TESEU não "veste" o prompt de outro agente: entrega os pedidos para o Matheus colar, um por conversa.
-Depois: \`node consolidar.mjs ${path.relative(AQUI, rodada) || '.'}\` junta tudo em \`relatorio_final.md\`.
+Depois: \`node consolidar.mjs ${(() => { const r = path.relative(AQUI, rodada); return !r ? '.' : r.startsWith('..') ? rodada : r; })()}\` junta tudo em \`relatorio_final.md\`.
 `;
 fs.writeFileSync(path.join(dirP, 'COMO_RODAR.md'), como);
 console.log(`Família lida de ${indice.fonte_da_familia}: ${familia.length} agentes.`);
