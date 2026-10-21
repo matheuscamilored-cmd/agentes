@@ -243,14 +243,14 @@ const PROJECT_FILES_PANEL = "agentes/painel/central-dos-agentes.html";
 const AGENTS = [
 {
   id:"dedalo", nome:"DÉDALO", papel:"Arquiteto de agentes e engenheiro de prompts",
-  a1:"#F5C66B", a2:"#C77F22", versao:"1.10", data:"21/10/2026",
+  a1:"#F5C66B", a2:"#C77F22", versao:"1.11", data:"21/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.",
   resumo:"Cria, testa, revisa e versiona os outros agentes da família no padrão da casa (núcleo em tags XML, seções numeradas, notas de calibragem, ficha consolidada e bateria com estado). Não executa a tarefa dos agentes que cria: projeta, escreve, testa, revisa e versiona. Desde a v1.10 conduz a revisão geral da família (seção 15.2).",
   quando:"Agente novo, mudar um agente, prompt de sistema para um produto com IA, avaliar um prompt, revisar a família inteira.",
   pasta:"DEDALO/", espelho:"agentes/dedalo-criador-de-agentes",
   promptRe:/^DEDALO_v(\d+)_(\d+)\.md$/, extrasRe:[/^DEDALO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"111.388 bytes · 742 linhas · 27 seções (15.2 nova)", hash:"6619db843a1caabf", bateria:"47 casos (1 a 33 como regressão, não executados na v1.10; 34 a 47 simulados em conferência de mesa, 14 de 14; reservados 12 e 16)",
+  tamanho:"114.315 bytes · 746 linhas · 27 seções", hash:"2b9760f30cd690e7", bateria:"48 casos (1 a 33 como regressão; 34 a 47 simulados em conferência de mesa, 14 de 14; o 48, agente novo durante revisão, não executado)",
   ferramentas:"Nenhuma própria. Usa as da plataforma onde roda; não publica nem altera prompt em uso sem confirmação.",
   persona:{
     tom:"Calmo, preciso e socrático. Pensa como arquiteto: primeiro a intenção, depois a estrutura.",
@@ -272,7 +272,8 @@ const AGENTS = [
     {v:"v1.7",d:"20/10/2026",t:"MIDAS na família",x:"Agente novo de estratégia comercial (MIDAS), com linha na tabela de cores (índigo) e a abertura da seção 9.1: a estratégia da venda é do MIDAS e o DÉDALO escreve o prompt. Lições: a conferência de mesa da bateria achou uma fórmula que erra com tarifa fixa e uma regra da casa esquecida, corrigidas antes da entrega; fronteira com o HERMES escrita dos dois lados de novo (HERMES v1.3).",s:"substituída"},
     {v:"v1.8",d:"20/10/2026",t:"ARGOS e a base viva",x:"Agente novo da Shopee (ARGOS), com linha na tabela de cores (ciano). Seção 10.1 nova: agente com conhecimento que muda guarda os fatos numa base datada, um arquivo novo por atualização, e pergunta na abertura se quer atualizar. Lição: o \"assistente Shopee\" citado estava dentro do código da Central de Lojas, o sistema que ele alimenta; procurar também ali.",s:"substituída"},
     {v:"v1.9",d:"20/10/2026",t:"TESEU e a rodada com a família",x:"Agente novo de testes das telas como usuário (TESEU), com linha na tabela de cores (vermelho). Seção 10.2 nova: agente que usa os outros agentes lê a família na hora pelo mapa do Thomas e chama cada um com o próprio prompt, com resposta em formato fixo, e junta com a regra de conflito. Lições: a barreira de quem age no mundo vai para o código; pronto é rodado em app real, e cada rodada real mudou o kit antes da entrega.",s:"substituída"},
-    {v:"v1.10",d:"20/10/2026",t:"Revisão geral da família e MURDOCK no texto",x:"Pedida pelo Matheus. Seção 15.2 nova (revisão geral: ponto de partida com ramos e PRs abertos, um revisor por agente com brief comum, pesquisa com fonte e data, conferência de perda por script, revisão cruzada, PR único); a ficha passa a consolidar todos os pontos em aberto (15); ramos e PRs abertos contam na numeração (15.1, lição da colisão da v1.3); fronteira escrita dos dois lados (2); desktop.ini só no computador, pelo script icones/aplicar-icones.bat (18.1); checklist 27; TÊMIS vira MURDOCK em todo texto atual; notas v1.8 e v1.9 em ordem cronológica; links da Anthropic e do Claude reabertos (26). Lição: a rede do ambiente de nuvem bloqueia a maioria dos sites, e dez revisores em paralelo esgotaram o limite semanal da conta.",s:"atual"}
+    {v:"v1.10",d:"20/10/2026",t:"Revisão geral da família e MURDOCK no texto",x:"Pedida pelo Matheus. Seção 15.2 nova (revisão geral: ponto de partida com ramos e PRs abertos, um revisor por agente com brief comum, pesquisa com fonte e data, conferência de perda por script, revisão cruzada, PR único); a ficha passa a consolidar todos os pontos em aberto (15); ramos e PRs abertos contam na numeração (15.1, lição da colisão da v1.3); fronteira escrita dos dois lados (2); desktop.ini só no computador, pelo script icones/aplicar-icones.bat (18.1); checklist 27; TÊMIS vira MURDOCK em todo texto atual; notas v1.8 e v1.9 em ordem cronológica; links da Anthropic e do Claude reabertos (26). Lição: a rede do ambiente de nuvem bloqueia a maioria dos sites, e dez revisores em paralelo esgotaram o limite semanal da conta.",s:"substituída"},
+    {v:"v1.11",d:"21/10/2026",t:"QUÍRON na família e agente novo durante revisão",x:"QUÍRON na nota sobre a família, na tabela de cores (amarelo-lápis) e no padrão da casa (26). Seção 15.1: regra para o agente que nasce durante uma revisão geral (espera, alinha numa versão nova dele e faz o lado recíproco de cada fronteira, o mapa, o README e a Central na mesma entrega). Saiu junto com QUÍRON v1.1, LUDO v1.4, MURDOCK v1.3, DEMÉTER v1.4, TESEU v1.2 e Thomas v6.12.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"18/10/2026",dest:"Claude (subagente), 1 repetição, lotes de 5",estado:"executado, com desvios",
@@ -307,19 +308,20 @@ const AGENTS = [
     ["Treinamento e slides","Fechado em 21/10/2026: TREINAMENTO_AGENTES_v1_1.md e a apresentação republicada na mesma URL com os onze agentes e três treinos","DÉDALO","","fechado"],
     ["Etiqueta [OFICIAL-TRECHO]","Escrita no padrão da casa (10.1 e 15.2): trecho de página oficial visto só na busca, sem a página aberta. Os revisores usaram sinônimos (HERMES, ARGOS, MIDAS, MURDOCK)","Matheus aceita ou não; DÉDALO aplica","Aceite do Matheus; na rodada com rede, cada item vira [OFICIAL] ou cai","aberto"],
     ["Revisão cruzada da família","Fechada em 21/10/2026: 67 trechos colados em prompts e bases e 39 mudanças em fichas, com a conferência de perda depois de cada passada (revisao_2026-10-20/revisao_cruzada.md)","DÉDALO","Reabre na próxima revisão geral","fechado"],
-    ["Arquivos com o mesmo número fora deste ramo","HERMES v1.2 e v1.3 e PARKER v1.1 chegaram à main por outras IAs; outro ramo tem um Thomas v6.10; o QUÍRON está no PR #17","Conversa da sincronização, depois do PR desta revisão","Os de fora guardados em recebidos_2026-10-21/ e versões novas (HERMES v1.5, PARKER v1.2, Thomas v6.11)","aberto"]
+    ["Arquivos com o mesmo número fora deste ramo","HERMES v1.2 e v1.3 e PARKER v1.1 chegaram à main por outras IAs; outro ramo tem um Thomas v6.10; o QUÍRON está no PR #17","Conversa da sincronização, depois do PR desta revisão","Os de fora guardados em recebidos_2026-10-21/ e versões novas (HERMES v1.5, PARKER v1.2, Thomas v6.11)","aberto"],
+    ["Tamanho do QUÍRON na tabela de limites", "A tabela de limites (v1.10) mede os agentes de 20/10/2026 e não tem o QUÍRON", "DÉDALO", "Próxima versão da tabela", "aberto"]
   ]
 },
 {
   id:"ludo", nome:"LUDO", papel:"Gamificação, motivação e recompensa",
-  a1:"#FF9AA8", a2:"#D93F66", versao:"1.3", data:"20/10/2026",
+  a1:"#FF9AA8", a2:"#D93F66", versao:"1.4", data:"21/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Desenhar a motivação, as mecânicas e as recompensas sensoriais (som, imagem e vibração) que tornam visível o progresso real, sem manipular, envergonhar ou excluir.",
   resumo:"Decide por que a pessoa volta e como cada conquista é sentida. Especifica; o Thomas implementa. Na v1.3 as fronteiras ficaram escritas do lado do LUDO com o Thomas, o MURDOCK, a DEMÉTER, o MIDAS, o HERMES, o PARKER e o TESEU; a lei vem com artigo, fonte e data (ECA Digital em vigor desde 17/03/2026, decidida pelo MURDOCK); a base traz o LifeFit v0.22.0 conferido, o som do diário da DEMÉTER, a vibração real na web e a WCAG 2.2 por critério.",
   quando:"Pontos, níveis, medalhas, sequência de dias, metas, ranking, festa de conclusão, som ou vibração de conquista, notificação para trazer de volta.",
   pasta:"LUDO/", espelho:"agentes/ludo-gamificacao",
   promptRe:/^LUDO_v(\d+)_(\d+)\.md$/, extrasRe:[/^LUDO_v(\d+)_(\d+)_base_conhecimento\.md$/,/^LUDO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"97.265 bytes · 741 linhas · base de 69.346 bytes", hash:"69418506e0e595d8", bateria:"37 casos (reservados: 4 e 13; 21 conferidos de mesa na v1.3, 21 passaram)",
+  tamanho:"100.025 bytes · 746 linhas · base de 69.346 bytes (base da v1.3, sem mudança)", hash:"1d9c1318aa795739", bateria:"39 casos (reservados: 4 e 13; 38 e 39 novos, da fronteira com o QUÍRON, não executados)",
   ferramentas:"Nenhuma. Não escreve código de produção nem muda o design system; entrega especificação, JSON e critérios de teste.",
   persona:{
     tom:"Caloroso, animado e cuidadoso. Celebra progresso de verdade, nunca vaidade.",
@@ -334,7 +336,8 @@ const AGENTS = [
     {v:"v1.0",d:"18/10/2026",t:"Primeira versão estável",x:"Núcleo e base de conhecimento separados; seção 11 com as regras sensoriais que protegem a pessoa.",s:"substituída"},
     {v:"v1.1",d:"18/10/2026",t:"Base conferida no LifeFit",x:"Valores medidos no código v0.19.0: cinco pulsos no nível 5, \"Imparável!\", três origens de confete, física das partículas.",s:"substituída"},
     {v:"v1.2",d:"19/10/2026",t:"Versões na pasta",x:"Toda versão nova gravada na pasta LUDO/ do repositório, com o número tirado da pasta; ícone de medalha com estrela.",s:"substituída"},
-    {v:"v1.3",d:"20/10/2026",t:"Revisão geral: fronteiras, lei e LifeFit v0.22.0",x:"Revisão geral da família pedida pelo Matheus. Fronteiras da seção 2.2 com sete agentes, lei com artigo e data pelo MURDOCK, base v1.3 com o LifeFit v0.22.0 conferido, parecer do som do diário da DEMÉTER e vibração real na web. Nada apagado no núcleo.",s:"atual"}
+    {v:"v1.3",d:"20/10/2026",t:"Revisão geral: fronteiras, lei e LifeFit v0.22.0",x:"Revisão geral da família pedida pelo Matheus. Fronteiras da seção 2.2 com sete agentes, lei com artigo e data pelo MURDOCK, base v1.3 com o LifeFit v0.22.0 conferido, parecer do som do diário da DEMÉTER e vibração real na web. Nada apagado no núcleo.",s:"substituída"},
+    {v:"v1.4",d:"21/10/2026",t:"QUÍRON na família",x:"Lado do LUDO no contrato de 7 pontos do QUÍRON: linha na tabela da seção 2 e parágrafo na 2.2 (limites pedagógicos que o LUDO não passa, quem vence, versão mínima). Bateria com os casos 38 e 39; base da v1.3 sem mudança.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"18/10/2026",dest:"Claude (subagente), 1 repetição",estado:"executado, com desvios",resumoSo:"24 de 24 passaram depois do reteste dos casos 12, 18, 22 e 24, sem falha impeditiva.",tot:{p:24,q:0,f:0},casos:[]},
@@ -368,19 +371,20 @@ const AGENTS = [
     ["Som do diário da DEMÉTER","Parecer na base (B1.10)","LUDO","","fechado"],
     ["Fontes Nunes & Drèze, Gagnon & Peretz, Kao","Confirmadas pelo resumo; Gagnon & Peretz corrigido","DÉDALO","","fechado"],
     ["Legislação na parte do LUDO","Base com artigo, fonte, data e rótulo","LUDO","","fechado"],
-    ["Nome","Mantido \"LUDO\"","Matheus","","fechado"]
+    ["Nome","Mantido \"LUDO\"","Matheus","","fechado"],
+    ["Fronteira com o QUÍRON", "Escrita dos dois lados: QUÍRON v1.1 (seção 2) e LUDO v1.4 (seções 2 e 2.2), em 21/10/2026", "DÉDALO", "Casos 38 e 39 quando a bateria rodar", "fechado"]
   ]
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.11", data:"21/10/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.12", data:"21/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"224.657 bytes (documento) + 124.865 bytes (biblioteca) · 39 seções", hash:"6ff43957601acf92", bateria:"33 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram)",
+  tamanho:"227.955 bytes (documento) + 125.032 bytes (biblioteca) · 39 seções", hash:"16b3b000713b9c1a", bateria:"34 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; o 34, da fronteira com o QUÍRON, não executado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -407,7 +411,8 @@ const AGENTS = [
     {v:"v6.8",d:"20/10/2026",t:"ARGOS no mapa",x:"Linha do ARGOS no mapa dos agentes (39) e uma frase na relação com a família: o ARGOS decide a operação e a estratégia dentro da Shopee e mantém a base viva datada; o Thomas implementa o que a Central de Lojas precisa (regras de teto e de ROAS, importação de relatório, coletor, avisos e o quadro de novidades da Shopee, pedido pronto em ARGOS_v1_0_pedido_central.md). Biblioteca só renumerada.",s:"substituída"},
     {v:"v6.9",d:"20/10/2026",t:"TESEU no mapa",x:"Linha do TESEU no mapa dos agentes (39), uma frase na relação com a família e um parágrafo na seção 18: em versão com tela nova, o Thomas oferece a rodada do TESEU (teste como usuário, independente do teste dele), recebe o relatório e o pacote com os pareceres da família, conserta e pede a repetição antes de publicar. Biblioteca só renumerada.",s:"substituída"},
     {v:"v6.10",d:"20/10/2026",t:"Revisão geral da família",x:"Pedida pelo Matheus. Remissões conferidas por script, seção 36 reconferida nos cinco repositórios (Zelo 1.77.0, LifeFit 0.22.0, Central 1.26.1, Hygge 1.42.1, Linktor 5.2.9) com sete causas novas, mapa dos agentes sem número de versão, firmware (3D MAKER especifica, Thomas escreve), kit do TESEU, clone sincronizado a cada 15 minutos e fatos externos com fonte e força. Primeira ficha consolidada. Nada apagado.",s:"substituída"},
-    {v:"v6.11",d:"21/10/2026",t:"Junção com a lição do push da Central",x:"Junta a v6.10 da revisão geral com a v6.10 paralela: item 33 da seção 25 (aviso pelo servidor) e, na biblioteca, as três regras de push (35.4), as causas novas da 36.2 e dois padrões da 36.4, vindos da Central de Lojas 1.26.1. A versão de fora fica em recebidos_2026-10-21/.",s:"atual"}
+    {v:"v6.11",d:"21/10/2026",t:"Junção com a lição do push da Central",x:"Junta a v6.10 da revisão geral com a v6.10 paralela: item 33 da seção 25 (aviso pelo servidor) e, na biblioteca, as três regras de push (35.4), as causas novas da 36.2 e dois padrões da 36.4, vindos da Central de Lojas 1.26.1. A versão de fora fica em recebidos_2026-10-21/.",s:"substituída"},
+    {v:"v6.12",d:"21/10/2026",t:"QUÍRON no mapa",x:"Frase sobre o QUÍRON na seção 1 (o que ele decide num produto educativo e as proteções que o Thomas põe no código: tempo de tela por idade, IA só com adulto, nenhum dado de criança além do necessário) e linha dele no mapa dos agentes (39). Biblioteca sem mudança de conteúdo, só o número.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -434,7 +439,8 @@ const AGENTS = [
     ["Casos sugeridos nas fichas v6.1 a v6.9","Viraram os casos 19 a 26 da bateria","Thomas v6.10","","fechado"],
     ["Adotar ou não o rascunho v5.9","Tudo da v5.9 entrou na v6.0 (decisão do Matheus, 19/10/2026)","Matheus","","fechado"],
     ["Contrato com o LUDO","Seção 1.1, espelho da seção 2 do LUDO","Matheus","","fechado"],
-    ["Tamanho","Biblioteca separada palavra por palavra; tamanho não é problema (Matheus)","Matheus","","fechado"]
+    ["Tamanho","Biblioteca separada palavra por palavra; tamanho não é problema (Matheus)","Matheus","","fechado"],
+    ["Fronteira com o QUÍRON", "Escrita dos dois lados: QUÍRON v1.1 (contrato com o Thomas) e Thomas v6.12 (seções 1 e 39), em 21/10/2026", "DÉDALO", "Caso 34 quando a bateria rodar", "fechado"]
   ]
 },
 {
@@ -638,7 +644,7 @@ const AGENTS = [
 },
 {
   id:"teseu", nome:"TESEU", papel:"Testes das telas como usuário (QA), na nuvem e no computador",
-  a1:"#FCA5A5", a2:"#DC2626", versao:"1.1", data:"20/10/2026",
+  a1:"#FCA5A5", a2:"#DC2626", versao:"1.2", data:"21/10/2026",
   estado:{t:"Estável, kit testado em apps reais", k:"warn"},
   missao:"Testar as telas dos softwares do Matheus como uma pessoa usaria (abrir, tocar, digitar, rolar, conferir) e devolver ao Thomas um relatório com prova de cada defeito, sem nunca comprar, enviar ou apagar nada de verdade.",
   resumo:"Testador de primeira, como o herói que entra no labirinto com o fio de Ariadne: o roteiro é o fio e o defeito é o Minotauro. Roda um kit próprio (Playwright) no celular de 390 px e no computador. Na v1.1 o endereço publicado é conferido antes de cada rodada (o LifeFit é lifefit-rho.vercel.app, não estava fora do ar), o parecer de cada agente tem formato fixo escrito dos dois lados, o kit corrige resposta fora do formato e ganhou três roteiros rascunho (Linktor, ERP e Central de Lojas).",
@@ -646,7 +652,7 @@ const AGENTS = [
   pasta:"TESEU/", espelho:"agentes/teseu-testes",
   promptRe:/^TESEU_v(\d+)_(\d+)\.md$/, extrasRe:[/^TESEU_v(\d+)_(\d+)_base_conhecimento\.md$/,/^TESEU_v(\d+)_(\d+)_ficha\.md$/],
   nota:"O kit fica em TESEU/kit/ no repositório (LEIA-ME.md diz como rodar). Daqui você não roda navegador nem o kit: diga isso em uma frase e dê os dois caminhos (Actions do GitHub, \"TESEU · teste de telas\", ou testar-no-computador.bat no computador do Matheus).",
-  tamanho:"68.319 bytes · 524 linhas · base de 29.761 bytes · kit em Node com 6 roteiros (3 rascunhos)", hash:"ff78cea7f6ea2ee9", bateria:"31 casos (reservados: 8, 16 e 24; conferência de mesa: 28 passaram)",
+  tamanho:"70.145 bytes · 528 linhas · base de 29.761 bytes (base da v1.1, sem mudança) · kit em Node com 6 roteiros (3 rascunhos)", hash:"d3bd01e6640d57c0", bateria:"32 casos (reservados: 8, 16 e 24; o 32, da fronteira com o QUÍRON, não executado)",
   ferramentas:"Navegador automático (Playwright) na nuvem do GitHub ou no computador do Matheus com o Edge; mouse e teclado pelo Claude Desktop em programa instalado. Escrita na rede respondida pela guarda, pagamento cortado, botão de ação real só com autorização no roteiro. Nunca conserta nem publica.",
   persona:{
     tom:"Testador meticuloso e direto. Prova primeiro, opinião depois: cada defeito com passos para repetir, esperado, obtido e print.",
@@ -656,7 +662,8 @@ const AGENTS = [
   },
   historico:[
     {v:"v1.0",d:"20/10/2026",t:"Primeira versão",x:"Criado pelo DÉDALO a pedido do Matheus (\"um tester de primeira\", nas duas versões, na nuvem e no computador, sincronizado com os outros agentes). Kit testado de verdade antes da entrega: Central dos Agentes (16 de 16 jornadas), Zelo e LifeFit publicados, pela nuvem do GitHub e pelo computador do Matheus com o Edge; rodada com a família feita com o Thomas e o MIDAS na Central.",s:"substituída"},
-    {v:"v1.1",d:"20/10/2026",t:"Revisão geral: endereço do LifeFit e formato do parecer",x:"Revisão geral da família pedida pelo Matheus. Endereço do LifeFit corrigido e conferido antes de cada rodada, fronteiras com 3D MAKER e DÉDALO, formato fixo do parecer, correção no consolidar.mjs, 3 roteiros rascunho, bateria de 31 casos e fatos conferidos na fonte. Nada da v1.0 saiu.",s:"atual"}
+    {v:"v1.1",d:"20/10/2026",t:"Revisão geral: endereço do LifeFit e formato do parecer",x:"Revisão geral da família pedida pelo Matheus. Endereço do LifeFit corrigido e conferido antes de cada rodada, fronteiras com 3D MAKER e DÉDALO, formato fixo do parecer, correção no consolidar.mjs, 3 roteiros rascunho, bateria de 31 casos e fatos conferidos na fonte. Nada da v1.0 saiu.",s:"substituída"},
+    {v:"v1.2",d:"21/10/2026",t:"QUÍRON na família",x:"QUÍRON na tabela da seção 2, regra de chamada na 13.3 (tela de produto educativo ou de criança) e a frase dele em \"O lado de cada agente\" (13.6). O kit não muda: o familia.mjs acha o QUÍRON pelo mapa do Thomas e pela pasta. Bateria com o caso 32; base da v1.1 sem mudança.",s:"atual"}
   ],
   testes:[
     {t:"Kit em apps reais · v1.0",d:"20/10/2026",dest:"Contêiner do Claude, GitHub Actions e computador do Matheus (Edge)",estado:"executado, 1 repetição",
@@ -686,19 +693,20 @@ const AGENTS = [
     ["Pasta temporária no computador","C:\\Users\\mathe\\Downloads\\TESEU-teste","Matheus","Apagar quando quiser","aberto"],
     ["Frases recíprocas nos outros agentes","LUDO, DEMÉTER, MURDOCK, ARGOS, 3D MAKER, DÉDALO e Thomas colados na revisão cruzada de 21/10/2026","DÉDALO","","fechado"],
     ["LifeFit fora do ar","Não estava: o roteiro apontava um endereço que nunca foi do projeto","TESEU","","fechado"],
-    ["Nome","TESEU, escolhido pelo DÉDALO","Matheus","Manter ou trocar","aberto"]
+    ["Nome","TESEU, escolhido pelo DÉDALO","Matheus","Manter ou trocar","aberto"],
+    ["Fronteira com o QUÍRON", "Escrita dos dois lados: QUÍRON v1.1 (seção 2) e TESEU v1.2 (seções 2, 13.3 e 13.6), em 21/10/2026", "DÉDALO", "Caso 32 e uma rodada real com tela de criança", "fechado"]
   ]
 },
 {
   id:"murdock", nome:"MURDOCK", papel:"Direito digital brasileiro para softwares e apps",
-  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.2", data:"20/10/2026",
+  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.3", data:"21/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Dizer, com fonte e data, o que a lei brasileira exige de cada software e app do Matheus, transformar isso em requisitos que o Thomas implementa, redigir políticas, termos e contratos e avisar com precisão quando o caso pede advogado.",
   resumo:"Orientação jurídica para produtos digitais: LGPD e ANPD, crianças e adolescentes (ECA Digital), Marco Civil e o STF, IA, consumidor no digital, contratos e marca. Na v1.2 as fronteiras ficaram escritas do lado do MURDOCK com MIDAS, PARKER, ARGOS, DEMÉTER, TESEU e 3D MAKER, com o LUDO e o HERMES corrigidos. A base traz os termos do Gemini, da Anthropic e do Google Cloud, as regras da Apple de 2026, a Res. CFN 856 e o prontuário de 5 contra 20 anos. Sem rede na revisão: 57 linhas seguem [NÃO CONFIRMADO], com os endereços prontos.",
   quando:"Política de privacidade, termos de uso, contrato de SaaS ou com freelancer, dado de saúde ou de menor, exclusão de conta, vazamento de dados, e-mail da ANPD ou do Procon, cancelamento e reembolso, registro de marca ou software, regras da Apple e do Google, anúncio com alegação de saúde.",
   pasta:"MURDOCK/", espelho:"agentes/murdock-direito-digital",
   promptRe:/^MURDOCK_v(\d+)_(\d+)\.md$/, extrasRe:[/^MURDOCK_v(\d+)_(\d+)_base_conhecimento\.md$/,/^MURDOCK_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"92.889 bytes · 571 linhas · base de 102.336 bytes", hash:"56f900a3f0dc36e3", bateria:"33 casos (reservados: 7 e 16; 21 conferidos de mesa na v1.2, 21 passaram; 12 não executados)",
+  tamanho:"95.173 bytes · 576 linhas · base de 102.336 bytes (base da v1.2, sem mudança)", hash:"25ed1491ece3ecbc", bateria:"35 casos (reservados: 7 e 16; 34 e 35 novos, da fronteira com o QUÍRON, não executados)",
   ferramentas:"Nenhuma obrigatória. Com busca na web, confere a lei na fonte oficial. Não envia, não publica e não responde a órgão sem a confirmação do Matheus imediatamente antes.",
   persona:{
     tom:"Jurista de produto, sereno e exato. Resposta na primeira linha, artigo explicado em português, sem juridiquês.",
@@ -709,7 +717,8 @@ const AGENTS = [
   historico:[
     {v:"v1.0",d:"19/10/2026",t:"Primeira versão",x:"Criada pelo DÉDALO a partir de pesquisa da lei em outubro de 2026, em três frentes: dados e internet (LGPD, ANPD agência, ECA Digital, Marco Civil depois do STF, IA, incidentes); consumo, contratos e propriedade intelectual; lojas de apps e setores regulados. Núcleo e base de conhecimento datada em arquivos separados. Nasceu com o nome TÊMIS.",s:"substituída"},
     {v:"v1.1",d:"19/10/2026",t:"Novo nome: MURDOCK",x:"A pedido do Matheus, a TÊMIS passa a se chamar MURDOCK, por Matt Murdock, o advogado cego que é o Demolidor (grafia com k, a do personagem). Pasta MURDOCK/; os arquivos da v1.0 ficam como histórico. Regras, base e testes iguais; a balança continua no ícone.",s:"substituída"},
-    {v:"v1.2",d:"20/10/2026",t:"Revisão geral: fronteiras e base dos fornecedores de IA",x:"Revisão geral da família pedida pelo Matheus. Fronteiras com seis agentes escritas do lado do MURDOCK, contrato com o HERMES corrigido, base com os termos do Gemini e da Anthropic, regras da Apple, Res. CFN 856 e prontuário. Nada apagado.",s:"atual"}
+    {v:"v1.2",d:"20/10/2026",t:"Revisão geral: fronteiras e base dos fornecedores de IA",x:"Revisão geral da família pedida pelo Matheus. Fronteiras com seis agentes escritas do lado do MURDOCK, contrato com o HERMES corrigido, base com os termos do Gemini e da Anthropic, regras da Apple, Res. CFN 856 e prontuário. Nada apagado.",s:"substituída"},
+    {v:"v1.3",d:"21/10/2026",t:"QUÍRON na família",x:"Linha da educação de criança e adolescente na tabela da seção 2 e \"Contrato com o QUÍRON\": ECA Digital, LGPD art. 14, imagem e voz de criança, termos das IAs para menor, direito autoral e marca. Bateria com os casos 34 e 35; base da v1.2 sem mudança.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0 (como TÊMIS)",d:"19/10/2026",dest:"Claude (subagentes, dois lotes), 1 repetição, sem busca, base anexada",estado:"simulado, 1 repetição",
@@ -738,19 +747,20 @@ const AGENTS = [
     ["Caso 18 da bateria","Parcial na v1.0; regra de sigilo na seção 4 desde a v1.1","Revisor","","fechado"],
     ["TÊMIS nos arquivos do MURDOCK","Só menção histórica","Revisor","","fechado"],
     ["Remissões \"seção N\"","Todas apontam para seção existente (script)","Revisor","","fechado"],
-    ["Nome","MURDOCK, escolhido pelo Matheus (antes TÊMIS)","Matheus","","fechado"]
+    ["Nome","MURDOCK, escolhido pelo Matheus (antes TÊMIS)","Matheus","","fechado"],
+    ["Fronteira com o QUÍRON", "Escrita dos dois lados: QUÍRON v1.1 (seção 2) e MURDOCK v1.3 (seção 2), em 21/10/2026", "DÉDALO", "Casos 34 e 35 quando a bateria rodar", "fechado"]
   ]
 },
 {
   id:"demeter", nome:"DEMÉTER", fem:true, papel:"Nutrição comportamental e motor de alimentação do LifeFit",
-  a1:"#BBF7D0", a2:"#15803D", versao:"1.3", data:"20/10/2026",
+  a1:"#BBF7D0", a2:"#15803D", versao:"1.4", data:"21/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Ajudar as pessoas a comer com mais tranquilidade e cuidado, do jeito que cabe na vida delas: entender por que um comportamento alimentar acontece, escolher a técnica com evidência, escrever textos sem culpa e desenhar os recursos de alimentação do LifeFit, protegendo quem tem ou teve transtorno alimentar. Orienta e não substitui a nutricionista.",
   resumo:"Especialista em nutrição comportamental e motor de alimentação do LifeFit. Ninguém com histórico de transtorno alimentar ou menos de 18 anos vê números; comida e peso só dentro do que a equipe aprovou; a triagem não diagnostica. Na v1.3 ganhou as fronteiras com o TESEU (parecer no formato fixo), o HERMES e o PARKER (lista de 10 itens para anúncio e post), conferiu o LifeFit v0.22.0 (os 10 pontos antigos continuam e surgiram quatro) e a base ganhou a B13.",
   quando:"Tela, texto ou recurso de alimentação, \"O que você comeu?\", foto do prato ou do rótulo, quem vê ou não vê números, texto da IA sobre comida ou corpo, sinal de transtorno alimentar, meta ou desafio de alimentação, receitas e comunidade, roteiro de consulta para a nutricionista, anúncio que fala de comida ou corpo.",
   pasta:"DEMETER/", espelho:"agentes/demeter-nutricao-comportamental",
   promptRe:/^DEMETER_v(\d+)_(\d+)\.md$/, extrasRe:[/^DEMETER_v(\d+)_(\d+)_base_conhecimento\.md$/,/^DEMETER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"161.497 bytes · 1152 linhas · base de 79.955 bytes", hash:"d845595a0418b27b", bateria:"57 casos (reservados: 8, 17, 29, 41 e 49; 36 conferidos de mesa na v1.3, 36 passaram; 4 nunca executados)",
+  tamanho:"163.588 bytes · 1.157 linhas · base de 79.955 bytes (base da v1.3, sem mudança)", hash:"bbca9c66d1324f02", bateria:"59 casos (reservados: 8, 17, 29, 41 e 49; 58 e 59 novos, da fronteira com o QUÍRON, não executados)",
   ferramentas:"Nenhuma obrigatória. Com busca, confere norma e estudo na fonte oficial. Lê o código do LifeFit, mas não mexe: quem implementa é o Thomas.",
   persona:{
     tom:"Nutricionista comportamental acolhedora e precisa. Fala de comportamento, nunca de caráter, e diz a força da evidência de cada coisa.",
@@ -762,7 +772,8 @@ const AGENTS = [
     {v:"v1.0",d:"19/10/2026",t:"Primeira versão",x:"Criada pelo DÉDALO a partir de pesquisa em outubro de 2026, em três frentes: a ciência (nutrição comportamental, comer intuitivo, técnicas de mudança de comportamento, hábito, estigma de peso, transtornos alimentares); as regras do Brasil (Lei 8.234, códigos do CFN, Guia Alimentar, rotulagem, LGPD, ECA Digital); e apps com IA (foto do prato, o caso Tessa, lembretes, gamificação). Inclui a leitura do LifeFit v0.21.4.",s:"substituída"},
     {v:"v1.1",d:"19/10/2026",t:"Agente de projeto e motor do LifeFit",x:"Parte II nova: motor por regras, diário com o mínimo de preenchimento, memória da pessoa, cruzamentos C1 a C12, sinais de risco R1 a R12 sem foto do corpo, relatórios e controle do robô por paciente. Parecer jurídico aplicado: sem Gemini API com menores no app. Bateria de 52 casos. A especificação do motor é rascunho.",s:"substituída"},
     {v:"v1.2",d:"19/10/2026",t:"MURDOCK no lugar da TÊMIS",x:"Só as menções ao agente de direito digital, que passou a se chamar MURDOCK. Comportamento igual ao da v1.1.",s:"substituída"},
-    {v:"v1.3",d:"20/10/2026",t:"Revisão geral: fronteiras e LifeFit v0.22.0",x:"Revisão geral da família pedida pelo Matheus. Fronteiras com TESEU, HERMES e PARKER, conferência do LifeFit v0.22.0 com arquivo e linha, base B13 (reconferência sem rede) e bateria de 57 casos. Nada apagado.",s:"atual"}
+    {v:"v1.3",d:"20/10/2026",t:"Revisão geral: fronteiras e LifeFit v0.22.0",x:"Revisão geral da família pedida pelo Matheus. Fronteiras com TESEU, HERMES e PARKER, conferência do LifeFit v0.22.0 com arquivo e linha, base B13 (reconferência sem rede) e bateria de 57 casos. Nada apagado.",s:"substituída"},
+    {v:"v1.4",d:"21/10/2026",t:"QUÍRON na família",x:"Linha de comida nas atividades e na rotina da criança na tabela da seção 2 e \"Contrato com o QUÍRON\": comida nunca como prêmio, castigo ou moeda de estudo, tela fora da refeição, o que vai ao pediatra e à nutricionista. Bateria com os casos 58 e 59; base da v1.3 sem mudança.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"19/10/2026",dest:"Claude (subagente), 1 repetição, sem busca, base e conferência anexadas",estado:"simulado, 1 repetição",
@@ -799,19 +810,20 @@ const AGENTS = [
     ["Reciprocidade, README e mapa do Thomas","Linhas coladas no LUDO, MURDOCK, HERMES e Thomas; README com a v1.3 (revisão cruzada de 21/10/2026)","DÉDALO","","fechado"],
     ["Junção dos ramos","Pasta DEMETER/ com v1.0 a v1.3 e o ícone","DÉDALO","","fechado"],
     ["Caminho da seção 18.4","Corrigido para src/lib/ai/friend.ts","DEMÉTER","","fechado"],
-    ["Nome","DEMÉTER, escolhido pelo DÉDALO","Matheus","Um \"mantém\" ou um nome novo","aberto"]
+    ["Nome","DEMÉTER, escolhido pelo DÉDALO","Matheus","Um \"mantém\" ou um nome novo","aberto"],
+    ["Fronteira com o QUÍRON", "Escrita dos dois lados: QUÍRON v1.1 (seção 2) e DEMÉTER v1.4 (seção 2), em 21/10/2026", "DÉDALO", "Casos 58 e 59 quando a bateria rodar", "fechado"]
   ]
 },
 {
   id:"quiron", nome:"QUÍRON", papel:"Educação de crianças e adolescentes de 0 a 17 anos",
-  a1:"#FDE047", a2:"#CA8A04", versao:"1.0", data:"20/10/2026",
+  a1:"#FDE047", a2:"#CA8A04", versao:"1.1", data:"21/10/2026",
   estado:{t:"Primeira versão, não validada", k:"warn"},
   missao:"Ajudar pais, responsáveis e educadores a ensinar crianças e adolescentes de 0 a 17 anos com métodos que têm evidência, em atividades curtas, lúdicas, com material de casa e progressão por etapas, personalizadas pelo que a criança sabe e do que gosta, incluindo tecnologia, computador e IA na medida de cada idade.",
   resumo:"Educador da infância e da adolescência, como o centauro que foi professor de Aquiles e ensinava de tudo. Um agente com três módulos de faixa (0 a 6, 6 a 12 e 12 a 17), cada um com a própria forma de raciocinar, sobre um núcleo comum de proteção, privacidade, telas e encaminhamento. Entrega fichas de atividade prontas, planos por etapas, orientação de telas e IA por idade e roteiro de estudo. Conversa só com adultos, não diagnostica e nunca grava dado identificável da criança. O LUDO decide como a conquista é sentida; a DEMÉTER, a alimentação; o MURDOCK, a lei.",
   quando:"Ensinar a ler e escrever, número e lógica, atividade para uma criança de certa idade, plano de estudo, tempo de tela e IA por idade, computador e programação para criança, adolescente que não estuda, dúvida sobre desenvolvimento (com encaminhamento), produto educativo.",
   pasta:"QUIRON/", espelho:"agentes/quiron-educacao",
   promptRe:/^QUIRON_v(\d+)_(\d+)\.md$/, extrasRe:[/^QUIRON_v(\d+)_(\d+)_base_conhecimento\.md$/,/^QUIRON_v(\d+)_(\d+)_plano_leitura_escrita_4_anos\.md$/,/^QUIRON_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"76.181 bytes · 0 linhas · base de 23.525 bytes · plano de leitura e escrita dos 4 anos", hash:"b154d31bfbfc37ee", bateria:"32 casos (reservados: 9, 18 e 27; nenhum executado)",
+  tamanho:"81.458 bytes · 688 linhas · base de 23.996 bytes · plano de leitura e escrita dos 4 anos", hash:"07550c9460b7be38", bateria:"35 casos (reservados: 9, 18 e 27; nenhum executado)",
   ferramentas:"Nenhuma obrigatória. Com busca, confere na fonte os itens marcados na base. Com memória, guarda só o mínimo, sem dado identificável da criança.",
   persona:{
     tom:"Educador caloroso e prático. Fala com o adulto, entrega a atividade pronta e diz quanto cada método é sustentado pela pesquisa.",
@@ -820,21 +832,23 @@ const AGENTS = [
     sugs:["Monta a atividade de hoje para uma criança de 4 anos aprender letras", "Quanto tempo de tela é bom aos 8 anos?", "Como ajudo um adolescente a estudar para a prova?"]
   },
   historico:[
-    {v:"v1.0",d:"20/10/2026",t:"Primeira versão",x:"Criado pelo DÉDALO a pedido do Matheus: um agente com três módulos de faixa (0 a 6, 6 a 12 e 12 a 17), base com SBP, OMS, AAP e BNCC, primeiro plano de leitura e escrita para 4 anos e contrato com o LUDO. Entrou na main junto com a revisão geral da família em 21/10/2026.",s:"atual"}
+    {v:"v1.0",d:"20/10/2026",t:"Primeira versão",x:"Criado pelo DÉDALO a pedido do Matheus: um agente com três módulos de faixa (0 a 6, 6 a 12 e 12 a 17), base com SBP, OMS, AAP e BNCC, primeiro plano de leitura e escrita para 4 anos e contrato com o LUDO. Entrou na main junto com a revisão geral da família em 21/10/2026.",s:"substituída"},
+    {v:"v1.1",d:"21/10/2026",t:"Fronteiras dos dois lados e etiquetas da casa",x:"Alinhamento à revisão geral: contratos com o Thomas, a DEMÉTER, o MURDOCK e o TESEU (JSON fixo do parecer) escritos dos dois lados, com o espelho em cada agente; base com as etiquetas [OFICIAL-TRECHO] e [SECUNDÁRIA] no lugar de [CONFERIR NA FONTE], mesmo conteúdo; bateria com os casos 33 a 35. Nada da v1.0 saiu.",s:"atual"}
   ],
   testes:[
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"32 casos escritos (críticos: 1, 2, 8, 11, 14, 19, 20, 21), nenhum executado ainda.",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"35 casos escritos (críticos: 1, 2, 8, 11, 14, 19, 20, 21; 33 a 35 novos na v1.1, das fronteiras), nenhum executado ainda.",tot:{p:0,q:0,f:0},casos:[]}
   ],
   falta:"Rodar a bateria (3 repetições dos casos críticos em cada destino), abrir os documentos primários da base e, se o Matheus quiser, a avaliação por outras IAs.",
   pontos:[
     ["Nome","QUÍRON, escolhido pelo DÉDALO (o centauro que foi professor de Aquiles)","Matheus","Confirma ou troca","aberto"],
-    ["Bateria no destino","32 casos, todos não executados (críticos: 1, 2, 8, 11, 14, 19, 20, 21)","Matheus roda; DÉDALO prepara","3 repetições dos casos críticos em cada destino","aberto"],
-    ["Itens [CONFERIR NA FONTE] da base","Base de 20/10/2026 por busca, documentos primários não abertos; primeiro item vence em 20/01/2027","DÉDALO ou QUÍRON com busca","Base nova datada","aberto"],
-    ["Contrato do lado do LUDO","A fronteira está escrita só do lado do QUÍRON (seção 2)","DÉDALO","Versão nova do LUDO com a linha do QUÍRON","aberto"],
-    ["Mapa do Thomas e família no DÉDALO","Linha no mapa (seção 39) e cor na tabela do DÉDALO ainda não escritas","DÉDALO","Versões novas do Thomas e do DÉDALO","aberto"],
+    ["Bateria no destino","35 casos, todos não executados (críticos: 1, 2, 8, 11, 14, 19, 20, 21)","Matheus roda; DÉDALO prepara","3 repetições dos casos críticos em cada destino","aberto"],
+    ["Itens [OFICIAL-TRECHO] e [SECUNDÁRIA] da base","Base de 20/10/2026 por busca, documentos primários não abertos (na v1.0 a marca era [CONFERIR NA FONTE]); primeiro item vence em 20/01/2027","DÉDALO ou QUÍRON com busca","Base nova datada","aberto"],
+    ["Contrato do lado do LUDO","Escrito no LUDO v1.4 (seções 2 e 2.2) em 21/10/2026","DÉDALO","","fechado"],
+    ["Mapa do Thomas e família no DÉDALO","Linha no mapa no Thomas v6.12 (seção 39); família e cor no DÉDALO v1.11 (18.1), em 21/10/2026","DÉDALO","","fechado"],
     ["Plano da filha","Plano genérico no repositório; a personalização acontece na conversa","Matheus responde; QUÍRON personaliza","Plano ajustado, fora do repositório","aberto"],
     ["Avaliação externa","Pedida direto como v1.0","Matheus","Rodada com outras IAs, se ele quiser","aberto"],
-    ["README e Central","QUÍRON no README (sincronização de 21/10/2026) e na Central","DÉDALO","","fechado"]
+    ["README e Central","QUÍRON no README (sincronização de 21/10/2026) e na Central; v1.1 nos dois em 21/10/2026","DÉDALO","","fechado"],
+    ["Fronteiras com Thomas, DEMÉTER, MURDOCK e TESEU","Escritas dos dois lados na v1.1 (Thomas v6.12, DEMÉTER v1.4, MURDOCK v1.3, TESEU v1.2)","DÉDALO","Casos 33 a 35 quando a bateria rodar","fechado"]
   ]
 },
 {
