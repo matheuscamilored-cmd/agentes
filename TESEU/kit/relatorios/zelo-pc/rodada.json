@@ -1,0 +1,16 @@
+{
+  "software": "Zelo",
+  "roteiro": "zelo.json",
+  "roteiro_sha256": "54a160b0f5d4",
+  "base": "https://agendazelo.com.br",
+  "quando": "2026-10-20T16:43:45.897Z",
+  "linha": "Zelo: 6/8 jornadas passaram · S1 0 · S2 2 · S3 20 · S4 2 · barrados pela guarda 1",
+  "s1": 0,
+  "s2": 2,
+  "s3": 20,
+  "s4": 2,
+  "jornadas": 8,
+  "jornadas_falharam": 2,
+  "barrados": 1,
+  "veredito": "NÃO LIBERAR: há jornada quebrada ou defeito que bloqueia o uso"
+}

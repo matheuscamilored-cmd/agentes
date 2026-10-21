@@ -1,0 +1,765 @@
+[
+  {
+    "id": "T01",
+    "sev": "S2",
+    "tipo": "fluxo",
+    "titulo": "Não consegui: Abrir /cadastro-psicologo.html",
+    "onde": {
+      "jornada": "Psicólogo começa o cadastro e erra os campos",
+      "passo": "Abrir /cadastro-psicologo.html",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    "passos": [
+      "Abrir /",
+      "Tocar em link \"Criar grátis\"",
+      "Abrir /cadastro-psicologo.html"
+    ],
+    "esperado": "O passo funciona como um usuário faria.",
+    "obtido": "page.goto: net::ERR_ABORTED at https://agendazelo.com.br/cadastro-psicologo.html Call log:",
+    "evidencia": "prints/psicologo-comeca-o-cadastro-e-erra-os-campos-01-falhou-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Psicólogo começa o cadastro e erra os campos → Abrir /cadastro-psicologo.html"
+    ],
+    "vezes": 2,
+    "obtidos": [
+      "page.goto: net::ERR_ABORTED at https://agendazelo.com.br/cadastro-psicologo.html Call log:"
+    ]
+  },
+  {
+    "id": "T02",
+    "sev": "S2",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Form elements must have labels",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Print \"esqueci-senha\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "obtido": "#mf_email — Element does not have an implicit (wrapped) <label>",
+    "esperado": "Regra label do axe-core (https://dequeuniversity.com/rules/axe/4.10/label?application=playwright)",
+    "passos": [
+      "Abrir /login.html",
+      "Tocar em #linkEsqueciSenha"
+    ],
+    "evidencia": "prints/entrar-sem-enviar-02-esqueci-senha-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 2,
+    "obtidos": [
+      "#mf_email — Element does not have an implicit (wrapped) <label>"
+    ]
+  },
+  {
+    "id": "T03",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Botão ou link sem nome (leitor de tela diz só \"botão\")",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "obtido": "a.underline.font-medium; a.underline.font-semibold",
+    "esperado": "Todo botão com texto ou aria-label.",
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "a.underline.font-medium; a.underline.font-semibold"
+    ]
+  },
+  {
+    "id": "T04",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Elements must meet minimum color contrast ratio thresholds",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "obtido": ".text-xl > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 6.3pt (8.4px), font weight: normal). Expected contrast ratio of 4.5:1; .zelo-logo.mb-3.text-lg > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 5.7pt (7.56px), font weight: normal). Expected contrast ratio of 4.5:1; .text-xl > .zelo-logo-texto > small — Element has insufficient color contrast of 2.63 (foreground color: #4e9f7a, background color: #e5ebe0, font size: 6.3pt (8.4px), font weight: normal). Expected contrast ratio of 4.5:1; .zl-cel-app > .zelo-logo > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 1.7pt (2.22642px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "esperado": "Regra color-contrast do axe-core (https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright)",
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\"",
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 10,
+    "obtidos": [
+      ".text-xl > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 6.3pt (8.4px), font weight: normal). Expected contrast ratio of 4.5:1; .zelo-logo.mb-3.text-lg > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 5.7pt (7.56px), font weight: normal). Expected contrast ratio of 4.5:1",
+      ".text-xl > .zelo-logo-texto > small — Element has insufficient color contrast of 2.63 (foreground color: #4e9f7a, background color: #e5ebe0, font size: 6.3pt (8.4px), font weight: normal). Expected contrast ratio of 4.5:1",
+      ".zl-cel-app > .zelo-logo > .zelo-logo-texto > small — Element has insufficient color contrast of 2.82 (foreground color: #53a17d, background color: #f7f4ec, font size: 1.7pt (2.22642px), font weight: normal). Expected contrast ratio of 4.5:1"
+    ]
+  },
+  {
+    "id": "T05",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Connecting to 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked.",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "Connecting to 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked."
+    ]
+  },
+  {
+    "id": "T06",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "csp https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "csp https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    ]
+  },
+  {
+    "id": "T07",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Connecting to 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked.",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "Connecting to 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked."
+    ]
+  },
+  {
+    "id": "T08",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "csp https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "csp https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    ]
+  },
+  {
+    "id": "T09",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://agendazelo.com.br/cadastro-psicologo.html",
+    "onde": {
+      "jornada": "Psicólogo começa o cadastro e erra os campos",
+      "passo": "Abrir /cadastro-psicologo.html",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    "passos": [
+      "Abrir /",
+      "Tocar em link \"Criar grátis\"",
+      "Abrir /cadastro-psicologo.html"
+    ],
+    "evidencia": "prints/psicologo-comeca-o-cadastro-e-erra-os-campos-01-falhou-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Psicólogo começa o cadastro e erra os campos → Abrir /cadastro-psicologo.html"
+    ],
+    "vezes": 2,
+    "obtidos": [
+      "net::ERR_ABORTED https://agendazelo.com.br/cadastro-psicologo.html"
+    ]
+  },
+  {
+    "id": "T10",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Abrir /login.html",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Abrir /login.html"
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2"
+    ]
+  },
+  {
+    "id": "T11",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Connecting to 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked.",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Print \"login\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": "prints/entrar-sem-enviar-01-login-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "Connecting to 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked."
+    ]
+  },
+  {
+    "id": "T12",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "csp https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Print \"login\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": "prints/entrar-sem-enviar-01-login-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "csp https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    ]
+  },
+  {
+    "id": "T13",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Connecting to 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked.",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Print \"login\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": "prints/entrar-sem-enviar-01-login-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "Connecting to 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css' violates the following Content Security Policy directive: \"connect-src 'self' https://www.facebook.com https://connect.facebook.net https://*.supabase.co wss://*.livekit.cloud https://*.livekit.cloud\". The action has been blocked."
+    ]
+  },
+  {
+    "id": "T14",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "csp https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Print \"login\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": "prints/entrar-sem-enviar-01-login-celular-claro.png",
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "csp https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    ]
+  },
+  {
+    "id": "T15",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Zelo, início\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#topo"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Zelo, início\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-01-explorar-zelo-inicio-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Zelo, início\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Criar minha agenda grátis →\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Agenda\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Experimentar grátis →\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Meus pacientes precisam instalar algum aplicativo?\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Começar grátis agora →\"",
+      "Usuário curioso na página inicial → Explorar a tela tocando em tudo que é seguro"
+    ],
+    "vezes": 8,
+    "obtidos": [
+      "net::ERR_ABORTED https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    ]
+  },
+  {
+    "id": "T16",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://agendazelo.com.br/textura-la.svg",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Meus pacientes precisam instalar algum aplicativo?\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Meus pacientes precisam instalar algum aplicativo?\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-05-explorar-meus-pacientes-precisam-instalar-algum-aplicativo-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Meus pacientes precisam instalar algum aplicativo?\""
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://agendazelo.com.br/textura-la.svg"
+    ]
+  },
+  {
+    "id": "T17",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+    "onde": {
+      "jornada": "Entrar (sem enviar)",
+      "passo": "Abrir /login.html",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    "passos": [
+      "Abrir /login.html"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Entrar (sem enviar) → Abrir /login.html"
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ]
+  },
+  {
+    "id": "T18",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Zelo, início\"",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#topo"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Zelo, início\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-01-explorar-zelo-inicio-computador-claro.png",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Zelo, início\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Criar minha agenda grátis →\"",
+      "Usuário curioso na página inicial → Explorar: tocar em \"Começar grátis agora →\"",
+      "Usuário curioso na página inicial → Explorar a tela tocando em tudo que é seguro"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "net::ERR_ABORTED https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ]
+  },
+  {
+    "id": "T19",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Zelo, início\"",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#topo"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Zelo, início\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-01-explorar-zelo-inicio-computador-claro.png",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Zelo, início\""
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2"
+    ]
+  },
+  {
+    "id": "T20",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://agendazelo.com.br/favicon.svg",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Ver como funciona\"",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Ver como funciona\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-03-explorar-ver-como-funciona-computador-claro.png",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Ver como funciona\""
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://agendazelo.com.br/favicon.svg"
+    ]
+  },
+  {
+    "id": "T21",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar: tocar em \"Agenda Seus horários e os pedidos num olhar\"",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir https://agendazelo.com.br/",
+      "Tocar em \"Agenda Seus horários e os pedidos num olhar\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-pagina-inicial-05-explorar-agenda-seus-horarios-e-os-pedidos-num-olhar-computador-claro.png",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar: tocar em \"Agenda Seus horários e os pedidos num olhar\""
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2"
+    ]
+  },
+  {
+    "id": "T22",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Pedido de rede falhou",
+    "obtido": "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+    "onde": {
+      "jornada": "Usuário curioso na página inicial",
+      "passo": "Explorar a tela tocando em tudo que é seguro",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "passos": [
+      "Abrir /",
+      "Explorar a tela tocando em tudo que é seguro"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "computador · claro"
+    ],
+    "telas": [
+      "Usuário curioso na página inicial → Explorar a tela tocando em tudo que é seguro"
+    ],
+    "vezes": 1,
+    "obtidos": [
+      "net::ERR_ABORTED https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    ]
+  },
+  {
+    "id": "T23",
+    "sev": "S4",
+    "tipo": "toque",
+    "titulo": "4 alvo(s) de toque menores que 44 px no celular",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"inicio\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/"
+    },
+    "obtido": "a \"Criar minha agenda →\" 139x20 px; a.zelo-logo.text-xl \"Zelo, início\" 79x32 px; a.zelo-btn-ghost.text-sm \"Entrar\" 41x20 px; a.text-sm.font-semibold \"Ler a política de privacidade\" 173x19 px; a.text-sm.font-semibold \"Ler a política de privacidade\" 179x20 px; a.zelo-logo.text-2xl \"Zelo agenda\" 93x38 px; button#linkEsqueciSenha \"Esqueci minha senha\" 129x20 px",
+    "esperado": "Botões e links com pelo menos 44 x 44 px no celular (dedo de idoso).",
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"inicio\"",
+      "Visitante conhece o Zelo → Print \"como-funciona\"",
+      "Visitante conhece o Zelo → Print \"rodape\"",
+      "Entrar (sem enviar) → Print \"login\"",
+      "Entrar (sem enviar) → Print \"esqueci-senha\""
+    ],
+    "vezes": 5,
+    "obtidos": [
+      "a \"Criar minha agenda →\" 139x20 px; a.zelo-logo.text-xl \"Zelo, início\" 79x32 px; a.zelo-btn-ghost.text-sm \"Entrar\" 41x20 px; a.text-sm.font-semibold \"Ler a política de privacidade\" 173x19 px",
+      "a.text-sm.font-semibold \"Ler a política de privacidade\" 179x20 px",
+      "a.zelo-logo.text-2xl \"Zelo agenda\" 93x38 px",
+      "button#linkEsqueciSenha \"Esqueci minha senha\" 129x20 px"
+    ]
+  },
+  {
+    "id": "T24",
+    "sev": "S4",
+    "tipo": "texto",
+    "titulo": "Texto cortado",
+    "onde": {
+      "jornada": "Visitante conhece o Zelo",
+      "passo": "Print \"rodape\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona"
+    },
+    "obtido": "a.zelo-btn-primary.text-sm \"Criar grátis\": \"Criar grátis\"; a.zelo-btn-primary.zl-cta \"Criar minha agenda grátis →\": \"Criar minha agenda grátis\n→\"",
+    "esperado": "Texto inteiro visível ou com forma de ver o resto.",
+    "passos": [
+      "Abrir /",
+      "Tocar em \"Como funciona\"",
+      "Rolar até fim"
+    ],
+    "evidencia": "prints/visitante-conhece-o-zelo-03-rodape-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visitante conhece o Zelo → Print \"rodape\"",
+      "Visitante conhece o Zelo → Print \"inicio\""
+    ],
+    "vezes": 2,
+    "obtidos": [
+      "a.zelo-btn-primary.text-sm \"Criar grátis\": \"Criar grátis\"",
+      "a.zelo-btn-primary.zl-cta \"Criar minha agenda grátis →\": \"Criar minha agenda grátis\n→\""
+    ]
+  }
+]

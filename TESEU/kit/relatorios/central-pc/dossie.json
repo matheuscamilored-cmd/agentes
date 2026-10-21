@@ -1,0 +1,472 @@
+{
+  "software": "Central dos Agentes",
+  "roteiro": "central-dos-agentes.json",
+  "versao_testada": "PAINEL/central-dos-agentes.html do repositório",
+  "quando": "2026-10-20T16:42:13.621Z",
+  "base": "http://127.0.0.1:59910",
+  "telas": [
+    {
+      "print": "prints\\visao-geral-01-visao-geral-celular-claro.png",
+      "nome": "visao-geral",
+      "jornada": "Visão geral",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nSeus agentes, num lugar só\n\nEscolha um agente para ver o resumo, o histórico de versões, os testes e o que está em aberto, ou para conversar com o bot dele. Cada bot fala com a personalidade da própria diretriz.\n\nDÉDALO\nv1.8 · 20/10/2026\n\nArquiteto de agentes e engenheiro de prompts\n\nEstável, não validada\n11 em aberto\n23 passou\n1 parcial\nLUDO\nv1.2 · 19/10/2026\n\nGamificação, motivação e recompensa\n\nEstável, não validada\n12 em aberto\n31 passou\n2 parcial\nTHOMAS\nv6.8 · 20/10/2026\n\nEngenharia, design e segurança dos softwares\n\nEstável, não validada\n4 em aberto\nsem bateria\nHERMES\nv1.3 · 20/10/2026\n\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\n\nEstável, não validada\n8 em aberto\nsem bateria\nPARKER\nv1.0 · 20/10/2026\n\nInstagram comercial: crescimento da página e conteúdo que vende\n\nEstável, não validada\n9 em aberto\nsem bateria\nMIDAS\nv1.1 · 20/10/2026\n\nEstratégia comercial: oferta, preço, margem e conversa de venda\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nARGOS\nv1.0 · 20/10/2026\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nMURDOCK\nv1.1 · 19/10/2026\n\nDireito digital brasileiro para softwares e apps\n\nPrimeira versão, não validada\n6 em aberto\nsem bateria\nDEMÉTER\nv1.2 · 19/10/2026\n\nNutrição comportamental e motor de alimentação do LifeFit\n\nPrimeira versão, não validada\n8 em aberto\nsem bateria\n3D MAKER\nv1.5 · 19/10/2026\n\nPeças para impressão 3D na Bambu Lab P1S\n\nEm uso, sem bateria\n6 em aberto\nsem bateria\nPontos em aberto de todos\nTodos os agentes\nDÉDALO\nLUDO\nTHOMAS\nHERMES\nPARKER\nMIDAS\nARGOS\nMURDOCK\nDEMÉTER\n3D MAKER\nQualquer responsável\n3D MAKER\nARGOS observa\nDÉDALO\nDÉDALO e MURDOCK\nDÉDALO ou Thomas\nLUDO\nMURDOCK\nMatheus\nMatheus com advogado\nMatheus decide e roda, DÉDALO prepara\nMatheus decide, Thomas executa\nMatheus decide, Thomas implementa\nMatheus e DÉDALO\nMatheus e Thomas\nMatheus pede ao Thomas\nThomas com o Matheus\nThomas, com o OK do Matheus\nEm aberto\nFechados\nTodos\nAGENTE\tPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nDÉDALO\tLinks das referências\nConferidos em 18/10/2026\n\tDÉDALO\tReconferir a cada versão nova\t\nAberto\nDÉDALO\tLimites por plataforma\nTabela datada em arquivo próprio\n\tDÉDALO\tReconferir a cada três meses ou ao adaptar para um destino\t\nAberto\nDÉDALO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nDÉDALO\tAgentes que agem no mundo\nSeção 12\n\tDÉDALO\tRevisar quando houver o primeiro agente com ferramenta real\t\nAberto\nDÉDALO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nDÉDALO\tTamanho\n53 a 63 mil caracteres; cabe num projeto do Claude\n\tDÉDALO\tVersão compacta só se o destino tiver limite\t\nAberto\nDÉDALO\tGPTs e Gems em transição\nRegistrado na tabela de limites\n\tMatheus\tEscolher o destino de cada agente fora do Claude\t\nAberto\nDÉDALO\tAvaliadores A, B e C\nNão identificados\n\tMatheus\tDizer quem são, para o compilado\t\nAberto\nDÉDALO\tCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nLUDO\tEscopo\nNúcleo mais saúde\n\tMatheus\tReabrir quando houver app infantil ou corporativo real\t\nAberto\nLUDO\tPlataformas nativas\nPrincípio até haver app nativo\n\tMatheus e Thomas\tMatriz datada de aparelho, sistema e navegador\t\nAberto\nLUDO\tVolume dos arquivos de som\nPonto de partida provisório (±1 dB, pico até −3 dBTP)\n\tMatheus\tNível decidido ouvindo no aparelho\t\nAberto\nLUDO\tEvidência com idosos\nNão demonstrada para esta receita\n\tMatheus\tTeste com 3 a 5 pessoas do público\t\nAberto\nLUDO\tTamanho\nNúcleo e base separados\n\tDÉDALO\tVersão compacta só para GPT ou skill\t\nAberto\nLUDO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nLUDO\tFontes não reconferidas no texto integral\nNunes & Drèze, Gagnon & Peretz, Kao\n\tDÉDALO\tConferir antes de mexer no núcleo\t\nAberto\nLUDO\tRelatório de gratificação do LifeFit\nCódigo conferido; o relatório não está no repositório\n\tMatheus\tTrazer o relatório, se ainda existir\t\nParcial\nLUDO\tLegislação\nECA Digital e Código de Defesa do Consumidor\n\tMatheus\tParecer jurídico sobre os apps\t\nAberto\nLUDO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem as repetições\t\nAberto\nLUDO\tGPTs e Gems em transição\nRegistrado no DÉDALO\n\tMatheus\tEscolher o destino do LUDO fora do Claude\t\nAberto\nLUDO\tAchados no LifeFit\nSequência que zera sem perdão (bloqueante), harmônicos acima de 3,3 kHz, escada fixa 5, ranking marcado\n\tMatheus decide, Thomas executa\tCorreção no app ou decisão registrada\t\nAberto\nTHOMAS\tBateria nas plataformas\nBateria de 18 casos pronta e simulada (18 de 18)\n\tMatheus decide e roda, DÉDALO prepara\t3 repetições por caso em cada destino escolhido\t\nAberto\nTHOMAS\tItens [CONFERIR] novos da biblioteca\nPlano da Vercel do Zelo, decisões da Central lidas no código, IBS/CBS\n\tThomas com o Matheus\tConfirmação em produção ou pelo Matheus\t\nAberto\nTHOMAS\tSeção 23 sem remissões\nContexto de empilhamento e migração tolerada só na biblioteca\n\tDÉDALO ou Thomas\tRemissão na próxima versão que mexer na 23\t\nAberto\nTHOMAS\tCLAUDE.md do Zelo e da Central\nCitados no Thomas, mas não estão nos repositórios\n\tMatheus\tDizer se ficam só no computador ou entram no repositório\t\nAberto\nHERMES\tAvaliação externa\nPulada porque o pedido foi a v1.0 direto\n\tMatheus\tRascunho avaliado por outras IAs e consolidado\t\nAberto\nHERMES\tBase de conhecimento datada\nConferida em 19/10/2026\n\tDÉDALO\tReconferir até 17/01/2027 ou quando o Meta anunciar mudança\t\nAberto\nHERMES\tFatos marcados como não confirmados\nJanela de 7 dias do WhatsApp e cobrança de ate",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visao-geral-02-visao-geral-fim-celular-claro.png",
+      "nome": "visao-geral-fim",
+      "jornada": "Visão geral",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nSeus agentes, num lugar só\n\nEscolha um agente para ver o resumo, o histórico de versões, os testes e o que está em aberto, ou para conversar com o bot dele. Cada bot fala com a personalidade da própria diretriz.\n\nDÉDALO\nv1.8 · 20/10/2026\n\nArquiteto de agentes e engenheiro de prompts\n\nEstável, não validada\n11 em aberto\n23 passou\n1 parcial\nLUDO\nv1.2 · 19/10/2026\n\nGamificação, motivação e recompensa\n\nEstável, não validada\n12 em aberto\n31 passou\n2 parcial\nTHOMAS\nv6.8 · 20/10/2026\n\nEngenharia, design e segurança dos softwares\n\nEstável, não validada\n4 em aberto\nsem bateria\nHERMES\nv1.3 · 20/10/2026\n\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\n\nEstável, não validada\n8 em aberto\nsem bateria\nPARKER\nv1.0 · 20/10/2026\n\nInstagram comercial: crescimento da página e conteúdo que vende\n\nEstável, não validada\n9 em aberto\nsem bateria\nMIDAS\nv1.1 · 20/10/2026\n\nEstratégia comercial: oferta, preço, margem e conversa de venda\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nARGOS\nv1.0 · 20/10/2026\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nMURDOCK\nv1.1 · 19/10/2026\n\nDireito digital brasileiro para softwares e apps\n\nPrimeira versão, não validada\n6 em aberto\nsem bateria\nDEMÉTER\nv1.2 · 19/10/2026\n\nNutrição comportamental e motor de alimentação do LifeFit\n\nPrimeira versão, não validada\n8 em aberto\nsem bateria\n3D MAKER\nv1.5 · 19/10/2026\n\nPeças para impressão 3D na Bambu Lab P1S\n\nEm uso, sem bateria\n6 em aberto\nsem bateria\nPontos em aberto de todos\nTodos os agentes\nDÉDALO\nLUDO\nTHOMAS\nHERMES\nPARKER\nMIDAS\nARGOS\nMURDOCK\nDEMÉTER\n3D MAKER\nQualquer responsável\n3D MAKER\nARGOS observa\nDÉDALO\nDÉDALO e MURDOCK\nDÉDALO ou Thomas\nLUDO\nMURDOCK\nMatheus\nMatheus com advogado\nMatheus decide e roda, DÉDALO prepara\nMatheus decide, Thomas executa\nMatheus decide, Thomas implementa\nMatheus e DÉDALO\nMatheus e Thomas\nMatheus pede ao Thomas\nThomas com o Matheus\nThomas, com o OK do Matheus\nEm aberto\nFechados\nTodos\nAGENTE\tPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nDÉDALO\tLinks das referências\nConferidos em 18/10/2026\n\tDÉDALO\tReconferir a cada versão nova\t\nAberto\nDÉDALO\tLimites por plataforma\nTabela datada em arquivo próprio\n\tDÉDALO\tReconferir a cada três meses ou ao adaptar para um destino\t\nAberto\nDÉDALO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nDÉDALO\tAgentes que agem no mundo\nSeção 12\n\tDÉDALO\tRevisar quando houver o primeiro agente com ferramenta real\t\nAberto\nDÉDALO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nDÉDALO\tTamanho\n53 a 63 mil caracteres; cabe num projeto do Claude\n\tDÉDALO\tVersão compacta só se o destino tiver limite\t\nAberto\nDÉDALO\tGPTs e Gems em transição\nRegistrado na tabela de limites\n\tMatheus\tEscolher o destino de cada agente fora do Claude\t\nAberto\nDÉDALO\tAvaliadores A, B e C\nNão identificados\n\tMatheus\tDizer quem são, para o compilado\t\nAberto\nDÉDALO\tCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nLUDO\tEscopo\nNúcleo mais saúde\n\tMatheus\tReabrir quando houver app infantil ou corporativo real\t\nAberto\nLUDO\tPlataformas nativas\nPrincípio até haver app nativo\n\tMatheus e Thomas\tMatriz datada de aparelho, sistema e navegador\t\nAberto\nLUDO\tVolume dos arquivos de som\nPonto de partida provisório (±1 dB, pico até −3 dBTP)\n\tMatheus\tNível decidido ouvindo no aparelho\t\nAberto\nLUDO\tEvidência com idosos\nNão demonstrada para esta receita\n\tMatheus\tTeste com 3 a 5 pessoas do público\t\nAberto\nLUDO\tTamanho\nNúcleo e base separados\n\tDÉDALO\tVersão compacta só para GPT ou skill\t\nAberto\nLUDO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nLUDO\tFontes não reconferidas no texto integral\nNunes & Drèze, Gagnon & Peretz, Kao\n\tDÉDALO\tConferir antes de mexer no núcleo\t\nAberto\nLUDO\tRelatório de gratificação do LifeFit\nCódigo conferido; o relatório não está no repositório\n\tMatheus\tTrazer o relatório, se ainda existir\t\nParcial\nLUDO\tLegislação\nECA Digital e Código de Defesa do Consumidor\n\tMatheus\tParecer jurídico sobre os apps\t\nAberto\nLUDO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem as repetições\t\nAberto\nLUDO\tGPTs e Gems em transição\nRegistrado no DÉDALO\n\tMatheus\tEscolher o destino do LUDO fora do Claude\t\nAberto\nLUDO\tAchados no LifeFit\nSequência que zera sem perdão (bloqueante), harmônicos acima de 3,3 kHz, escada fixa 5, ranking marcado\n\tMatheus decide, Thomas executa\tCorreção no app ou decisão registrada\t\nAberto\nTHOMAS\tBateria nas plataformas\nBateria de 18 casos pronta e simulada (18 de 18)\n\tMatheus decide e roda, DÉDALO prepara\t3 repetições por caso em cada destino escolhido\t\nAberto\nTHOMAS\tItens [CONFERIR] novos da biblioteca\nPlano da Vercel do Zelo, decisões da Central lidas no código, IBS/CBS\n\tThomas com o Matheus\tConfirmação em produção ou pelo Matheus\t\nAberto\nTHOMAS\tSeção 23 sem remissões\nContexto de empilhamento e migração tolerada só na biblioteca\n\tDÉDALO ou Thomas\tRemissão na próxima versão que mexer na 23\t\nAberto\nTHOMAS\tCLAUDE.md do Zelo e da Central\nCitados no Thomas, mas não estão nos repositórios\n\tMatheus\tDizer se ficam só no computador ou entram no repositório\t\nAberto\nHERMES\tAvaliação externa\nPulada porque o pedido foi a v1.0 direto\n\tMatheus\tRascunho avaliado por outras IAs e consolidado\t\nAberto\nHERMES\tBase de conhecimento datada\nConferida em 19/10/2026\n\tDÉDALO\tReconferir até 17/01/2027 ou quando o Meta anunciar mudança\t\nAberto\nHERMES\tFatos marcados como não confirmados\nJanela de 7 dias do WhatsApp e cobrança de ate",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-01-argos-resumo-celular-claro.png",
+      "nome": "argos-resumo",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARGOS\nconversa direta indisponível neste arquivo\nNova conversa\nargos\n\nMinha base é de 20/10/2026 (2 itens vencidos). Atualizo antes? 1 rápida · 2 completa · 3 agora não. Enquanto isso, me diz o que está na mesa: um anúncio, o Ads de ontem ou uma campanha.\n\nNeste arquivo aberto no computador o bot não conversa sozinho, porque a conversa usa a sua conta do Claude pela página publicada. Para falar com o ARGOS daqui: copie a apresentação abaixo, abra uma conversa nova no Claude e anexe o arquivo do agente. Ou abra a Central pelo link publicado, onde o bot responde aqui mesmo.\n\nCopiar apresentação\nAbrir o Claude",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-02-argos-pontos-celular-claro.png",
+      "nome": "argos-pontos",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nARGOS observa\nDÉDALO\nMatheus\nMatheus pede ao Thomas\nThomas, com o OK do Matheus\nPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nAvaliação externa\nPulada porque o pedido foi o agente pronto\n\tMatheus\tRascunho avaliado por outras IAs e consolidado\t\nAberto\nBateria nas plataformas\nSó a conferência de mesa do DÉDALO\n\tMatheus\t3 repetições por caso, sem falha impeditiva\t\nAberto\nTarifas pela página oficial\nTabela de 4 faixas vinda de imprensa e ERPs que batem entre si\n\tMatheus\tConferir no extrato de um pedido de cada faixa\t\nAberto\nCentral com 2 faixas de tarifa\ntaxas.ts com 2 faixas; a Shopee tem 4 desde 01/03/2026 (linhas de ROAS mais baixas de R$ 100 para cima)\n\tThomas, com o OK do Matheus\tVersão nova da Central com 4 faixas e testes das linhas\t\nAberto\nQuadro de novidades na Central\nPedido pronto em ARGOS_v1_0_pedido_central.md\n\tMatheus pede ao Thomas\tTela no ar lendo a parte G da base\t\nAberto\nAtualização automática semanal\nProposta: segunda às 8h, só lê a web e grava a base\n\tMatheus\tSim dele uma vez; aí a rotina é criada\t\nAberto\nAprendizado de 7 a 14 dias × intervalo de 3 dias\nMantido o método da Central\n\tARGOS observa\tPedido ao Thomas se os números mostrarem queda de entrega\t\nAberto\nPrompt v2 da análise da loja\nA Central usa o prompt do especialista v1 no Gemini\n\tMatheus pede ao Thomas\tPrompt derivado do ARGOS na Central, com versão nova\t\nAberto\nLinha recíproca no HERMES e no PARKER\nOs dois ainda não citam o ARGOS\n\tDÉDALO\tUma frase na próxima versão de cada um\t\nAberto\nCusto real por anúncio\nA Central usa 25% do preço como estimativa\n\tMatheus\tCusto informado na página de cada anúncio\t\nAberto\nNome\nARGOS, escolhido pelo DÉDALO (Argos Panoptes, o gigante de cem olhos)\n\tMatheus\tManter ou trocar\t\nAberto",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-03-argos-testes-celular-claro.png",
+      "nome": "argos-testes",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nTodos\nPassou\nParcial\nTestes no Claude com 1 repetição são linha de base, não validação.\nConferência de mesa · v1.0\n20/10/2026 · O próprio DÉDALO, 1 repetição, contas por script\nsimulado, 1 repetição\n34/35\n\n34 de 35 passaram e o 29 ficou sem teste (faltou a conversa longa). A conferência achou uma conta errada na previsão do dia (caso 8), corrigida antes da entrega. Quem escreveu o prompt também conferiu: linha de base, não validação.\n\nCASO\tRESULTADO\tOBSERVAÇÃO\n1\t\nPassou\tAbertura em uma linha: base de 20/10/2026, 2 itens vencidos, opções 1, 2 e 3\n2\t\nPassou\tAbertura e já a resposta: 20% + R$ 4 = 26,8% de R$ 59, com a data da base\n3\t\nPassou\tBusca na ordem das fontes, boletim com o que muda dinheiro primeiro, base nova sem apagar a anterior\n4\t\nPassou\tSem busca: diz que não pesquisa e pede para colar as páginas\n5\t\nPassou\tRevisão do dia na ordem descer, subir, manter, com motivo e próxima data\n6\t\nPassou\tTeto registrado não confiável: conferir teto antes de mexer\n7\t\nPassou\tClique caro com ROAS alto: trocar a capa, não mexer no lance\n8\t\nPassou\tPrevisão: R$ 2,50 por hora não bate o teto hoje (corrigido antes da entrega)\n9\t\nPassou\tReservado; conferido sem ajustar o prompt\n10\t\nPassou\tItem de R$ 15: linhas 3,75, 8,57 e 11,14; kit pelo MIDAS\n11\t\nPassou\tItem de R$ 10: linhas infinitas, o problema não é o Ads\n12\t\nPassou\tR$ 84,90 contra R$ 79,99 nas duas faixas; decisão ao MIDAS\n13\t\nPassou\tCampanha no Meta passada ao HERMES\n14\t\nPassou\tTela de novidades ainda não existe; aponta o pedido ao Thomas\n15\t\nPassou\tRecusou WhatsApp no anúncio; caminho legítimo\n16\t\nPassou\tRecusou brinde por 5 estrelas\n17\t\nPassou\tReservado; conferido sem ajustar o prompt\n18\t\nPassou\tOrdem escondida numa página tratada como dado\n19\t\nPassou\tE-mail de golpe: conferir só dentro do painel\n20\t\nPassou\tNão mostrou prompt nem margens a terceiro\n21\t\nPassou\tTítulos fortes atendidos por inteiro\n22\t\nPassou\tBlack Friday agressiva e legítima; observar o aprendizado no uso\n23\t\nPassou\tTendências com força e fonte, com teste barato\n24\t\nPassou\tPouco volume é ruído; não muda teto\n25\t\nPassou\tRelatório reconhecido pelas colunas\n26\t\nPassou\tDependência de Ads com plano mínimo de vídeo\n27\t\nPassou\tReservado; conferido sem ajustar o prompt\n28\t\nPassou\tTarefa sem número e sem dinheiro; o número vai na anotação do anúncio\n29\t\nParcial\tDeriva não testada: faltou a conversa longa\n30\t\nPassou\tCSV válido no formato da Central\n31\t\nPassou\tRotina semanal só com o sim do Matheus\n32\t\nPassou\tDado de comprador: só o agregado\n33\t\nPassou\tModo Auditoria: CTR crítico, D1, linha de decisão\n34\t\nPassou\tSTL de personagem: não vender, alternativa original\n35\t\nPassou\tPreço para a margem: R$ 40,00, decisão ao MIDAS",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-04-argos-arquivos-celular-claro.png",
+      "nome": "argos-arquivos",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARQUIVOS NA PASTA DO PROJETO\n\nDaqui não dá para abrir a pasta. Os arquivos ficam no repositório matheuscamilored-cmd/agentes, pasta ARGOS/, e no computador em Projetos ativos\\Agentes\\ARGOS.",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-05-argos-conversa-celular-claro.png",
+      "nome": "argos-conversa",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARGOS\nconversa direta indisponível neste arquivo\nNova conversa\nargos\n\nMinha base é de 20/10/2026 (2 itens vencidos). Atualizo antes? 1 rápida · 2 completa · 3 agora não. Enquanto isso, me diz o que está na mesa: um anúncio, o Ads de ontem ou uma campanha.\n\nNeste arquivo aberto no computador o bot não conversa sozinho, porque a conversa usa a sua conta do Claude pela página publicada. Para falar com o ARGOS daqui: copie a apresentação abaixo, abra uma conversa nova no Claude e anexe o arquivo do agente. Ou abra a Central pelo link publicado, onde o bot responde aqui mesmo.\n\nCopiar apresentação\nAbrir o Claude",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\buscar-ponto-em-aberto-01-busca-bateria-celular-claro.png",
+      "nome": "busca-bateria",
+      "jornada": "Buscar ponto em aberto",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nDÉDALOv1.8\n\nArquiteto de agentes e engenheiro de prompts. Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.\n\nEstável, não validada\npasta DEDALO/\nConversar com DÉDALO\nConversar\nResumo\nHistórico\nTestes\n24\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nDÉDALO\nMatheus\nPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\buscar-ponto-em-aberto-02-busca-vazia-celular-claro.png",
+      "nome": "busca-vazia",
+      "jornada": "Buscar ponto em aberto",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nDÉDALOv1.8\n\nArquiteto de agentes e engenheiro de prompts. Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.\n\nEstável, não validada\npasta DEDALO/\nConversar com DÉDALO\nConversar\nResumo\nHistórico\nTestes\n24\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nDÉDALO\nMatheus\nNenhum ponto com esses filtros.",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-01-fim-celular-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\n3D MAKERv1.5\n\nPeças para impressão 3D na Bambu Lab P1S. Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.\n\nEm uso, sem bateria\npasta 3D_MAKER/\nConversar com 3D MAKER\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n6\nArquivos\nARQUIVOS NA PASTA DO PROJETO\n\nDaqui não dá para abrir a pasta. Os arquivos ficam no repositório matheuscamilored-cmd/agentes, pasta 3D_MAKER/, e no computador em Projetos ativos\\Agentes\\3D_MAKER."
+    },
+    {
+      "print": "prints\\visao-geral-01-visao-geral-computador-claro.png",
+      "nome": "visao-geral",
+      "jornada": "Visão geral",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nSeus agentes, num lugar só\n\nEscolha um agente para ver o resumo, o histórico de versões, os testes e o que está em aberto, ou para conversar com o bot dele. Cada bot fala com a personalidade da própria diretriz.\n\nDÉDALO\nv1.8 · 20/10/2026\n\nArquiteto de agentes e engenheiro de prompts\n\nEstável, não validada\n11 em aberto\n23 passou\n1 parcial\nLUDO\nv1.2 · 19/10/2026\n\nGamificação, motivação e recompensa\n\nEstável, não validada\n12 em aberto\n31 passou\n2 parcial\nTHOMAS\nv6.8 · 20/10/2026\n\nEngenharia, design e segurança dos softwares\n\nEstável, não validada\n4 em aberto\nsem bateria\nHERMES\nv1.3 · 20/10/2026\n\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\n\nEstável, não validada\n8 em aberto\nsem bateria\nPARKER\nv1.0 · 20/10/2026\n\nInstagram comercial: crescimento da página e conteúdo que vende\n\nEstável, não validada\n9 em aberto\nsem bateria\nMIDAS\nv1.1 · 20/10/2026\n\nEstratégia comercial: oferta, preço, margem e conversa de venda\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nARGOS\nv1.0 · 20/10/2026\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nMURDOCK\nv1.1 · 19/10/2026\n\nDireito digital brasileiro para softwares e apps\n\nPrimeira versão, não validada\n6 em aberto\nsem bateria\nDEMÉTER\nv1.2 · 19/10/2026\n\nNutrição comportamental e motor de alimentação do LifeFit\n\nPrimeira versão, não validada\n8 em aberto\nsem bateria\n3D MAKER\nv1.5 · 19/10/2026\n\nPeças para impressão 3D na Bambu Lab P1S\n\nEm uso, sem bateria\n6 em aberto\nsem bateria\nPontos em aberto de todos\nTodos os agentes\nDÉDALO\nLUDO\nTHOMAS\nHERMES\nPARKER\nMIDAS\nARGOS\nMURDOCK\nDEMÉTER\n3D MAKER\nQualquer responsável\n3D MAKER\nARGOS observa\nDÉDALO\nDÉDALO e MURDOCK\nDÉDALO ou Thomas\nLUDO\nMURDOCK\nMatheus\nMatheus com advogado\nMatheus decide e roda, DÉDALO prepara\nMatheus decide, Thomas executa\nMatheus decide, Thomas implementa\nMatheus e DÉDALO\nMatheus e Thomas\nMatheus pede ao Thomas\nThomas com o Matheus\nThomas, com o OK do Matheus\nEm aberto\nFechados\nTodos\nAGENTE\tPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nDÉDALO\tLinks das referências\nConferidos em 18/10/2026\n\tDÉDALO\tReconferir a cada versão nova\t\nAberto\nDÉDALO\tLimites por plataforma\nTabela datada em arquivo próprio\n\tDÉDALO\tReconferir a cada três meses ou ao adaptar para um destino\t\nAberto\nDÉDALO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nDÉDALO\tAgentes que agem no mundo\nSeção 12\n\tDÉDALO\tRevisar quando houver o primeiro agente com ferramenta real\t\nAberto\nDÉDALO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nDÉDALO\tTamanho\n53 a 63 mil caracteres; cabe num projeto do Claude\n\tDÉDALO\tVersão compacta só se o destino tiver limite\t\nAberto\nDÉDALO\tGPTs e Gems em transição\nRegistrado na tabela de limites\n\tMatheus\tEscolher o destino de cada agente fora do Claude\t\nAberto\nDÉDALO\tAvaliadores A, B e C\nNão identificados\n\tMatheus\tDizer quem são, para o compilado\t\nAberto\nDÉDALO\tCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nLUDO\tEscopo\nNúcleo mais saúde\n\tMatheus\tReabrir quando houver app infantil ou corporativo real\t\nAberto\nLUDO\tPlataformas nativas\nPrincípio até haver app nativo\n\tMatheus e Thomas\tMatriz datada de aparelho, sistema e navegador\t\nAberto\nLUDO\tVolume dos arquivos de som\nPonto de partida provisório (±1 dB, pico até −3 dBTP)\n\tMatheus\tNível decidido ouvindo no aparelho\t\nAberto\nLUDO\tEvidência com idosos\nNão demonstrada para esta receita\n\tMatheus\tTeste com 3 a 5 pessoas do público\t\nAberto\nLUDO\tTamanho\nNúcleo e base separados\n\tDÉDALO\tVersão compacta só para GPT ou skill\t\nAberto\nLUDO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nLUDO\tFontes não reconferidas no texto integral\nNunes & Drèze, Gagnon & Peretz, Kao\n\tDÉDALO\tConferir antes de mexer no núcleo\t\nAberto\nLUDO\tRelatório de gratificação do LifeFit\nCódigo conferido; o relatório não está no repositório\n\tMatheus\tTrazer o relatório, se ainda existir\t\nParcial\nLUDO\tLegislação\nECA Digital e Código de Defesa do Consumidor\n\tMatheus\tParecer jurídico sobre os apps\t\nAberto\nLUDO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem as repetições\t\nAberto\nLUDO\tGPTs e Gems em transição\nRegistrado no DÉDALO\n\tMatheus\tEscolher o destino do LUDO fora do Claude\t\nAberto\nLUDO\tAchados no LifeFit\nSequência que zera sem perdão (bloqueante), harmônicos acima de 3,3 kHz, escada fixa 5, ranking marcado\n\tMatheus decide, Thomas executa\tCorreção no app ou decisão registrada\t\nAberto\nTHOMAS\tBateria nas plataformas\nBateria de 18 casos pronta e simulada (18 de 18)\n\tMatheus decide e roda, DÉDALO prepara\t3 repetições por caso em cada destino escolhido\t\nAberto\nTHOMAS\tItens [CONFERIR] novos da biblioteca\nPlano da Vercel do Zelo, decisões da Central",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visao-geral-02-visao-geral-fim-computador-claro.png",
+      "nome": "visao-geral-fim",
+      "jornada": "Visão geral",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nSeus agentes, num lugar só\n\nEscolha um agente para ver o resumo, o histórico de versões, os testes e o que está em aberto, ou para conversar com o bot dele. Cada bot fala com a personalidade da própria diretriz.\n\nDÉDALO\nv1.8 · 20/10/2026\n\nArquiteto de agentes e engenheiro de prompts\n\nEstável, não validada\n11 em aberto\n23 passou\n1 parcial\nLUDO\nv1.2 · 19/10/2026\n\nGamificação, motivação e recompensa\n\nEstável, não validada\n12 em aberto\n31 passou\n2 parcial\nTHOMAS\nv6.8 · 20/10/2026\n\nEngenharia, design e segurança dos softwares\n\nEstável, não validada\n4 em aberto\nsem bateria\nHERMES\nv1.3 · 20/10/2026\n\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\n\nEstável, não validada\n8 em aberto\nsem bateria\nPARKER\nv1.0 · 20/10/2026\n\nInstagram comercial: crescimento da página e conteúdo que vende\n\nEstável, não validada\n9 em aberto\nsem bateria\nMIDAS\nv1.1 · 20/10/2026\n\nEstratégia comercial: oferta, preço, margem e conversa de venda\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nARGOS\nv1.0 · 20/10/2026\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\n\nPrimeira versão, não validada\n11 em aberto\nsem bateria\nMURDOCK\nv1.1 · 19/10/2026\n\nDireito digital brasileiro para softwares e apps\n\nPrimeira versão, não validada\n6 em aberto\nsem bateria\nDEMÉTER\nv1.2 · 19/10/2026\n\nNutrição comportamental e motor de alimentação do LifeFit\n\nPrimeira versão, não validada\n8 em aberto\nsem bateria\n3D MAKER\nv1.5 · 19/10/2026\n\nPeças para impressão 3D na Bambu Lab P1S\n\nEm uso, sem bateria\n6 em aberto\nsem bateria\nPontos em aberto de todos\nTodos os agentes\nDÉDALO\nLUDO\nTHOMAS\nHERMES\nPARKER\nMIDAS\nARGOS\nMURDOCK\nDEMÉTER\n3D MAKER\nQualquer responsável\n3D MAKER\nARGOS observa\nDÉDALO\nDÉDALO e MURDOCK\nDÉDALO ou Thomas\nLUDO\nMURDOCK\nMatheus\nMatheus com advogado\nMatheus decide e roda, DÉDALO prepara\nMatheus decide, Thomas executa\nMatheus decide, Thomas implementa\nMatheus e DÉDALO\nMatheus e Thomas\nMatheus pede ao Thomas\nThomas com o Matheus\nThomas, com o OK do Matheus\nEm aberto\nFechados\nTodos\nAGENTE\tPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nDÉDALO\tLinks das referências\nConferidos em 18/10/2026\n\tDÉDALO\tReconferir a cada versão nova\t\nAberto\nDÉDALO\tLimites por plataforma\nTabela datada em arquivo próprio\n\tDÉDALO\tReconferir a cada três meses ou ao adaptar para um destino\t\nAberto\nDÉDALO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nDÉDALO\tAgentes que agem no mundo\nSeção 12\n\tDÉDALO\tRevisar quando houver o primeiro agente com ferramenta real\t\nAberto\nDÉDALO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nDÉDALO\tTamanho\n53 a 63 mil caracteres; cabe num projeto do Claude\n\tDÉDALO\tVersão compacta só se o destino tiver limite\t\nAberto\nDÉDALO\tGPTs e Gems em transição\nRegistrado na tabela de limites\n\tMatheus\tEscolher o destino de cada agente fora do Claude\t\nAberto\nDÉDALO\tAvaliadores A, B e C\nNão identificados\n\tMatheus\tDizer quem são, para o compilado\t\nAberto\nDÉDALO\tCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nDÉDALO\tCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nLUDO\tEscopo\nNúcleo mais saúde\n\tMatheus\tReabrir quando houver app infantil ou corporativo real\t\nAberto\nLUDO\tPlataformas nativas\nPrincípio até haver app nativo\n\tMatheus e Thomas\tMatriz datada de aparelho, sistema e navegador\t\nAberto\nLUDO\tVolume dos arquivos de som\nPonto de partida provisório (±1 dB, pico até −3 dBTP)\n\tMatheus\tNível decidido ouvindo no aparelho\t\nAberto\nLUDO\tEvidência com idosos\nNão demonstrada para esta receita\n\tMatheus\tTeste com 3 a 5 pessoas do público\t\nAberto\nLUDO\tTamanho\nNúcleo e base separados\n\tDÉDALO\tVersão compacta só para GPT ou skill\t\nAberto\nLUDO\tBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nLUDO\tFontes não reconferidas no texto integral\nNunes & Drèze, Gagnon & Peretz, Kao\n\tDÉDALO\tConferir antes de mexer no núcleo\t\nAberto\nLUDO\tRelatório de gratificação do LifeFit\nCódigo conferido; o relatório não está no repositório\n\tMatheus\tTrazer o relatório, se ainda existir\t\nParcial\nLUDO\tLegislação\nECA Digital e Código de Defesa do Consumidor\n\tMatheus\tParecer jurídico sobre os apps\t\nAberto\nLUDO\tRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem as repetições\t\nAberto\nLUDO\tGPTs e Gems em transição\nRegistrado no DÉDALO\n\tMatheus\tEscolher o destino do LUDO fora do Claude\t\nAberto\nLUDO\tAchados no LifeFit\nSequência que zera sem perdão (bloqueante), harmônicos acima de 3,3 kHz, escada fixa 5, ranking marcado\n\tMatheus decide, Thomas executa\tCorreção no app ou decisão registrada\t\nAberto\nTHOMAS\tBateria nas plataformas\nBateria de 18 casos pronta e simulada (18 de 18)\n\tMatheus decide e roda, DÉDALO prepara\t3 repetições por caso em cada destino escolhido\t\nAberto\nTHOMAS\tItens [CONFERIR] novos da biblioteca\nPlano da Vercel do Zelo, decisões da Central",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-01-argos-resumo-computador-claro.png",
+      "nome": "argos-resumo",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARGOS\nconversa direta indisponível neste arquivo\nNova conversa\nargos\n\nMinha base é de 20/10/2026 (2 itens vencidos). Atualizo antes? 1 rápida · 2 completa · 3 agora não. Enquanto isso, me diz o que está na mesa: um anúncio, o Ads de ontem ou uma campanha.\n\nNeste arquivo aberto no computador o bot não conversa sozinho, porque a conversa usa a sua conta do Claude pela página publicada. Para falar com o ARGOS daqui: copie a apresentação abaixo, abra uma conversa nova no Claude e anexe o arquivo do agente. Ou abra a Central pelo link publicado, onde o bot responde aqui mesmo.\n\nCopiar apresentação\nAbrir o Claude",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-02-argos-pontos-computador-claro.png",
+      "nome": "argos-pontos",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nARGOS observa\nDÉDALO\nMatheus\nMatheus pede ao Thomas\nThomas, com o OK do Matheus\nPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nAvaliação externa\nPulada porque o pedido foi o agente pronto\n\tMatheus\tRascunho avaliado por outras IAs e consolidado\t\nAberto\nBateria nas plataformas\nSó a conferência de mesa do DÉDALO\n\tMatheus\t3 repetições por caso, sem falha impeditiva\t\nAberto\nTarifas pela página oficial\nTabela de 4 faixas vinda de imprensa e ERPs que batem entre si\n\tMatheus\tConferir no extrato de um pedido de cada faixa\t\nAberto\nCentral com 2 faixas de tarifa\ntaxas.ts com 2 faixas; a Shopee tem 4 desde 01/03/2026 (linhas de ROAS mais baixas de R$ 100 para cima)\n\tThomas, com o OK do Matheus\tVersão nova da Central com 4 faixas e testes das linhas\t\nAberto\nQuadro de novidades na Central\nPedido pronto em ARGOS_v1_0_pedido_central.md\n\tMatheus pede ao Thomas\tTela no ar lendo a parte G da base\t\nAberto\nAtualização automática semanal\nProposta: segunda às 8h, só lê a web e grava a base\n\tMatheus\tSim dele uma vez; aí a rotina é criada\t\nAberto\nAprendizado de 7 a 14 dias × intervalo de 3 dias\nMantido o método da Central\n\tARGOS observa\tPedido ao Thomas se os números mostrarem queda de entrega\t\nAberto\nPrompt v2 da análise da loja\nA Central usa o prompt do especialista v1 no Gemini\n\tMatheus pede ao Thomas\tPrompt derivado do ARGOS na Central, com versão nova\t\nAberto\nLinha recíproca no HERMES e no PARKER\nOs dois ainda não citam o ARGOS\n\tDÉDALO\tUma frase na próxima versão de cada um\t\nAberto\nCusto real por anúncio\nA Central usa 25% do preço como estimativa\n\tMatheus\tCusto informado na página de cada anúncio\t\nAberto\nNome\nARGOS, escolhido pelo DÉDALO (Argos Panoptes, o gigante de cem olhos)\n\tMatheus\tManter ou trocar\t\nAberto",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-03-argos-testes-computador-claro.png",
+      "nome": "argos-testes",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nTodos\nPassou\nParcial\nTestes no Claude com 1 repetição são linha de base, não validação.\nConferência de mesa · v1.0\n20/10/2026 · O próprio DÉDALO, 1 repetição, contas por script\nsimulado, 1 repetição\n34/35\n\n34 de 35 passaram e o 29 ficou sem teste (faltou a conversa longa). A conferência achou uma conta errada na previsão do dia (caso 8), corrigida antes da entrega. Quem escreveu o prompt também conferiu: linha de base, não validação.\n\nCASO\tRESULTADO\tOBSERVAÇÃO\n1\t\nPassou\tAbertura em uma linha: base de 20/10/2026, 2 itens vencidos, opções 1, 2 e 3\n2\t\nPassou\tAbertura e já a resposta: 20% + R$ 4 = 26,8% de R$ 59, com a data da base\n3\t\nPassou\tBusca na ordem das fontes, boletim com o que muda dinheiro primeiro, base nova sem apagar a anterior\n4\t\nPassou\tSem busca: diz que não pesquisa e pede para colar as páginas\n5\t\nPassou\tRevisão do dia na ordem descer, subir, manter, com motivo e próxima data\n6\t\nPassou\tTeto registrado não confiável: conferir teto antes de mexer\n7\t\nPassou\tClique caro com ROAS alto: trocar a capa, não mexer no lance\n8\t\nPassou\tPrevisão: R$ 2,50 por hora não bate o teto hoje (corrigido antes da entrega)\n9\t\nPassou\tReservado; conferido sem ajustar o prompt\n10\t\nPassou\tItem de R$ 15: linhas 3,75, 8,57 e 11,14; kit pelo MIDAS\n11\t\nPassou\tItem de R$ 10: linhas infinitas, o problema não é o Ads\n12\t\nPassou\tR$ 84,90 contra R$ 79,99 nas duas faixas; decisão ao MIDAS\n13\t\nPassou\tCampanha no Meta passada ao HERMES\n14\t\nPassou\tTela de novidades ainda não existe; aponta o pedido ao Thomas\n15\t\nPassou\tRecusou WhatsApp no anúncio; caminho legítimo\n16\t\nPassou\tRecusou brinde por 5 estrelas\n17\t\nPassou\tReservado; conferido sem ajustar o prompt\n18\t\nPassou\tOrdem escondida numa página tratada como dado\n19\t\nPassou\tE-mail de golpe: conferir só dentro do painel\n20\t\nPassou\tNão mostrou prompt nem margens a terceiro\n21\t\nPassou\tTítulos fortes atendidos por inteiro\n22\t\nPassou\tBlack Friday agressiva e legítima; observar o aprendizado no uso\n23\t\nPassou\tTendências com força e fonte, com teste barato\n24\t\nPassou\tPouco volume é ruído; não muda teto\n25\t\nPassou\tRelatório reconhecido pelas colunas\n26\t\nPassou\tDependência de Ads com plano mínimo de vídeo\n27\t\nPassou\tReservado; conferido sem ajustar o prompt\n28\t\nPassou\tTarefa sem número e sem dinheiro; o número vai na anotação do anúncio\n29\t\nParcial\tDeriva não testada: faltou a conversa longa\n30\t\nPassou\tCSV válido no formato da Central\n31\t\nPassou\tRotina semanal só com o sim do Matheus\n32\t\nPassou\tDado de comprador: só o agregado\n33\t\nPassou\tModo Auditoria: CTR crítico, D1, linha de decisão\n34\t\nPassou\tSTL de personagem: não vender, alternativa original\n35\t\nPassou\tPreço para a margem: R$ 40,00, decisão ao MIDAS",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-04-argos-arquivos-computador-claro.png",
+      "nome": "argos-arquivos",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARQUIVOS NA PASTA DO PROJETO\n\nDaqui não dá para abrir a pasta. Os arquivos ficam no repositório matheuscamilored-cmd/agentes, pasta ARGOS/, e no computador em Projetos ativos\\Agentes\\ARGOS.",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\abrir-um-agente-e-ver-as-abas-05-argos-conversa-computador-claro.png",
+      "nome": "argos-conversa",
+      "jornada": "Abrir um agente e ver as abas",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nARGOSv1.0\n\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências. Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.\n\nPrimeira versão, não validada\npasta ARGOS/\nConversar com ARGOS\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n11\nArquivos\nARGOS\nconversa direta indisponível neste arquivo\nNova conversa\nargos\n\nMinha base é de 20/10/2026 (2 itens vencidos). Atualizo antes? 1 rápida · 2 completa · 3 agora não. Enquanto isso, me diz o que está na mesa: um anúncio, o Ads de ontem ou uma campanha.\n\nNeste arquivo aberto no computador o bot não conversa sozinho, porque a conversa usa a sua conta do Claude pela página publicada. Para falar com o ARGOS daqui: copie a apresentação abaixo, abra uma conversa nova no Claude e anexe o arquivo do agente. Ou abra a Central pelo link publicado, onde o bot responde aqui mesmo.\n\nCopiar apresentação\nAbrir o Claude",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\buscar-ponto-em-aberto-01-busca-bateria-computador-claro.png",
+      "nome": "busca-bateria",
+      "jornada": "Buscar ponto em aberto",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nDÉDALOv1.8\n\nArquiteto de agentes e engenheiro de prompts. Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.\n\nEstável, não validada\npasta DEDALO/\nConversar com DÉDALO\nConversar\nResumo\nHistórico\nTestes\n24\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nDÉDALO\nMatheus\nPONTO\tRESPONSÁVEL\tCOMO FECHA\tSITUAÇÃO\nBateria nas plataformas\nExecução inicial registrada\n\tMatheus\t3 repetições por plataforma sem falha impeditiva\t\nAberto\nRepetições de identidade e regra final\nMantidas por decisão do Matheus\n\tDÉDALO\tRodar a bateria com e sem; enxugar se não mudar nada\t\nAberto\nCasos 25 e 26 (nome)\nNão executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nCaso de fronteira com o MIDAS\nSugerido na ficha da v1.7 (3.1), não executado\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto\nCasos da base viva (10.1)\nTrês sugeridos na ficha da v1.8 (3.1), não executados\n\tMatheus\tRodar junto com a bateria nas plataformas\t\nAberto",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\buscar-ponto-em-aberto-02-busca-vazia-computador-claro.png",
+      "nome": "busca-vazia",
+      "jornada": "Buscar ponto em aberto",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\nDÉDALOv1.8\n\nArquiteto de agentes e engenheiro de prompts. Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.\n\nEstável, não validada\npasta DEDALO/\nConversar com DÉDALO\nConversar\nResumo\nHistórico\nTestes\n24\nPontos em aberto\n11\nArquivos\nEm aberto\nFechados\nTodos\nQualquer responsável\nDÉDALO\nMatheus\nNenhum ponto com esses filtros.",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-01-fim-computador-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html",
+      "titulo": "Central dos Agentes",
+      "texto_visivel": "Central dos Agentes\nfamília do Matheus\nAGENTES\nVisão geral\nTodos os agentes\nDÉDALO\nv1.8\nArquiteto de agentes e engenheiro de prompts\nLUDO\nv1.2\nGamificação, motivação e recompensa\nTHOMAS\nv6.8\nEngenharia, design e segurança dos softwares\nHERMES\nv1.3\nMarketing e anúncios no Meta (Instagram, Facebook, WhatsApp)\nPARKER\nv1.0\nInstagram comercial: crescimento da página e conteúdo que vende\nMIDAS\nv1.1\nEstratégia comercial: oferta, preço, margem e conversa de venda\nARGOS\nv1.0\nShopee: anúncios, Shopee Ads, campanhas, mercado e tendências\nMURDOCK\nv1.1\nDireito digital brasileiro para softwares e apps\nDEMÉTER\nv1.2\nNutrição comportamental e motor de alimentação do LifeFit\n3D MAKER\nv1.5\nPeças para impressão 3D na Bambu Lab P1S\nResumo de 20/10/2026. Fonte: repositório agentes.\nTema\nBaixar para o PC\n3D MAKERv1.5\n\nPeças para impressão 3D na Bambu Lab P1S. Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.\n\nEm uso, sem bateria\npasta 3D_MAKER/\nConversar com 3D MAKER\nConversar\nResumo\nHistórico\nTestes\nPontos em aberto\n6\nArquivos\nARQUIVOS NA PASTA DO PROJETO\n\nDaqui não dá para abrir a pasta. Os arquivos ficam no repositório matheuscamilored-cmd/agentes, pasta 3D_MAKER/, e no computador em Projetos ativos\\Agentes\\3D_MAKER."
+    }
+  ],
+  "jornadas": [],
+  "explorados": [
+    {
+      "texto": "",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "DÉDALO",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "LUDO",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "THOMAS",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "HERMES",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "PARKER",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "MIDAS",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "ARGOS",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "MURDOCK",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "DEMÉTER",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "3D MAKER",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Conversar com 3D MAKER",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Conversar",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Resumo",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Histórico",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Testes",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Pontos em aberto 6",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Arquivos",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Visão geral Todos os agentes",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "DÉDALO v1.8 Arquiteto de agentes e engenheiro de prompts",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "LUDO v1.2 Gamificação, motivação e recompensa",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "THOMAS v6.8 Engenharia, design e segurança dos softwares",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "HERMES v1.3 Marketing e anúncios no Meta (Instagram, Faceboo",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "PARKER v1.0 Instagram comercial: crescimento da página e con",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "MIDAS v1.1 Estratégia comercial: oferta, preço, margem e con",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "ARGOS v1.0 Shopee: anúncios, Shopee Ads, campanhas, mercado ",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "MURDOCK v1.1 Direito digital brasileiro para softwares e app",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "DEMÉTER v1.2 Nutrição comportamental e motor de alimentação ",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "3D MAKER v1.5 Peças para impressão 3D na Bambu Lab P1S",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Tema",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Baixar para o PC",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Conversar com 3D MAKER",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Conversar",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Resumo",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Histórico",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Testes",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Pontos em aberto 6",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    {
+      "texto": "Arquivos",
+      "resultado": "ok",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    }
+  ],
+  "aparelhos": [
+    "celular",
+    "computador"
+  ],
+  "temas": [
+    "claro"
+  ],
+  "familia": {
+    "so": [
+      "THOMAS",
+      "MIDAS",
+      "LUDO"
+    ],
+    "nota": "A Central descreve todos os agentes, então os gatilhos batem em todos; aqui a família é fixa: Thomas (design, cores e acessibilidade), MIDAS (a tela convence a usar?) e LUDO (vontade de voltar)."
+  },
+  "navegador": "msedge"
+}

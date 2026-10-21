@@ -1,0 +1,16 @@
+{
+  "software": "LifeFit",
+  "roteiro": "lifefit.json",
+  "roteiro_sha256": "f763403ed19d",
+  "base": "https://lifefit.vercel.app",
+  "quando": "2026-10-20T16:45:04.633Z",
+  "linha": "LifeFit: 12/20 jornadas passaram (4 sem conta de teste) · S1 0 · S2 1 · S3 9 · S4 1 · barrados pela guarda 0",
+  "s1": 0,
+  "s2": 1,
+  "s3": 9,
+  "s4": 1,
+  "jornadas": 20,
+  "jornadas_falharam": 4,
+  "barrados": 0,
+  "veredito": "NÃO LIBERAR: há jornada quebrada ou defeito que bloqueia o uso"
+}

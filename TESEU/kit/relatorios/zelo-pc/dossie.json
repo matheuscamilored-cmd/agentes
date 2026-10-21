@@ -1,0 +1,393 @@
+{
+  "software": "Zelo",
+  "roteiro": "zelo.json",
+  "versao_testada": "site publicado",
+  "quando": "2026-10-20T16:43:45.897Z",
+  "base": "https://agendazelo.com.br",
+  "telas": [
+    {
+      "print": "prints\\visitante-conhece-o-zelo-01-inicio-celular-claro.png",
+      "nome": "inicio",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nNova consulta\nSessões online\nMensagens\nNo celular\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacientes está seguro?\nQuanto custa usar o Zelo?\n\nFicou alguma dúvida? Escreva para a gente\n\nPare de administrar sua agenda. Comece a cuidar dela.\n\nConfigure em poucos minutos e mande seu link para os pacientes ainda hoje.\n\nCriar m",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visitante-conhece-o-zelo-02-como-funciona-celular-claro.png",
+      "nome": "como-funciona",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nNova consulta\nSessões online\nMensagens\nNo celular\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacientes está seguro?\nQuanto custa usar o Zelo?\n\nFicou alguma dúvida? Escreva para a gente\n\nPare de administrar sua agenda. Comece a cuidar dela.\n\nConfigure em poucos minutos e mande seu link para os pacientes ainda hoje.\n\nCriar m",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visitante-conhece-o-zelo-03-rodape-celular-claro.png",
+      "nome": "rodape",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nNova consulta\nSessões online\nMensagens\nNo celular\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacientes está seguro?\nQuanto custa usar o Zelo?\n\nFicou alguma dúvida? Escreva para a gente\n\nPare de administrar sua agenda. Comece a cuidar dela.\n\nConfigure em poucos minutos e mande seu link para os pacientes ainda hoje.\n\nCriar m",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\entrar-sem-enviar-01-login-celular-claro.png",
+      "nome": "login",
+      "jornada": "Entrar (sem enviar)",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html",
+      "titulo": "Entrar — Zelo",
+      "texto_visivel": "Zelo\nagenda\nEntrar\n\nAcesse sua agenda ou o portal do paciente.\n\nE-mail ou usuário\nSenha\nEsqueci minha senha\nEntrar\n\nAinda não tem conta? Sou psicólogo(a) · Peça o link de cadastro ao seu psicólogo se você é paciente.\n\nv1.77.0",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\entrar-sem-enviar-02-esqueci-senha-celular-claro.png",
+      "nome": "esqueci-senha",
+      "jornada": "Entrar (sem enviar)",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html",
+      "titulo": "Entrar — Zelo",
+      "texto_visivel": "Zelo\nagenda\nEntrar\n\nAcesse sua agenda ou o portal do paciente.\n\nE-mail ou usuário\nSenha\nEsqueci minha senha\nEntrar\n\nAinda não tem conta? Sou psicólogo(a) · Peça o link de cadastro ao seu psicólogo se você é paciente.\n\nv1.77.0\nRecuperar senha\nInforme o e-mail da sua conta. Vamos mandar um link pra você criar uma senha nova.\nE-mail\nCancelar\nEnviar link",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-pagina-inicial-06-fim-celular-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na página inicial",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nNova consulta\nSessões online\nMensagens\nNo celular\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\n\nNão. Eles entram pelo navegador, com o link ou o código de convite que você manda, sem instalar nada.\n\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacientes está seguro?\nQuanto custa usar o Zelo?\n\nFicou alguma dúvida? Escreva para a gente\n\nPare de administrar sua agenda. Co"
+    },
+    {
+      "print": "prints\\visitante-conhece-o-zelo-01-inicio-computador-claro.png",
+      "nome": "inicio",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nPor dentro\nRecursos\nComo funciona\nSegurança\nPlanos\nDúvidas\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nSeus horários e os pedidos num olhar\nNova consulta\nMarque para agora ou outro horário\nSessões online\nA sala certa, na hora certa\nMensagens\nRecados sem misturar com o WhatsApp\nNo celular\nA mesma agenda, no seu bolso\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacient",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visitante-conhece-o-zelo-02-como-funciona-computador-claro.png",
+      "nome": "como-funciona",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nPor dentro\nRecursos\nComo funciona\nSegurança\nPlanos\nDúvidas\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nSeus horários e os pedidos num olhar\nNova consulta\nMarque para agora ou outro horário\nSessões online\nA sala certa, na hora certa\nMensagens\nRecados sem misturar com o WhatsApp\nNo celular\nA mesma agenda, no seu bolso\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacient",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\visitante-conhece-o-zelo-03-rodape-computador-claro.png",
+      "nome": "rodape",
+      "jornada": "Visitante conhece o Zelo",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/#como-funciona",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nPor dentro\nRecursos\nComo funciona\nSegurança\nPlanos\nDúvidas\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nSeus horários e os pedidos num olhar\nNova consulta\nMarque para agora ou outro horário\nSessões online\nA sala certa, na hora certa\nMensagens\nRecados sem misturar com o WhatsApp\nNo celular\nA mesma agenda, no seu bolso\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacient",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\entrar-sem-enviar-01-login-computador-claro.png",
+      "nome": "login",
+      "jornada": "Entrar (sem enviar)",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html",
+      "titulo": "Entrar — Zelo",
+      "texto_visivel": "Zelo\nagenda\nEntrar\n\nAcesse sua agenda ou o portal do paciente.\n\nE-mail ou usuário\nSenha\nEsqueci minha senha\nEntrar\n\nAinda não tem conta? Sou psicólogo(a) · Peça o link de cadastro ao seu psicólogo se você é paciente.\n\nv1.77.0",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\entrar-sem-enviar-02-esqueci-senha-computador-claro.png",
+      "nome": "esqueci-senha",
+      "jornada": "Entrar (sem enviar)",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/login.html",
+      "titulo": "Entrar — Zelo",
+      "texto_visivel": "Zelo\nagenda\nEntrar\n\nAcesse sua agenda ou o portal do paciente.\n\nE-mail ou usuário\nSenha\nEsqueci minha senha\nEntrar\n\nAinda não tem conta? Sou psicólogo(a) · Peça o link de cadastro ao seu psicólogo se você é paciente.\n\nv1.77.0\nRecuperar senha\nInforme o e-mail da sua conta. Vamos mandar um link pra você criar uma senha nova.\nE-mail\nCancelar\nEnviar link",
+      "comparacao": {
+        "estado": "sem base"
+      }
+    },
+    {
+      "print": "prints\\usuario-curioso-na-pagina-inicial-06-fim-computador-claro.png",
+      "nome": "fim",
+      "jornada": "Usuário curioso na página inicial",
+      "aparelho": "computador",
+      "tema": "claro",
+      "url": "https://agendazelo.com.br/",
+      "titulo": "Zelo — Agenda online para psicólogos, com portal do paciente e sessão por vídeo",
+      "texto_visivel": "Comece grátis, sem cartão. Sua agenda fica pronta em poucos minutos.\nCriar minha agenda →\nZelo\nagenda\nPor dentro\nRecursos\nComo funciona\nSegurança\nPlanos\nDúvidas\nEntrar\nCriar grátis\nAGENDA ONLINE PARA PSICÓLOGOS\nSua agenda, cuidada com o mesmo zelo que você dedica aos seus pacientes.\n\nMenos tempo marcando sessão, mais tempo para quem você atende. O paciente pede a sessão pelo seu link, os lembretes saem sozinhos e a sessão online acontece aqui dentro, sem limite de tempo. Você só confirma.\n\nCriar minha agenda grátis\n→\nVer como funciona\nGrátis para começar\nSem cartão\nPronta em minutos\nDados conforme a LGPD\nagendazelo.com.br\n9:41\nZelo\nagenda\n\nFEITO PARA O CONSULTÓRIO DE PSICOLOGIA\n\nPsicólogos autônomos\nAtendimento online\nAtendimento presencial\nCrianças e adolescentes, com responsável\nPOR QUE O ZELO\nMenos tempo no WhatsApp. Mais tempo com seus pacientes.\n\nCada mensagem para achar horário, confirmar e remarcar é tempo que sai do seu consultório. O Zelo faz essa parte por você, para o seu tempo ir para as sessões.\n\nHOJE\nSem o Zelo\nDezenas de mensagens no WhatsApp só para achar um horário livre.\nPaciente que esquece a sessão porque ninguém lembrou.\nPapel, celular e memória: três agendas, nenhuma confiável.\nLink de vídeo de fora, mandado na mão a cada sessão.\nRemarcar tudo na mão quando alguém cancela em cima da hora.\nCOM O ZELO\nAgenda que cuida de si\nO paciente vê seus horários livres e pede a sessão sozinho.\nLembrete automático por e-mail antes de cada sessão.\nUma agenda só, no celular e no computador, sempre atualizada.\nSala de vídeo dentro do Zelo, sem limite de tempo e sem gravar nada.\nPrecisa remarcar? Você propõe outro horário e o paciente responde pelo Zelo.\nQuero meu tempo de volta\n→\n\nGrátis para começar. Sem cartão.\n\nTUDO NUM LUGAR SÓ\nVocê define as regras. O Zelo cuida do resto.\n\nAgendar, lembrar, confirmar e abrir a sala de vídeo deixam de ser tarefa sua. Você só aparece para a sessão.\n\nVocê escolhe quando atende\n\nAbra seus horários livres por dia, semana ou mês. O paciente só enxerga esses horários, e o Zelo bloqueia conflito.\n\nUm link para seus pacientes\n\nMande seu convite pelo WhatsApp ou por e-mail. O paciente entra pelo navegador, sem instalar aplicativo.\n\nCada pedido passa por você\n\nAceite, recuse ou sugira outro horário com um toque. O paciente recebe o aviso na mesma hora.\n\nMenos faltas\n\nLembrete por e-mail um dia e duas horas antes, confirmação de presença com um toque e aviso na hora se o paciente se atrasar. Menos horário vazio.\n\nSessão online aqui dentro\n\nSem limite de tempo. A sala abre no horário, só você e o paciente entram, e nada é gravado.\n\nRecados com o paciente\n\nMensagens dentro do Zelo e aviso no celular quando algo muda, sem misturar com o seu WhatsApp pessoal.\n\nComeçar grátis agora\n→\nPOR DENTRO DO ZELO\nBonito de ver. Simples de usar.\n\nEstas são as telas de verdade do Zelo, com pacientes de exemplo. Toque para ver cada uma.\n\nAgenda\nSeus horários e os pedidos num olhar\nNova consulta\nMarque para agora ou outro horário\nSessões online\nA sala certa, na hora certa\nMensagens\nRecados sem misturar com o WhatsApp\nNo celular\nA mesma agenda, no seu bolso\nagendazelo.com.br\n\nOs dias com horário livre ficam em verde. Os pedidos chegam ao lado, para aceitar ou recusar com um toque.\n\nQuero usar o Zelo\n→\n\nGrátis para começar. Sem cartão.\n\nCOMO FUNCIONA\nSua agenda pronta hoje, em quatro passos.\n\nQuando você entra pela primeira vez, um guia mostra cada passo. Não precisa entender de tecnologia.\n\n1\n\nCERCA DE 2 MINUTOS\n\nCrie sua conta\n\nNome, CRP, e-mail e celular. Sem cartão.\n\n2\n\nDO SEU JEITO\n\nAbra seus horários\n\nEscolha os dias e horários em que atende, online ou presencial.\n\n3\n\nPELO WHATSAPP\n\nConvide seus pacientes\n\nMande seu link. O paciente cria o acesso dele em poucos toques.\n\n4\n\nDAÍ EM DIANTE\n\nSó confirme\n\nO paciente pede, você aceita, e lembretes e sala de vídeo saem sozinhos.\n\nCriar minha agenda grátis\n→\n\nJá tem conta? Entrar\n\nPARA O SEU PACIENTE\nSimples para quem já chega cansado.\n\nA tela do paciente é bem mais simples que a sua: uma tarefa por vez, letras grandes e nenhum aplicativo para baixar. Ele escolhe o dia, toca no horário e pronto.\n\nFunciona no navegador do celular ou do computador.\nTeste de câmera e som antes da primeira sessão online.\nPara menores de idade, o cadastro é feito pelo responsável legal.\nComeçar e convidar meus pacientes\n→\nMarcar horário\nMinhas consultas\nSEGURANÇA E SIGILO\nO dado dos seus pacientes, tratado com a seriedade que a psicologia exige.\n\nUma agenda de psicólogo carrega informação sensível. O Zelo foi construído com esse cuidado desde o primeiro dia.\n\nTratamento de dados conforme a LGPD\nCada psicólogo só vê os próprios pacientes\nSessão online sem gravação\nSem venda de dado a terceiros, nunca\nA sala só abre na hora da sessão.\n\nA videochamada acontece no próprio Zelo, sem baixar aplicativo e sem limite de tempo. Só o psicólogo e o paciente daquela consulta entram.\n\nExperimentar grátis\n→\nLer a política de privacidade\nPLANOS\nUm preço justo para o seu consultório.\n\nComece grátis, sem cartão. Quando decidir ficar, escolhe o plano e se prefere pagar por mês, por semestre ou por ano.\n\nMensal\nSemestral\n−20%\nAnual\n−34%\n\nBásico\n\nR$ 69,99\npor mês\n\nPago mês a mês.\n\nComeçar grátis\n→\nCOMECE HOJE\nTudo o que você precisa para o primeiro paciente marcar sozinho.\n\nJÁ VEM INCLUÍDO\n\nAgenda online com seus horários\nPortal do paciente e link de convite\nLembretes automáticos antes de cada sessão\nSessão por vídeo sem limite de tempo\nRecados e avisos no celular\nGuia de primeiros passos e tutoriais\n\nComece grátis\n\nSem cartão de crédito e sem compromisso. Você configura no seu ritmo.\n\nCriar minha agenda\n→\n\nPrefere conversar antes? Fale com a gente\n\nDÚVIDAS FREQUENTES\nO que todo psicólogo pergunta\nPreciso de cartão de crédito para começar?\nO Zelo substitui a agenda que eu já uso?\nMeus pacientes precisam instalar algum aplicativo?\nA sessão por vídeo tem limite de tempo?\nFunciona para atendimento presencial?\nAtendo crianças e adolescentes. Como fica?\nO dado dos meus pacient"
+    }
+  ],
+  "jornadas": [],
+  "explorados": [
+    {
+      "texto": "Criar minha agenda →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Zelo, início",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/#topo"
+    },
+    {
+      "texto": "Entrar",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    {
+      "texto": "Criar grátis",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Criar minha agenda grátis →",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Ver como funciona",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#como-funciona"
+    },
+    {
+      "texto": "Quero meu tempo de volta →",
+      "resultado": "não deu para tocar (coberto, fora da tela ou sumiu)"
+    },
+    {
+      "texto": "Começar grátis agora →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Agenda",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Nova consulta",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Sessões online",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Mensagens",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "No celular",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Quero usar o Zelo →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Experimentar grátis →",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Ler a política de privacidade",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/termos.html"
+    },
+    {
+      "texto": "Fale com a gente",
+      "resultado": "não toquei (abre mailto)"
+    },
+    {
+      "texto": "Preciso de cartão de crédito para começar?",
+      "resultado": "não deu para tocar (coberto, fora da tela ou sumiu)"
+    },
+    {
+      "texto": "Mensal",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Semestral, 20% a menos",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Anual, 34% a menos",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Começar grátis →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "O Zelo substitui a agenda que eu já uso?",
+      "resultado": "não deu para tocar (coberto, fora da tela ou sumiu)"
+    },
+    {
+      "texto": "Meus pacientes precisam instalar algum aplicativo?",
+      "resultado": "2 erro(s)",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Criar minha agenda →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Zelo, início",
+      "resultado": "2 erro(s)",
+      "url": "https://agendazelo.com.br/#topo"
+    },
+    {
+      "texto": "Por dentro",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#por-dentro"
+    },
+    {
+      "texto": "Recursos",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#recursos"
+    },
+    {
+      "texto": "Como funciona",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#como-funciona"
+    },
+    {
+      "texto": "Segurança",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#seguranca"
+    },
+    {
+      "texto": "Planos",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#planos"
+    },
+    {
+      "texto": "Dúvidas",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/#faq"
+    },
+    {
+      "texto": "Entrar",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/login.html"
+    },
+    {
+      "texto": "Criar grátis",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Criar minha agenda grátis →",
+      "resultado": "2 erro(s)",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Ver como funciona",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/#como-funciona"
+    },
+    {
+      "texto": "Quero meu tempo de volta →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Começar grátis agora →",
+      "resultado": "2 erro(s)",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    },
+    {
+      "texto": "Agenda Seus horários e os pedidos num olhar",
+      "resultado": "1 erro(s)",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Nova consulta Marque para agora ou outro horário",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Sessões online A sala certa, na hora certa",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Mensagens Recados sem misturar com o WhatsApp",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "No celular A mesma agenda, no seu bolso",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/"
+    },
+    {
+      "texto": "Quero usar o Zelo →",
+      "resultado": "ok",
+      "url": "https://agendazelo.com.br/cadastro-psicologo.html"
+    }
+  ],
+  "aparelhos": [
+    "celular",
+    "computador"
+  ],
+  "temas": [
+    "claro"
+  ],
+  "familia": {
+    "sempre": [
+      "THOMAS",
+      "MIDAS"
+    ],
+    "nota": "Página de venda para psicólogos: MIDAS julga se convence; MURDOCK entra pelos gatilhos (termos, consentimento, dado de saúde)."
+  },
+  "navegador": "msedge"
+}

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "T01",
+    "sev": "S2",
+    "tipo": "resultado",
+    "titulo": "O esperado não aconteceu: {\"url_contem\":\"/entrar\"}",
+    "onde": {
+      "jornada": "Primeira visita",
+      "passo": "Conferir {\"url_contem\":\"/entrar\"}",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/"
+    },
+    "passos": [
+      "Abrir /",
+      "Conferir {\"url_contem\":\"/entrar\"}"
+    ],
+    "esperado": "Quem não entrou vai para a tela de entrar.",
+    "obtido": "O endereço é https://lifefit.vercel.app/, sem \"/entrar\"",
+    "evidencia": "prints/primeira-visita-01-falhou-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Primeira visita → Conferir {\"url_contem\":\"/entrar\"}"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "O endereço é https://lifefit.vercel.app/, sem \"/entrar\""
+    ]
+  },
+  {
+    "id": "T02",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Resposta 404 do servidor",
+    "obtido": "GET https://lifefit.vercel.app/",
+    "onde": {
+      "jornada": "Primeira visita",
+      "passo": "Abrir /",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Primeira visita → Abrir /"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "GET https://lifefit.vercel.app/"
+    ]
+  },
+  {
+    "id": "T03",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Failed to load resource: the server responded with a status of 404 ()",
+    "onde": {
+      "jornada": "Primeira visita",
+      "passo": "Abrir /",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/"
+    },
+    "passos": [
+      "Abrir /"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Primeira visita → Abrir /"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  },
+  {
+    "id": "T04",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Resposta 404 do servidor",
+    "obtido": "GET https://lifefit.vercel.app/recuperar-senha",
+    "onde": {
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "passo": "Abrir /recuperar-senha",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/recuperar-senha"
+    },
+    "passos": [
+      "Abrir /recuperar-senha"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Esqueci minha senha (sem enviar) → Abrir /recuperar-senha"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "GET https://lifefit.vercel.app/recuperar-senha"
+    ]
+  },
+  {
+    "id": "T05",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Failed to load resource: the server responded with a status of 404 ()",
+    "onde": {
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "passo": "Abrir /recuperar-senha",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/recuperar-senha"
+    },
+    "passos": [
+      "Abrir /recuperar-senha"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Esqueci minha senha (sem enviar) → Abrir /recuperar-senha"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  },
+  {
+    "id": "T06",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Resposta 404 do servidor",
+    "obtido": "GET https://lifefit.vercel.app/instalar",
+    "onde": {
+      "jornada": "Instalar o app",
+      "passo": "Abrir /instalar",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    "passos": [
+      "Abrir /instalar"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Instalar o app → Abrir /instalar"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "GET https://lifefit.vercel.app/instalar"
+    ]
+  },
+  {
+    "id": "T07",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Failed to load resource: the server responded with a status of 404 ()",
+    "onde": {
+      "jornada": "Instalar o app",
+      "passo": "Abrir /instalar",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    "passos": [
+      "Abrir /instalar"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Instalar o app → Abrir /instalar"
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  },
+  {
+    "id": "T08",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Resposta 404 do servidor",
+    "obtido": "GET https://lifefit.vercel.app/entrar",
+    "onde": {
+      "jornada": "Usuário curioso na tela de entrar",
+      "passo": "Abrir /entrar",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    "passos": [
+      "Abrir /entrar"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Usuário curioso na tela de entrar → Abrir /entrar",
+      "Usuário curioso na tela de entrar → Explorar: tocar em \"Copy NOT_FOUND debugging instructions to clipboard\""
+    ],
+    "vezes": 8,
+    "obtidos": [
+      "GET https://lifefit.vercel.app/entrar"
+    ]
+  },
+  {
+    "id": "T09",
+    "sev": "S3",
+    "tipo": "console",
+    "titulo": "Erro no console",
+    "obtido": "Failed to load resource: the server responded with a status of 404 ()",
+    "onde": {
+      "jornada": "Usuário curioso na tela de entrar",
+      "passo": "Abrir /entrar",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/entrar"
+    },
+    "passos": [
+      "Abrir /entrar"
+    ],
+    "evidencia": null,
+    "esperado": "Nenhum erro.",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Usuário curioso na tela de entrar → Abrir /entrar",
+      "Usuário curioso na tela de entrar → Explorar: tocar em \"Go back\"",
+      "Usuário curioso na tela de entrar → Explorar: tocar em \"Copy NOT_FOUND debugging instructions to clipboard\""
+    ],
+    "vezes": 12,
+    "obtidos": [
+      "Failed to load resource: the server responded with a status of 404 ()"
+    ]
+  },
+  {
+    "id": "T10",
+    "sev": "S3",
+    "tipo": "rede",
+    "titulo": "Resposta 404 do servidor",
+    "obtido": "GET https://lifefit.vercel.app/instalar",
+    "onde": {
+      "jornada": "Usuário curioso na tela de entrar",
+      "passo": "Explorar: tocar em \"Go back\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/instalar"
+    },
+    "passos": [
+      "Abrir https://lifefit.vercel.app/entrar",
+      "Tocar em \"Go back\""
+    ],
+    "esperado": "Nenhum erro.",
+    "evidencia": "prints/usuario-curioso-na-tela-de-entrar-01-explorar-go-back-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro",
+      "computador · claro",
+      "computador · escuro"
+    ],
+    "telas": [
+      "Usuário curioso na tela de entrar → Explorar: tocar em \"Go back\""
+    ],
+    "vezes": 4,
+    "obtidos": [
+      "GET https://lifefit.vercel.app/instalar"
+    ]
+  },
+  {
+    "id": "T11",
+    "sev": "S4",
+    "tipo": "toque",
+    "titulo": "3 alvo(s) de toque menores que 44 px no celular",
+    "onde": {
+      "jornada": "Esqueci minha senha (sem enviar)",
+      "passo": "Print \"recuperar-senha\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "https://lifefit.vercel.app/recuperar-senha"
+    },
+    "obtido": "button#go-back-button \"Go back\" 75x32 px; a.secondary-action.view-documentation \"View NOT_FOUND documentation\" 119x16 px; button.secondary-action.copy-debug-prompt \"Copy NOT_FOUND debugging instr\" 112x16 px",
+    "esperado": "Botões e links com pelo menos 44 x 44 px no celular (dedo de idoso).",
+    "passos": [
+      "Abrir /recuperar-senha"
+    ],
+    "evidencia": "prints/esqueci-minha-senha-sem-enviar-01-recuperar-senha-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro"
+    ],
+    "telas": [
+      "Esqueci minha senha (sem enviar) → Print \"recuperar-senha\"",
+      "Instalar o app → Print \"instalar\"",
+      "Instalar o app → Print \"instalar-fim\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "button#go-back-button \"Go back\" 75x32 px; a.secondary-action.view-documentation \"View NOT_FOUND documentation\" 119x16 px; button.secondary-action.copy-debug-prompt \"Copy NOT_FOUND debugging instr\" 112x16 px"
+    ]
+  }
+]

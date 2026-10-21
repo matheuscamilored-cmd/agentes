@@ -1,0 +1,236 @@
+[
+  {
+    "id": "T01",
+    "sev": "S2",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Buttons must have discernible text",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": ".home — Element does not have inner text that is visible to screen readers",
+    "esperado": "Regra button-name do axe-core (https://dequeuniversity.com/rules/axe/4.10/button-name?application=playwright)",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-testes\"",
+      "Abrir um agente e ver as abas → Print \"argos-arquivos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\"",
+      "Buscar ponto em aberto → Print \"busca-vazia\""
+    ],
+    "vezes": 9,
+    "obtidos": [
+      ".home — Element does not have inner text that is visible to screen readers"
+    ]
+  },
+  {
+    "id": "T02",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Botão ou link sem nome (leitor de tela diz só \"botão\")",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": "button.ag.home",
+    "esperado": "Todo botão com texto ou aria-label.",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-testes\"",
+      "Abrir um agente e ver as abas → Print \"argos-arquivos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\"",
+      "Buscar ponto em aberto → Print \"busca-vazia\""
+    ],
+    "vezes": 9,
+    "obtidos": [
+      "button.ag.home"
+    ]
+  },
+  {
+    "id": "T03",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Elements must meet minimum color contrast ratio thresholds",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": ".acard[data-go=\"dedalo\"] > .stats:nth-child(3) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"dedalo\"] > .stats:nth-child(4) > .c-ok.chip — Element has insufficient color contrast of 4.37 (foreground color: #17803f, background color: #e8f2ec, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"dedalo\"] > .stats:nth-child(4) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"ludo\"] > .stats:nth-child(3) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+    "esperado": "Regra color-contrast do axe-core (https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=playwright)",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-testes\"",
+      "Abrir um agente e ver as abas → Print \"argos-arquivos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\"",
+      "Buscar ponto em aberto → Print \"busca-vazia\""
+    ],
+    "vezes": 18,
+    "obtidos": [
+      ".acard[data-go=\"dedalo\"] > .stats:nth-child(3) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"dedalo\"] > .stats:nth-child(4) > .c-ok.chip — Element has insufficient color contrast of 4.37 (foreground color: #17803f, background color: #e8f2ec, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"dedalo\"] > .stats:nth-child(4) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1; .acard[data-go=\"ludo\"] > .stats:nth-child(3) > .c-warn.chip — Element has insufficient color contrast of 4.46 (foreground color: #a35d00, background color: #f6efe6, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+    ]
+  },
+  {
+    "id": "T04",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Scrollable region must have keyboard access",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": "#geralTbl > .tbl — Element should have focusable content; section:nth-child(4) > .tbl — Element should have focusable content; #log — Element should have focusable content",
+    "esperado": "Regra scrollable-region-focusable do axe-core (https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable?application=playwright)",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\""
+    ],
+    "vezes": 6,
+    "obtidos": [
+      "#geralTbl > .tbl — Element should have focusable content; section:nth-child(4) > .tbl — Element should have focusable content",
+      "#log — Element should have focusable content"
+    ]
+  },
+  {
+    "id": "T05",
+    "sev": "S3",
+    "tipo": "acessibilidade",
+    "titulo": "Acessibilidade: Elements must only use permitted ARIA attributes",
+    "onde": {
+      "jornada": "Abrir um agente e ver as abas",
+      "passo": "Print \"argos-testes\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": ".bar — aria-label attribute cannot be used on a div with no valid role attribute.",
+    "esperado": "Regra aria-prohibited-attr do axe-core (https://dequeuniversity.com/rules/axe/4.10/aria-prohibited-attr?application=playwright)",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Tocar em button.ag[data-go=\"argos\"], button.acard[data-go=\"argos\"]",
+      "Conferir {\"texto\":\"ARGOS\"}",
+      "Tocar em tab \"Pontos em aberto\"",
+      "Tocar em tab \"Testes\""
+    ],
+    "evidencia": "prints/abrir-um-agente-e-ver-as-abas-03-argos-testes-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "computador · claro"
+    ],
+    "telas": [
+      "Abrir um agente e ver as abas → Print \"argos-testes\""
+    ],
+    "vezes": 2,
+    "obtidos": [
+      ".bar — aria-label attribute cannot be used on a div with no valid role attribute."
+    ]
+  },
+  {
+    "id": "T06",
+    "sev": "S4",
+    "tipo": "toque",
+    "titulo": "6 alvo(s) de toque menores que 44 px no celular",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:59910/central-dos-agentes.html"
+    },
+    "obtido": "select#fAg \"Agente\" 143x33 px; select#fResp \"Responsável\" 279x33 px; button \"Em aberto\" 84x32 px; button \"Fechados\" 81x32 px; button \"Todos\" 60x32 px; input#fQ 297x37 px; button.btn.primary \"Conversar com ARGOS\" 189x37 px; button#clr \"Nova conversa\" 139x37 px; button#cp \"Copiar apresentação\" 177x37 px; a.btn \"Abrir o Claude\" 114x37 px; select#pResp \"Responsável\" 223x33 px; input#pQ 297x37 px; button \"Todos\" 59x32 px; button \"Passou\" 67x32 px; button \"Parcial\" 65x32 px; button.btn.primary \"Conversar com DÉDALO\" 195x37 px; select#pResp \"Responsável\" 170x33 px",
+    "esperado": "Botões e links com pelo menos 44 x 44 px no celular (dedo de idoso).",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-testes\"",
+      "Abrir um agente e ver as abas → Print \"argos-arquivos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\"",
+      "Buscar ponto em aberto → Print \"busca-vazia\""
+    ],
+    "vezes": 9,
+    "obtidos": [
+      "select#fAg \"Agente\" 143x33 px; select#fResp \"Responsável\" 279x33 px; button \"Em aberto\" 84x32 px; button \"Fechados\" 81x32 px; button \"Todos\" 60x32 px; input#fQ 297x37 px",
+      "button.btn.primary \"Conversar com ARGOS\" 189x37 px",
+      "button#clr \"Nova conversa\" 139x37 px",
+      "button#cp \"Copiar apresentação\" 177x37 px",
+      "a.btn \"Abrir o Claude\" 114x37 px",
+      "select#pResp \"Responsável\" 223x33 px",
+      "input#pQ 297x37 px",
+      "button \"Todos\" 59x32 px",
+      "button \"Passou\" 67x32 px",
+      "button \"Parcial\" 65x32 px",
+      "button.btn.primary \"Conversar com DÉDALO\" 195x37 px",
+      "select#pResp \"Responsável\" 170x33 px"
+    ]
+  }
+]
