@@ -19,7 +19,8 @@ $s = git push -q origin main 2>&1
 if ($LASTEXITCODE -ne 0) { Log "Nao consegui enviar ao GitHub: $s"; exit 1 }
 Log 'Sincronizado.'
 
-# Trabalho que ainda nao chegou na main: ramos dos ultimos 14 dias com algum arquivo diferente da main.
+# Trabalho que ainda nao chegou na main: ramos dos ultimos 14 dias com algum arquivo diferente da main
+# (o README muda em todo ramo e a main sempre tem o mais novo; fica de fora da conta).
 git fetch -q --prune origin 2>&1 | Out-Null
 $limite = (Get-Date).AddDays(-14)
 $linhas = @()
@@ -29,7 +30,7 @@ foreach ($r in (git for-each-ref --format='%(refname:short)|%(committerdate:iso-
   if ([datetime]$c[1] -lt $limite) { continue }
   $base = git merge-base origin/main $ramo 2>$null
   if (-not $base) { continue }
-  $faltam = @(git diff --name-only $base $ramo | Where-Object { $_ } | Where-Object {
+  $faltam = @(git diff --name-only $base $ramo | Where-Object { $_ -and $_ -ne 'README.md' } | Where-Object {
     git diff --quiet origin/main $ramo -- "$_" 2>$null; $LASTEXITCODE -ne 0 })
   if ($faltam.Count -gt 0) {
     $linhas += "$($ramo -replace '^origin/','')  ($($c[1].Substring(0,16).Replace("T"," ")))  $($c[2])"
