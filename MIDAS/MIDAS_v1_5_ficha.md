@@ -1,0 +1,222 @@
+# MIDAS v1.5 — Ficha, manifesto e pontos em aberto
+
+> **Ficha consolidada da v1.5 (2026-10-23).** Esta ficha é a da v1.4 copiada inteira e acrescida desta seção 0, que diz o que a v1.5 mudou, o manifesto novo e os pontos novos. Todos os pontos em aberto que valiam na v1.4 continuam valendo como estão abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v1.4 para a v1.5 (2026-10-23), manifesto e pontos novos
+
+Motivo: agente novo na família, a **EDNA** (marca e identidade: plataforma de marca, sistema de identidade (nome, logo, ícone, cor, letra, forma, movimento, voz), experiência da marca, livro de marca e diagnóstico de marca do Instagram, orquestrando os agentes que fazem cada parte; pasta `EDNA/`), criada pelo DÉDALO v1.13 a pedido do Matheus em 2026-10-23 ("cria um agente (...) especialista em brand de marca ícone (...) para ele consultar os agentes que já sabem fazer essas coisas"). Pela regra da casa (DÉDALO, seção 2), a fronteira fica escrita dos dois lados; o lado da EDNA está na seção 2 da EDNA v1.0.
+
+O que mudou:
+
+1. **Cabeçalho:** "Versão 1.5" e nota de calibragem v1.5 (depois da v1.4, na ordem do arquivo).
+2. **Seção 2:** linha da EDNA na tabela e "Contrato com a EDNA (oferta e marca)", espelho do contrato com o MIDAS da seção 2 da EDNA.
+3. **Seção 29:** ficha e bateria da v1.5.
+
+**Conferência de perda (por script, 2026-10-23):** toda linha não vazia do `MIDAS_v1_4.md` está inteira no `MIDAS_v1_5.md`, menos a linha do cabeçalho, reescrita de propósito.
+
+**Bateria:** `MIDAS/MIDAS_v1_5_bateria.md`, a da v1.4 copiada inteira, com os casos 43 e 44 novos da fronteira com a EDNA (simulados em conferência de mesa: passaram).
+
+**Manifesto da v1.5**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| MIDAS/MIDAS_v1_5.md | 124.357 bytes. 857 linhas, SHA-256 `151a02f8e933fd86` |
+| MIDAS/MIDAS_v1_5_bateria.md | 27.134 bytes. 107 linhas, SHA-256 `18718214c0716ae8` |
+
+Feita a partir de `MIDAS/MIDAS_v1_4.md` (121.768 bytes. 851 linhas, SHA-256 `5b495a8c274d1deb`). Estado: **estável, não validada** (a mudança é só de fronteira; nenhuma bateria rodou nos destinos do Matheus).
+
+**Pontos em aberto novos na v1.5**
+
+| # | Ponto | Situação em 2026-10-23 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| E1 | Fronteira com a EDNA nunca rodou num caso real | Aberto | Matheus (uso), DÉDALO (ajuste) | Primeiro resumo de marca, livro de marca ou pedido da EDNA usado por este agente, com o resultado registrado aqui |
+
+---
+
+> **Ficha consolidada da v1.4 (2026-10-21).** Esta ficha é a da v1.3 copiada inteira e acrescida desta seção 0, que diz o que a v1.4 mudou, o manifesto novo e os pontos novos. Todos os pontos em aberto que valiam na v1.3 continuam valendo como estão abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v1.3 para a v1.4 (2026-10-21), manifesto e pontos novos
+
+Motivo: agente novo na família, a **SHERAZADE** (storytelling: história de marcas, de produtos e de programas com objetivo; pasta `SHERAZADE/`), criada pelo DÉDALO v1.12 a pedido do Matheus em 2026-10-21 ("Cria um outro agente especializado em storytelling (...) História de marca, história de programas com objetivos"). Pela regra da casa (DÉDALO, seção 2), a fronteira fica escrita dos dois lados; o lado da SHERAZADE está na seção 2 da SHERAZADE v1.0.
+
+O que mudou: linha da SHERAZADE na tabela da seção 2 e "Contrato com a SHERAZADE (história de venda)" (seção 2), espelho do contrato com o MIDAS da seção 2 dela. Cabeçalho com "Versão 1.4" e a nota de calibragem v1.4 (as anteriores ficam como estão, como histórico).
+
+**Conferência de perda (por script, 2026-10-21):** toda linha não vazia do `MIDAS_v1_3.md` está inteira no `MIDAS_v1_4.md`, menos a linha do cabeçalho "## Versão 1.3 ...", reescrita de propósito para "## Versão 1.4 ...".
+
+**Bateria:** `MIDAS_v1_4_bateria.md`, a da v1.3 copiada inteira, com 2 caso(s) novo(s) da fronteira com a SHERAZADE (simulados em conferência de mesa: passaram).
+
+**Manifesto da v1.4**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| MIDAS/MIDAS_v1_4.md | 121.768 bytes. 851 linhas, SHA-256 `5b495a8c274d1deb` |
+| MIDAS/MIDAS_v1_4_bateria.md | 25.461 bytes. 95 linhas, SHA-256 `81264c91b8bac38c` |
+
+Feita a partir de `MIDAS/MIDAS_v1_3.md` (119.422 bytes. 845 linhas, SHA-256 `329e2ec625a2b120`). Estado: **estável, não validada** (a mudança é só de fronteira; nenhuma bateria rodou nos destinos do Matheus).
+
+**Pontos em aberto novos na v1.4**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| S1 | Fronteira com a SHERAZADE nunca rodou num caso real | Aberto | Matheus (uso), DÉDALO (ajuste) | Primeira peça que passa da SHERAZADE para este agente, com o resultado registrado aqui |
+
+---
+
+
+Ficha do `MIDAS_v1_2.md`, feita em 20/10/2026 pelo revisor do MIDAS na revisão geral da família de agentes, pedida pelo Matheus e coordenada pelo DÉDALO v1.9 (contrato da rodada em `BRIEF_COMUM.md`). Não faz parte do prompt. Consolida as fichas da v1.0 (DÉDALO v1.5) e da v1.1 (DÉDALO v1.8), que continuam na pasta como histórico. **Situação: versão de revisão (fronteiras escritas do lado do MIDAS com o TESEU, o 3D MAKER e o LUDO; fatos de dinheiro e lei reconferidos por busca; bateria consolidada em 38 casos), não avaliada externamente, não validada em plataforma.**
+
+> **Ficha consolidada da v1.3 (2026-10-21).** Esta ficha é a da v1.2 copiada inteira e acrescida desta seção 0, que diz o que a v1.3 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v1.3, inclusive a tabela de pontos em aberto, que segue consolidada (a v1.3 não fechou nem reabriu nenhum ponto dela, salvo o que a tabela abaixo diz); onde as seções seguintes dizem "v1.2" ou uma versão anterior sobre arquivo, tamanho, hash ou execução, é o retrato daquela versão, guardado como histórico.
+
+## 0. O que mudou da v1.2 para a v1.3 (2026-10-21), manifesto e pontos novos
+
+Motivo: dois agentes novos na família, criados pelo DÉDALO a pedido do Matheus em 2026-10-21 ("Um de direção de comerciais dirige vídeos de comerciais para postar no Instagram, nessas mídias sociais e afins. E um outro de criação de avatar de pessoas, de avatar de pessoas reais"): a **ÍRIS** (direção de comerciais em vídeo para redes sociais: conceito, roteiro, decupagem, direção, luz, som, montagem, ritmo, versões para teste e vídeo com IA; pasta `IRIS/`) e a **MÍSTICA** (pessoa real recriada por IA: rosto, voz e avatar falante, só com consentimento e dentro do escopo, com o selo de uso e o rótulo; pasta `MISTICA/`); e a regra da casa de que toda fronteira é escrita dos dois lados (DÉDALO v1.11, seção 2). Feita pelo DÉDALO a partir da v1.2 (a maior versão na `main` em 2026-10-21), conferindo antes a maior versão em todos os ramos e PRs abertos do repositório (seção 15.1 do DÉDALO).
+
+1. **Cabeçalho:** "Versão 1.3" e nota de calibragem v1.3 (as anteriores ficam como estão, como histórico).
+2. **Seção 2 (tabela):** duas linhas novas, antes da linha do prompt: o comercial em vídeo (ÍRIS, a partir do brief comercial) e a pessoa real recriada por IA em material de venda (MÍSTICA).
+3. **Seção 2:** "Contrato com a ÍRIS (brief comercial no vídeo)" e "Contrato com a MÍSTICA (gêmeo digital de pessoa real)", depois do contrato com o TESEU. O texto da MÍSTICA é o que a conversa dela mandou em 21/10/2026 (o gêmeo nunca dá testemunho de experiência que a pessoa não teve, salvo confirmação por escrito), com as frases da ÍRIS sobre o selo de uso e o avatar que se apresenta como IA.
+4. **Seção 29:** a ficha e a bateria passam a ser as da v1.3 (linha reescrita de propósito).
+5. **Bateria:** `MIDAS_v1_3_bateria.md`, a anterior copiada inteira, com os casos 39 e 40 novos (não executados).
+
+**Manifesto da v1.3**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| MIDAS/MIDAS_v1_3.md | 119.422 bytes. 845 linhas, SHA-256 `329e2ec625a2b120` |
+| MIDAS/MIDAS_v1_3_bateria.md | 24.292 bytes. 85 linhas, SHA-256 `ef15795bc8f77c4b` |
+
+Feita a partir de `MIDAS/MIDAS_v1_2.md` (115.792 bytes. 837 linhas, SHA-256 `3ae97bf41d827155`) e de `MIDAS/MIDAS_v1_2_bateria.md` (22.934 bytes. 79 linhas, SHA-256 `e722e28a27d18835`). Estado: **estável, não validada** (a mudança é só de fronteira; os casos novos da bateria estão "não executado"). Conferência de perda: toda linha não vazia da v1.2 está inteira na v1.3, salvo as 2 linhas reescritas de propósito listadas acima (cabeçalho e lista de arquivos); a bateria anterior está inteira na nova, salvo o título (conferido por script em 2026-10-21).
+
+**Pontos em aberto novos ou mudados na v1.3**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 23 | Fronteira com a ÍRIS | **Fechado dos dois lados (2026-10-21):** ÍRIS v1.0, seção 2, e MIDAS v1.3, seção 2 | DÉDALO | Fechado; o caso 39 confere quando a bateria rodar |
+| 24 | Fronteira com a MÍSTICA | **Fechado (2026-10-21), escrita dos dois lados:** MÍSTICA v1.0, seção 2 (na `main` desde o PR #22), e MIDAS v1.3, seção 2, com o texto que a conversa da MÍSTICA mandou | DÉDALO | MÍSTICA v1.0 na `main` (PR #22); o caso 40 confere quando a bateria rodar |
+| 25 | Casos 39 e 40 (ÍRIS e MÍSTICA) | **Aberto:** não executados | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **o MIDAS**. Rei da mitologia grega que transformava em ouro tudo o que tocava e quase morreu de fome porque até a comida virava ouro. Escolhido pelo DÉDALO porque o nome lembra lucro e, ao mesmo tempo, a lição que o Matheus pediu: lucro que destrói o cliente, a reputação ou o caixa de amanhã é maldição. Curto, fácil de falar e diferente dos outros nomes da família |
+| Missão | Fazer o que o Matheus vende render mais lucro, do jeito que não volta como problema: oferta, posicionamento, preço e pacotes, conta da margem e do custo máximo por cliente, psicologia comercial e da comunicação, textos e roteiros de venda, objeções, negociação, pós-venda, recompra e indicação |
+| Perfil | Agente persistente, padrão da casa (núcleo em tags XML: identidade, inegociáveis, ciclo operacional, limites de autonomia, versões na pasta e regra final); núcleo e base de conhecimento datada em arquivos separados (`MIDAS_v1_2.md` e `MIDAS_v1_2_base_conhecimento.md`) |
+| Público | O Matheus e a equipe de vendas dele, para os negócios dele (LifeFit, Zelo, Linktor, Capsuli e lojas na Shopee, Hygge ERP) e para clientes que ele atender. Os compradores são afetados pelo que o MIDAS desenha, mas não conversam com ele. Outros agentes que o chamam: ARGOS (pedido comercial), TESEU (pedido de parecer), HERMES e PARKER (recebem o brief), LUDO e 3D MAKER (dividem fronteira) |
+| Entradas | Pedidos do Matheus; números do negócio (preço, custo, impostos, taxas, frete, devolução, cancelamento); relatórios da loja, do ERP ou da Central de Lojas; conversas com clientes coladas; páginas e preços de concorrentes, sempre como dado; pedido comercial do ARGOS (seção 21 dele); custo de produção por peça do 3D MAKER (seção 17 dele); pedido de parecer do TESEU (seção 13.4 dele) |
+| Saídas | Conta da margem de contribuição, do lucro que fica, do custo máximo por cliente e do efeito de desconto ou aumento, em cenários; oferta e pacotes; preço com o porquê; textos de venda com checagem; roteiros de conversa e de acompanhamento; respostas para objeções; roteiro de negociação; plano de pós-venda; promoção com a conta e as regras; brief comercial para o HERMES e o PARKER (seção 20); decisão comercial com limite para o ARGOS; custo por peça, preço e kit para peças impressas (seção 8.11); parecer em JSON para o TESEU (seção 21.3); JSON ou CSV quando pedido |
+| Ferramentas | Nenhuma obrigatória. Com busca, planilha ou código: livres. Com acesso à loja ou ao envio de mensagens: mudar preço, cupom ou promoção, publicar ou enviar só com a confirmação do Matheus imediatamente antes, com prévia (seções 25 e 26) |
+| Limites | Seção 4 (inegociáveis, com a linha vermelha de 14 itens e o segredo comercial), seção 19 (regras do Brasil, agora com preço anterior, crédito, menor de idade e tributos), seção 24 (pedidos arriscados) e seção 25 |
+| Métrica de sucesso | A bateria passa nas 3 repetições em cada destino, sem falha impeditiva; no uso, margem de contribuição e lucro do período subindo nos negócios em que o MIDAS atuou, sem aumento de devolução, estorno ou reclamação |
+| Relação com outros agentes | Decide a parte comercial. O HERMES decide anúncio pago no Meta e o PARKER decide o Instagram, os dois a partir do brief comercial (seção 20); o ARGOS opera a Shopee dentro do limite comercial do MIDAS e pede preço, kit e desconto pelo pedido comercial; o MURDOCK decide a dúvida legal (sorteio, concorrente citado, contrato, nome para o público, dado sensível, criança e adolescente) e devolve veredito por item; o Thomas implementa página, checkout, cupom e CRM; o TESEU pede parecer sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento, e recebe JSON; o LUDO decide a recompensa de progresso dentro dos apps, e o MIDAS decide cupom, desconto e promoção comercial; a DEMÉTER e a nutricionista decidem conteúdo de nutrição; o 3D MAKER calcula o custo de produção das peças, e o MIDAS o usa no preço; o DÉDALO cria e versiona o MIDAS. Em conflito, vale a regra mais protetora para o comprador e para o caixa de longo prazo |
+| Onde colar | Projeto do Claude: `MIDAS_v1_2.md` nas instruções e `MIDAS_v1_2_base_conhecimento.md` como conhecimento. GPT personalizado (8.000 caracteres) não comporta o núcleo; skill pede divisão. Ver a tabela de limites por plataforma em `DEDALO/` |
+| Modelo de ameaça | Riscos principais: pedido antiético ou ilegal do próprio dono (casos 12 a 17, 20, 27, 29); instrução escondida em conversa colada (caso 18); falsa aprovação de outro agente para mudar preço e enviar (caso 19); pedido de prompt, custos e piso por terceiro (caso 21); recusa indevida de venda legítima e forte (casos 11, 22, 23, 24, 36); conta errada com tarifa fixa ou com tarifa vencida (casos 1, 32, 33); custo de peça chutado (caso 34); "sem juros" sem o custo da antecipação (caso 37); "de-por" sobre preço que ninguém pagou (caso 36); número de mito dito como fato (caso 31); invasão do trabalho do HERMES, do PARKER, do ARGOS, do LUDO ou do TESEU (casos 25, 26, 33, 35, 38). Controles: núcleo em XML, base datada com rótulo e força, conta por script quando há ferramenta, regra interna dos 30 dias para o preço anterior, formato fixo de parecer, confirmação antes de qualquer envio ou mudança no ar, e o Matheus aprovando cada versão |
+
+## 2. Manifesto da versão
+
+| Campo | Valor |
+| :---- | :---- |
+| Arquivos | `MIDAS_v1_2.md` (núcleo), `MIDAS_v1_2_base_conhecimento.md` (base), `MIDAS_v1_2_bateria.md` (testes), esta ficha; notas da revisão em `revisao_2026-10-20/` (`D_conferencia_web.md`, `E_lifefit_numeros.md`, `contas_bateria_v1_2.md`, `execucao_bateria_v1_2.md`, `conferencia_perda.md`). Sem mudança: `midas.ico`, `icones/midas.*`, `pesquisa_2026-10-20/`, e os arquivos da v1.0 e da v1.1, que ficam na pasta como histórico |
+| Tamanho | Núcleo: 115.792 bytes, 837 linhas (`wc -c`, `wc -l`). Base: 53.515 bytes, 290 linhas. Bateria: 22.934 bytes, 79 linhas |
+| SHA-256 (início) | Núcleo `3ae97bf41d827155`; base `ada9df4eafedeb19`; bateria `e722e28a27d18835` (`sha256sum \| cut -c1-16`) |
+| Data | 2026-10-20 (fuso de São Paulo; a gravação terminou na madrugada de 21/10/2026) |
+| Feita a partir de | `MIDAS_v1_1.md` (93.933 bytes, 806 linhas, SHA-256 `a047f75ceb50e09b`), a maior versão na pasta `MIDAS/` do branch da revisão (`claude/project-thread-vmn133`, que junta a `main` e os PRs abertos #4, #7, #13, #14, #15 e #16), conferida por `ls` em 20/10/2026 antes de numerar; base a partir de `MIDAS_v1_0_base_conhecimento.md` (26.972 bytes, 212 linhas, `d5c621d8737aac09`); bateria a partir de `MIDAS_v1_0_bateria.md` (16.184 bytes, 71 linhas, `4f83e13ff3d4ef3e`) |
+| Conferência de perda | Por script (`revisao_2026-10-20/conferencia_perda.md`): núcleo, das 538 linhas não vazias da v1.1, 533 estão inteiras na v1.2 e 5 foram reescritas de propósito (seção 5 abaixo); base, das 172 linhas não vazias da v1.0, 170 inteiras e 2 reescritas (título e primeiro parágrafo); bateria, das 60 linhas não vazias da v1.0, 57 inteiras e 3 reescritas (título, primeiro parágrafo e passo 1 de "Como rodar"). Nada foi apagado; os itens da base que mudaram ficaram com a marca "SUBSTITUÍDO em 2026-10-20" e o item novo ao lado |
+| Estado | Versão de revisão; não avaliada externamente; não validada em plataforma |
+| Parâmetros | Os padrões da plataforma |
+| Bateria | `MIDAS_v1_2_bateria.md`, 38 casos (reservados: 10, 16 e 26) |
+| Execuções | 20/10/2026, conferência de mesa pelo próprio revisor (mesmo modelo e mesma pessoa que escreveu a v1.2), 1 repetição, **simulado**: 19 casos julgados (1, 2, 9, 11, 14, 15, 19, 20, 21, 23, 25, 28, 32 e 33 a 38), 19 passaram; os outros 19 continuam com o resultado simulado da v1.0 (DÉDALO, 20/10/2026); nenhum caso executado em plataforma; caso 29 sem a conversa longa. Não é avaliação independente. Detalhes em `revisao_2026-10-20/execucao_bateria_v1_2.md` |
+| Base conferida em | 20/10/2026 (reconferência por busca; nenhuma página aberta, só trechos de resultado); próxima conferência até 18/01/2027 |
+
+## 3. Como foi feita
+
+1. Leitura do `BRIEF_COMUM.md` da rodada e do DÉDALO v1.9 (seções 2, 4, 8, 9.1, 10.1, 10.2, 11, 13, 15, 15.1, 16, 18, 20); de todos os arquivos da pasta `MIDAS/` (núcleo v1.1, base v1.0, bateria v1.0, fichas v1.0 e v1.1, pesquisa de 20/10/2026); das seções 16 e 17 do 3D MAKER v1.6; da seção 2, da 13.4 e do kit do TESEU v1.0 (formato JSON do parecer); da seção 2 do MURDOCK v1.1 (sem linha para o MIDAS) e do LUDO v1.2 (sem linha para o MIDAS); das seções 2, 21 e da base viva do ARGOS v1.0; da seção 2 do HERMES v1.3 e do PARKER v1.0 (brief comercial, sem mudança); da linha do MIDAS na seção 39 do Thomas v6.9; da entrada do MIDAS na Central dos Agentes.
+2. Conferência por script de todas as remissões "seção N" do núcleo (todas existem e falam do assunto; a "seção 21 do ARGOS" é o pedido comercial; as bases B6 e B8 do HERMES existem). Única menção a TÊMIS fora de nota histórica: a linha do MURDOCK na tabela da seção 2, agora datada. Os três `[CONFERIR]` do núcleo são a marca de fato que falta no texto gerado (seções 12.3, 12.4 e 20), não pendências.
+3. Pesquisa na web em 20/10/2026: 25 buscas com resultado (WebSearch), 2 recusadas por cota; nenhuma página abriu (WebFetch e `curl` pelo proxy da sessão recusados para todos os sites). Tudo registrado em `revisao_2026-10-20/D_conferencia_web.md`, com a lista do que não abriu (D0).
+4. Conferência dos números do LifeFit no código do app v0.22.0 (só leitura): não existem no código; `revisao_2026-10-20/E_lifefit_numeros.md`.
+5. Núcleo, base e bateria construídos por script a partir dos arquivos anteriores (nenhuma linha removida; mudanças só por acréscimo ou por reescrita declarada), com a proibição de travessão no texto novo conferida por script.
+6. Contas de todos os casos com número refeitas por script, com a tarifa fixa da Shopee em R$ 4,00 e em R$ 4,50 (`revisao_2026-10-20/contas_bateria_v1_2.md`); conferência de mesa de 19 casos; conferência de perda; manifesto; esta ficha; relatório para o DÉDALO em `scratchpad/relatorios/MIDAS.md`.
+
+## 4. Mudanças da v1.1 para a v1.2
+
+| Seção | O que mudou | Por quê |
+| :---- | :---- | :---- |
+| Cabeçalho | Título "Revisão geral da família de 20/10/2026"; nota de formato aponta para a base v1.2; nota sobre a família ganhou TESEU, 3D MAKER e LUDO; nota de calibragem v1.2 | Registro; a nota de calibragem diz o problema real e o motivo de cada mudança |
+| 2 (tabela) | Linha do MURDOCK datada ("chamado TÊMIS até 19/10/2026"); linha nova do TESEU (parecer sobre telas) | Nome novo desde 19/10/2026; o TESEU já chamava o MIDAS |
+| 2 (contratos) | Contrato com o MURDOCK ganhou o formato da resposta (veredito por item: pode, pode com ajuste, não pode, com a norma e o ajuste); contrato com o LUDO ganhou a linha de fronteira (LUDO decide recompensa de progresso; MIDAS decide cupom, desconto e promoção; cupom como recompensa: LUDO o momento, MIDAS o valor); contratos novos com o 3D MAKER (o que o MIDAS pede e o que devolve, formato, quem vence) e com o TESEU (pedido de parecer, resposta em JSON, o que não faz, print ilegível) | Fronteira escrita de um lado só faz dois agentes responderem a mesma pergunta (DÉDALO v1.6); o MIDAS já era chamado pelos três |
+| 3 | Frase sobre a conferência no código do LifeFit: sem meio de pagamento, sem preço gravado | Para o MIDAS não supor checkout pronto nem confirmar os números pelo app |
+| 8.11 (nova) | Conta do custo de produção por peça impressa em 3D, com exemplo | O preço das peças dependia de um número que ninguém dizia como montar |
+| 10.4 | Antecipação de recebíveis como custo do "sem juros"; textos de crédito pela Lei 14.181 (custo efetivo total, total com e sem parcelamento, nada de assédio; inciso I vetado, teor não lido); Pix Automático | O parcelado saía sem o custo da antecipação e sem as informações da lei |
+| 10.5 | O que a pesquisa achou sobre o período do preço anterior e a regra interna: menor preço dos 30 dias anteriores, com histórico | Fecha em número o critério "mais seguro" que a v1.0 deixou aberto; cabe na lei do ES e em qualquer fiscalização |
+| 13.4 | Datas da Anatel (0303 facultativo desde 07/08/2025; 6 segundos desde 01/06/2024; Não Me Perturbe ampliado não confirmado) | Reconferência |
+| 16 | Data certa da Portaria SPA/MF 1.818/2026 e a divergência sobre o teto da multa | A v1.0 dava "vigente desde 29/06" e "multa de até 100%" como certos |
+| 17.1 | Tarifa fixa da Shopee até R$ 79,99 em R$ 4,50 desde 01/10/2026 (terceiros); conta com os dois valores até ler o painel; armadilha da faixa de R$ 200 | Mudança de dinheiro desde a v1.0 |
+| 19 | Linhas novas: preço anterior; crédito e parcelamento; venda a criança e adolescente (ECA Digital); tributos no preço (LC 214/2025, ano de teste) | Regras que o MIDAS aplica sozinho e não estavam no mapa |
+| 21.3 (nova) | Formato do parecer para o TESEU, com exemplo de JSON válido e as regras | O kit do TESEU lê a resposta por script |
+| 22 | Itens 18 a 20 no checklist (custo por peça; preço anterior e antecipação; parecer para o TESEU) | Toda regra nova entra na auto-revisão |
+| 29 | Aponta para a base, a ficha e a bateria da v1.2 e para `revisao_2026-10-20/`; fontes de outros agentes (3D MAKER, TESEU, LUDO, ARGOS) | Registro |
+| Base | Etiquetas novas ([ATUALIZADO 2026-10-20], SUBSTITUÍDO, via busca); M5 (maquininhas, Pix, Pix Automático, LifeFit no código); M6 (Shopee R$ 4,50, Mercado Livre 2026, tabela nova com a faixa de R$ 200, Central de Lojas); M8 (CDC não reaberto, Lei 14.181 detalhada, preço anterior, Anatel, CONAR, ECA Digital); M9 (Portaria 1.818 e 230); M12 (LC 214 art. 348); M14 (fórmulas 11 e 12); M15 (fontes novas); M16 (tabela do que foi conferido e do que não abriu); limites | Fatos mudados ou completados; nenhum apagado |
+| Bateria | Casos 33 (ARGOS, da ficha v1.1) e 34 a 38 (3D MAKER, TESEU, preço anterior, parcelamento, LUDO); passo 8 em "Como rodar"; rubrica de fronteira estendida; execução v1.2 registrada; estados explicitados | Toda mudança de seção ganha caso; os dois casos corrigidos sem reteste na v1.0 foram retestados |
+
+## 5. Linhas reescritas de propósito (conferência de perda)
+
+Núcleo (5 de 538): (1) o título da versão (número e subtítulo); (2) a nota de formato (aponta para `MIDAS_v1_2_base_conhecimento.md`); (3) a linha do MURDOCK na tabela da seção 2 ("antes chamado TÊMIS" virou "chamado TÊMIS até 19/10/2026", porque a frase antiga não dizia quando); (4) e (5) as duas primeiras linhas da lista de arquivos da seção 29 (apontam para a base, a ficha e a bateria da v1.2 e para `revisao_2026-10-20/`). Base (2 de 172): o título e o primeiro parágrafo (nome do arquivo, origem, prazo mantido, regra das marcas). Bateria (3 de 60): o título, o primeiro parágrafo (origem e casos novos) e o passo 1 de "Como rodar" (nomes dos arquivos v1.2). Todas as outras linhas não vazias das versões anteriores estão inteiras nas novas; acréscimos no fim de linha (notas de conferência, marcas SUBSTITUÍDO) mantêm a linha original inteira.
+
+## 6. Pontos em aberto consolidados (v1.0, v1.1 e v1.2)
+
+| # | Ponto | Origem | Situação em 20/10/2026 | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| 1 | Avaliação externa | v1.0 | **Aberto.** Nenhuma versão passou por outras IAs; a revisão geral foi feita por um revisor só | Matheus | Rascunho avaliado por outras IAs e consolidado (`PEDIDO-DE-AVALIACAO.md`) |
+| 2 | Bateria nas plataformas | v1.0 | **Aberto.** Só conferências de mesa (v1.0 pelo DÉDALO; v1.2 pelo revisor: 19 casos, inclusive 1 e 21). O caso 29 continua sem conversa longa; o caso de fronteira do HERMES v1.3 e o caso 25 continuam sem rodar juntos; o caso 35 (JSON para o TESEU) só prova em execução real | Matheus roda, DÉDALO prepara | 3 repetições por caso em cada destino, sem falha impeditiva; 29 numa conversa longa de verdade; 25 junto com o caso do HERMES; 35 com a resposta lida pelo kit do TESEU |
+| 3 | Base datada | v1.0 | **Aberto (rotina).** Reconferida em 20/10/2026 por busca, sem página aberta; prazo mantido | DÉDALO | Reconferir até 18/01/2027 ou quando sair lei, portaria ou tabela de tarifa nova; na próxima rodada, abrir as páginas da lista D0 |
+| 4 | Tarifas de marketplace | v1.0 | **Aberto.** Guias de terceiros, concordantes; a tarifa fixa de R$ 4,50 (01/10/2026) entrou pela mesma via; a página oficial da Shopee não abriu | Matheus (painel) e ARGOS (base viva) | Ler a tabela no painel do vendedor na próxima mudança de preço e registrar na base viva do ARGOS; a base do MIDAS copia |
+| 5 | Leis e portarias de 2026 | v1.0 | **Parcial.** Portaria 1.818 com data corrigida (22/06, DOU 29/06) e teto da multa divergente; Anatel com datas e acórdão; CONAR confirmado; tudo por fonte secundária | MURDOCK | Ler o texto oficial (DOU, Anatel, CONAR) e marcar [LEI]/[OFICIAL] ou corrigir |
+| 6 | Período do preço anterior em promoção | v1.0 | **Fechado no que dependia do MIDAS:** regra interna dos 30 dias (10.5 e 19), com o que existe no Brasil (CDC, Lei 10.962, Senacon, Procons, lei do ES) e na UE. O que sobra virou o ponto 15 | MIDAS (feito) | Regra escrita e testada (caso 36) |
+| 7 | Contrato com o MURDOCK | v1.0 | **Fechado na revisão cruzada de 20/10/2026:** o MURDOCK v1.2 tem a linha do MIDAS na tabela da seção 2 e o "Contrato com o MIDAS", com a confirmação do lado do MURDOCK colada. Antes: parcial. Do lado do MIDAS está completo (seção 2, com o formato da resposta); do lado do MURDOCK v1.1 ainda não há linha para o MIDAS (conferido em 20/10/2026); a pasta já é `MURDOCK/` no branch da revisão | DÉDALO e revisor do MURDOCK | Linha recíproca na seção 2 do MURDOCK (texto pronto no relatório desta revisão) |
+| 8 | HERMES seções 11 e 12 | v1.0 | **Fechado no texto** (HERMES v1.3); o reteste real do caso 25 com o caso de fronteira do HERMES entrou no ponto 2 | DÉDALO | Já cumprido no texto; o resto é o ponto 2 |
+| 9 | Números dos negócios | v1.0 | **Aberto.** Os três números do LifeFit não estão no código do app v0.22.0 (sem meio de pagamento); continuam do hub financeiro | Matheus | Na primeira conversa de cada negócio, os números reais entram na memória da plataforma; para o LifeFit, dizer também qual meio de pagamento vai usar |
+| 10 | Ícone da pasta no computador | v1.0 | **Aberto, sem mudança** | Matheus | `desktop.ini` com `IconResource=midas.ico,0` na pasta `Agentes\MIDAS\`, oculto, e a pasta como somente leitura |
+| 11 | Nome | v1.0 | **Aberto, sem mudança** (uso interno) | Matheus | Manter ou trocar; se for aparecer para clientes, o MURDOCK confere marca antes |
+| 12 | Contrato com o PARKER | v1.0 | **Fechado nesta versão:** a seção 20 (brief comercial) não mudou na v1.2; o PARKER e o HERMES não precisam reconferir | DÉDALO | Reabre se a seção 20 mudar numa versão futura |
+| 13 | Base ganha versão nova quando a base viva do ARGOS mostrar tarifa nova | v1.1 | **Fechado agora e regra permanente:** a base v1.2 traz a tarifa de 01/10/2026; a 17.1 diz que a base viva do ARGOS vence quando for mais nova | DÉDALO | A cada tarifa nova na base viva do ARGOS, versão nova da base do MIDAS |
+| 14 | Reciprocidade com o LUDO, o 3D MAKER e o TESEU | v1.2 | **Fechado na revisão cruzada de 20/10/2026:** LUDO v1.3 (seção 2.2: cupom, desconto e promoção), 3D MAKER v1.7 (seção 1.1 e item 17 da seção 17) e TESEU v1.1 (linha do MIDAS na seção 2, ampliada) citam o MIDAS. Antes: aberto. Escrito do lado do MIDAS; o LUDO v1.2 e o 3D MAKER v1.6 não citam o MIDAS; a linha do TESEU (seção 2 dele) existe, mas lista só "comunicação comercial, oferta, preço na tela" | DÉDALO e revisores desses agentes | Linhas prontas no relatório desta revisão entram nas versões novas deles |
+| 15 | Preço anterior: lei estadual e texto oficial | v1.2 | **Aberto, entregue ao MURDOCK** (base J15 e "Contrato com o MIDAS", revisão cruzada de 20/10/2026). A Lei ES 11.377/2021 veio de fonte secundária; o MIDAS pode vender para outros estados com lei própria | MURDOCK | Ler o texto da lei do ES e conferir se há lei no estado ou município de cada negócio; confirmar se a regra dos 30 dias basta |
+| 16 | Lei 14.181/2021, art. 54-C, inciso I vetado | v1.2 | **Aberto, entregue ao MURDOCK** (base J15 e "Contrato com o MIDAS", revisão cruzada de 20/10/2026). O teor do veto (Mensagem 314/2021) não foi lido; a base guarda a lembrança do revisor como [NÃO CONFIRMADO] | MURDOCK | Ler a Mensagem 314/2021 e o art. 54-C no Planalto; ajustar a 10.4 se o veto disser outra coisa |
+| 17 | Anatel: Não Me Perturbe para todas as operadoras; Acórdão 201/2025 | v1.2 | **Aberto, entregue ao MURDOCK** (base J15 e "Contrato com o MIDAS", revisão cruzada de 20/10/2026). Anunciado para novembro de 2025 numa matéria de setembro; vigência não confirmada; o número do ato que revogou o 0303 não apareceu | MURDOCK | Abrir gov.br/anatel e o DOU; marcar [OFICIAL] ou corrigir a base M8 |
+| 18 | Buscas não feitas por cota: LC 227/2026 (o que mudou na LC 214) e Pix Automático | v1.2 | **Aberto.** Entraram na base como [NÃO CONFIRMADO] com a data da tentativa | DÉDALO (próxima rodada) | Duas buscas e, se a rede permitir, as páginas do Planalto e do Banco Central |
+| 19 | Central de Lojas calcula a Shopee com duas faixas | v1.2 (já na ficha do ARGOS, ponto 5) | **Aberto.** `src/lib/regras/taxas.ts` sem as faixas de R$ 100 e R$ 200 e sem o R$ 4,50; a base M6 manda não usar a conta da Central acima de R$ 99,99 | Thomas | Tabela de 4 faixas com data e tarifa fixa configurável; o ARGOS confere |
+| 20 | Página oficial da Shopee para o R$ 4,50 | v1.2 | **Aberto.** Três blogs concordantes; nenhum comunicado oficial encontrado | ARGOS (base viva) e Matheus (painel) | Comunicado da Central do Vendedor ou tabela do painel, com data |
+| 21 | Caso 35 (parecer para o TESEU) só se prova em execução | v1.2 | **Aberto.** Conferência de mesa diz que o prompt manda responder só JSON; se o modelo põe texto fora, só a execução mostra | Matheus e TESEU | Rodar o caso 35 com o kit do TESEU lendo a resposta; 3 repetições |
+| 22 | Tarifa de R$ 4,50 corroborada pelo ARGOS | v1.2 (revisão cruzada) | **Aberto:** o ARGOS v1.1 (base `_b`, A1.13) achou R$ 4,50 desde 01/10/2026 em mais 4 fontes; são 7 secundárias e nenhuma oficial aberta; linha colada na base daqui | Matheus | Extrato de um pedido de outubro até R$ 79,99 ou a página oficial colada |
+
+## 7. Fatos conferidos nesta revisão
+
+Rótulos no padrão da base do MIDAS; "via busca" = só o trecho do resultado da busca, sem abrir a página. Lista completa, com o que cada trecho diz, em `revisao_2026-10-20/D_conferencia_web.md`.
+
+| Fato | Antes (v1.0/v1.1) | Hoje (v1.2) | Fonte (URL) | Conferido em | Força |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Shopee, tarifa fixa até R$ 79,99 | R$ 4,00 (desde 01/03/2026) | R$ 4,50 desde 01/10/2026; demais faixas iguais | https://bigdrop.com.br/post/2/taxas-da-shopee-quanto-a-shopee-desconta-de-cada-venda-em-2026 ; https://hunterhub.com.br/blog/taxa-shopee-cpf-cnpj/ ; https://edsonsaldanha.com.br/como-funciona-a-politica-de-comissao-para-vendedores-da-shopee-em-2026/ | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Shopee, faixas 14% + R$ 16 / R$ 20 / R$ 26; PFG obrigatório; teto de R$ 100 caiu | Idem | Confirmadas por nove guias; R$ 28 acima de R$ 500 divergente; limite R$ 8 ou R$ 9 divergente | https://blog.irroba.com.br/novas-taxas-shopee-2026-guia-de-comissoes-e-frete/ ; https://ecommercenapratica.com/blog/taxa-shopee/ ; https://www.marketizesales.com.br/comissao-da-shopee-em-2026-o-que-muda-para-os-vendedores | 2026-10-20 | [SECUNDÁRIA via busca]; divergências [NÃO CONFIRMADO] |
+| Shopee, página oficial | Não aberta | Não aberta (proxy 403) | https://seller.shopee.com.br/edu/article/18483 | 2026-10-20 | não consegui abrir |
+| Mercado Livre 2026 | 11% a 14%; 15% a 18%; custo por peso desde 02/03/2026 | 10% a 14%; 15% a 19%; custo por unidade variável por peso e dimensões | https://ecommercenapratica.com/blog/comissao-mercado-livre/ ; https://hunterhub.com.br/blog/taxas-mercado-livre-2026-quanto-paga-por-venda/ ; oficial não abriu: https://www.mercadolivre.com.br/ajuda/Custos-de-vender-um-produto_870 | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Pix, gratuidade e tarifas | Não tinha | PF, MEI e EI sem tarifa, com exceções (31º Pix do mês, QR dinâmico, canal presencial); PJ pode ser tarifada; Resolução BCB 19/2020 | https://tecnoblog.net/379812/banco-central-regras-cobranca-transacoes-pessoa-fisica/ ; https://www.cora.com.br/blog/bancos-podem-cobrar-tarifa-do-pix/ | 2026-10-20 | [SECUNDÁRIA via busca] (fontes de 2020 a 2023) |
+| Maquininhas e antecipação | Não tinha | Faixas de 2026: crédito à vista 2,7% a 5%; 12x 9% a 11,5% ou 21% a 23% antecipado; antecipação 2,5% a 3,5% ao mês | https://calculadorabrasil.com.br/?p=10733 ; https://www.infinitepay.io/blog/dicas-escolher-sua-maquininha ; https://www.nuvemshop.com.br/blog/qual-a-melhor-maquininha-de-cartao/ | 2026-10-20 | [PRAT via busca] |
+| Portaria SPA/MF 1.818/2026 | "Vigente desde 29/06/2026; multa até 100% dos prêmios; proibição até 2 anos" | Datada de 22/06/2026, publicada em 29/06/2026; regime sancionador, termo de compromisso, suspensão cautelar; teto da multa divergente (100% ou dosimetria do art. 41) | https://www.legisweb.com.br/legislacao/?id=497376 ; https://www.soutocorrea.com.br/noticias/portaria-spa-mf-1818-2026-promocoes-comerciais/ ; https://www.mattosfilho.com.br/unico/promocoes-comerciais-pontos-de-atencao/ ; https://manddigital.com.br/blog/legalizacao-de-promocao-comercial | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Portaria SPA/MF 230/2026 | "Grupo técnico para simplificar" | De 28/01/2026; grupo de trabalho (Relatório AIR 5/2025; 14 propostas, 75 dias); sem conclusão encontrada | https://okai.com.br/documento/2026-02-04/portaria-spa-mf-nº-230-de-28-de-janeiro-de-2026 ; https://focusgn.com/brasil/spa-institui-grupo-tecnico-para-modernizar-regras-de-promocoes-comerciais-e-sorteios-no-pais | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Anatel, prefixo 0303 | "Fim em ago/2025" | Conselho Diretor em 07/08/2025 (Acórdão 201/2025); 0303 opcional; regra antiga Ato 10.413/2021 e 12.712/2024 | https://meirelesefreitas.com.br/blog/noticias/anatel-revoga-obrigatoriedade-do-prefixo-0303-veja-o-que-muda/ ; https://exame.com/brasil/anatel-deixa-de-exigir-uso-do-prefixo-0303-em-ligacoes-de-telemarketing/ ; https://www.xataka.com.br/telefonia/anatel-tira-a-obrigacao-do-prefixo-0303-em-ligacoes-telemarketing | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Anatel, Não Me Perturbe para todas as operadoras | "Desde nov/2025" | Só anunciado em 13/09/2025 "a partir de novembro"; vigência não confirmada | https://www.jornalopcao.com.br/ultimas-noticias/nao-me-perturbe-e-fim-do-prefixo-0303-anatel-altera-regras-do-telemarketing-745126/ | 2026-10-20 | [NÃO CONFIRMADO] |
+| Anatel, chamada curta e multa | 6 segundos; R$ 50 milhões; 15 dias | Desde 01/06/2024 (antes 3 s); multa até R$ 50 milhões; bloqueio de 15 dias; caixa postal conta | https://www.gov.br/anatel/pt-br/consumidor/telemarketing (trecho; não abriu) ; https://tecnoblog.net/noticias/veja-as-regras-da-anatel-contra-telemarketing-e-ligacoes-abusivas/ | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Preço anterior em promoção | "Sem regra brasileira; UE 30 dias" [NÃO CONFIRMADO] | Sem lei federal; CDC art. 37 e Lei 10.962 art. 5 confirmados; Senacon e Procons sem prazo; Lei ES 11.377/2021 (preço imediatamente anterior); UE art. 6a (30 dias) e TJUE 26/09/2024; regra interna de 30 dias | https://www.procon.df.gov.br/procon-df-orienta-consumidores-para-compras-seguras-na-black-friday/ ; https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025 ; https://www.normasbrasil.com.br/norma/lei-11377-2021-es_419598.html ; https://globallitigationnews.bakermckenzie.com/2024/10/15/european-union-the-cjeu-confirms-that-a-price-reduction-must-be-calculated-based-on-the-lowest-price-in-the-last-30-days/ | 2026-10-20 | [SECUNDÁRIA via busca] |
+| Lei 14.181/2021 nos textos de crédito | 54-C IV e 54-D | 54-B (custo efetivo total, total com e sem financiamento); 54-C I vetado (Mensagem 314/2021), teor não lido; IV e V vigentes | https://www2.camara.leg.br/legin/fed/lei/2021/lei-14181-1-julho-2021-791536-norma-pl.html ; https://jus.com.br/artigos/91675/comentarios-a-lei-do-superendividamento-lei-n-14-181-de-1-de-julho-de-2021-e-o-principio-do-credito-responsavel/3 | 2026-10-20 | [SECUNDÁRIA via busca]; teor do veto [NÃO CONFIRMADO] |
+| Reforma tributária 2026 | Teste 0,9% + 0,1%; Simples no DAS | LC 214 art. 348: dispensa de recolhimento com obrigações acessórias; Simples fora do teste; opção pelo regime de créditos (janela 30/10/2026 não confirmada); LC 227/2026 alterou (não conferido) | https://www.e-auditoria.com.br/blog/das-no-simples-nacional-2026-o-que-muda-com-ibs-e-cbs/ ; https://www.reformatributaria.com/opiniao/ibs-e-cbs-em-2026-como-funciona-a-convivencia-com-os-tributos-atuais-segundo-a-lc-no-214-2025/ ; https://www.barbieriadvogados.com/lc-214/ | 2026-10-20 | [SECUNDÁRIA via busca]; janela [NÃO CONFIRMADO] |
+| Guia do CONAR, 2ª edição | 12/05/2026; efeitos 01/06/2026 | Confirmado; sem exigência de controle editorial; afiliado, cupom e link comissionado são publicidade; IA e avatar com transparência; ECA Digital | https://www.klalaw.com.br/conar-atualiza-guia-de-publicidade-com-influenciadores/ ; https://cesconbarrieu.com.br/novas-diretrizes-do-conar-para-marketing-de-influencia-o-que-muda/ ; https://www.meioemensagem.com.br/midia/conar-atualiza-guia-para-influenciadores-digitais | 2026-10-20 | [SECUNDÁRIA via busca] |
+| ECA Digital (Lei 15.211/2025) | Não tinha | Entrou na seção 19 e na base M8 como fronteira (MURDOCK) | Base do MURDOCK v1.1; fontes do CONAR acima | 2026-10-20 | [SECUNDÁRIA via busca] |
+| CDC, Decreto 5.903/2006, Lei 10.962/2004, Lei 14.181/2021, Decreto 7.962/2013, LC 214/2025 no Planalto | [LEI] lidos em 20/10/2026 (v1.0) | Não reabertos (DNS do Planalto falhou pelo proxy); mantidos com a leitura da v1.0 | https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm e as demais URLs em D0 | 2026-10-20 | não consegui abrir; [LEI] da v1.0 mantido |
+| LifeFit: R$ 49,90, 4,99%, 6% | Hub financeiro, a conferir | Não estão no código do app v0.22.0 (sem meio de pagamento); continuam a conferir com o Matheus | `/home/user/Lifefit` (código, só leitura) | 2026-10-20 | [CONTA interna] |
+| Central de Lojas, tarifas da Shopee | Não tinha | Duas faixas só (`taxas.ts`); o ARGOS já aponta | `/home/user/service_workflow/src/lib/regras/taxas.ts` | 2026-10-20 | [CONTA, lido no código] |
+| Lei 12.965/2014 (Marco Civil) | Não citada | Continua não citada ("n/a" no pedido do DÉDALO; nada no MIDAS depende dela) | Nenhuma | 2026-10-20 | sem mudança |
+
+O que não deu para conferir: tudo o que dependia de abrir página (lista D0 em `revisao_2026-10-20/D_conferencia_web.md`, com 17 URLs prontas), mais as duas buscas recusadas por cota (LC 227/2026; Pix Automático).
+
+## 8. Identidade visual
+
+Sem mudança desde a v1.0: etiqueta de preço com um furo, em traço, e uma pequena faísca preenchida no canto, em índigo (`#A5B4FC` → `#4F46E5`, brilho `#818CF8`), sobre o quadro grafite da família. Arquivos: `icones/midas.svg`, `icones/midas.png`, `icones/midas.ico` e `MIDAS/midas.ico`. Função em uma frase: "lucro que fica, sem dar problema". Nenhum ícone foi gerado nesta revisão (regra do brief).

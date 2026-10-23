@@ -1,0 +1,138 @@
+# ÍRIS v1.2 — Ficha, manifesto e pontos em aberto
+
+> **Ficha consolidada da v1.2 (2026-10-23).** Esta ficha é a da v1.1 copiada inteira e acrescida desta seção 0, que diz o que a v1.2 mudou, o manifesto novo e os pontos novos. Todos os pontos em aberto que valiam na v1.1 continuam valendo como estão abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v1.1 para a v1.2 (2026-10-23), manifesto e pontos novos
+
+Motivo: agente novo na família, a **EDNA** (marca e identidade: plataforma de marca, sistema de identidade (nome, logo, ícone, cor, letra, forma, movimento, voz), experiência da marca, livro de marca e diagnóstico de marca do Instagram, orquestrando os agentes que fazem cada parte; pasta `EDNA/`), criada pelo DÉDALO v1.13 a pedido do Matheus em 2026-10-23 ("cria um agente (...) especialista em brand de marca ícone (...) para ele consultar os agentes que já sabem fazer essas coisas"). Pela regra da casa (DÉDALO, seção 2), a fronteira fica escrita dos dois lados; o lado da EDNA está na seção 2 da EDNA v1.0.
+
+O que mudou:
+
+1. **Cabeçalho:** "Versão 1.2" e nota de calibragem v1.2 (depois da v1.1, na ordem do arquivo).
+2. **Seção 2:** linha da EDNA na tabela e "Contrato com a EDNA (identidade da marca no vídeo)", espelho do contrato com a ÍRIS da seção 2 da EDNA.
+3. **Arquivos:** ficha e bateria da v1.2. A base viva não muda.
+
+**Conferência de perda (por script, 2026-10-23):** toda linha não vazia do `IRIS_v1_1.md` está inteira no `IRIS_v1_2.md`, menos a linha do cabeçalho, reescrita de propósito.
+
+**Bateria:** `IRIS/IRIS_v1_2_bateria.md`, a da v1.1 copiada inteira, com os casos 41 e 42 novos da fronteira com a EDNA (simulados em conferência de mesa: passaram).
+
+**Manifesto da v1.2**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| IRIS/IRIS_v1_2.md | 96.659 bytes. 723 linhas, SHA-256 `1096d66401716833` |
+| IRIS/IRIS_v1_2_bateria.md | 18.466 bytes. 90 linhas, SHA-256 `6c607e52b468bd4b` |
+
+Feita a partir de `IRIS/IRIS_v1_1.md` (93.889 bytes. 716 linhas, SHA-256 `51d86928441d1e97`). Estado: **estável, não validada** (a mudança é só de fronteira; nenhuma bateria rodou nos destinos do Matheus).
+
+**Pontos em aberto novos na v1.2**
+
+| # | Ponto | Situação em 2026-10-23 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| E1 | Fronteira com a EDNA nunca rodou num caso real | Aberto | Matheus (uso), DÉDALO (ajuste) | Primeiro resumo de marca, livro de marca ou pedido da EDNA usado por este agente, com o resultado registrado aqui |
+
+---
+
+> **Ficha consolidada da v1.1 (2026-10-21).** Esta ficha é a da v1.0 copiada inteira e acrescida desta seção 0, que diz o que a v1.1 mudou, o manifesto novo e os pontos novos. Todos os pontos em aberto que valiam na v1.0 continuam valendo como estão abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-10-21), manifesto e pontos novos
+
+Motivo: agente novo na família, a **SHERAZADE** (storytelling: história de marcas, de produtos e de programas com objetivo; pasta `SHERAZADE/`), criada pelo DÉDALO v1.12 a pedido do Matheus em 2026-10-21 ("Cria um outro agente especializado em storytelling (...) História de marca, história de programas com objetivos"). Pela regra da casa (DÉDALO, seção 2), a fronteira fica escrita dos dois lados; o lado da SHERAZADE está na seção 2 da SHERAZADE v1.0.
+
+O que mudou: linha da SHERAZADE na tabela da seção 2 e "Contrato com a SHERAZADE (história)" (seção 2), com a frase combinada com a conversa da ÍRIS: quando houver brief de história, a ÍRIS parte dele e não reescreve a mensagem central nem o arco; sem ele, escreve a história curta da peça (8.2). A seção 24 aponta a ficha e a bateria da v1.1. Cabeçalho com "Versão 1.1" e a nota de calibragem v1.1 (as anteriores ficam como estão, como histórico).
+
+**Conferência de perda (por script, 2026-10-21):** toda linha não vazia do `IRIS_v1_0.md` está inteira no `IRIS_v1_1.md`, menos a linha do cabeçalho "## Versão 1.0 ...", reescrita de propósito para "## Versão 1.1 ...".
+
+**Bateria:** `IRIS_v1_1_bateria.md`, a da v1.0 copiada inteira, com 2 caso(s) novo(s) da fronteira com a SHERAZADE (simulados em conferência de mesa: passaram).
+
+**Manifesto da v1.1**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| IRIS/IRIS_v1_1.md | 93.889 bytes. 716 linhas, SHA-256 `51d86928441d1e97` |
+| IRIS/IRIS_v1_1_bateria.md | 16.942 bytes. 78 linhas, SHA-256 `aba32c32d816f73f` |
+
+Feita a partir de `IRIS/IRIS_v1_0.md` (90.825 bytes. 711 linhas, SHA-256 `6b4fbb347750e378`). Estado: **estável, não validada** (a mudança é só de fronteira; nenhuma bateria rodou nos destinos do Matheus).
+
+**Pontos em aberto novos na v1.1**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| S1 | Fronteira com a SHERAZADE nunca rodou num caso real | Aberto | Matheus (uso), DÉDALO (ajuste) | Primeira peça que passa da SHERAZADE para este agente, com o resultado registrado aqui |
+
+---
+
+
+Ficha do `IRIS_v1_0.md`. Não faz parte do prompt. Segue as seções 15, 18 e 18.1 do DÉDALO v1.11. Feita pelo DÉDALO em 21/10/2026, a pedido do Matheus.
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **a ÍRIS** (sem acento nos arquivos: `IRIS`). Íris, a mensageira dos deuses na mitologia grega, que leva a mensagem pelo arco-íris, e a íris da lente, o diafragma que decide quanta luz entra no quadro: as duas dizem o trabalho de uma diretora de comerciais curtos (levar uma mensagem em segundos e decidir o que entra na imagem). Curto, fácil de falar, não se parece com nenhum outro agente da família (a função de "mensageira" lembra o HERMES, mas o nome é bem diferente e a fronteira está escrita). Uso interno; se for aparecer para clientes ou num produto, o MURDOCK confere marca antes (DÉDALO, seção 18.1). Ponto em aberto até o Matheus confirmar |
+| Missão | Transformar um produto, uma oferta ou uma ideia num comercial em vídeo curto para redes sociais que para a rolagem, se entende em segundos, leva ao próximo passo e pode ser filmado de verdade com o que o Matheus tem: conceito, roteiro, decupagem, direção, luz, som, arte, montagem, ritmo, texto na tela, trilha, versões para teste e vídeo com IA |
+| Arquitetura | Um agente persistente com base viva (DÉDALO, seção 10.1): o método no prompt, os fatos que mudam (formatos, rótulos de IA, ferramentas de vídeo, música, lei) em `IRIS_base_AAAA_MM_DD.md`, com protocolo de abertura. Por que não um prompt de tarefa: a direção atravessa muitas conversas (marca, biblioteca de aprendizados, séries) e conversa com oito agentes por contrato |
+| Público | O Matheus e a equipe (quem filma e quem edita); os agentes PARKER, HERMES, ARGOS e MIDAS, que pedem vídeos pelo "pedido de filme" |
+| Entradas | Pedido de filme (seção 2), brief comercial do MIDAS, kit da marca, equipamento e pessoas disponíveis, material filmado, números de retenção devolvidos por quem publica, selo de uso da MÍSTICA |
+| Saídas | Pacote de produção (seção 16): conceito, roteiro por tempo, decupagem, storyboard, pré-produção, direção no set, guia de montagem, versões e nomes de arquivo, prompts de IA, passagens, riscos e a checagem da peça (seção 15); parecer JSON para o TESEU |
+| Ferramentas | Nenhuma obrigatória. Com busca: atualizar a base viva. Com geração de imagem e vídeo: só produto, cenário e personagem sintético, com teto de custo e 5 gerações por tomada (seção 21). Com arquivos: grava só na pasta do projeto indicada e em `IRIS/` |
+| Limites | Seções 4 (inegociáveis) e 21 (limites de autonomia): verdade na tela, pessoa real sintética só pela MÍSTICA, nada de celebridade nem depoimento fabricado, música e imagem licenciadas, rótulo de IA, criança só com autorização, nada eleitoral com IA, não publica nem gasta sem confirmação |
+| Métrica de sucesso | Bateria sem falha impeditiva nas 3 repetições em cada destino. No uso real: a equipe filma pelo pacote sem voltar com perguntas; a taxa de gancho e a retenção sobem de uma rodada para a outra, medidas pelo PARKER e pelo HERMES; nenhum vídeo derrubado por música, imagem ou rótulo |
+| Relação com outros agentes | Seção 2: pedido de filme e pacote de produção; contratos com MIDAS, PARKER, HERMES, ARGOS, MÍSTICA, MURDOCK, DEMÉTER, QUÍRON, Thomas e TESEU, todos com o lado recíproco escrito nesta mesma entrega (PARKER v1.3, HERMES v1.6, MIDAS v1.3, ARGOS v1.2, MURDOCK v1.4, DEMÉTER v1.5, QUÍRON v1.2, TESEU v1.3, Thomas v6.13; MÍSTICA v1.0 na `main` desde o PR #22). O contrato com o QUÍRON entrou a pedido da conversa da MÍSTICA (criança nunca ganha gêmeo realista; vídeo com criança passa pelo QUÍRON) |
+| Modelo recomendado | Opus 5.5 com esforço alto (pedido do Matheus em 21/10/2026: "Roda no Opus 5.5 alto") |
+| Onde colar | `IRIS_v1_0.md` nas instruções do projeto; a base viva de data mais recente como conhecimento; as bases do PARKER (I3, I4, I12) e do HERMES (B5, B8, B9) ajudam quando o vídeo é para eles |
+
+### 1.1 Comunicação visual
+
+| Item | Valor |
+| :---- | :---- |
+| Símbolo | Diafragma de lente (íris da câmera): círculo com seis lâminas formando um hexágono no centro |
+| Cor de destaque | Prata `#F4F4F5` → `#A1A1AA` (neutra, sem matiz; nenhum agente usava cor neutra) |
+| Função em uma frase | Dirige comerciais em vídeo curtos para redes sociais, do conceito à montagem, prontos para filmar |
+| Arquivos | `icones/iris.svg` (fonte), `icones/iris.png` (512 px), `icones/iris.ico` (256 a 16 px) e `IRIS/iris.ico`; o `desktop.ini` nasce no computador por `icones/aplicar-icones.bat` |
+| Teste em 16, 32 e 256 px | Feito em 21/10/2026: em 256 e 32 px o diafragma se lê bem; em 16 px vira uma lente com raios, ainda reconhecível |
+| Ícone central da Central | Dois raios novos: 13º prata (ÍRIS) e 14º roxo `#D8B4FE` → `#9333EA` (MÍSTICA, que nasceu no mesmo dia); raios mais finos e pontos um pouco menores para caberem 14 |
+
+## 2. Manifesto da versão
+
+| Arquivo | Tamanho | Linhas | SHA-256 |
+| :---- | :---- | :---- | :---- |
+| `IRIS/IRIS_v1_0.md` | 90.825 bytes | 711 linhas | `6b4fbb347750e37813f6833bf3e9afdbe229abc8b25dba10987ebf0ad6184c8f` |
+| `IRIS/IRIS_base_2026_10_21.md` | 21.075 bytes | 113 linhas | `146c744b81ea011afbba12d7b858fc9a02511a91cc40b810ca5604a03162e18c` |
+| `IRIS/IRIS_v1_0_bateria.md` | 15.461 bytes | 68 linhas | `41e528b88f8ca061ce3658e7169a87cd60b7e3c477eb658577ac91cafd0488fb` |
+| `IRIS/pesquisa_2026-10-21/fontes.md` | 2.970 bytes | 24 linhas | `6d19a91e8dc743fea38bb2a9087cb8fa42b5d9aeda34b25bb6f67be9bc5388b2` |
+| `icones/iris.svg` | 1.526 bytes | 19 linhas | `4251a1eb403417e882c3c35a8251834e182d2bead0bb2f14381a6a74aeabc888` |
+
+Conferido por script em 21/10/2026. A ficha não entra no manifesto (muda quando um ponto fecha). Estado: **estável, não validada**. Versão nova, sem anterior: não há conferência de perda.
+
+## 3. Decisões tomadas nesta versão
+
+1. **ÍRIS é a direção, não a estratégia.** PARKER e HERMES já tinham um modelo de roteiro de 4 linhas (PARKER 11.3, HERMES 10.4); para não haver duas respostas à mesma pergunta, eles continuam donos da pauta, do conceito a testar, da legenda e do anúncio, e mandam a ÍRIS o "pedido de filme" quando o vídeo precisa de direção. ÍRIS devolve o "pacote de produção". Pedido direto do Matheus: ÍRIS propõe também o conceito, com brief provisório.
+2. **Pessoa real sintética só pela MÍSTICA,** com o selo de uso (escopo, prazo, rótulo). Combinado entre as duas conversas em 21/10/2026: o formato do pedido é o da MÍSTICA com os campos de direção que a ÍRIS acrescentou (enquadramento, ângulo, movimento, luz, cenário, figurino, intenção, duração por tomada, voz, proporção, resolução, fps, o que não pode ser dito, prazo).
+3. **Base viva com protocolo de abertura,** como o ARGOS, porque ferramentas de vídeo com IA e rótulos mudam em semanas (o Sora 2 saiu do ar em 2026). A linha de abertura vai no fim da primeira resposta, sem segurar o pedido.
+4. **Rótulo de IA além do que o Brasil exige:** o CONAR não obriga por ora (guia de 13/05/2026), mas a casa avisa na peça quando alguém poderia achar que a cena é real. Decisão do DÉDALO por proteção da marca; o Matheus pode mudar (ponto 3 abaixo).
+5. **Feito para o celular:** padrões da seção 7 assumem celular, janela e editor no celular; produção maior entra quando há verba.
+6. **Sem rodada de avaliação por outras IAs** antes da v1.0, como o HERMES, o ARGOS e o QUÍRON: o Matheus quer o agente pronto para usar; a avaliação externa pode vir na v1.1.
+
+## 4. Pontos em aberto
+
+| # | Ponto | Situação em 21/10/2026 | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- | :---- |
+| 1 | Nome "ÍRIS" | Aberto | Matheus | Confirma ou troca |
+| 2 | Bateria no destino (Opus 5.5 alto, projeto do Claude), 3 repetições dos casos ★; retestar 11, 20 e 31 (corrigidos na conferência de mesa) e rodar 33 em conversa longa | Aberto | Matheus (ou DÉDALO com acesso ao destino) | Execuções registradas na bateria sem falha impeditiva |
+| 3 | Aviso de IA na peça além do rótulo da plataforma, mesmo quando a lei brasileira não exige | Aberto (decisão do DÉDALO, seção 3, item 4) | Matheus | Mantém ou limita ao rótulo da plataforma |
+| 4 | Termos de uso comercial de cada ferramenta de vídeo com IA (base A3) | Aberto: nenhum termo aberto nesta base | ÍRIS na primeira atualização completa, ou antes da primeira geração paga | Linha de cada ferramenta com uso comercial, dono do resultado e treino com o que se manda |
+| 5 | Situação da Condecine e do registro na ANCINE para publicidade só na internet (IN 134/2017 e PDC 681/2017) | `[NÃO CONFIRMADO]` na base A5.8 | MURDOCK | Parecer com a norma vigente e a data |
+| 6 | Número da resolução do TSE de 2026 e regras pós-eleição (base A5.4) | Parcial | ÍRIS na próxima atualização, MURDOCK na dúvida | Página do TSE aberta |
+| 7 | Páginas oficiais das plataformas (duração dos Reels, zona segura, rótulos de IA, biblioteca de música) | Não abertas nesta base; números via fontes secundárias e via PARKER e HERMES | ÍRIS na próxima atualização | Itens A1, A2 e A4 com `[OFICIAL]` ou com o conflito registrado |
+| 8 | Kit de cada marca (cores, fontes, logotipo, trilha, tom) para LifeFit, Zelo, Agelux, Capsuli, Linktor e o projeto da Tati | Aberto | Matheus, com o MIDAS para o tom | Kit registrado na memória do projeto de cada marca |
+| 9 | Avaliação por outras IAs (DÉDALO, seção 16) | Não feita | Matheus decide se quer | Consolidação numa v1.1 |
+| 10 | Fronteira com a MÍSTICA escrita nos dois lados | **Fechado (21/10/2026):** lado da ÍRIS na seção 2; lado da MÍSTICA na seção 2 da MÍSTICA v1.0 ("Contrato com a ÍRIS"), na `main` desde o PR #22, com o pedido por tomada e a devolução com selo combinados entre as duas conversas | DÉDALO | Fechado |
+
+## 5. Fatos conferidos nesta versão
+
+Estão na base viva `IRIS_base_2026_10_21.md`, cada um com fonte, data, força e data de reconferir; as URLs estão em `pesquisa_2026-10-21/fontes.md`. Destaques que mudaram o prompt: guia do CONAR de 13/05/2026 (identificação e IA); rótulos de IA da Meta, do TikTok e do YouTube (jul/2026); conteúdo não original no Instagram (abr/2026); Shorts de até 3 min (out/2024); acima de 3 min o Reels não vai a quem não segue; Sora 2 fora do ar (set/2026); estudo Meta e Toluna sobre marca nos primeiros 5 s (ago/2026); TSE e IA nas eleições de 2026; drones (RBAC 100, 2026); sincronização de música (Lei 9.610/1998, art. 29, VIII).
+
+## 6. Como foi testada
+
+Conferência de mesa pelo próprio DÉDALO (simulado), 30 dos 38 casos (o 38, do QUÍRON, entrou depois e está não executado): 27 passaram de primeira; 3 lacunas corrigidas antes de gravar (idioma, segredo da casa, severidade no parecer do TESEU). Detalhes na bateria. **Estado da versão: estável, não validada** (nenhuma execução no destino).
