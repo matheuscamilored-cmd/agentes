@@ -56,6 +56,7 @@ Conferido por script em 23/10/2026. A ficha não entra no manifesto (muda quando
 10. **Base de conhecimento, não base viva.** Os itens de plataforma (ícones de app, Instagram) se reconferem até 23/04/2027 e os de lei até 23/10/2027 (seção 25).
 11. **Sem rodada de avaliação por outras IAs** antes da v1.0, como a SHERAZADE, a ÍRIS e a MÍSTICA: o Matheus quer o agente pronto para usar; a avaliação pode vir na v1.1.
 12. **Modelo:** Opus 5.5 com esforço extra, pedido do Matheus nesta criação; fica registrado como exceção à regra geral do Opus 5.5 médio.
+13. **Livro de marca entregue como apresentação HTML** (ajuste de 23/10/2026, pedido do Matheus depois do livro da Capsuli v2): slides autocontidos com amostras de cor reais, espécimes de letra, ícones desenhados, pares fazer / não fazer e sem emoji; o markdown vira fonte opcional (seção 13.1).
 
 ## 4. Pontos em aberto
 
