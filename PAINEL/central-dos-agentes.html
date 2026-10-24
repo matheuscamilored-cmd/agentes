@@ -212,6 +212,8 @@ td .sub{color:var(--muted);font-size:12.5px;margin-top:3px}
   .hero .acts{grid-column:1/-1;justify-content:flex-start}
   .timeline li{grid-template-columns:72px 18px minmax(0,1fr)}
   .chat{height:70vh}
+  /* Alvo de toque de 44 px no celular (TESEU, Central, 2026-10-24: 16 alvos de 32 a 37 px) */
+  button,select,input:not([type=checkbox]):not([type=radio]),a.btn{min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>

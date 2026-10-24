@@ -46,7 +46,7 @@ Opções: `--aparelhos celular` · `--temas claro,escuro` · `--jornada "Nome"` 
 
 ## 5. Roteiro novo
 
-Copie `roteiros/_modelo.json`, troque nome, endereço e jornadas. Cada jornada começa com `abrir`. Ache os elementos como o usuário vê: texto do botão, rótulo do campo, texto de exemplo; seletor CSS só em último caso. Valor secreto só como `{{env:NOME}}`.
+Copie `roteiros/_modelo.json`, troque nome, endereço e jornadas. Cada jornada começa com `abrir`. Ache os elementos como o usuário vê: texto do botão, rótulo do campo, texto de exemplo; seletor CSS só em último caso. Valor secreto só como `{{env:NOME}}`. Página que deve dar erro (ex.: link com token inválido) leva `"status_esperado": 404` no passo `abrir`: aí o 404 é o esperado, e outra resposta vira achado S2.
 
 ## 6. O que o kit nunca faz
 

@@ -32,7 +32,9 @@ for (const c of indice.chamados) {
   } catch (e) { faltaram.push({ ...c, erro: 'resposta não é JSON válido' }); continue; }
   // Fora do formato (sem a lista "achados"): também "sem parecer", sem o TESEU completar no lugar do agente.
   if (!Array.isArray(r.achados)) { faltaram.push({ ...c, erro: 'resposta fora do formato (sem a lista "achados")' }); continue; }
-  const sigla = c.pasta.slice(0, 3).toUpperCase();
+  // Sigla de 3 letras pela pasta; pasta que começa com número ganha sigla própria (o 3D MAKER virava "3D_", 2026-10-24).
+  const SIGLAS = { '3D_MAKER': 'TDM' };
+  const sigla = SIGLAS[c.pasta] || c.pasta.slice(0, 3).toUpperCase();
   pareceres.push({
     agente: c.nome, pasta: c.pasta, versao: limpa(r.versao || c.versao, 20), nota: limpa(r.nota_geral, 800),
     elogios: (r.elogios || []).slice(0, 8).map((e) => limpa(e, 300)),

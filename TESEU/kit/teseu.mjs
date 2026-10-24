@@ -233,7 +233,10 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
           }
           // Página que responde 404 ou 500 não "abriu": o usuário vê uma tela de erro.
           const st = resp?.status() ?? 200;
-          if (st >= 400) { const err = new Error(`A página respondeu ${st} (${st === 404 ? 'não existe' : 'erro do servidor'}) em ${destino}`); err.sev = 'S1'; throw err; }
+          // Página que DEVE dar erro (ex.: orçamento com token inválido): o roteiro diz "status_esperado": 404 no passo (2026-10-24).
+          if (p.status_esperado !== undefined) {
+            if (st !== Number(p.status_esperado)) { const err = new Error(`Esperava a resposta ${p.status_esperado} e veio ${st} em ${destino}`); err.sev = 'S2'; throw err; }
+          } else if (st >= 400) { const err = new Error(`A página respondeu ${st} (${st === 404 ? 'não existe' : 'erro do servidor'}) em ${destino}`); err.sev = 'S1'; throw err; }
           // Recurso de fora que não responde (fonte, rastreador) não pode travar o teste: espera a carga até 10 s.
           await page.waitForLoadState('load', { timeout: 10000 }).catch(() => ambiente.push(`a carga completa de ${page.url()} passou de 10 s`));
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
