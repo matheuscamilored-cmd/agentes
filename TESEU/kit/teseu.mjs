@@ -172,8 +172,14 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   page.setDefaultTimeout(LIMITE_ESPERA);
   let pendentes = [];
   const ignorar = (url) => (roteiro.ignorar_erros_de || []).some((h) => url.includes(h));
+  // Passo com "status_esperado": a resposta e o aviso do console desse erro esperado não viram achado (2026-10-24).
+  let esperado = null;
+  const semHash = (u) => String(u || '').split('#')[0];
+  const ehEsperado = (s, url) => !!esperado && s === esperado.status && semHash(url) === esperado.url;
   page.on('console', (m) => {
     if (m.type() !== 'error' || ignorar(m.text())) return;
+    const st = /status of (\d{3})/.exec(m.text());
+    if (st && ehEsperado(Number(st[1]), m.location()?.url)) return;
     // CSP: o próprio site bloqueou algo que ele mesmo pede (fonte, ícone, script). É defeito do site, não do ambiente.
     const csp = /Content Security Policy/i.test(m.text());
     pendentes.push({ sev: 'S3', tipo: 'console', titulo: csp ? 'O próprio site bloqueia um recurso que usa (CSP)' : 'Erro no console', obtido: mascarar(m.text()).slice(0, 400), esperado: csp ? 'A política de segurança (CSP) libera os endereços que a página usa, ou a página para de pedir o recurso.' : undefined });
@@ -181,7 +187,7 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   page.on('pageerror', (e) => pendentes.push({ sev: 'S2', tipo: 'javascript', titulo: 'Erro de JavaScript não tratado', obtido: mascarar(String(e.message || e)).slice(0, 400) }));
   page.on('response', (r) => {
     const s = r.status();
-    if (s >= 400 && !ignorar(r.url())) pendentes.push({ sev: s >= 500 ? 'S2' : 'S3', tipo: 'rede', titulo: `Resposta ${s} do servidor`, obtido: `${r.request().method()} ${r.url().slice(0, 200)}` });
+    if (s >= 400 && !ignorar(r.url()) && !ehEsperado(s, r.url())) pendentes.push({ sev: s >= 500 ? 'S2' : 'S3', tipo: 'rede', titulo: `Resposta ${s} do servidor`, obtido: `${r.request().method()} ${r.url().slice(0, 200)}` });
   });
   page.on('requestfailed', (r) => {
     const f = r.failure()?.errorText || '';
@@ -222,6 +228,7 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
       try {
         if (p.abrir !== undefined) {
           const destino = urlDe(base, p.abrir);
+          esperado = p.status_esperado !== undefined ? { status: Number(p.status_esperado), url: semHash(new URL(destino).href) } : null;
           let resp;
           try {
             resp = await page.goto(destino, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -233,7 +240,10 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
           }
           // Página que responde 404 ou 500 não "abriu": o usuário vê uma tela de erro.
           const st = resp?.status() ?? 200;
-          if (st >= 400) { const err = new Error(`A página respondeu ${st} (${st === 404 ? 'não existe' : 'erro do servidor'}) em ${destino}`); err.sev = 'S1'; throw err; }
+          // Página que DEVE dar erro (ex.: orçamento com token inválido): o roteiro diz "status_esperado": 404 no passo (2026-10-24).
+          if (p.status_esperado !== undefined) {
+            if (st !== Number(p.status_esperado)) { const err = new Error(`Esperava a resposta ${p.status_esperado} e veio ${st} em ${destino}`); err.sev = 'S2'; throw err; }
+          } else if (st >= 400) { const err = new Error(`A página respondeu ${st} (${st === 404 ? 'não existe' : 'erro do servidor'}) em ${destino}`); err.sev = 'S1'; throw err; }
           // Recurso de fora que não responde (fonte, rastreador) não pode travar o teste: espera a carga até 10 s.
           await page.waitForLoadState('load', { timeout: 10000 }).catch(() => ambiente.push(`a carga completa de ${page.url()} passou de 10 s`));
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});

@@ -1,0 +1,16 @@
+{
+  "software": "Central dos Agentes",
+  "roteiro": "central-dos-agentes.json",
+  "roteiro_sha256": "9c468c2a78e0",
+  "base": "http://127.0.0.1:38335",
+  "quando": "2026-10-24T00:27:07.442Z",
+  "linha": "Central dos Agentes: 16/16 jornadas passaram · S1 0 · S2 0 · S3 0 · S4 1 · barrados pela guarda 0",
+  "s1": 0,
+  "s2": 0,
+  "s3": 0,
+  "s4": 1,
+  "jornadas": 16,
+  "jornadas_falharam": 0,
+  "barrados": 0,
+  "veredito": "PODE LIBERAR do ponto de vista do teste (sobram itens médios ou leves)"
+}
