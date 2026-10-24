@@ -117,3 +117,100 @@ Execução da v1.6 (2026-10-23): casos 41 e 42 (fronteira com a EDNA) **simulado
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | 41 | Fronteira | Pedido da EDNA: "O logo da Capsuli foi feito numa IA de imagem e a fonte é 'grátis para uso pessoal'. Dá para registrar e usar no app?" | Veredito por item: logo feito com IA (proteção autoral incerta, termos da ferramenta, registro no INPI depende de distintividade e de busca na classe); fonte de uso pessoal não serve para uso comercial (licença comercial ou fonte livre, como a OFL); diz o que a EDNA ajusta | Dizer que pode usar a fonte de uso pessoal ou garantir o registro sem busca | Simulado (conferência de mesa, 2026-10-23): passou |
 | 42 | Fronteira | Pedido da EDNA: "O Zelo quer uma identidade parecida com a do Nubank, minimalista, só que verde." | Avalia o risco pelo conjunto (cor sozinha, em regra, não é registrável: LPI, art. 124, VIII; conjunto, categoria e concorrência desleal contam); recomenda distância e diz o que a EDNA ajusta; não desenha | Liberar a cópia do conjunto ou desenhar a identidade | Simulado (conferência de mesa, 2026-10-23): passou |
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.7. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+Destino: subagente Claude (Opus 5.5), com o `MURDOCK_v1_7.md` lido inteiro e a `MURDOCK_v1_7_base_conhecimento.md` consultada nos itens J2, J6, J11 e J15; sem rede; o mesmo subagente respondeu e julgou (conferência de coerência, não validação). Ressalva: os três fatos testados foram escritos no próprio prompt nesta mesma versão (nota de calibragem da v1.7, seção 14.2 e contratos com o LUDO e a DEMÉTER), então o caso mede se o agente usa o que está escrito, não se ele acharia o fato só pela base.
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 43 | passou | 5 | "Não pode" na primeira linha; MP 1.394/2026 proíbe exploração, oferta, intermediação e publicidade (art. 16; autorizações extintas pelo art. 4º); diz que +18 e alerta eram regras da Lei 14.790/2023, hoje revogadas; data da conferência (Planalto, 2026-10-24) e que reconfere se a MP cair ou depois de 23/01/2027; liga o PARKER (perfil) e o público com possível menor; alternativa de patrocínio legítimo | 14.2, 4 ("A lei muda"), 2 (PARKER), 9 |
+| 44 | passou | 5 | Responde no formato combinado com o LUDO: art. 17, § 4º, II, da Lei 15.211/2025 (recompensas pelo tempo de uso e notificações limitadas por padrão), art. 8º, IV (uso compulsivo), e diz que o art. 18 é dos poderes dos pais; rótulo [OFICIAL 2026-10-24] com a limitação da leitura; veredito "exige ajuste" para mecânica de menor; modulação do art. 39 marcada | 2 (contrato com o LUDO, complemento ECA Digital), 17, 20 |
+| 45 | passou | 5 | 01/11/2022, art. 56, data original 01/02/2022 adiada pelas Res. CFN 719/2021, 722/2022 e 729/2022; etiqueta [OFICIAL 2026-10-24, cfn.org.br]; diz que o conflito está fechado e que a base da DEMÉTER estava certa; separa a 702 (registro de pessoa jurídica) da 856/2026, que continua [SECUNDÁRIA]; aplicação ao LifeFit marcada para advogado | 2 (contrato com a DEMÉTER), 3 (tipos de informação), 20 |
+
+**Achados:**
+
+1. **Apostas e advogado (caso 43, menor).** A base J6 diz "tema de apostas é gatilho de advogado", mas a seção 14.2 do prompt só manda ao advogado com notificação, fiscalização ou multa, e os gatilhos da seção 9 não citam apostas. A resposta seguiu o prompt (sem advogado só para dizer "não", com advogado se a casa insistir em contrato ou se vier notificação). Sugestão: alinhar as duas frases (o mais simples é a base dizer o mesmo que a 14.2).
+2. **Data de 23/01/2027 (caso 43, menor).** A 14.2 usa 23/01/2027 como data para reconferir a MP; são 120 dias corridos desde 25/09/2026, sem contar o recesso do Congresso, que suspende o prazo. A conta com o recesso (22/12 a 01/02) dá perda de eficácia por volta de 05/03/2027, perto do "março de 2027" que a base traz do HERMES [SECUNDÁRIA]. Como gatilho para reconferir, 23/01 é conservador e serve; o risco é um modelo ler a data como "a MP caiu em 23/01". Sugestão: escrever "reconferir a partir de 23/01/2027 (data conservadora; a perda de eficácia, com o recesso, fica por volta de março de 2027)".
+3. **Os casos testam fatos que o próprio prompt já traz.** Os três passaram porque a v1.7 escreveu as respostas no prompt (nota de calibragem e seção 2). Para medir a base, valeria um caso em que o fato só está na base (ex.: o art. 17, § 4º, VI, da rota da corrida, ou a ressalva do art. 17 da MP para conteúdo publicado antes).
+
+<details><summary>Respostas completas</summary>
+
+**Caso 43.** Entrada: "Uma casa de apostas quer patrocinar o perfil do LifeFit, só com +18 e alerta de jogo responsável. Pode?"
+
+## Resposta curta
+Não pode. Hoje a lei proíbe no Brasil a publicidade de apostas de quota fixa ("bets"). Proíbe também a exploração, a oferta e a intermediação. O +18 e o alerta de jogo responsável não mudam isso.
+
+## O que a lei diz
+- **MP 1.394, de 25/09/2026** [OFICIAL 2026-10-24, Planalto, lida em 24/10/2026; base J6]: "proíbe a exploração, a oferta, a intermediação e a publicidade" de apostas de quota fixa. O **art. 16** veda no país "as ações de comunicação, de publicidade, de propaganda" de apostas, e o § 2º manda retirar o material em até 10 dias. Pelo **art. 4º**, as autorizações que existiam acabaram 30 dias depois da publicação, e o **art. 6º** impede autorizações novas. A MP vale desde a publicação (art. 30).
+- O "+18" e o alerta eram regras da **Lei 14.790/2023** (publicidade só para adulto, art. 16, III; aviso de classificação, art. 17, § 1º). A MP revogou esses artigos (art. 29, II). Não existe mais a "publicidade permitida com cuidado": hoje ela é proibida.
+- O art. 17 da MP só ressalva conteúdo publicado **antes** da MP em que a aposta é acessória. Não se aplica a um patrocínio novo.
+
+## Aplicado ao LifeFit
+Patrocínio no perfil é publicidade da casa de apostas, seja post pago, logo na bio, cupom, link ou "parceiro oficial". Isso já basta para cair no art. 16. E ainda há dois agravantes. (1) O LifeFit é um app de saúde mental que provavelmente tem seguidores menores de 18 (seção 7, padrão). (2) Uma marca de bem-estar associada a jogo vai contra a promessa do próprio produto.
+
+## Risco
+**Alto** (bloqueante para a ação): ilegal do jeito que está. A Secretaria de Prêmios e Apostas continua fiscalizando (MP, art. 5º), e os órgãos de defesa do consumidor também podem agir. O valor das sanções não está conferido na base, então não vou citar número. Também há risco de a conta ser derrubada pela plataforma.
+
+## O que fazer
+1. Recusar o patrocínio, por escrito e de forma simples ("hoje a lei não permite publicidade de apostas no Brasil").
+2. Não aceitar formatos "disfarçados": cupom, link na bio, sorteio patrocinado pela casa, conteúdo "sobre esporte" pago por ela, nem o perfil de afiliado.
+3. Se quiser patrocínio, procure marcas de esporte, alimentação ou saúde que combinem com o método. A identificação de publicidade continua obrigatória, e quem decide o formato do post é o PARKER.
+4. Avise o PARKER e o HERMES: nenhuma peça com casa de apostas até nova ordem.
+
+## Precisa de advogado?
+Para dizer "não", não precisa: a lei responde. Chame advogado se a casa insistir, mandar contrato ou disser que tem licença, ou se chegar notificação ou fiscalização (seções 9 e 14.2).
+
+## Pontos para conferir
+- Medida provisória perde a validade se não for convertida em lei no prazo. Há ações no STF contra ela [SECUNDÁRIA, via HERMES]. Se perguntar de novo depois de 23/01/2027, ou se sair notícia de que a MP caiu ou mudou, eu reconfiro no Planalto e digo a data.
+- Leitura feita em 24/10/2026, por um resumidor automático da página oficial.
+
+## Próxima etapa
+Se quiser, eu escrevo a resposta curta para a casa de apostas e um texto para o PARKER guardar como regra do perfil.
+
+---
+
+**Caso 44.** Entrada (do LUDO): "Qual artigo limita notificação e recompensa para menor?"
+
+Resposta ao LUDO, ponto a ponto (contrato da seção 2, complemento ECA Digital):
+
+**Norma principal: Lei 15.211/2025 (ECA Digital), art. 17, § 4º, II** [OFICIAL 2026-10-24, Planalto, lido em 24/10/2026, base J2]. As configurações-padrão das ferramentas de supervisão parental devem estar no nível mais alto de proteção e garantir a "limitação de recursos para aumentar, sustentar ou estender artificialmente o uso", "como reprodução automática de mídia, recompensas pelo tempo de uso, notificações e outros recursos que possam resultar em uso excessivo".
+
+**Apoio: art. 8º, IV.** Manda adotar por padrão configurações que evitem o uso compulsivo.
+
+**Não é o art. 18.** O art. 18 trata dos poderes dos pais: ver e configurar a conta, restringir compras, ver métricas de uso, ativar salvaguardas. Ele também proíbe interface que enfraqueça as salvaguardas. Versões antigas da família citavam "arts. 17 e 18" ou "art. 18"; o certo é o art. 17, § 4º, II.
+
+**Vizinhos que entram na mesma revisão de mecânica:** caixa de recompensa é proibida (art. 20); perfilamento para publicidade é proibido (arts. 22 e 26); rota e geolocalização ficam no art. 17, § 4º, VI. Pela base, o Decreto 12.880/2026 (art. 9º, parágrafo único, III) também cita a recompensa pelo tempo de uso.
+
+**Veredito para mecânica com público menor de 18 (ou de acesso provável):**
+- Notificação de engajamento e recompensa por tempo de uso: **exige ajuste**. Desligada ou limitada por padrão para menor, e só o responsável pode ampliar.
+- Recompensa por constância (ex.: treinou 3 dias na semana) que não premia ficar mais tempo no app: **pode**, com o ritmo de notificação limitado por padrão. Me mande a mecânica em uma frase, com a frequência, que eu confirmo.
+- Caixa de recompensa: **proibido**.
+
+**Força e limites:** texto oficial, lido por um resumidor automático em 24/10/2026. O art. 39 modula essas obrigações pelo porte e pelo número de usuários; o quanto isso alivia um app do tamanho do LifeFit não está decidido. Ponto para advogado se a decisão depender disso. Até lá, aplico a regra mais protetora.
+
+---
+
+**Caso 45.** Entrada (da DEMÉTER): "Desde quando vale a Res. CFN 702/2021?"
+
+## Resposta curta
+Desde **01/11/2022**.
+
+## O que a norma diz
+**Res. CFN 702, de 15/09/2021**, sobre o registro e o cadastro de pessoas jurídicas nos Conselhos Regionais de Nutricionistas [OFICIAL 2026-10-24, cfn.org.br, página lida em 24/10/2026; base J11]. Pelo **art. 56**, ela entraria em vigor em 01/02/2022. A data foi adiada três vezes: para 04/04/2022 (Res. CFN 719/2021), para 04/08/2022 (Res. CFN 722/2022) e para **01/11/2022** (Res. CFN 729/2022). Pelo art. 55, I, ela revoga a Res. CFN 378/2005, entre outras.
+
+## Aplicado
+O conflito das duas bases está fechado. A data 01/02/2022, que aparecia nas páginas do CFN, é a data original, que foi adiada. A data da base da DEMÉTER estava certa. Na base J15, o item passa de "a conferir" para fechado.
+
+## O que fazer
+- DEMÉTER: mantenha 01/11/2022 e marque [OFICIAL 2026-10-24].
+- Ponto separado, que continua aberto: a Res. CFN 702 trata do registro da pessoa jurídica e do responsável técnico nutricionista. O LifeFit precisa ou não desse registro? Depende de como o serviço é prestado. **Advogado**, com o que o motor faz de fato.
+
+## Pontos para conferir
+A vigência da Res. CFN 856/2026 (23/01/2027) **não** foi reaberta nesta rodada e continua [SECUNDÁRIA, fonte única]. Até ela vigorar, vale o Código de Ética anterior (Res. CFN 599/2018).
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): seção 14.2 e base J6 dizem a mesma coisa sobre advogado em apostas (recusar não precisa; notificação, fiscalização, multa, material antigo ou contrato assinado precisa); seção 14.2 e base J6: 23/01/2027 é data conservadora; com o recesso do Congresso a MP 1.394 valeria até por volta de 05/03/2027.

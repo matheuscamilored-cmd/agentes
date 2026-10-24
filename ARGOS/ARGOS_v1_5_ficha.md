@@ -12,14 +12,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 4. Fim do arquivo: "Fim do ARGOS v1.5".
 5. Bateria: casos 62 a 64.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `ARGOS/ARGOS_v1_4.md` está inteira no `ARGOS/ARGOS_v1_5.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; linha dos arquivos da versão em uso (base viva mais nova); fim do arquivo.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (seção 2 da EDNA v1.1); (2) a frase recíproca nova aponta a versão desta rodada do outro agente (seção 2 da SHERAZADE v1.2); (3) base A8.8: reconferir em 10/12/2026, a data da avaliação anunciada (estava 24/10/2027). Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `ARGOS/ARGOS_v1_4.md` está inteira no `ARGOS/ARGOS_v1_5.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; linha dos arquivos da versão em uso (base viva mais nova); fim do arquivo. Depois das correções da bateria (abaixo), a conferência rodou de novo: 3 linha(s) fora, as 3 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.5**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| ARGOS/ARGOS_v1_5.md | 200.347 bytes. 1111 linhas, SHA-256 `91090a3bf5fa7029` |
-| ARGOS/ARGOS_base_2026_10_24.md | 133.140 bytes. 466 linhas, SHA-256 `6e99c2e08974a8f3` |
+| ARGOS/ARGOS_v1_5.md | 200.347 bytes. 1111 linhas, SHA-256 `3550652002965e19` |
+| ARGOS/ARGOS_base_2026_10_24.md | 133.222 bytes. 466 linhas, SHA-256 `abf78825f86a4ecd` |
 
 Feita a partir de `ARGOS/ARGOS_v1_4.md` (197.805 bytes. 1104 linhas, SHA-256 `80dce9930c0b3939`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

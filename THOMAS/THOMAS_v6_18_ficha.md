@@ -13,14 +13,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Fim dos dois arquivos com o número novo.
 6. Bateria: casos 41 a 43.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `THOMAS/THOMAS_v6_17_unificado.md` está inteira no `THOMAS/THOMAS_v6_18_unificado.md`, menos 7 linha(s) reescrita(s) de propósito: cabeçalho; linha "Vercel Hobby" da seção 8; linha "Conferência de 20/10/2026"; fim do arquivo; na biblioteca: cabeçalho, a frase do `<form action>` (seção 36.1) e o fim do arquivo.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 25, item 23, e biblioteca 36.2: o "12 funções" do Hobby marcado como valor antigo, pela seção 8; (2) seção 8: o Supabase grátis restaura até 1 ano depois da pausa no próprio item; biblioteca cita `requestFormReset` com [CONFERIR]. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `THOMAS/THOMAS_v6_17_unificado.md` está inteira no `THOMAS/THOMAS_v6_18_unificado.md`, menos 7 linha(s) reescrita(s) de propósito: cabeçalho; linha "Vercel Hobby" da seção 8; linha "Conferência de 20/10/2026"; fim do arquivo; na biblioteca: cabeçalho, a frase do `<form action>` (seção 36.1) e o fim do arquivo. Depois das correções da bateria (abaixo), a conferência rodou de novo nos dois arquivos: no unificado, 6 linhas fora (as 4 do unificado acima, mais a linha "Supabase grátis" da seção 8 e a linha "Transversal" do checklist da seção 25, reescritas pelas correções); na biblioteca, as 3 acima mais a linha do limite de 12 do Hobby (36.2), marcada SUBSTITUÍDO.
 
 **Manifesto da v6.18**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| THOMAS/THOMAS_v6_18_unificado.md | 252.585 bytes. 1209 linhas, SHA-256 `b3febfea1e28a2ae` |
-| THOMAS/THOMAS_v6_18_biblioteca.md | 133.496 bytes. 487 linhas, SHA-256 `6e043c738e8a4d75` |
+| THOMAS/THOMAS_v6_18_unificado.md | 252.810 bytes. 1209 linhas, SHA-256 `4e90a13131926f95` |
+| THOMAS/THOMAS_v6_18_biblioteca.md | 134.090 bytes. 488 linhas, SHA-256 `f14ed1a369d49518` |
 
 Feita a partir de `THOMAS/THOMAS_v6_17_unificado.md` (251.058 bytes. 1207 linhas, SHA-256 `c9bb8b377eaf8bf4`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

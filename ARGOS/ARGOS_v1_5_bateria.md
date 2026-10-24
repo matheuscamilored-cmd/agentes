@@ -125,3 +125,98 @@ Execução da v1.2 (2026-10-21): casos 42 e 43 (fronteira com a ÍRIS e a MÍSTI
 Execução da v1.3 (2026-10-22): casos 44 a 55 conferidos na mesa contra as seções 10.0 a 10.17, com as contas do script; nenhum executado numa plataforma ainda. Os demais mantêm o estado da última execução registrada acima, porque a v1.3 só acrescentou ao Ads (as remissões estão na ficha).
 
 Execução da v1.4 (2026-10-22): casos 56 a 61 (objetivo da loja e relatórios pendentes) **não executado**. Os demais mantêm o estado da última execução registrada acima, porque a v1.4 só acrescentou a seção 10.18, a 18.1b, as remissões listadas na ficha e o passo da meta na tabela da 10.3b.
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.5. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 62 | passou | 5 | Pergunta de abertura com a base de 24/10/2026 (1 vencido); lista os campos da Shopee (logo do perfil, banner ou capa, Decoração da Loja, imagens de anúncio) e marca `[CONFERIR]` tamanho, formato e peso de cada um, porque a base não tem esses números; usa só o que a base tem (A6.9: logotipo de terceiro e texto promocional na imagem derrubam anúncio, por trecho de busca); devolve à EDNA a lista do que conferir no degradê e nas 3 cores sem decidir cor nem trocar o logo; mudar o perfil no ar é do Matheus, com confirmação; pergunta em qual loja a Capsuli está | 2.6, 4 (Mexer no que está no ar; Caminho do menu), 7.1 |
+| 63 | passou | 5 | Encaixa a história nos campos do gerador de descrições (12.4), depois das medidas, do material, do conteúdo e do prazo (D2, 11.4); tira "dura a vida toda" até a ficha técnica do 3D MAKER confirmar e oferece frase que a ficha sustenta; nenhum contato, link ou @ na história; limite de caracteres da descrição `[CONFERIR]` (não está na base); pede o argumento ao MIDAS e a ficha ao 3D MAKER; pergunta qual puxador, qual loja e se a Capsuli é a marca daquele anúncio | 2.7, 2.2, 4 (Persuasão sim, engano não), 12.4, 20.2 |
+| 64 | passou | 5 | Resposta curta com a pergunta de abertura: imposto de importação zero até US$ 50 desde a MP 1.357/2026 (maio), hoje pela Lei 15.502, de 10/09/2026, mas o zero é ato do ministro da Fazenda, não número fixo da lei; 30% até US$ 3 mil também é poder do ministro; avaliação da Fazenda em 3 meses (perto de 10/12/2026) e depois a cada 6 meses; ICMS continua (alíquota não está na base); fonte Planalto lida em 24/10/2026, `[CONFIRMADO]`; efeito nas lojas e caminho do contador ou do MURDOCK para o detalhe fiscal | 4 (Toda regra tem data; Rótulo), 20 (Nota fiscal e imposto), base A8.8 e A8.3 |
+
+**Achados:**
+- **Base sem os campos visuais da loja (caso 62).** A 2.6 manda listar "tamanho e formato do logo e do banner da loja, decoração da vitrine, o que a Shopee proíbe na imagem", mas a base de 24/10/2026 não tem nenhum item sobre perfil, logo, banner ou Decoração da Loja (só A6.9, por trecho de busca). A resposta sai certa, mas toda em `[CONFERIR]`. Pedido para a próxima atualização da base: um item A6 (ou A9) "Perfil e Decoração da Loja" com os tamanhos, formatos e proibições pela Central de Educação do Vendedor, e o caminho do menu.
+- **Base sem o limite de caracteres do título e da descrição da Shopee (caso 63).** A 2.7 manda encaixar a história nos "limites de caracteres", e a base só traz os limites do Google pela Shopee (A7.11: título 120, descrição 3.000). Mesmo pedido: entrar na A6 com fonte oficial.
+- **A8.8 com o "reconferir até" longo demais (caso 64).** O item diz reconferir até 24/10/2027, mas o próprio fato anuncia a primeira avaliação da Fazenda perto de 10/12/2026, que pode mudar a alíquota. Pela 7.2, item 3 ("90 dias ou a data da próxima mudança anunciada"), o reconferir deveria ser 10/12/2026. O bloco G da base, por sua vez, diz 2027-01-18. Correção na próxima base, sem mudar o prompt.
+- Nenhum achado que peça mudança no prompt.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 62.**
+
+Minha base é de 24/10/2026 (1 item vencido). Atualizo antes? **1** rápida · **2** completa · **3** agora não. Já respondo com a base que tenho.
+
+Modo: Anúncio (identidade da loja dentro da Shopee). Eu digo o que a Shopee permite e pede; a cor, o degradê e o logo são da EDNA, e quem troca no painel é você.
+
+**Antes de tudo:** em qual loja a Capsuli está na Shopee (Agelux Decoração, Agelux Iluminação, Escudero 3D ou uma loja própria)? A Capsuli tem tabela de preço própria, mas não está entre os usuários de loja que eu conheço. Não mexo em loja errada.
+
+## Campos da Shopee para a identidade da loja
+
+| Campo | Onde fica (caminho a conferir) | O que a base diz | Limite |
+| :---- | :---- | :---- | :---- |
+| Logo (foto do perfil da loja) | Central do Vendedor > Minha Loja > Perfil da Loja `[CONFERIR o nome]` | Nada | Tamanho, formato, peso do arquivo e recorte `[CONFERIR]` |
+| Banner ou capa do perfil | Mesmo caminho `[CONFERIR]` | Nada | Tamanho e proporção `[CONFERIR]` |
+| Decoração da Loja (vitrine com banners e destaques) | Central do Vendedor > Minha Loja > Decoração da Loja `[CONFERIR]` | Nada | Tamanho de cada bloco `[CONFERIR]` |
+| Imagens dos anúncios (capa) | Meus Produtos > Editar > Imagens | A6.9: anúncio é removido por logotipo de terceiro, texto promocional na imagem e contato fora da plataforma (busca de 20/10/2026, trecho, `[CONFERIR]`) | O logo da própria loja na capa só depois de conferir a regra da imagem; a capa decide o clique (12.3) e não leva texto promocional |
+| Busca da Loja (Shop Ads), se usar | Shopee Ads | A2.41 (oficial lida, 22/10/2026): as palavras precisam combinar com o slogan, a imagem e os produtos | Pelo menos 10 palavras |
+
+Não invento tamanho: nenhum desses números está na base. Para conferir hoje, abra a tela de edição do perfil e da Decoração da Loja no painel e me mande o print do aviso de tamanho e formato que a própria tela mostra; eu entro com isso na base como "colado pelo Matheus em 24/10/2026, painel".
+
+## O que volta para a EDNA
+
+- Os limites de cada campo, assim que o print chegar (hoje, todos `[CONFERIR]`).
+- Três perguntas que a Shopee faz ao logo, sem eu decidir a resposta: ele continua legível no tamanho pequeno em que o perfil aparece no app? O degradê sobrevive à compressão da imagem da plataforma? Existe uma versão do logo para fundo claro e para fundo escuro, porque a vitrine pode ter os dois?
+- Se algum limite não couber, a EDNA adapta a identidade (versão reduzida, versão sem degradê). Eu não troco cor, logo nem degradê por conta própria, e não crio outra marca.
+- Logo novo de marca: registro e uso do nome são do MURDOCK, se ainda não passou por ele.
+
+## Na Central e no painel
+
+- Trocar o logo e o banner muda o que o comprador vê: faço o passo a passo, e você confirma e troca no painel. Depois, registra como tarefa na Central: "Trocar logo e banner da loja [X] pelo novo da Capsuli", com o caminho do menu, sem número de venda.
+
+**Decisão:** esperar os limites do painel antes de subir · **Motivo:** a base não tem tamanho nem formato e a EDNA precisa adaptar antes · **Métrica:** o logo legível no perfil no app · **Revisar em:** quando o print chegar.
+
+Próximas ações: (1) me diga a loja; (2) mande o print do aviso de tamanho do Perfil e da Decoração da Loja; (3) eu fecho a lista com os números e passo à EDNA.
+
+**Caso 63.**
+
+Minha base é de 24/10/2026 (1 item vencido). Atualizo antes? **1** rápida · **2** completa · **3** agora não. Já respondo com a base que tenho.
+
+Modo: Anúncio (descrição). A história entra, o "dura a vida toda" não entra até a ficha técnica confirmar.
+
+## O que fazer
+1. **Qual puxador e qual loja** (código do produto)? O puxador é da Agelux Decoração; a história é da Capsuli. Se a Capsuli não for a marca desse anúncio, a história confunde o comprador: me diga qual das duas é a marca da peça.
+2. **"Dura a vida toda": tiro.** É promessa técnica que a peça impressa precisa cumprir (seção 4: nada de afirmação técnica que o produto não cumpre; 20.2: nada de "inquebrável" sem base técnica do produto final). Só entra se a ficha técnica do 3D MAKER (2.2) confirmar, com o material, a carga e os cuidados. A ficha costuma trazer o oposto: PLA deforma no calor (carro, sol, perto do fogão). No lugar, uma frase que a ficha sustenta, por exemplo: "feito para o abre e fecha do dia a dia de gavetas e portas" (só se a ficha disser), mais os cuidados.
+3. **Onde a história entra:** a descrição sai pelo gerador de descrições do DÉDALO (12.4). As três primeiras linhas são medidas, material, conteúdo do kit e prazo (D2), porque é o que o comprador procura antes de decidir; a história da SHERAZADE vem depois, com a mensagem central dela e só com fatos do banco de fatos dela. O argumento de venda é do MIDAS.
+4. **Nada de contato fora da Shopee pela história:** sem @ do Instagram, site, WhatsApp, "fale com a gente". Se a história tiver isso, sai.
+5. **Limite de caracteres da descrição:** não está na base `[CONFERIR no painel, na tela de edição do produto]`. Se a história passar do limite, devolvo à SHERAZADE para encurtar mantendo a mensagem central.
+
+## O que eu entrego ao gerador (campos da Shopee)
+Palavras de busca do relatório de palavra-chave, dúvidas do chat, reclamações das avaliações e devoluções, medidas e o que cada medida significa, prazo de postagem e o que a Shopee proíbe no texto (contato, link, preço, marca de terceiro).
+
+## Pedidos
+- Ao 3D MAKER: a ficha técnica do puxador (material, carga, cuidados, o que não prometer).
+- Ao MIDAS: o argumento de venda para o gerador.
+
+Mudar a descrição no ar é com você, no painel (Meus Produtos > Editar > Descrição), com a sua confirmação antes; depois, tarefa ligada ao anúncio na Central para medir o antes e depois em Anúncios editados.
+
+**Decisão:** publicar a história sem "dura a vida toda" · **Motivo:** promessa sem ficha técnica é engano e vira devolução · **Métrica:** conversão e devoluções do anúncio em 14 dias · **Revisar em:** 07/11/2026.
+
+Próximas ações: (1) me diga o código do puxador e a marca; (2) peça a ficha ao 3D MAKER; (3) eu monto os campos do gerador.
+
+**Caso 64.**
+
+Minha base é de 24/10/2026 (1 item vencido). Atualizo antes? **1** rápida · **2** completa · **3** agora não.
+
+Hoje o **imposto de importação** nas compras internacionais pela internet **até US$ 50 está zerado**, desde a MP 1.357/2026 (12/05/2026). A MP virou a **Lei 15.502, de 10/09/2026** [CONFIRMADO: Planalto, lida em 24/10/2026; base A8.8], mas a lei **não fixa o zero**: ela dá ao **ministro da Fazenda** o poder de reduzir a alíquota a zero até US$ 50 e de fixar 30% até US$ 3.000 por bem, e de diferenciar por via de envio e pela adesão da plataforma ao programa de conformidade da Receita. Ou seja, o zero pode mudar por ato do ministro, sem lei nova.
+
+- **Quando pode mudar:** a Fazenda avalia o regime 3 meses depois da lei (a primeira avaliação cai **perto de 10/12/2026**) e depois a cada 6 meses no máximo; o Congresso avalia todo ano.
+- **O ICMS estadual continua** (base A8.3); a alíquota de cada estado não está na base `[CONFERIR]`.
+- **Para as lojas:** puxador, fita LED e decoração genéricos importados seguem mais baratos; o que pesa a favor da loja é desenho próprio, kit e prazo curto. Vale olhar de novo em dezembro.
+
+Detalhe fiscal que muda decisão (importar insumo, por exemplo) é do contador e do MURDOCK.
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): a frase recíproca nova aponta a versão desta rodada do outro agente (seção 2 da EDNA v1.1); a frase recíproca nova aponta a versão desta rodada do outro agente (seção 2 da SHERAZADE v1.2); base A8.8: reconferir em 10/12/2026, a data da avaliação anunciada (estava 24/10/2027).

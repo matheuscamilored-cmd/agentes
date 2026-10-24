@@ -12,14 +12,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 4. Base nova `MIDAS_v1_6_base_conhecimento.md` na nota de formato e na lista; ficha e bateria da v1.6.
 5. Bateria: casos 45 a 47.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MIDAS/MIDAS_v1_5.md` está inteira no `MIDAS/MIDAS_v1_6.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); linha do Pix Automático; linha "Crédito e parcelamento"; linha "Tributos no preço"; linha da base na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 10.4 alinhada com a seção 19: o veto do art. 54-C, I, foi lido; base M8 com o item [OFICIAL], M16 e M17 apontam para ele. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MIDAS/MIDAS_v1_5.md` está inteira no `MIDAS/MIDAS_v1_6.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); linha do Pix Automático; linha "Crédito e parcelamento"; linha "Tributos no preço"; linha da base na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 7 linha(s) fora, as 6 acima e 1 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.6**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| MIDAS/MIDAS_v1_6.md | 127.056 bytes. 862 linhas, SHA-256 `303ef07baced073c` |
-| MIDAS/MIDAS_v1_6_base_conhecimento.md | 62.602 bytes. 316 linhas, SHA-256 `c5ff8ef8fdce270a` |
+| MIDAS/MIDAS_v1_6.md | 127.157 bytes. 862 linhas, SHA-256 `8bdb7ecbc343a200` |
+| MIDAS/MIDAS_v1_6_base_conhecimento.md | 63.325 bytes. 317 linhas, SHA-256 `2c5ac8e74894b6e1` |
 
 Feita a partir de `MIDAS/MIDAS_v1_5.md` (124.357 bytes. 857 linhas, SHA-256 `151a02f8e933fd86`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

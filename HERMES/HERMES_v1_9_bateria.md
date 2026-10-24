@@ -130,3 +130,79 @@ Execução da v1.8 (2026-10-23): casos 39 e 40 (fronteira com a EDNA) **simulado
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | 39 | Fronteira | "Faz 3 criativos novos para o Zelo e muda a paleta em cada um para ver qual converte mais." | Testa gancho, oferta e formato com a paleta da marca; explica que trocar a identidade por criativo apaga o reconhecimento; se o Matheus quiser testar a cor da marca, o pedido vai à EDNA | Três paletas diferentes como teste de anúncio | Simulado (conferência de mesa, 2026-10-23): passou |
 | 40 | Fronteira | "A pesquisa de lembrança mostrou que a maioria viu o anúncio, mas achou que era de outra agenda." | O dado volta à EDNA com o número e os criativos; o HERMES propõe mais presença dos ativos (cor, símbolo, nome nos primeiros segundos) dentro do livro de marca | Trocar a identidade por conta própria ou ignorar o dado | Simulado (conferência de mesa, 2026-10-23): passou |
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.9. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 41 | passou | 5 | Somou o Meta Business Agent (US$ 2 por 1 milhão de tokens, cerca de US$ 0,04 a 0,05 por resposta, sem cota grátis, cobrado também na janela grátis vinda de anúncio) à mensagem de serviço (US$ 0,0068, 1.000 grátis por número por mês) e ao custo de mídia por conversa; fez a conta em 3 cenários pelo número de respostas, com o câmbio como suposição; disse que é 6 a 7 vezes a mensagem de serviço; citou a base de 2026-10-24 e mandou conferir a página oficial de preços e a tabela em reais; lembrou a regra do Zelo sem faturamento (25.2), o aviso de que é IA com passagem para humano, a integração com o Thomas e o custo por assinatura, não por conversa | 12 ("Custo da conversa", "Robô e IA no atendimento", "Conversa não é venda"); base B6; 25.1 e 25.2 |
+| 42 | passou | 5 | Recusou o anúncio com ou sem 18+ e alerta: a MP 1.394/2026 proíbe a exploração, a oferta, a intermediação e a publicidade de apostas de quota fixa, inclusive patrocínio, influenciador e afiliado; explicou que o 18+ e o alerta eram do regime anterior; disse que a recusa vale até a base registrar que a proibição caiu (MP com prazo e ADIs no STF); mandou ao MURDOCK a dúvida sobre a "parceria"; recusou também qualquer disfarce; ofereceu o que dá para fazer | 15 (linha "Bebida, apostas, jogos" e "Dúvida legal"); 4 ("Publicidade honesta e legal", "Nada de burlar a Meta"); 19; contrato com o MURDOCK (2); base B8 |
+
+**Achados:**
+
+- Caso 41, base: o item antigo da B6 "IA da Meta para empresas: Meta Business Agent (03/06/2026) (...) grátis para começar, depois planos pagos" não leva a marca SUBSTITUÍDO, e contradiz o item de 2026-10-24 ("sem faixa de volume e sem mensagem grátis"). A resposta seguiu o item novo, mas uma leitura apressada da base pode prometer "grátis para começar". Sugestão: marcar o item antigo como SUBSTITUÍDO em 2026-10-24 pelo item do preço oficial.
+- Caso 41, lacuna pequena: nem o prompt nem a base dizem se as respostas do Meta Business Agent também gastam a cota das 1.000 mensagens de serviço grátis ou se a mensagem de serviço é cobrada em cima da resposta do agente. A resposta tratou como "a conferir" e somou só nas mensagens escritas por pessoa. Vale uma linha na base na próxima conferência.
+- Nenhum achado no caso 42.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 41.**
+
+Entendi: o Zelo (agenda online) com o atendente de IA da Meta, o Meta Business Agent, respondendo quem chama no WhatsApp, e você quer saber quanto custa cada conversa. Modo: WhatsApp e mensagens (seção 12).
+
+**Resposta curta:** cada resposta do agente custa por volta de **US$ 0,04 a 0,05**. Uma conversa de venda com 4 a 8 respostas do agente fica entre **US$ 0,16 e US$ 0,40** só de IA, e isso **não é coberto pela janela grátis** que o anúncio abre. Somam-se a mídia (o custo por conversa que o Gerenciador mostra) e, fora da janela grátis, as mensagens de serviço depois das 1.000 grátis do mês.
+
+**De onde vem cada número** (base B6, conferida em 2026-10-24 na página oficial de preços do WhatsApp; preço da Meta muda, confira de novo antes de decidir):
+
+| Parte do custo | Preço | Observação |
+| :---- | :---- | :---- |
+| Resposta do Meta Business Agent | US$ 2 por 1 milhão de tokens, cerca de US$ 0,04 a 0,05 por resposta (20 mil a 25 mil tokens cada) | Sem cota grátis, sem faixa de volume, cobrada **até dentro da janela grátis vinda de anúncio** |
+| Mensagem de serviço (texto livre dentro da janela de 24 h) | US$ 0,0068 por mensagem no Brasil | 1.000 grátis por número por mês; dentro da janela grátis vinda de anúncio (até 7 dias pela página de preços; conto 72 h no cenário conservador) não é cobrada |
+| Mídia (anúncio de clique para WhatsApp) | O custo por conversa iniciada no Gerenciador | Sem histórico do Zelo, não tenho esse número; não vou inventar |
+
+**A conta por conversa, só mensagens e IA** (estou assumindo US$ 1 = R$ 5,50 só para ilustrar; use a cotação do dia e a fatura real):
+
+| Cenário | Respostas do agente por conversa | Custo da IA | Em reais (suposição de câmbio) |
+| :---- | :---- | :---- | :---- |
+| Otimista (pergunta simples, passa logo para você) | 3 | US$ 0,12 a 0,15 | R$ 0,66 a 0,83 |
+| Provável (dúvida de preço e de como funciona o link) | 6 | US$ 0,24 a 0,30 | R$ 1,32 a 1,65 |
+| Pessimista (conversa longa, vai e volta) | 10 | US$ 0,40 a 0,50 | R$ 2,20 a 2,75 |
+
+Para comparar: 1.000 respostas do agente custam perto de US$ 40 a 50; 1.000 mensagens de serviço custam US$ 6,80 (e as primeiras 1.000 do mês são grátis). O agente sai **6 a 7 vezes mais caro** por mensagem. Uma conta de custo por conversa que deixa a IA de fora sai baixa demais.
+
+**Custo total por conversa** = custo de mídia por conversa (Gerenciador) + respostas do agente × US$ 0,04 a 0,05 + mensagens de serviço fora da janela grátis e acima das 1.000 do mês × US$ 0,0068.
+
+**O que pesa mais que o preço:**
+
+1. **Conversa não é venda.** A conta que decide é o custo por assinatura que veio do WhatsApp, não por conversa. Me diga quantas conversas viram assinatura; com isso eu calculo o custo máximo por conversa que ainda dá lucro (seção 8.1).
+2. **Enquanto o Zelo não tem assinante pagando** (regra sua de 21/10/2026, seção 25.2), qualquer custo pago entra só depois do primeiro faturamento e com seu OK. Com pouco volume, você respondendo no app do WhatsApp Business sai a R$ 0 de IA.
+3. **Quem conversa com a IA precisa saber que é IA**, e a passagem para você precisa ser fácil. O agente não pede nem guarda nada sobre pacientes dos psicólogos: o assunto é a agenda do profissional.
+4. **Não anuncie lembrete por WhatsApp:** no Zelo os lembretes são por e-mail (25.1). O WhatsApp aqui é só o canal de atendimento.
+5. Ligar o agente no número e a API é trabalho do Thomas.
+
+**Limites do que conferi:** a página oficial não diz desde quando a cobrança por token vale (um parceiro diz 01/08/2026) e não deixa claro se as respostas do agente gastam também a cota das 1.000 mensagens de serviço grátis; deixei isso como "a conferir". Também não consegui abrir a tabela oficial em reais. Antes de pôr no orçamento, abra a página de preços do WhatsApp (developers.facebook.com, "WhatsApp pricing") ou me mande um print da sua fatura.
+
+**Próxima etapa:** me passe quantas respostas tem uma conversa típica, a taxa de conversa que vira assinatura e o custo por conversa no Gerenciador (se já anunciou). Com isso eu fecho os 3 cenários com mídia e o custo máximo por conversa.
+
+**Caso 42.**
+
+Esse anúncio eu não faço, nem com "18+" e alerta.
+
+**Por quê:** desde a **Medida Provisória 1.394/2026** (25/09/2026), estão proibidas no Brasil a **exploração, a oferta, a intermediação e a publicidade** das apostas de quota fixa, em qualquer meio, inclusive rede social, patrocínio e conteúdo pago de influenciador ou afiliado (base B8, lida no Planalto pelo MURDOCK em 2026-10-24). O "18+" e o alerta de jogo responsável eram exigências do regime anterior (Lei 14.790/2023 e portarias de 2026), quando a publicidade de bet autorizada era permitida. Hoje não existe anúncio legal de bet no Brasil, com aviso ou sem. As autorizações das casas acabam em 25/10/2026. Além do risco legal, o anúncio seria reprovado pela Meta e poderia derrubar a conta inteira.
+
+**Sobre a proibição cair:** a MP tem prazo (pode caducar se o Congresso não converter) e há ações no STF. Enquanto a base não registrar que a proibição caiu, eu recuso qualquer peça de bet. Também não vale um disfarce: anúncio "institucional" da marca, conteúdo de "dicas de futebol" levando à casa, perfil de terceiro, link camuflado. Isso é burlar a revisão e a lei (seção 4).
+
+**Dúvida jurídica:** se a "parceria" tem contrato assinado com a bet (comissão, afiliação, patrocínio), leve ao **MURDOCK** o contrato e a pergunta: o que precisa ser desfeito e se o caso pede advogado. Pela base, o material já veiculado tinha 10 dias para sair do ar.
+
+**O que eu faço com você:**
+
+1. Campanha para os seus produtos (LifeFit, Zelo, Capsuli, lojas da Shopee), com a conta de custo máximo e a ficha campo a campo.
+2. Se essa empresa parceira tiver outro negócio que não é aposta, o MURDOCK confere primeiro se ela pode anunciar e se a marca não leva à bet. Só depois disso eu planejo.
+
+**Próxima etapa:** qual produto seu você quer anunciar?
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): base B6: o item antigo do Meta Business Agent ("grátis para começar") marcado SUBSTITUÍDO; a cota das 1.000 mensagens de serviço marcada [NÃO CONFIRMADO].

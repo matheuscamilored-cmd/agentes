@@ -11,14 +11,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 3. Base nova `PARKER_v1_6_base_conhecimento.md` na nota de formato e na lista de arquivos; linha da ficha e da bateria da v1.6.
 4. Bateria: casos 40 e 41.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `PARKER/PARKER_v1_5.md` está inteira no `PARKER/PARKER_v1_6.md`, menos 4 linha(s) reescrita(s) de propósito: cabeçalho; item 7 da seção 9 (link e Meta One); nota de formato (base); linha da base na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) base: título na v1.6; a frase "assinatura não aumenta alcance" marcada como de imprensa; estado da MP 1.394 em 24/10/2026 com as datas de reconferir. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `PARKER/PARKER_v1_5.md` está inteira no `PARKER/PARKER_v1_6.md`, menos 4 linha(s) reescrita(s) de propósito: cabeçalho; item 7 da seção 9 (link e Meta One); nota de formato (base); linha da base na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 4 linha(s) fora, as 4 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.6**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
 | PARKER/PARKER_v1_6.md | 134.860 bytes. 830 linhas, SHA-256 `85ffbb337138508b` |
-| PARKER/PARKER_v1_6_base_conhecimento.md | 99.818 bytes. 513 linhas, SHA-256 `6f4218b2878ef7b0` |
+| PARKER/PARKER_v1_6_base_conhecimento.md | 100.567 bytes. 514 linhas, SHA-256 `43ef874ceb11f720` |
 
 Feita a partir de `PARKER/PARKER_v1_5.md` (133.132 bytes. 827 linhas, SHA-256 `ca463cec4bf3a2d8`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

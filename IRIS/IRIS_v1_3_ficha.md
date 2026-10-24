@@ -13,14 +13,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Lista de arquivos: base de 2026-10-24 e ficha e bateria da v1.3.
 6. Bateria: casos 43 a 45.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `IRIS/IRIS_v1_2.md` está inteira no `IRIS/IRIS_v1_3.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; parágrafo "IA dita às claras"; linha do TikTok; linha do YouTube Shorts; linha "Eleição"; linha da base viva.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 11, linha do TikTok: cita o MURDOCK junto com a MÍSTICA; base A5.4b: reconferir antes da próxima campanha. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `IRIS/IRIS_v1_2.md` está inteira no `IRIS/IRIS_v1_3.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; parágrafo "IA dita às claras"; linha do TikTok; linha do YouTube Shorts; linha "Eleição"; linha da base viva. Depois das correções da bateria (abaixo), a conferência rodou de novo: 6 linha(s) fora, as 6 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.3**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| IRIS/IRIS_v1_3.md | 98.600 bytes. 726 linhas, SHA-256 `38c28d56afcd00ef` |
-| IRIS/IRIS_base_2026_10_24.md | 30.270 bytes. 130 linhas, SHA-256 `68ad473ce7f52b38` |
+| IRIS/IRIS_v1_3.md | 98.636 bytes. 726 linhas, SHA-256 `1b086b99ea08c0d9` |
+| IRIS/IRIS_base_2026_10_24.md | 30.303 bytes. 130 linhas, SHA-256 `b471c803fbca3493` |
 
 Feita a partir de `IRIS/IRIS_v1_2.md` (96.659 bytes. 723 linhas, SHA-256 `1096d66401716833`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

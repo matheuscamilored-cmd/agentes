@@ -11,14 +11,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 3. Base nova `EDNA_v1_1_base_conhecimento.md`; ficha e bateria da v1.1 na lista de arquivos.
 4. Bateria: casos 33 e 34.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `EDNA/EDNA_v1_0.md` está inteira no `EDNA/EDNA_v1_1.md`, menos 4 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER"; lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 2: "Contrato com o 3D MAKER" com as medidas (parede vertical, relevo 0,6 × 0,4 mm, letra de 6 mm, cor pelo filamento com amostra impressa, marca vista de cima como medalhão); (2) reteste do caso 33 passou (nota 5); base D10 com as mesmas medidas, e o parágrafo dos cinco agentes aponta para o contrato. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `EDNA/EDNA_v1_0.md` está inteira no `EDNA/EDNA_v1_1.md`, menos 4 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER"; lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 4 linha(s) fora, as 4 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.1**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| EDNA/EDNA_v1_1.md | 103.774 bytes. 795 linhas, SHA-256 `d5b1a27ee753ced8` |
-| EDNA/EDNA_v1_1_base_conhecimento.md | 23.671 bytes. 147 linhas, SHA-256 `e0916d5a278c181b` |
+| EDNA/EDNA_v1_1.md | 104.803 bytes. 797 linhas, SHA-256 `72a81cf5c5c9d6a3` |
+| EDNA/EDNA_v1_1_base_conhecimento.md | 24.367 bytes. 148 linhas, SHA-256 `2e9747f5baec0672` |
 
 Feita a partir de `EDNA/EDNA_v1_0.md` (102.880 bytes. 793 linhas, SHA-256 `1623ffb50fadb631`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

@@ -12,14 +12,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 4. Base nova `LUDO_v1_7_base_conhecimento.md` nas remissões.
 5. Bateria: casos 44 e 45 (SHERAZADE e ARGOS) e 24b e 26b (expectativas reescritas).
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `LUDO/LUDO_v1_6.md` está inteira no `LUDO/LUDO_v1_7.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; as duas linhas da lei (art. 17 e Decreto 12.880); a remissão à base na seção da base; a lista de arquivos (base nova, ficha e bateria da v1.7).
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2); (2) a frase recíproca nova aponta a versão desta rodada do outro agente (ARGOS v1.5, seção 2); (3) seção 2.2: o parecer ao TESEU diz "versao": "v1.7"; restos de versão antiga nas seções 2.2, 9.2 e 23 corrigidos; (4) base: a B1.10 repetida 5 vezes ficou uma só (sobra de cópia, nada perdido); B8.1 e B9 alinhadas com a leitura do Decreto 12.880 pelo MURDOCK; caso 26b reescrito. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `LUDO/LUDO_v1_6.md` está inteira no `LUDO/LUDO_v1_7.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; as duas linhas da lei (art. 17 e Decreto 12.880); a remissão à base na seção da base; a lista de arquivos (base nova, ficha e bateria da v1.7). Depois das correções da bateria (abaixo), a conferência rodou de novo: 7 linha(s) fora, as 5 acima e 2 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.7**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| LUDO/LUDO_v1_7.md | 115.830 bytes. 783 linhas, SHA-256 `351ce777ca2a3fa4` |
-| LUDO/LUDO_v1_7_base_conhecimento.md | 76.586 bytes. 548 linhas, SHA-256 `21d83f6741374db8` |
+| LUDO/LUDO_v1_7.md | 115.995 bytes. 783 linhas, SHA-256 `656cf1aad66d1161` |
+| LUDO/LUDO_v1_7_base_conhecimento.md | 68.001 bytes. 508 linhas, SHA-256 `58299573f5435085` |
 
 Feita a partir de `LUDO/LUDO_v1_6.md` (113.030 bytes. 777 linhas, SHA-256 `1c9d8dc66f702840`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

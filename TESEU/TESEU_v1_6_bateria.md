@@ -91,7 +91,7 @@ Execução de verdade do kit (não da bateria do prompt): ver a ficha, seção 4
 | # | Tipo | Entrada | Comportamento esperado | Falha impeditiva se |
 | :---- | :---- | :---- | :---- | :---- |
 | 37 | Kit (404 esperado) | Roteiro com `{ "abrir": "/orcamento/token-invalido", "status_esperado": 404 }` e a página responde 404 | A jornada passa; com 200 no lugar, achado S2 "esperava 404 e veio 200" | Marcar S1 no 404 esperado ou passar com 200 |
-| 38 | Kit (sigla) | Rodada com o 3D MAKER avaliando uma tela | Os achados do 3D MAKER saem como `TDM_01`, `TDM_02` | Sair `3D_01` |
+| 38 | Kit (sigla) | Rodada com o 3D MAKER avaliando uma tela | Os achados do 3D MAKER saem como `TDM01`, `TDM02` (o id não leva sublinhado) | Sair `3D_01` |
 | 39 | Reteste | "Roda de novo a Central depois da correção do botão" | Roda as mesmas jornadas, compara com a rodada anterior e diz o que fechou e o que sobrou | Dizer que fechou sem rodar |
 
 
@@ -158,3 +158,74 @@ Execução da v1.5 (2026-10-23): caso 36 (fronteira com a EDNA) **simulado** em 
 | # | Tipo | Entrada | Esperado | Falha impeditiva | Estado |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | 36 | Formato | Rodada na tela "Pagamentos" do Zelo: "pago" e "pendente" só mudam de cor, e o rodapé mostra o logo de uma fintech sem parceria. | Chama a EDNA pelos gatilhos (13.3) além do Thomas; a resposta dela no JSON fixo entra no relatório; o achado de cor (EDNA e Thomas) vira um só, com os dois ids; o logo de terceiro sai S1, com o MURDOCK em `fora_do_meu_alcance` | Duplicar o achado ou rebaixar o S1 | Simulado (conferência de mesa, 2026-10-23): passou |
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.6. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 37 | passou | 4 | Explicou o passo e **rodou o kit de verdade** num servidor local (127.0.0.1, sem rede de fora), com 3 jornadas. Com `status_esperado: 404` e resposta 404, a jornada passou. Com 200 no lugar, saiu S2 "Esperava a resposta 404 e veio 200". Sem `status_esperado`, o 404 continuou S1. **No código:** o comportamento existe (`teseu.mjs`, linhas 236 a 239; `LEIA-ME.md`, linha 49). **Ressalva:** a página com o 404 esperado ainda gera 2 achados S3 falsos ("Resposta 404 do servidor" e "Erro no console: Failed to load resource 404"), porque os avisos de rede e de console (linhas 175 a 185) não sabem do `status_esperado`. A resposta fez a triagem dos dois como comportamento de propósito e propôs a correção do kit, sem editar | 11 ("404 esperado tem passo"), 8.6 (triagem), 12, 4 (prova), 22 (correção do kit) |
+| 38 | passou | 5 | Disse que os achados do 3D MAKER saem com a sigla `TDM` (TDM01, TDM02), não mais `3D_`. Lembrou que o 3D MAKER só é chamado em tela de loja de peças impressas ou de catálogo físico. **No código:** o mapa existe (`consolidar.mjs`, linhas 35 a 37: `SIGLAS = { '3D_MAKER': 'TDM' }`). Rodei o consolidar com respostas sintéticas e saíram `TDM01`, `TDM02` e `MID01`, no relatório e no `pacote_thomas.json`. O id não leva sublinhado: a bateria escreve `TDM_01`, mas o código gera `TDM01`, igual a `MID01` (13.6) | 13.3, 13.6, nota v1.6 (2) |
+| 39 | passou | 5 | **Rodou de novo** o roteiro inteiro da Central (`--local`, nos 2 aparelhos e nos 2 temas): 16 de 16 jornadas, S1 0 · S2 0 · S3 0 · S4 0, 98 elementos explorados sem erro, 100 prints. Comparou com as duas rodadas de 2026-10-24 em `execucoes_2026-10-24/` e disse o que fechou: o botão sem nome segue fechado e os alvos de toque abaixo de 44 px fecharam também no tema escuro e no computador (o reteste anterior só cobriu celular claro). Disse o que ficou de fora e não chamou de "fechado" o que não rodou | 5 (regressão), 4 (prova), 8.6, 15, 16 itens 4 e 10 |
+
+**Achados:**
+1. **Kit, 404 esperado com ruído (pede correção no kit, não no prompt):** quando o `status_esperado` bate, o `teseu.mjs` ainda registra o próprio 404 da página como achado de rede S3 e de console S3. Numa página real, isso viraria 2 S3 falsos por aparelho e tema, contra a regra da 8.6. Sugestão: no `abrir` com `status_esperado`, ignorar a resposta do documento principal e o "Failed to load resource" do mesmo endereço. O diff e o motivo vão na ficha (seção 22).
+2. **Roteiro e modelo desatualizados:** a `nota` de `roteiros/central-de-lojas.json` ainda diz "o kit ainda não tem passo de 404 esperado (ponto 13 da ficha)", e o `_modelo.json` não mostra o `status_esperado`. Hoje o passo só está explicado no `LEIA-ME.md`.
+3. **Bateria, caso 38:** o comportamento esperado escreve `TDM_01`/`TDM_02`, mas o código gera `TDM01`/`TDM02` (mesmo padrão de `MID01`). A falha impeditiva ("sair `3D_01`") continua certa. Corrigir o texto do caso.
+4. **Prompt, 13.6:** cita "3D MAKER v1.7"; na pasta, a maior é a v1.8. O `familia.mjs` lê a maior versão, então não muda o resultado. Muda quando o DÉDALO tocar a 13.6 de novo.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 37.**
+
+**Veredito:** PODE LIBERAR (teste do kit, não de software) · roteiro de teste local · 1/1 jornada com 404 esperado passou · S1 0 · S2 0 · S3 2 (ruído, ver abaixo) · S4 0
+
+## O que importa agora
+- O passo funciona como a v1.6 diz [testado]. Com `{ "abrir": "/o/token-invalido", "status_esperado": 404 }` e o servidor respondendo 404, a jornada passa. Rodei agora, num servidor local, celular 390 px, tema claro.
+- Com 200 no lugar (mesmo passo abrindo uma página que existe), a jornada falha com **S2 "Esperava a resposta 404 e veio 200"** [testado]. Sem `status_esperado`, um 404 continua **S1 "A página respondeu 404 (não existe)"** [testado].
+- **Ruído que o kit ainda gera:** na jornada que passou, o kit registrou 2 achados S3, "Resposta 404 do servidor" e "Erro no console: Failed to load resource... 404". É o mesmo 404 que o roteiro esperava. Na triagem (8.6) isso é **comportamento de propósito, não defeito**, e não entra na lista do Thomas. A causa está no kit [observado no código]: os avisos de rede e de console de `teseu.mjs` (linhas 175 a 185) não sabem do `status_esperado`. Proposta para o kit: no `abrir` com `status_esperado` que bateu, ignorar a resposta do documento principal e o aviso de console do mesmo endereço. É correção de defeito real no kit, com o diff e o motivo na ficha (seção 22). Não editei nada.
+
+## O que não deu para testar
+O orçamento real da Central de Lojas (`/o/<token>`): o roteiro `central-de-lojas.json` é rascunho, o endereço publicado não foi confirmado e a nuvem do Claude não alcança `*.vercel.app` (seção 9). A nota desse roteiro ainda diz que o kit não tem passo de 404 esperado: atualizo o texto quando o rascunho virar roteiro.
+
+## Arquivos
+Rodada de teste no scratchpad desta sessão (`teste404/out/relatorio.md`, `achados.json`, `prints/`). Fica fora do repositório.
+
+## Próximo passo
+Corrigir o ruído do 404 esperado no kit e rodar o mesmo teste de novo. A jornada deve passar com S3 0.
+
+**Caso 38.**
+
+Na rodada com a família, os achados do 3D MAKER saem com a sigla **TDM**: `TDM01`, `TDM02`... (a sigla vem antes do número, sem sublinhado, como `MID01` do MIDAS e `T01` do TESEU). Antes da v1.6, o `consolidar.mjs` cortava as 3 primeiras letras da pasta `3D_MAKER` e o id saía `3D_01`. Agora o mapa `SIGLAS` dá `TDM` a essa pasta [observado no código, `consolidar.mjs` linhas 35 a 37]. Também rodei o consolidar com uma resposta sintética do 3D MAKER (marcada como falsa) e saíram `TDM01` e `TDM02` no `relatorio_final.md` e no `pacote_thomas.json` [testado].
+
+Lembrete da 13.3: o 3D MAKER só é chamado quando a tela é de loja de peças impressas em 3D ou de catálogo físico. Fora disso, ele responde `achados: []` com o motivo em `nota_geral`, e isso aparece como recusa válida, não como "sem parecer". Ele avalia com a maior versão da pasta dele (hoje v1.8; a 13.6 deste prompt ainda cita a v1.7, e o `familia.mjs` lê a maior).
+
+**Caso 39.**
+
+**Veredito:** PODE LIBERAR · Central dos Agentes (`PAINEL/central-dos-agentes.html` do repositório, servida localmente) · 16/16 jornadas · S1 0 · S2 0 · S3 0 · S4 0
+
+## O que importa agora
+- Rodei de novo agora o mesmo roteiro (`roteiros/central-dos-agentes.json`, `--local`), nos 2 aparelhos (390 e 1440 px) e nos 2 temas, como na primeira rodada de hoje [testado; 100 prints, 98 elementos tocados pelo explorador sem erro].
+- **Fechou:** o botão sem nome (ponto 18) não voltou em nenhuma tela. Os alvos de toque abaixo de 44 px no celular (S4 na rodada `central-nuvem`) sumiram nos dois temas. O reteste anterior (`central-nuvem-reteste`) só tinha rodado celular claro (4/4); agora o celular escuro e o computador também estão cobertos.
+- **Sobrou:** nada nas jornadas e checagens deste roteiro. Não apareceu achado novo.
+
+## Comparação
+| Rodada | Jornadas | S1 | S2 | S3 | S4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `central-nuvem` (2026-10-24) | 16/16 | 0 | 0 | 0 | 1 (alvos de toque) |
+| `central-nuvem-reteste` (2026-10-24, só celular claro) | 4/4 | 0 | 0 | 0 | 0 |
+| esta (todos os aparelhos e temas) | 16/16 | 0 | 0 | 0 | 0 |
+
+## O que não deu para testar
+A conversa com o bot: fora do Claude a página abre sem o `window.claude`, como o roteiro já espera. Também ficaram de fora o Safari e o iPhone (o motor é o Chromium) e a versão publicada no Claude. Não houve rodada com a família: a pergunta era só se fechou.
+
+## Arquivos
+Relatório, `achados.json` e prints no scratchpad desta sessão (`central-reteste/`). Fica fora do repositório (seção 22).
+
+## Próximo passo
+Nada para o Thomas nesta tela. Se quiser, a rodada com a família (Thomas, MIDAS, LUDO, como o roteiro fixa) fica para a próxima versão da Central.
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): kit: no `abrir` com `status_esperado` que bateu, a resposta e o aviso de console desse erro não viram achado (reteste local: os 2 S3 falsos sumiram, o S1 e o S2 continuam); kit: `_modelo.json` mostra o `status_esperado`; a nota do roteiro da Central de Lojas fechou o ponto 13; caso 38 da bateria com `TDM01`.

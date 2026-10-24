@@ -13,13 +13,15 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Fim do arquivo: "Fim do 3D MAKER v1.8".
 6. Bateria: casos 22 e 23.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `3D_MAKER/3D_MAKER_v1_7.md` está inteira no `3D_MAKER/3D_MAKER_v1_8.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; linha do bico na seção 2; linha "Bico de fábrica" da seção 4; linha "Limites do equipamento"; fim do arquivo.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (EDNA v1.1, seção 2); (2) seção 1.1, contrato com a EDNA: marca vista de cima vira medalhão ou plaqueta separada (observação da bateria, caso 22). Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `3D_MAKER/3D_MAKER_v1_7.md` está inteira no `3D_MAKER/3D_MAKER_v1_8.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; linha do bico na seção 2; linha "Bico de fábrica" da seção 4; linha "Limites do equipamento"; fim do arquivo. Depois das correções da bateria (abaixo), a conferência rodou de novo: 5 linha(s) fora, as 5 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.8**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| 3D_MAKER/3D_MAKER_v1_8.md | 135.684 bytes. 987 linhas, SHA-256 `ff0933d6247b57c7` |
+| 3D_MAKER/3D_MAKER_v1_8.md | 135.808 bytes. 987 linhas, SHA-256 `47c3cd0d321b9b33` |
 
 Feita a partir de `3D_MAKER/3D_MAKER_v1_7.md` (133.784 bytes. 982 linhas, SHA-256 `74f7855ea3d26789`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

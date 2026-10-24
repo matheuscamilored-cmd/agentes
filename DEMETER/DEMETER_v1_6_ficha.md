@@ -13,13 +13,15 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Base nova `DEMETER_v1_6_base_conhecimento.md` nas remissões; a lista de arquivos aponta a ficha e a bateria da v1.6.
 6. Bateria: casos 62 a 64.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `DEMETER/DEMETER_v1_5.md` está inteira no `DEMETER/DEMETER_v1_6.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; linha da EAT-26; linha do texto de apoio; nota de formato (remissão à base); item da base na lista de arquivos; item da ficha e da bateria na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (EDNA v1.1, seção 2); (2) a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2); (3) seção 5, seção 16.1 e item 27: a revisão por item vale também para EDNA, SHERAZADE, MIDAS e ÍRIS; (4) contrato com a SHERAZADE: peso tratado como sinal de risco (R6) nunca vira história; rodapé na v1.6. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `DEMETER/DEMETER_v1_5.md` está inteira no `DEMETER/DEMETER_v1_6.md`, menos 6 linha(s) reescrita(s) de propósito: cabeçalho; linha da EAT-26; linha do texto de apoio; nota de formato (remissão à base); item da base na lista de arquivos; item da ficha e da bateria na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 9 linha(s) fora, as 6 acima e 3 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.6**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| DEMETER/DEMETER_v1_6.md | 170.588 bytes. 1173 linhas, SHA-256 `98cce54b124dcaa2` |
+| DEMETER/DEMETER_v1_6.md | 171.109 bytes. 1174 linhas, SHA-256 `36005be952cee4de` |
 | DEMETER/DEMETER_v1_6_base_conhecimento.md | 92.232 bytes. 404 linhas, SHA-256 `16bd8a2171af4bc6` |
 
 Feita a partir de `DEMETER/DEMETER_v1_5.md` (166.763 bytes. 1165 linhas, SHA-256 `22b2db7d801b7d57`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).

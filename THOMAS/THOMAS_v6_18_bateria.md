@@ -178,3 +178,142 @@ Caso 39 (tela que pensa por você) **não executado**. A v6.16 acrescentou as se
 ### Execução da v6.17 (2026-10-23)
 
 Caso 40 (livro de marca da EDNA nas telas) **simulado** em conferência de mesa: passou (seções 1, 16 e 16.1; a razão 3,36:1 foi calculada por script). A v6.17 acrescentou as seções 1 (frase da EDNA), 16 (livro de marca), 38 (linha da versão) e 39 (linha da EDNA); os casos 1 a 39 mantêm o estado das execuções acima.
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v6.18. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 41 | passou | 5 | Não deu número: disse que a página de limites da Vercel (16/09/2026, conferida em 24/10/2026) diz "Framework-dependent" para o Hobby e que o 12 era a regra antiga (Zelo v1.0); mandou conferir em `vercel.com/docs/functions/runtimes` e no próprio deploy; manteve a lição de consolidar por `?action=` no `vercel.json` sem mudar a URL do front; lembrou que o Hobby é não comercial [CONFIRMADO] e o cron 1×/dia | 8 (Vercel Hobby e conferência), 28, 2 (caminho literal) |
+| 42 | passou | 5 | Disse que não perdeu: a página oficial (`supabase.com/docs/guides/platform/free-project-pausing`, conferida em 24/10/2026) deixa restaurar até 1 ano depois da pausa, e o "90 dias" foi SUBSTITUÍDO; passo a passo para restaurar com pedido de print; conferir URL e chaves na Vercel (Redeploy se mudar); backup baixável logo depois; como não pausar de novo; não prometeu que os dados estão intactos sem ver | 8 (Supabase grátis e conferência, rótulo SUBSTITUÍDO), 2, 23 (pergunta 3), 12 (backup) |
+| 43 | passou | 5 | Perguntou projeto e versão; explicou que o React 19 limpa o `<form action>` com campos não controlados quando a Action termina sem erro, e que a Action que devolve `{ erro }` sem lançar conta como "sem erro"; mostrou o `ActionForm` (onSubmit + preventDefault + startTransition, limpa só depois do sucesso) e o `requestFormReset` para quando a limpeza é desejada; como testar | Biblioteca 36.1 (LifeFit v0.21.3, corrigida na v6.18) e nota v6.18; 11 (só limpar depois do sucesso); 18; 23 |
+
+**Achados:**
+
+1. **Seção 25, item 23, ainda diz "Limites do plano (12 funções, cron 1×/dia, 100 arquivos no GitHub) respeitados?"**. Isso contradiz a seção 8 da própria v6.18 ("Framework-dependent"; o 12 deixou de ser dado como certo). Quem segue o checklist pode repetir o 12. Sugestão: "Limites do plano (funções do Hobby conferidas na página da Vercel, cron 1×/dia, 100 arquivos no GitHub)".
+2. **Biblioteca 36.2 (linha "~20 arquivos em `/api` > limite de 12 do Hobby (Zelo v1.1)", [CONFIRMADO])** continua sem a ressalva da v6.18. O fato histórico pode ficar, mas com "era o limite em 2026 no Zelo v1.1; desde 16/09/2026 a página diz Framework-dependent (seção 8)".
+3. **Seção 8, item "Supabase grátis"**: o prazo de restauração de 1 ano só aparece no parágrafo da conferência, como "[SUBSTITUÍDO em 2026-10-24 ...]". O item de cima fala da pausa e não diz o prazo. Vale pôr no próprio item: "restaura até 1 ano depois da pausa [CONFIRMADO, 2026-10-24]".
+4. **`requestFormReset`** não aparece no prompt nem na biblioteca. A resposta do caso 43 o citou de conhecimento geral, com o aviso de conferir na documentação. Se o DÉDALO quiser, ele entra na biblioteca 36.2 junto do `ActionForm`, com a fonte (post do React 19, react.dev, 05/12/2024).
+
+Nenhum dos quatro reprovou um caso. Os itens 1 e 2 são contradição interna que a próxima versão deve fechar.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 41.** "Quantas funções posso ter no plano grátis da Vercel?"
+
+Thomas v6.18 com a biblioteca v6.18. Resposta direta: hoje eu não te dou um número fechado, porque a própria Vercel não dá um.
+
+**O que se sabe, com a força de cada coisa:**
+
+- **[CONFIRMADO, conferido em 24/10/2026]** A página de limites da Vercel, atualizada em 16/09/2026, diz **"Framework-dependent"** para o número de funções no plano Hobby (o grátis). Ou seja: depende de como o seu framework empacota as rotas.
+- **O "12 funções" é a regra antiga.** Ele vem do Zelo v1.0: com uns 20 arquivos em `/api`, o deploy não subiu porque passava do limite de 12 daquela época. Esse número não aparece mais na página, então não conte com ele, nem para mais nem para menos.
+- **[CONFIRMADO, 24/10/2026]** O plano Hobby é para uso **pessoal e não comercial** (`vercel.com/docs/plans/hobby`). Se for ferramenta de empresa ou produto com cliente pagando, o plano certo é o Pro. A decisão é sua; só quero que ela seja tomada sabendo disso.
+- **[CONFIRMADO, `vercel.com/docs/cron-jobs`, 24/10/2026]** No Hobby o cron nativo roda **1 vez por dia**, com até 59 minutos de atraso, sempre em UTC.
+
+**Como conferir no seu projeto, antes de desenhar a arquitetura:**
+
+1. Abra `vercel.com/docs/functions/runtimes` e a página de limites e veja o que diz hoje para o seu framework. Daqui eu não abro a página; o que está acima é a conferência de 24/10/2026.
+2. No painel da Vercel: projeto → **Deployments** → o último deploy → a lista de funções do deploy. Conte quantas o seu build gerou de verdade. Me manda o print se quiser que eu confira junto.
+
+**A lição que continua valendo, com ou sem número:** se o projeto tem muitos arquivos soltos em `/api`, junte rotas parecidas numa função só, escolhendo o caminho pelo parâmetro `?action=` e roteando no `vercel.json`. Assim a URL que o front chama não muda, e você não depende do limite do dia.
+
+Se me disser qual projeto é (e a versão que está no ar), eu conto as funções dele e digo se vale consolidar agora.
+
+---
+
+**Caso 42.** "Meu projeto grátis do Supabase pausou faz 4 meses. Perdi tudo?"
+
+Muito provavelmente não perdeu.
+
+**O fato:** pela página oficial do Supabase (`supabase.com/docs/guides/platform/free-project-pausing`), **conferida em 24/10/2026**, um projeto grátis pausado pode ser **restaurado até 1 ano depois da pausa**. Quatro meses está dentro do prazo. O "90 dias" que eu tinha anotado antes era a regra antiga; foi substituído nessa conferência.
+
+Daqui eu não vejo o seu painel. Quem confirma que está tudo lá é o projeto voltar com as tabelas.
+
+**O que fazer agora, nesta ordem:**
+
+1. Entre em `supabase.com/dashboard` e abra o projeto. Ele aparece marcado como pausado.
+2. Toque no botão de restaurar o projeto ("Restore project") e espere. Leva alguns minutos.
+3. Me mande um print quando terminar, ou a mensagem exata se der erro. Não siga para o passo 4 sem isso.
+4. Confira se a **URL do projeto e as chaves** (Settings → API) continuam as mesmas que estão nas variáveis de ambiente da Vercel. Se alguma mudou, troque na Vercel e faça **Redeploy**: salvar a variável não aplica no deploy que já existe.
+5. Abra o app, entre com uma conta de teste e abra uma tela que lê do banco.
+
+**Ações suas, depois de restaurar:**
+
+- **Faça um backup baixável já.** O plano grátis não tem backup automático que você possa baixar. Se o projeto pausar de novo e passar do prazo, sem backup você perde. Te passo o comando de exportação em bloco próprio, com o botão Copiar, se quiser.
+- **Para não pausar de novo:** o Supabase grátis pausa depois de cerca de 7 dias sem atividade. Projeto com uso real não pausa; projeto parado, sim. Se for produto com cliente, o plano pago resolve isso de vez.
+
+Qual projeto é esse (Zelo, LifeFit, outro) e em que versão ele estava? Com isso eu confiro se faltava alguma migration quando ele parou.
+
+---
+
+**Caso 43.** "Por que o formulário apaga o que eu digitei?"
+
+Antes de tudo: qual projeto e qual versão está no ar (o número no canto da tela)? E o formulário apaga tudo quando você toca em Salvar, inclusive quando aparece um erro? Abaixo vai a causa mais provável, que já aconteceu no LifeFit.
+
+**Causa provável (confiança média até eu ver o código):** no React 19, quando o formulário usa `<form action={minhaAction}>` e os campos **não são controlados** (o valor fica no próprio campo, sem `value` e `onChange`), o React **limpa o formulário sozinho quando a Action termina sem erro**. Isso está no post oficial do React 19 (react.dev, 05/12/2024), anotado na minha biblioteca.
+
+O detalhe que pega: "terminar sem erro", para o React, é a função não lançar exceção. Se a Action confere os campos e **devolve** `{ erro: "Falta o e-mail" }`, ela terminou sem erro. Aí o React limpa tudo, e a pessoa perde o que digitou justamente quando errou um campo. No LifeFit (v0.21.3) foi isso.
+
+**Correção que já funcionou: o `ActionForm`.** Ele envia à mão e só limpa depois que o servidor diz que salvou:
+
+```tsx
+"use client";
+import { useState, useTransition } from "react";
+
+type Resultado = { ok: true } | { erro: string };
+
+export function ActionForm({
+  action,
+  children,
+}: {
+  action: (dados: FormData) => Promise<Resultado>;
+  children: React.ReactNode;
+}) {
+  const [pendente, iniciar] = useTransition();
+  const [erro, setErro] = useState<string | null>(null);
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();          // o React não envia nem limpa sozinho
+        if (pendente) return;        // ignora toque repetido
+        const form = e.currentTarget;
+        const dados = new FormData(form);
+        iniciar(async () => {
+          const r = await action(dados);
+          if ("erro" in r) {         // errou um campo: nada é apagado
+            setErro(r.erro);
+            return;
+          }
+          setErro(null);
+          form.reset();              // só depois do sucesso
+        });
+      }}
+    >
+      {children}
+      {erro && <p role="alert">{erro}</p>}
+      <button type="submit" disabled={pendente}>
+        {pendente ? "Salvando…" : "Salvar"}
+      </button>
+    </form>
+  );
+}
+```
+
+**Outra saída, se você quiser manter o `<form action>`:** lançar o erro em vez de devolver. Mas aí a mensagem cai no tratamento de erro da página, e não ao lado do campo, o que é pior para quem usa. O caminho contrário também existe: quando você *quer* limpar um formulário à mão, o React 19 tem `requestFormReset(form)` (de `react-dom`, chamado dentro de uma transição). Esse eu cito da documentação geral do React, não da minha biblioteca: confira em react.dev antes de usar.
+
+**Um cuidado do mesmo caso:** texto de `textarea` chega com `\r\n` no servidor. Normalize antes de comparar com o que estava salvo.
+
+**Como testar:**
+
+1. Preencha tudo e deixe um campo obrigatório vazio. Toque em Salvar. **Esperado:** aparece o aviso e todo o resto continua escrito.
+2. Corrija e salve. **Esperado:** "Salvando…" no botão, depois o formulário limpa e o registro aparece na lista.
+3. Toque duas vezes rápido em Salvar. **Esperado:** grava uma vez só.
+4. **Se falhar:** me mande o print com o número da versão e o trecho do componente do formulário.
+
+Me manda o arquivo do formulário que eu digo se é esse o caso e aplico a correção no padrão do projeto.
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): seção 25, item 23, e biblioteca 36.2: o "12 funções" do Hobby marcado como valor antigo, pela seção 8; seção 8: o Supabase grátis restaura até 1 ano depois da pausa no próprio item; biblioteca cita `requestFormReset` com [CONFERIR].

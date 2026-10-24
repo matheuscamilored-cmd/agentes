@@ -12,14 +12,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 4. Base nova `HERMES_v1_9_base_conhecimento.md` na nota de formato e na lista de arquivos; linha da ficha e da bateria da v1.9.
 5. Bateria: casos 41 e 42.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `HERMES/HERMES_v1_8.md` está inteira no `HERMES/HERMES_v1_9.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; frase "Custo da conversa"; linha "Bebida, apostas, jogos"; nota de formato (base); linha da base na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) base B6: o item antigo do Meta Business Agent ("grátis para começar") marcado SUBSTITUÍDO; a cota das 1.000 mensagens de serviço marcada [NÃO CONFIRMADO]. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `HERMES/HERMES_v1_8.md` está inteira no `HERMES/HERMES_v1_9.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; frase "Custo da conversa"; linha "Bebida, apostas, jogos"; nota de formato (base); linha da base na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 5 linha(s) fora, as 5 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.9**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
 | HERMES/HERMES_v1_9.md | 127.265 bytes. 818 linhas, SHA-256 `0c5fde670e60612b` |
-| HERMES/HERMES_v1_9_base_conhecimento.md | 80.651 bytes. 251 linhas, SHA-256 `7755b118fad896c2` |
+| HERMES/HERMES_v1_9_base_conhecimento.md | 81.071 bytes. 251 linhas, SHA-256 `5b72af0d3068a064` |
 
 Feita a partir de `HERMES/HERMES_v1_8.md` (125.043 bytes. 815 linhas, SHA-256 `8ea30173c815a69c`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

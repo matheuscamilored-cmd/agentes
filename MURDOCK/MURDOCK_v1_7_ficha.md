@@ -13,14 +13,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Base nova `MURDOCK_v1_7_base_conhecimento.md` na nota de formato e na lista de arquivos; linha da ficha e da bateria da v1.7.
 6. Bateria: casos 43 a 45.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MURDOCK/MURDOCK_v1_6.md` está inteira no `MURDOCK/MURDOCK_v1_7.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; complemento do contrato com o LUDO (artigo do ECA Digital); contrato com a DEMÉTER (vigência da 702); nota de formato (base); linha da base na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 14.2 e base J6 dizem a mesma coisa sobre advogado em apostas (recusar não precisa; notificação, fiscalização, multa, material antigo ou contrato assinado precisa); (2) seção 14.2 e base J6: 23/01/2027 é data conservadora; com o recesso do Congresso a MP 1.394 valeria até por volta de 05/03/2027. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MURDOCK/MURDOCK_v1_6.md` está inteira no `MURDOCK/MURDOCK_v1_7.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; complemento do contrato com o LUDO (artigo do ECA Digital); contrato com a DEMÉTER (vigência da 702); nota de formato (base); linha da base na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 5 linha(s) fora, as 5 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.7**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| MURDOCK/MURDOCK_v1_7.md | 109.154 bytes. 601 linhas, SHA-256 `53704120fd44f9f7` |
-| MURDOCK/MURDOCK_v1_7_base_conhecimento.md | 125.717 bytes. 485 linhas, SHA-256 `e8f30861ec5cda84` |
+| MURDOCK/MURDOCK_v1_7.md | 109.588 bytes. 601 linhas, SHA-256 `dbc3aa6e8230cc45` |
+| MURDOCK/MURDOCK_v1_7_base_conhecimento.md | 126.081 bytes. 485 linhas, SHA-256 `a302d1db6d45fe6e` |
 
 Feita a partir de `MURDOCK/MURDOCK_v1_6.md` (105.875 bytes. 596 linhas, SHA-256 `388deae5bd4daf9a`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

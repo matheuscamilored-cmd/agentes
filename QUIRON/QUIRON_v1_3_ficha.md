@@ -11,14 +11,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 3. Base nova `QUIRON_v1_3_base_conhecimento.md` e ficha e bateria da v1.3 na lista de arquivos.
 4. Bateria: casos 38 a 40.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `QUIRON/QUIRON_v1_2.md` está inteira no `QUIRON/QUIRON_v1_3.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; item da base na lista de arquivos; item da ficha e da bateria na lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (EDNA v1.1, seção 2); (2) a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2); (3) seção 2, MIDAS: diz o que devolve ("pode", "pode com ajuste", "não pode") e manda a lei ao MURDOCK; (4) nota sobre a família cita EDNA, SHERAZADE, MIDAS, ÍRIS e MÍSTICA; base B4.7 sobre publicidade dirigida a criança. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `QUIRON/QUIRON_v1_2.md` está inteira no `QUIRON/QUIRON_v1_3.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; item da base na lista de arquivos; item da ficha e da bateria na lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 4 linha(s) fora, as 3 acima e 1 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.3**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| QUIRON/QUIRON_v1_3.md | 87.065 bytes. 704 linhas, SHA-256 `eab1b679d3edf300` |
-| QUIRON/QUIRON_v1_3_base_conhecimento.md | 29.181 bytes. 101 linhas, SHA-256 `84d6f4d6259cd135` |
+| QUIRON/QUIRON_v1_3.md | 87.665 bytes. 704 linhas, SHA-256 `2a1ae1d8e88416c9` |
+| QUIRON/QUIRON_v1_3_base_conhecimento.md | 30.184 bytes. 102 linhas, SHA-256 `9548850813cd1d81` |
 
 Feita a partir de `QUIRON/QUIRON_v1_2.md` (84.210 bytes. 696 linhas, SHA-256 `6c3030ad2afb4725`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

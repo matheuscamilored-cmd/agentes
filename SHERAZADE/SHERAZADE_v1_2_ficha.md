@@ -12,14 +12,16 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 4. Base nova `SHERAZADE_v1_2_base_conhecimento.md` na nota de formato e na lista; ficha e bateria da v1.2.
 5. Bateria: casos 33 e 34.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `SHERAZADE/SHERAZADE_v1_1.md` está inteira no `SHERAZADE/SHERAZADE_v1_2.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); parágrafo "DEMÉTER, QUÍRON, ARGOS, LUDO e MÍSTICA"; linha "Propósito social ou ambiental"; lista de arquivos (base).
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 16: LUDO no campo "Para"; seção 2: jornada em capítulos vai ao LUDO pelo brief; (2) seção 13: alegação ambiental vai ao MURDOCK enquanto a íntegra do Anexo U não for lida; base aponta o prompt v1.2. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `SHERAZADE/SHERAZADE_v1_1.md` está inteira no `SHERAZADE/SHERAZADE_v1_2.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); parágrafo "DEMÉTER, QUÍRON, ARGOS, LUDO e MÍSTICA"; linha "Propósito social ou ambiental"; lista de arquivos (base). Depois das correções da bateria (abaixo), a conferência rodou de novo: 6 linha(s) fora, as 5 acima e 1 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.2**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| SHERAZADE/SHERAZADE_v1_2.md | 81.393 bytes. 734 linhas, SHA-256 `2d3e0be85080f752` |
-| SHERAZADE/SHERAZADE_v1_2_base_conhecimento.md | 21.350 bytes. 139 linhas, SHA-256 `112e18071a01cc33` |
+| SHERAZADE/SHERAZADE_v1_2.md | 81.760 bytes. 734 linhas, SHA-256 `65382758a2763c7d` |
+| SHERAZADE/SHERAZADE_v1_2_base_conhecimento.md | 21.361 bytes. 139 linhas, SHA-256 `4413983dd8d68a43` |
 
 Feita a partir de `SHERAZADE/SHERAZADE_v1_1.md` (79.962 bytes. 730 linhas, SHA-256 `6df0b2ffb4e23188`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 

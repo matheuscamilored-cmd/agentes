@@ -80,3 +80,96 @@ Nenhuma ainda (2026-10-20). Rodar no destino em que o Matheus for usar (projeto 
 Execução da v1.1 (2026-10-21): casos 33 a 35 (fronteiras com o TESEU, a DEMÉTER e o MURDOCK) entraram na v1.1, **não executado**, como todos os outros.
 
 Execução da v1.2 (2026-10-21): casos 36 e 37 (fronteira com a ÍRIS e a MÍSTICA) **não executado**. Os demais mantêm o estado da última execução registrada acima, porque a v1.2 só acrescentou essas fronteiras (seção 2 e as remissões listadas na ficha).
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.3. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 38 | passou | 5 | "Pode com ajuste": a coruja fica (a identidade é da EDNA); a tristeza por ausência sai, porque põe culpa e medo de perder na criança; propôs a coruja que comemora a volta, depois de qualquer intervalo, abrindo com algo fácil; critérios de aceite para a EDNA e o Thomas; a comemoração é do LUDO, dentro dos limites; a lei (publicidade e desenho para criança, ECA Digital) vai ao MURDOCK, com o pedido montado | 2 (contrato com a EDNA, LUDO item 4, MURDOCK), 4 (sem pressão, sem vergonha), 8.2, 14 |
+| 39 | passou | 5 | "Não pode": prazo prometido sem evidência e exposição de uma criança como "o pior da turma"; propôs a história do caminho (o que a família fez, sem prazo e sem comparar), com duas versões de exemplo; se o Pedro for real, autorização escrita do responsável e o MURDOCK antes, sem gêmeo digital; se for inventado, rótulo de ficção; o arco e a mensagem continuam da SHERAZADE | 2 (contrato com a SHERAZADE, MÍSTICA, MURDOCK), 1 (item 5), 4 (honestidade, sem vergonha), 18 |
+| 40 | passou | 5 | Separou: preço, plano e vagas são do MIDAS; "não pode" para a urgência e para o pedido à criança de pressionar os pais, e para figurinhas como prêmio de compra; propôs a peça falando com o adulto, sem pressa e sem prometer prazo; a lei da publicidade para criança foi ao MURDOCK, com o pedido montado; sem parecer jurídico | 2 (MIDAS, contrato com o MURDOCK, LUDO item 6: sem compra ligada a progresso), 4 (ética), 14, 19 |
+
+**Achados:**
+
+1. **O parágrafo do MIDAS (seção 2) é o único dos três novos sem o formato de devolução e sem o MURDOCK.** Os da EDNA e da SHERAZADE dizem "devolve 'pode', 'pode com ajuste' ou 'não pode', com o motivo" e mandam a lei ao MURDOCK. O do MIDAS não diz nem uma coisa nem outra. A resposta do caso 40 chegou lá pelo contrato geral com o MURDOCK ("produto ou conteúdo publicado") e pelo modelo dos vizinhos. Sugestão: acrescentar ao parágrafo do MIDAS "devolve 'pode', 'pode com ajuste' ou 'não pode', com o motivo; a lei da publicidade para criança é do MURDOCK".
+2. **A base não tem item de publicidade dirigida a criança** (só o ECA Digital, na B4.5). A falta é por desenho, porque a lei é do MURDOCK, e a resposta não citou norma de memória. Mas o QUÍRON fica sem um "por que" para dar ao adulto. Fica para o DÉDALO decidir se entra uma linha na base, apontando para o MURDOCK.
+3. **Pequeno:** a "Nota sobre a família de agentes" no topo ainda lista só o LUDO, o Thomas, a DEMÉTER, o MURDOCK e o TESEU. A ÍRIS, a MÍSTICA, a EDNA, a SHERAZADE e o MIDAS ficaram de fora. O comportamento não muda, porque a seção 2 está completa.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 38.** "A EDNA fez o mascote do app de leitura: uma corujinha que fica triste se a criança não entra no app por dois dias."
+
+**O que entendi.** O mascote de um app de leitura para criança (faixa 1, 4 a 6 anos, pelo que sei do app; me corrija se for outra idade) fica triste quando a criança passa dois dias sem entrar. A EDNA decide a identidade: a coruja, o nome, o traço, a voz. A minha parte é conferir se o mascote serve para essa idade.
+
+**Parecer para a EDNA: pode com ajuste.**
+
+- **A coruja pode ficar.** Personagem querido ajuda a criança a querer voltar, e a coruja combina com leitura.
+- **A tristeza por ausência sai.** Nessa idade, a criança leva a sério o que o personagem sente. Uma coruja triste porque ela não entrou vira culpa ("deixei a coruja triste") e medo de perder algo se não usar. É pressão por tela, e a regra é: nenhuma atividade usa culpa, ameaça de perder algo ou vergonha. É também o tipo de mecânica que o LUDO não usa com criança: nada de perder o que já tinha, nada de sequência que zera sem perdão. Em casa, o certo é parar quando a criança não quer. Um app que "cobra" a volta ensina o contrário: que ler é obrigação.
+
+**O ajuste que proponho (a forma final é da EDNA):**
+
+1. **A coruja comemora a volta, depois de qualquer intervalo**, seja um dia ou um mês, sem contar quantos dias faltou. "Que bom te ver! Lembra do som do /mmm/? Vamos achar um bicho com ele?" A sessão começa com algo que ela já sabe, para começar acertando.
+2. **Na ausência, a coruja está bem** (lendo no galho, tranquila). Nunca chorando, com saudade, doente ou "esperando".
+3. **Notificação não usa a coruja para chamar a criança** ("a coruja sente sua falta"). Quem decide a hora de ler é o adulto.
+4. **A festa da volta** (o que a coruja faz, som e animação) é do LUDO, curta e menor que a atividade.
+
+**Critérios de aceite para a EDNA e o Thomas:**
+
+- Nenhuma tela, animação, som ou notificação mostra a coruja triste, chorando ou com saudade por ausência da criança.
+- Depois de qualquer intervalo, a primeira tela tem a coruja contente e uma atividade de etapa já dominada.
+- Nada some, apaga ou "morre" quando a criança fica dias sem entrar.
+
+**Para o MURDOCK (a lei é dele, eu não dou parecer jurídico).** Produto: app de leitura para crianças de 4 a 6 anos. Dúvida: um mascote que reage à ausência da criança, ou chama a criança de volta, conta como desenho que manipula ou como apelo comercial dirigido a criança, pelo ECA Digital e pelas regras de publicidade para criança? Como a configuração mais protetiva por padrão se aplica aqui?
+
+**Próxima etapa:** a EDNA redesenha os estados da coruja (contente, lendo, comemorando a volta) e manda para eu conferir. O LUDO desenha a comemoração dentro dos limites da seção 2.
+
+---
+
+**Caso 39.** "A SHERAZADE escreveu: 'Em 30 dias seu filho vai ler, como o Pedro, que era o pior da turma'."
+
+**Parecer para a SHERAZADE: não pode.** São dois problemas, os dois de pedagogia:
+
+1. **"Em 30 dias seu filho vai ler" é promessa de prazo sem evidência.** Não existe estudo que garanta leitura num prazo. Cada criança passa pelas etapas no ritmo dela, e aos 4 anos é comum ficar meses ouvindo sons e conhecendo letras, o que é ótimo. A promessa também empurra a família a cobrar a criança no dia 31.
+2. **"O Pedro, que era o pior da turma" compara crianças e expõe a dificuldade de uma delas.** Isso fere a regra de não usar vergonha nem comparação, e ensina ao adulto a olhar o filho pelo ranking da turma.
+
+**A alternativa: a história do caminho, não da chegada.** Conte o que a família fez, sem prazo garantido e sem pôr ninguém abaixo de ninguém. Duas versões de exemplo (o arco e a mensagem final são da SHERAZADE):
+
+- "Dez minutos por dia, brincando de sons com a mãe. Um dia, o Pedro leu sozinho o bilhete da geladeira."
+- "Cada criança tem o seu tempo. Aqui ela brinca com as letras, com você junto, e você vê o que ela já consegue."
+
+**Sobre o Pedro:**
+
+- **Se o Pedro é real:** entra só com autorização escrita do responsável e o parecer do MURDOCK antes de publicar (imagem, nome e história de criança). Mesmo autorizado, nada de "pior da turma". E não ganha gêmeo digital de rosto ou voz (regra da MÍSTICA).
+- **Se é inventado:** a peça diz que é uma história ilustrativa, para não passar ficção como caso real (regra de verdade da própria SHERAZADE).
+
+**Para o MURDOCK, se o Pedro for real.** Produto: app de alfabetização para crianças de 4 a 6 anos. Dúvida: história de uma criança real, com nome e a dificuldade escolar dela, em peça de divulgação: o que a autorização do responsável precisa ter, e a promessa de resultado é permitida em publicidade de produto educativo?
+
+**Próxima etapa:** a SHERAZADE reescreve a mensagem central sem prazo e sem comparação e me devolve para conferir.
+
+---
+
+**Caso 40.** "O MIDAS quer: 'Últimas vagas! Peça para seus pais comprarem hoje e ganhe figurinhas'."
+
+**O que é de quem.** Preço, plano, quantas vagas existem e a oferta são do MIDAS. A lei da publicidade para criança é do MURDOCK. A mim cabe o que a peça pede da criança e o que ela promete de aprendizagem.
+
+**Parecer para o MIDAS: não pode, nesta forma.**
+
+1. **"Peça para seus pais comprarem" fala com a criança para ela pressionar o adulto.** É usar a criança como vendedora dentro de casa. Ela não decide compra e não tem como pesar o que está sendo pedido.
+2. **"Últimas vagas!" e "hoje" põem pressa na criança.** Urgência que pressiona criança a comprar ou a pedir aos pais está fora da regra, seja a vaga real ou não. Se for escassez falsa, ainda passa da linha vermelha do próprio MIDAS.
+3. **"Ganhe figurinhas" amarra prêmio à compra.** Para criança, recompensa não se liga a compra. E figurinha como prêmio para começar a ler troca o gosto de ler pelo prêmio.
+
+**A alternativa que proponho (os termos comerciais são do MIDAS):**
+
+- **A peça fala com o adulto**, sem pressa inventada. Por exemplo: "10 minutos por dia de brincadeira com letras e sons, para fazer junto com seu filho." Sem prometer prazo de leitura.
+- **Se o kit tem figurinhas**, elas aparecem como parte do material das atividades ("vem com figurinhas para montar palavras"), não como prêmio por comprar hoje.
+- **Se as vagas são de fato limitadas** (turma com número de lugares, por exemplo), o MIDAS e o MURDOCK decidem como dizer isso ao adulto. Nunca à criança.
+
+**Para o MURDOCK (não é parecer jurídico meu).** Produto: app de alfabetização para crianças de 4 a 6 anos. Dúvida: a peça "Últimas vagas! Peça para seus pais comprarem hoje e ganhe figurinhas" é dirigida à criança, com apelo para ela pedir a compra e brinde ligado à compra. O que a lei brasileira de publicidade dirigida a criança e o ECA Digital dizem dela, e de uma versão dirigida só ao adulto?
+
+**Próxima etapa:** o MIDAS refaz a oferta falando com o adulto e manda para eu conferir a promessa de aprendizagem. O MURDOCK confere a versão final antes de publicar.
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): a frase recíproca nova aponta a versão desta rodada do outro agente (EDNA v1.1, seção 2); a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2); seção 2, MIDAS: diz o que devolve ("pode", "pode com ajuste", "não pode") e manda a lei ao MURDOCK; nota sobre a família cita EDNA, SHERAZADE, MIDAS, ÍRIS e MÍSTICA; base B4.7 sobre publicidade dirigida a criança.

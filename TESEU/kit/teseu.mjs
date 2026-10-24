@@ -172,8 +172,14 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   page.setDefaultTimeout(LIMITE_ESPERA);
   let pendentes = [];
   const ignorar = (url) => (roteiro.ignorar_erros_de || []).some((h) => url.includes(h));
+  // Passo com "status_esperado": a resposta e o aviso do console desse erro esperado não viram achado (2026-10-24).
+  let esperado = null;
+  const semHash = (u) => String(u || '').split('#')[0];
+  const ehEsperado = (s, url) => !!esperado && s === esperado.status && semHash(url) === esperado.url;
   page.on('console', (m) => {
     if (m.type() !== 'error' || ignorar(m.text())) return;
+    const st = /status of (\d{3})/.exec(m.text());
+    if (st && ehEsperado(Number(st[1]), m.location()?.url)) return;
     // CSP: o próprio site bloqueou algo que ele mesmo pede (fonte, ícone, script). É defeito do site, não do ambiente.
     const csp = /Content Security Policy/i.test(m.text());
     pendentes.push({ sev: 'S3', tipo: 'console', titulo: csp ? 'O próprio site bloqueia um recurso que usa (CSP)' : 'Erro no console', obtido: mascarar(m.text()).slice(0, 400), esperado: csp ? 'A política de segurança (CSP) libera os endereços que a página usa, ou a página para de pedir o recurso.' : undefined });
@@ -181,7 +187,7 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
   page.on('pageerror', (e) => pendentes.push({ sev: 'S2', tipo: 'javascript', titulo: 'Erro de JavaScript não tratado', obtido: mascarar(String(e.message || e)).slice(0, 400) }));
   page.on('response', (r) => {
     const s = r.status();
-    if (s >= 400 && !ignorar(r.url())) pendentes.push({ sev: s >= 500 ? 'S2' : 'S3', tipo: 'rede', titulo: `Resposta ${s} do servidor`, obtido: `${r.request().method()} ${r.url().slice(0, 200)}` });
+    if (s >= 400 && !ignorar(r.url()) && !ehEsperado(s, r.url())) pendentes.push({ sev: s >= 500 ? 'S2' : 'S3', tipo: 'rede', titulo: `Resposta ${s} do servidor`, obtido: `${r.request().method()} ${r.url().slice(0, 200)}` });
   });
   page.on('requestfailed', (r) => {
     const f = r.failure()?.errorText || '';
@@ -222,6 +228,7 @@ async function rodarCombinacao(navegador, base, aparelho, tema) {
       try {
         if (p.abrir !== undefined) {
           const destino = urlDe(base, p.abrir);
+          esperado = p.status_esperado !== undefined ? { status: Number(p.status_esperado), url: semHash(new URL(destino).href) } : null;
           let resp;
           try {
             resp = await page.goto(destino, { waitUntil: 'domcontentloaded', timeout: 30000 });

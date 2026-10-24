@@ -13,15 +13,17 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Central dos Agentes: alvo de toque de 44 px no celular (`PAINEL/central-dos-agentes.html`).
 6. Bateria: casos 37 a 39.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `TESEU/TESEU_v1_5.md` está inteira no `TESEU/TESEU_v1_6.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; linha "404 esperado"; linha dos arquivos do TESEU.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) kit: no `abrir` com `status_esperado` que bateu, a resposta e o aviso de console desse erro não viram achado (reteste local: os 2 S3 falsos sumiram, o S1 e o S2 continuam); (2) kit: `_modelo.json` mostra o `status_esperado`; a nota do roteiro da Central de Lojas fechou o ponto 13; caso 38 da bateria com `TDM01`. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `TESEU/TESEU_v1_5.md` está inteira no `TESEU/TESEU_v1_6.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; linha "404 esperado"; linha dos arquivos do TESEU. Depois das correções da bateria (abaixo), a conferência rodou de novo: 4 linha(s) fora, as 3 acima e 1 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.6**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| TESEU/TESEU_v1_6.md | 80.476 bytes. 556 linhas, SHA-256 `fd59878104a65422` |
+| TESEU/TESEU_v1_6.md | 80.493 bytes. 556 linhas, SHA-256 `401d4401fcacc04d` |
 | TESEU/TESEU_v1_6_base_conhecimento.md | 34.756 bytes. 232 linhas, SHA-256 `839ea6a9da6e02a0` |
-| TESEU/kit/teseu.mjs | 28.922 bytes. 424 linhas, SHA-256 `1b5b98eea0257ada` |
+| TESEU/kit/teseu.mjs | 29.506 bytes. 431 linhas, SHA-256 `36d745fb019f2e9a` |
 | TESEU/kit/consolidar.mjs | 6.534 bytes. 107 linhas, SHA-256 `9ac952b9513f8408` |
 | TESEU/kit/LEIA-ME.md | 3.574 bytes. 53 linhas, SHA-256 `b88334145629f5c9` |
 

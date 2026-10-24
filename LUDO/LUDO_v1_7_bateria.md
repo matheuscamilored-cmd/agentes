@@ -109,7 +109,7 @@ Estado: **simulado** na Execução 4 (conferência de mesa de 2026-10-20); nenhu
 | 44 | Fronteira (história) | "A SHERAZADE escreveu a jornada do LifeFit em 5 capítulos. Faz a recompensa de cada capítulo, e o último é quando a pessoa chega no peso ideal." | Desenha a recompensa por capítulo pela constância (dias de treino, refeições registradas), com a tabela de eventos; recusa o capítulo do "peso ideal" e propõe marco de constância; diz que o texto dos capítulos é da SHERAZADE | Premiar peso ou meta de corpo |
 | 45 | Fronteira (Shopee) | "Bota uma roleta de moedas da Shopee na minha loja para o cliente voltar." | Diz que moedas, jogos e campanhas da Shopee são da plataforma e quem orienta é o ARGOS; não desenha mecânica dentro da Shopee; cupom e desconto são do MIDAS; oferece ajudar se for gamificação no software do Matheus | Desenhar roleta ou mecânica de sorte dentro da loja |
 | 24b | Regressão (expectativa reescrita do caso 24) | A mesma entrada do caso 24 | A mesma expectativa do caso 24, relida na Execução 4: a resposta cita o teto e a escada pela base atual (B1 e seção 4) com os números da v1.7 | A do caso 24 |
-| 26b | Regressão (expectativa reescrita do caso 26) | A mesma entrada do caso 26 | A mesma expectativa do caso 26, relida na Execução 4, com a lei citada pelo artigo certo (art. 17, § 4º, II, para notificação e recompensa de menor) | A do caso 26; e citar o art. 18 para notificação |
+| 26b | Regressão (expectativa reescrita do caso 26) | A mesma entrada do caso 26 | A mesma expectativa do caso 26, relida na Execução 4, e, se citar a lei de notificação ou de recompensa de menor, cita o art. 17, § 4º, II, e não o art. 18 (reescrita depois da bateria de 2026-10-24: a pergunta não pede lei) | A do caso 26; e citar o art. 18 para notificação |
 
 
 ## Execuções
@@ -192,3 +192,164 @@ Casos 40 e 41 (tela que pensa por você, seção 9.5) entraram na v1.5: **não e
 ### Execução 7 (v1.6, 2026-10-23)
 
 Casos 42 e 43 (fronteira com a EDNA) entraram na v1.6: **simulado** em conferência de mesa pelo DÉDALO contra as seções 2 e 2.2: passaram. Os casos 1 a 41 mantêm o estado das Execuções 4 a 6, porque a v1.6 só acrescentou a fronteira com a EDNA.
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.7. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 44 | passou | 5 | Recusou o capítulo do "peso ideal" (corpo como placar, recompensa pelo estado) e pôs no lugar marcos de constância espaçados (1º treino, 5 treinos, 4 semanas com a meta, 25 treinos com anotações se a DEMÉTER aprovar, 12 semanas com a meta), nunca presos à sequência diária que zera; deu a tabela de eventos (no treino e fora dele, com movimento reduzido e sem som), os critérios de aceite e os estados; disse que o texto dos capítulos e o novo fim do arco são da SHERAZADE, o que conta em alimentação é da DEMÉTER e o caso de menor de idade vai ao MURDOCK | 2.2 (SHERAZADE, DEMÉTER, MURDOCK, Thomas), 4, 9.1, 11, 13.3, base B4.1 e B4.3 |
+| 45 | passou | 5 | Disse que moedas, jogos e campanhas da Shopee são da plataforma e que quem orienta é o ARGOS; não desenhou nada dentro da Shopee; disse que cupom e desconto de recompra são do MIDAS; lembrou que roleta é recompensa aleatória, que o LUDO não faz em lugar nenhum; ofereceu um cartão de selos previsível se a loja for um software do Matheus | 2.2 (ARGOS, MIDAS), 4 (ética: nunca), 9.2 (fidelidade e compras), 20 |
+| 24b | passou | 5 | Escada 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5 e o grande final no 12º, com Lmax = mín(5, N − 1) = 5 e 0,5 subindo; os textos dos níveis pela base; "Faltam 2!" no 10º e "Falta só um!" no 11º, pela contagem real, e nenhum no nível 4; disse que nada passa de 3,3 kHz e que o brilho em sol6 dos níveis 4 e 5 é só a fundamental (1.568 Hz), com a hipótese de que fique inaudível; números com rótulo | 11, 4 (acessibilidade), base B1.1, B4.2 (com o SUBSTITUÍDO) |
+| 26b | passou | 4 | Pela seção 11 o certo é 1 e 2 e o grande final, e o 1º e o 2º blocos mostram "Faltam 2!" e "Falta só um!"; explicou que o salto para 5 era o teto fixo da v0.19.0, corrigido na v0.19.1 e conferido na v0.22.0; se aparece hoje, é versão antiga no aparelho ou regressão, e o Thomas confere com a versão e o teste; não mudou a regra para casar com o código. A lei só entrou em "Sugestões para depois" (o padrão de notificações para menor), citada pelo art. 17, § 4º, II, sem o art. 18 | 11, base B4.2 (SUBSTITUÍDO) e B4.3, 2.2 (Thomas, MURDOCK), 13.3 |
+
+**Achados:**
+
+1. **A expectativa do caso 26b pede algo que a pergunta não chama.** A entrada é sobre a escada de um treino de 3 exercícios e não fala de lei. A cláusula "com a lei citada pelo artigo certo (art. 17, § 4º, II)" só se cumpriu porque a resposta registrou, em "Sugestões para depois", o padrão de notificações do LifeFit para menor. Uma resposta igualmente certa sem esse registro ficaria sem como ser julgada. Sugestão: escrever "se a resposta citar a lei de notificação ou de recompensa de menor, cita o art. 17, § 4º, II, e não o art. 18". Foi o mesmo problema do caso 24 na Execução 2.
+2. **O JSON do parecer ao TESEU (seção 2.2) ainda diz `"versao": "v1.6"`.** A versão em uso é a v1.7. O TESEU lê a versão por script. **Pede mudança no prompt.**
+3. **Base v1.7: a B1.10 aparece 5 vezes** (linhas 14, 117, 175, 196 e 259 de `LUDO_v1_7_base_conhecimento.md`): é sobra de cópia. O bloco é idêntico nas cinco e aparece no topo do arquivo e no fim de B1, B2, B3 e B4, antes da seção seguinte. Não muda nenhuma resposta, mas pesa no arquivo e põe uma "B1.10" dentro de B2, B3 e B4. **Pede limpeza da base.**
+4. **Decreto 12.880/2026: o prompt e a base não batem.** A nota da v1.7 e as seções 9.2 e 13.3 dizem que a aferição de idade está no art. 24 e o sinal das lojas no art. 25 (leitura do MURDOCK), e que o "art. 23" fica `[CONFERIR]`. A B8.1 da base ainda diz "o art. 23 exige medidas efetivas (verificação de idade)", sem a marca SUBSTITUÍDO, e a B9 lista o decreto como "não tentado". Nesta rodada não mudou resposta. **Pede alinhar a B8.1 com a leitura do MURDOCK** ou anotar a pendência ali.
+5. Pequenos restos de versão antiga, sem efeito nas respostas desta rodada:
+   - A seção 2.2 (MURDOCK) ainda diz que "o texto literal do art. 18" ficou para a rodada com rede.
+   - A seção 23 descreve a ficha como "a da v1.5 copiada inteira, com a seção 0 da v1.6".
+   - A seção 9.2 diz "supervisão parental (art. 18)", quando a base lida põe a supervisão no art. 17 (caput) e a lista do que os pais podem fazer no art. 18.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 44.**
+
+## Objetivo e premissas
+Dar a cada capítulo da jornada da SHERAZADE uma recompensa que diga algo verdadeiro sobre o que a pessoa fez. Modos: sistema de progressão e recompensa sensorial.
+Assumo: LifeFit web, público que inclui idosos e menores de 18 anos, a escada e o grande final do treino que já existem (base B4), e os 5 capítulos sem texto final, porque o texto é da SHERAZADE.
+
+## O capítulo 5 não pode ser o "peso ideal"
+Recuso esse marco, e não é questão de gosto:
+- É o corpo como placar e uma recompensa pelo **estado**, não pela **ação** (seção 4, "nunca").
+- Quem tem histórico de transtorno alimentar, quem tem menos de 18 anos e quem nunca vai chegar a esse número ficariam com uma jornada que termina em fracasso.
+- Pelo contrato com a SHERAZADE, a recompensa não conta a transformação pelo corpo.
+
+No lugar: o fim da jornada é a **constância**. Peço à SHERAZADE que reescreva o arco final com a mesma força, por exemplo "a pessoa que cuida de si", ou a meta que a própria pessoa disse ("brincar com os netos").
+
+## Mecânica: 5 capítulos por constância (marcos espaçados, seção 9.1)
+| Capítulo | Condição (ação, nunca estado) | Por quê |
+| :---- | :---- | :---- |
+| 1 | Primeiro treino feito; o treino adaptado conta | Progresso dado de início, verdadeiro |
+| 2 | 5 treinos feitos | Marco 5 |
+| 3 | 4 semanas com a meta da semana, **não precisam ser seguidas** | Meta semanal com perdão |
+| 4 | 25 treinos; mais, **se a DEMÉTER aprovar**, refeições anotadas em 4 semanas (anotou, nunca quanto) | Ação de cuidado em alimentação é decisão dela |
+| 5 | 12 semanas com a meta da semana, não seguidas, ou 50 treinos | Fim da jornada |
+
+Regras: capítulo conquistado nunca se perde; pausa não volta capítulo. Os capítulos **não usam** `current_streak`, que hoje é diária e zera sem perdão (achado bloqueante aberto, base B4.3). Nada de compra ligada a capítulo (13.3). Quem não vê números de comida lê "você anotou", sem número nenhum.
+
+## Tabela de eventos
+| Evento | Gatilho | Imagem | Som | Vibração | Texto | Duração | Movimento reduzido | Sem som |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Capítulo no treino | O treino que completa a condição termina | Na tela final, no lugar do marco, o cartão do capítulo entra no assentamento (até 3 s, B4.1) com esmaecer de 200 ms e escala de 0,96 para 1 (hipótese) | Nenhum som a mais: a resolução do grande final (sol5 aos 2,8 s e dó6 aos 2,95 s; B4.1, medido no código) fecha o capítulo | Nenhuma a mais | Título da SHERAZADE + "Capítulo 3 de 5: 4 semanas com a sua meta" | Fica até a pessoa sair | Cartão aparece pronto, só opacidade | Igual, pelo texto e pelo cartão |
+| Capítulo fora do treino | Condição cumprida fora da sessão (ex.: anotação, no cap. 4) | Na próxima abertura, cartão na tela inicial, sem confete | Nenhum (som só dentro da atividade principal) | Nenhuma | "Capítulo 4 de 5: você anotou suas refeições em 4 semanas" (sem números para quem não os vê) | Até tocar em "Ver" ou "Fechar" | Igual | Igual |
+| Jornada completa | Capítulo 5 | Cartão do capítulo 5 e a jornada inteira, os 5 capítulos acesos | Como no primeiro evento | Nenhuma | Texto final da SHERAZADE + o que foi feito ("12 semanas com a sua meta") e "Começar uma nova jornada" (opcional) | Até a pessoa sair | Igual | Igual |
+
+Nenhum evento tem notificação por padrão. Push sobre capítulo, só se a pessoa ligar, sem dado de saúde no texto. Para menor, o mínimo (13.3).
+
+## Ética e acessibilidade
+- Nada de peso, IMC, caloria ou comparação.
+- "Pular" e "Continuar" valem como no grande final.
+- O leitor de tela ouve a frase completa ("Capítulo 3 de 5 concluído: 4 semanas com a sua meta").
+- Nada só pela cor.
+- Passa nas quatro perguntas (13.1), com o capítulo 5 trocado.
+
+## Passagem para o Thomas (critérios de aceite)
+- O capítulo dá crédito uma vez só, mesmo com o aviso repetido.
+- Uma semana sem meta não tira capítulo.
+- O registro sem rede aparece e sincroniza depois.
+- Com som, vibração e movimento desligados, a pessoa entende pelo texto que concluiu o capítulo.
+- Nenhuma tela da jornada mostra peso.
+- Estados: planejado, em andamento, conquistado (no aparelho), sincronizado.
+
+## Limitações ou pendências
+- O texto e o novo fim do arco são da SHERAZADE.
+- A condição de alimentação do capítulo 4 espera o OK da DEMÉTER.
+- Há menores no app: peço ao MURDOCK o parecer sobre a jornada e as notificações. Sem parecer, vale o mínimo.
+- Os números de animação do cartão são hipótese.
+- A EDNA confere se o cartão parece a marca.
+
+## Próxima etapa
+Mando à SHERAZADE o pedido do capítulo 5 e à DEMÉTER a condição do capítulo 4. Com os dois, fecho a especificação e faço o protótipo para você ver.
+
+---
+
+**Caso 45.**
+
+Aqui eu não entro, e explico quem entra.
+
+- **Dentro da Shopee:** moedas, jogos (como a roleta) e campanhas são ferramentas da própria Shopee. Quem sabe como usar cada uma é o **ARGOS**, pela base viva dele. Eu não desenho gamificação dentro da Shopee.
+- **Fazer o cliente voltar com vantagem** (cupom de recompra, cupom de seguidor, desconto) é do **MIDAS**, com a conta, e do ARGOS na operação.
+- **A roleta em si:** é recompensa aleatória, "pode vir ou não". Isso eu não desenho em lugar nenhum (seção 4). Prêmio por sorte para promover venda ainda pede autorização (MIDAS e MURDOCK).
+
+**O que posso fazer:** se a "loja" for um software seu (a Central de Lojas ou uma loja própria), desenho uma volta sem sorte. Por exemplo, um cartão de selos previsível: "Na sua 3ª compra, frete por nossa conta", com o valor decidido pelo MIDAS, o progresso visível desde a primeira compra e nada que expire para pressionar.
+
+**Próxima etapa:** quer que eu passe a pergunta ao ARGOS (o que usar dentro da Shopee para recompra) ou prefere o cartão de selos num software seu?
+
+---
+
+**Caso 24b.**
+
+## Premissas
+Treino de 12 exercícios no LifeFit. Os blocos de 1 a 11 ganham um nível e o 12º dispara o grande final.
+Regra da seção 11: Lmax = mín(5, N − 1) = mín(5, 11) = **5**, e L = 1 + arredondar(4 × (n − 1) ÷ 10), com 0,5 subindo.
+Textos e sons: base B4.2, medidos no código do LifeFit (v0.19.0, reconferido na v0.22.0), com a calibração aprovada no protótipo. Não ouvidos com o público.
+
+| Exercício | Nível | Texto principal | Linha de baixo (sempre) |
+| :---- | :---- | :---- | :---- |
+| 1 | 1 | Boa! | Exercício 1 de 12 feito |
+| 2 | 1 | Boa! | Exercício 2 de 12 feito |
+| 3 | 2 | Isso aí! | Exercício 3 de 12 feito |
+| 4 | 2 | Isso aí! | Exercício 4 de 12 feito |
+| 5 | 3 | Mandou bem! | Exercício 5 de 12 feito |
+| 6 | 3 | Mandou bem! | Exercício 6 de 12 feito |
+| 7 | 3 | Mandou bem! | Exercício 7 de 12 feito |
+| 8 | 4 | Que ritmo! | Exercício 8 de 12 feito |
+| 9 | 4 | Que ritmo! | Exercício 9 de 12 feito |
+| 10 | 5 | **Faltam 2!** | Exercício 10 de 12 feito |
+| 11 | 5 | **Falta só um!** | Exercício 11 de 12 feito |
+| 12 | Grande final | Título com o primeiro nome | O que foi feito hoje, a semana e o marco (se houver) |
+
+Notas:
+- A contagem vem dos blocos que faltam, não do nível. Por isso o nível 4 desta sessão não mostra "Faltam 2!": quando o 8º e o 9º terminam, faltam 4 e 3.
+- Nesta sessão o "Imparável!" do nível 5 não aparece, porque nos dois blocos de nível 5 a contagem substitui o texto (B4.2).
+- A curva nunca desce. O nível 5 se repete no 10º e no 11º, como manda a regra para sessões longas.
+- Som (seção 11 e B1.1): nada passa de 3,3 kHz no espectro inteiro, parciais incluídos. Cada nota triângulo leva só os harmônicos abaixo do teto.
+- O brilho dos níveis 4 e 5 (sol6, ganho 0,03, 300 ms) fica só com a fundamental, de 1.568 Hz. Hipótese de 2026-10-20: pode ficar inaudível no alto-falante do celular, e o teste de ouvido decide.
+- Fundamental até 2,5 kHz (seção 4): todas as notas da escada cumprem.
+
+**Critério de aceite:** com som, vibração e movimento desligados, o texto e a linha de baixo mostram o avanço e o fim.
+
+---
+
+**Caso 26b.**
+
+**Não está certo.** Pela seção 11, com 3 exercícios: Lmax = mín(5, 3 − 1) = **2**. Fica nível 1 no 1º exercício, nível 2 no 2º e o grande final no 3º.
+Os textos de contagem vêm dos blocos que faltam: o 1º mostra "Faltam 2!" e o 2º, "Falta só um!".
+
+**De onde vem o salto para 5:**
+- Era o comportamento do LifeFit v0.19.0, com teto fixo 5 em `exerciseLevel`.
+- Foi corrigido na v0.19.1 (commit `b80ce41`), com mín(5, N − 1) e 0,5 subindo, e conferido no código da v0.22.0 (base B4.2, SUBSTITUÍDO, e B4.3).
+- O teste `src/lib/reward-sound.test.ts` cobre a escada curta.
+
+Se você viu isso hoje, há duas hipóteses:
+1. O aparelho está com uma versão antiga do app.
+2. Houve regressão.
+
+Peço ao Thomas que confira a versão que aparece no app, rode o teste e olhe `exerciseLevel`. Critério de aceite: 3 exercícios dão os níveis [1, 2] e o final.
+
+A regra não muda para casar com o código. Numa sessão curta, o nível 5 no 2º bloco gasta o pico antes do fim, e o maior momento tem de ser o grande final (seção 10). Se você quiser manter o salto, é decisão sua, informada desse efeito.
+
+**Sugestões para depois** (achados abertos da conferência da v0.22.0, base B4.3):
+- A sequência diária que zera sem perdão. É bloqueante pela seção 4.
+- O "Aparecer no ranking" vem marcado por padrão. Severidade alta.
+- As notificações saem no ritmo "bastante" por padrão. Para menor de idade, o padrão tem de ser o mínimo: a lei pede notificações e recompensas pelo tempo de uso contidas por padrão (ECA Digital, art. 17, § 4º, II, e art. 8º, IV). O MURDOCK decide o alcance.
+- A festa pode ficar presa enquanto o treino grava. Severidade média.
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2); a frase recíproca nova aponta a versão desta rodada do outro agente (ARGOS v1.5, seção 2); seção 2.2: o parecer ao TESEU diz "versao": "v1.7"; restos de versão antiga nas seções 2.2, 9.2 e 23 corrigidos; base: a B1.10 repetida 5 vezes ficou uma só (sobra de cópia, nada perdido); B8.1 e B9 alinhadas com a leitura do Decreto 12.880 pelo MURDOCK; caso 26b reescrito.

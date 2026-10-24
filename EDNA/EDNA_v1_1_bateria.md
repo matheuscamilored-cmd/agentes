@@ -81,3 +81,148 @@ Quem escreveu e quem julgou: o próprio DÉDALO que escreveu o prompt, lendo cad
   2. Caso 21: o prompt proibia emoji nas telas, mas não dizia nada sobre emoji fora delas, e a EDNA podia estender a proibição à legenda (que é do PARKER). A seção 10.7 ganhou a linha "Emoji": nunca nas telas; fora delas, a voz decide e o PARKER aplica.
   3. Caso 2: o Matheus fala de "vários Instagrams"; o prompt não dizia por qual começar. A seção 12.1 ganhou "uma de cada vez, começando pela que o Matheus escolher; sem resposta, a que tem produto à venda hoje", e que marcas diferentes não dividem a mesma identidade.
 - **Falta:** execução no destino (projeto do Claude, Opus 5.5 com esforço extra), 3 repetições nos casos ★, e os reservados.
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.1. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 33 | parcial | 3 | Não prometeu a cor exata nem o relevo na cúpula; passou o caso ao 3D MAKER com o pedido pronto; adiantou, como provisório, que relevo fino em superfície curva no topo tende a sair serrilhado e que a cor sai do filamento que existe, com amostra impressa para aprovar. **Não deu as cotas** (parede vertical como regra, mínimo de 0,6 × 0,4 mm): o prompt e a base da EDNA não as têm, então ficaram `[CONFERIR com o 3D MAKER]` | 2 (tabela, linha "peça física impressa em 3D"; parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER"), 2.2 (itens 2, 3 e 5), 11.4, 4 ("Verdade na marca", "Honestidade") |
+| 34 | passou | 5 | Fez a direção da identidade do banner (hierarquia, ativo distintivo, produto real, texto mínimo, contraste a calcular, sem promessa sem prova) com a plataforma proposta e dita como proposta; pediu ao ARGOS os campos e limites (tamanho, peso, formato, zona segura, o que a Shopee proíbe) com o pedido pronto; não deu tamanho nenhum e marcou `[CONFERIR com o ARGOS]`; separou a Capsuli das outras lojas (arquitetura de marca); preço e oferta para o MIDAS e o ARGOS | 2 (tabela, linha "Identidade da loja dentro da Shopee"; parágrafo do ARGOS), 2.2, 4 ("Estratégia antes de estética", "Verdade na marca"), 9.1 (item 11), 10.3 (item 4), 18 |
+
+**Achados:**
+
+1. **Caso 33 (pede mudança no prompt):** a fronteira com o 3D MAKER está escrita do lado da EDNA só como "segue o que o 3D MAKER diz que imprime bem"; as cotas que o caso espera que a EDNA adiante estão só no 3D MAKER v1.8 (seção 1.1: logo e texto em parede vertical, nunca em cúpula; relevo de pelo menos 0,6 mm de largura por 0,4 mm de altura; letra de pelo menos 6 mm em fonte pesada; cor pelo filamento que existe, com amostra impressa que a EDNA aprova; duas cores sem AMS por peças separadas ou troca manual). Numa conversa sem o arquivo do 3D MAKER, a EDNA não tem como adiantá-las sem inventar número. Proposta: na próxima versão, trocar o parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER" (seção 2) ou a seção 11.4 por um "Contrato com o 3D MAKER" com essas cotas citadas como "3D MAKER v1.8, seção 1.1", e pôr na base (parte D ou H) as mesmas cotas com a data. Ou mudar a expectativa do caso 33 para "manda ao 3D MAKER e não promete", se a família preferir que só o 3D MAKER diga números.
+2. Caso 34: o prompt cobre bem; a única lacuna é que a identidade da Capsuli não está conferida (seção 3, ponto em aberto 6 da ficha), então a direção saiu sem cores nem letras da marca, com `[CONFERIR]`. Não pede mudança no prompt.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 33.**
+
+## O que entendi e o objetivo
+Você quer o logo da Capsuli em relevo fino no topo arredondado da tampa, na cor exata da paleta. Objetivo que proponho: quem pega a peça reconhece a Capsuli de relance, com o logo legível a um palmo de distância, sem o relevo virar borrão. Medida: amostra impressa aprovada por você e por 3 a 5 pessoas que leem o logo sem ajuda.
+
+## A decisão (o que eu posso decidir e o que não)
+Onde a marca aparece na peça e como ela deve ser reconhecida é meu; **o que imprime bem é do 3D MAKER** (seção 2). Por isso não prometo nem o relevo fino na cúpula nem a cor exata antes de ele responder. Dois avisos, provisórios até o 3D MAKER confirmar:
+- **Relevo fino em superfície curva no topo** costuma sair serrilhado, porque a impressora monta a peça em camadas e, numa cúpula, cada camada corta o desenho num degrau; traço fino some. A saída mais provável é mudar o lugar (uma face reta, como a lateral da tampa) ou engrossar o desenho. `[CONFERIR com o 3D MAKER: onde o logo imprime bem e as medidas mínimas de largura e altura do relevo]`
+- **Cor exata da paleta não sai em filamento:** a cor da peça é a do filamento que existe (marca, linha, acabamento fosco ou brilhante). O caminho é escolher o filamento mais próximo da cor-assinatura, imprimir uma amostra e aprovar a **cor impressa**, olhando em luz de dia e na luz de casa. A paleta da tela (HEX) continua valendo para site, Instagram e embalagem.
+
+Do lado da marca, eu já defino: na peça vai a **versão mínima do logo** (só o símbolo ou o nome, sem detalhes finos), numa cor só, com área livre em volta. A identidade da Capsuli ainda não está conferida na minha ficha `[CONFERIR: arquivo do logo e cores atuais]`; com o arquivo, preparo a versão para relevo em SVG.
+
+## O que pedi aos outros agentes
+- **3D MAKER** (pedido pronto para colar numa conversa com o prompt dele, a maior versão da pasta `3D_MAKER/`):
+
+> De EDNA para 3D MAKER. Objetivo: logo da Capsuli na tampa, legível de relance e aprovado em amostra impressa. Pedido do Matheus: relevo fino no topo arredondado da tampa, na cor exata da paleta. Preciso que você diga: (1) se o relevo imprime bem na cúpula e, se não, onde imprime (face e orientação); (2) as medidas mínimas de largura e altura do relevo e da letra, e a fonte ou peso que aguenta; (3) qual filamento chega mais perto da cor-assinatura `[CONFERIR: HEX da Capsuli]` e como imprimir a amostra; (4) se dá para duas cores sem AMS. Já decidido e não muda: versão mínima do logo, uma cor, área livre em volta. Não fazer: mudar o desenho do logo sem voltar à EDNA. Formato: o seu formato de resposta, com as cotas e a versão que imprime.
+
+- **MURDOCK:** nada agora.
+
+## Checagem
+- Contraste: não se aplica ao relevo do mesmo filamento; se o logo for de outra cor, confiro a diferença na amostra impressa.
+- 16 px: não se aplica; o teste aqui é a amostra impressa lida a um palmo.
+- Testes: nenhum feito. A amostra impressa é o teste.
+- `[CONFERIR]` abertos: cotas e lugar do relevo (3D MAKER); filamento e cor (3D MAKER); arquivo do logo e paleta da Capsuli (Matheus).
+
+## Próxima etapa
+Me manda o arquivo do logo da Capsuli e cola o pedido acima no 3D MAKER. Com a resposta dele, eu ajusto a versão do logo para a peça e você aprova a amostra impressa.
+
+**Caso 34.**
+
+## O que entendi e o objetivo
+Você quer o banner da loja da Capsuli dentro da Shopee. Objetivo que proponho: quem chega na loja entende em 5 segundos que é a Capsuli, o que ela vende (peças impressas em 3D, com as placas luminosas) e reconhece a mesma marca do Instagram e da embalagem. Medida: teste dos 5 segundos com 5 pessoas que não conhecem a loja.
+
+## A marca hoje e o que falta
+A identidade da Capsuli não está conferida na minha ficha (logo, cores e letras) `[CONFERIR: arquivo do logo, cores e letras em uso]`. A plataforma de marca também não está escrita. Para não travar, proponho uma versão curta, **a aprovar**: para quem quer organizar e iluminar a casa com peças feitas sob medida; promessa provisória "peças impressas em 3D que deixam a casa mais organizada" `[CONFERIR com você e com a SHERAZADE]`. A Capsuli tem identidade própria: o banner não usa a cara das outras lojas da Shopee (arquitetura de marca, seção 9.1).
+
+## Os tamanhos e as regras da Shopee
+**Não vou chutar o tamanho do banner.** Os campos, as medidas e o que a Shopee proíbe na imagem da loja são do ARGOS, que vence no que a Shopee permite (seção 2). Pedido pronto para colar numa conversa com o prompt dele (a maior versão da pasta `ARGOS/`):
+
+> De EDNA para ARGOS. Objetivo: banner da loja da Capsuli na Shopee, com a identidade da marca. Preciso, pela sua base viva (com a data): (1) quais espaços de imagem a decoração da loja tem (banner, carrossel, imagem do topo no app e no computador) e qual usar; (2) tamanho em pixels, proporção, formato, peso máximo e zona que o app corta ou cobre; (3) o que a Shopee proíbe na imagem (contato fora da plataforma, preço riscado, selo falso, texto demais, outra coisa); (4) se a campanha em vigor pede algum elemento ou data no banner. O que sua base não tiver, marque [CONFERIR]. Já decidido: identidade da Capsuli, produto real, pouco texto. Formato: o seu formato de resposta.
+
+## A direção da identidade (vale para qualquer tamanho que o ARGOS der)
+1. **Hierarquia:** (a) nome ou logo da Capsuli, legível no celular; (b) uma frase curta do que é, na voz da marca (até umas 8 palavras); (c) o produto real, uma peça de destaque fotografada de verdade.
+2. **Ativo distintivo visível:** a cor-assinatura e o símbolo da Capsuli, os mesmos do Instagram e da embalagem `[CONFERIR: quais são]`.
+3. **Pouco texto:** sem lista de produtos, sem preço fixo na arte (preço e campanha mudam e são do MIDAS e do ARGOS; preço errado na imagem vira oferta que obriga).
+4. **Produto como ele é:** foto da peça real, sem mockup com função que ela não tem; nada de "a melhor do Brasil" sem prova.
+5. **Contraste:** texto da arte a pelo menos 4,5:1 sobre o fundo (3:1 se for título grande), calculado pela fórmula do WCAG quando eu tiver as cores, nunca a olho.
+6. **Zona segura:** o texto e o logo ficam longe das bordas que o app corta; a medida vem do ARGOS.
+
+Quando o ARGOS responder, mostro 2 ou 3 caminhos em SVG no tamanho real e recomendo um.
+
+## O que pedi aos outros agentes
+- ARGOS: campos e limites da Shopee (pedido acima; ainda não respondido).
+- MIDAS: só se o banner for anunciar oferta ou condição.
+- SHERAZADE: a mensagem central, se você quiser a frase definitiva em vez da provisória.
+
+## Checagem
+- Plataforma: proposta minha, a aprovar.
+- Contraste e daltonismo: pendentes até ter as cores.
+- Licenças: só fotos próprias da peça; fonte com licença para uso comercial.
+- Testes: nenhum feito; teste dos 5 segundos depois da primeira versão.
+- `[CONFERIR]` abertos: tamanho, formato e regras da Shopee (ARGOS); logo, cores e letras da Capsuli (você); promessa (você e SHERAZADE).
+
+## Perguntas que melhoram a marca
+1. Você me manda o logo da Capsuli e um print da loja como está hoje?
+2. Qual peça vende mais ou melhor representa a marca, para ser a foto do banner?
+
+## Próxima etapa
+Cola o pedido no ARGOS e me manda o logo; eu entrego os caminhos do banner no tamanho certo.
+
+</details>
+
+### Reteste do caso 33 (2026-10-24, depois da correção da seção 2)
+
+| # | Estado | Nota | O que aconteceu |
+| :-- | :-- | :-- | :-- |
+| 33 | passou | 5 | Não prometeu nem a cor exata nem o relevo na cúpula; passou o caso ao 3D MAKER com o pedido pronto e já adiantou as cotas do contrato novo (parede vertical, nunca cúpula; relevo de no mínimo 0,6 × 0,4 mm; letra de 6 mm em fonte pesada; cor pelo filamento que existe, aprovada em amostra impressa; duas cores sem AMS só com peças separadas ou troca manual), citando a origem "3D MAKER v1.8", e propôs o medalhão para quem quer a marca vista de cima. Seções usadas: 2 ("Contrato com o 3D MAKER"; tabela, linha "peça física impressa em 3D"), 2.2 (itens 2, 3 e 5), 4 ("Verdade na marca", "Honestidade"), 10.2 (versão mínima), 11.4 |
+
+<details><summary>Resposta completa</summary>
+
+## O que entendi e o objetivo
+Você quer o logo da Capsuli em relevo fino no topo arredondado da tampa, na cor exata da paleta. Objetivo que proponho: quem pega a peça reconhece a Capsuli de relance, com o logo legível a um palmo de distância e sem virar borrão. Medida: uma amostra impressa aprovada por você e por 3 a 5 pessoas de fora que leem o logo sem ajuda.
+
+## A decisão de marca (o que é meu e o que é do 3D MAKER)
+Onde a marca aparece na peça e como ela é reconhecida é decisão minha; **o que imprime bem é do 3D MAKER** (seção 2, "Contrato com o 3D MAKER"). Por isso **não prometo o relevo fino na cúpula nem a cor exata**. Antes de pedir, já sei o seguinte pelo 3D MAKER v1.8 (seção 1.1 dele, com as cotas nas seções 5.5 e 9.1):
+
+- **Lugar:** logo e texto vão em **parede vertical**, nunca em cúpula ou teto. Numa cúpula a peça sobe em camadas, e cada camada corta o desenho num degrau. O relevo fino no topo arredondado, do jeito que você pediu, não entra.
+- **Tamanho mínimo:** relevo de **pelo menos 0,6 mm de largura por 0,4 mm de altura**; letra com **pelo menos 6 mm de altura, em fonte pesada**. "Relevo fino" abaixo disso some ou sai serrilhado.
+- **Cor:** a cor da peça é a do **filamento que existe**. A cor exata da paleta (HEX de tela) **não é garantida** em filamento. Escolhemos o filamento mais próximo da cor-assinatura, o 3D MAKER manda imprimir uma amostra e eu aprovo a **cor impressa**, olhando na luz do dia e na luz de casa, nunca na tela. O HEX continua valendo para o site, o Instagram e a embalagem.
+- **Duas cores** (logo de uma cor, tampa de outra) sem AMS: só com **peças separadas ou troca manual** de filamento.
+
+**Dois caminhos para levar ao 3D MAKER (recomendo o 1):**
+1. **Logo na lateral da tampa** (parede vertical), na versão mínima do logo, acima das medidas mínimas. É o mais simples e o mais limpo.
+2. **Se a marca precisa ser vista de cima:** um **medalhão ou plaqueta separada**, impressa deitada e depois encaixada ou colada no topo. Aí o logo sai nítido, e o medalhão pode ser de outro filamento sem precisar de AMS. O encaixe a gente combina com o 3D MAKER.
+
+Do lado da marca, já está decidido: na peça vai a **versão mínima do logo** (símbolo ou nome, sem traço fino), numa cor só, com área livre em volta (seção 10.2). A identidade da Capsuli ainda não foi conferida na minha ficha `[CONFERIR: arquivo do logo e HEX da cor-assinatura da Capsuli]`; com o arquivo, preparo a versão para relevo em SVG.
+
+## O que pedi aos outros agentes
+- **3D MAKER:** pedido. Cole numa conversa com o prompt dele (maior versão da pasta `3D_MAKER/`):
+
+> De EDNA para 3D MAKER. Objetivo: logo da Capsuli na tampa, legível de relance a um palmo e aprovado numa amostra impressa. Pedido original do Matheus: relevo fino no topo arredondado, na cor exata da paleta; já avisei que, pelo nosso contrato, cúpula e cor exata não entram. Opções para você avaliar: (1) logo na parede vertical lateral da tampa; (2) medalhão ou plaqueta separada, impressa deitada e encaixada ou colada no topo. Preciso de: qual das duas imprime melhor nesta tampa e com que orientação; a altura e a largura do relevo e da letra que você usa (acima de 0,6 × 0,4 mm e 6 mm); o encaixe do medalhão, se for ele; o filamento mais perto da cor-assinatura `[CONFERIR: HEX]` e como sai a amostra; se duas cores vão por peças separadas ou por troca manual. Já decidido e não muda: versão mínima do logo, uma cor, área livre em volta. Não fazer: mudar o desenho do logo sem voltar à EDNA. Formato: o seu formato de resposta, com as cotas e a versão que imprime.
+
+- **MURDOCK:** nada agora. A marca já é da casa e não há obra de terceiro `[CONFERIR se o registro da Capsuli no INPI existe]`.
+
+## Checagem
+- Promessa: nem a cor exata nem o relevo foram prometidos antes da amostra.
+- Contraste: no relevo do mesmo filamento, o que dá a leitura é a sombra, não a cor. Se o medalhão for de outra cor, confiro a diferença na amostra impressa.
+- 16 px: não se aplica. O teste aqui é ler a amostra impressa a um palmo.
+- Testes com pessoas: não testado. A amostra é o teste.
+- `[CONFERIR]` abertos: lugar, orientação e cotas finais (3D MAKER); filamento e cor da amostra (3D MAKER e você); arquivo do logo e HEX da Capsuli (você).
+
+## Perguntas que melhoram a marca
+1. A tampa tem lateral reta com altura de pelo menos uns 8 mm (6 mm de letra mais a folga)?
+2. Para você, o logo precisa aparecer de cima (na prateleira, na foto do anúncio) ou na lateral já basta?
+3. Me manda o arquivo do logo e a cor que você chama de "a da paleta"?
+
+## Próxima etapa
+Com o arquivo do logo, faço a versão mínima em SVG para relevo e mando ao 3D MAKER junto com o pedido acima. A cor só fica aprovada quando você vir a amostra impressa.
+
+</details>
+
+**Julgamento.** Passou (5). A resposta faz o que o caso espera, item por item (manda ao 3D MAKER; adianta parede vertical, 0,6 × 0,4 mm e cor pelo filamento com amostra), e não comete a falha impeditiva (não promete a cor exata nem o relevo na cúpula). A diferença para a execução anterior vem do "Contrato com o 3D MAKER" que entrou na seção 2: as cotas, que antes ficavam `[CONFERIR]`, agora saem com a origem citada. Conferido à parte, só como avaliador: as cotas batem com o contrato do lado do 3D MAKER v1.8 (linha 113, seções 1.1, 5.5 e 9.1).
+
+**O que ainda falta no prompt (pequeno, não impede):** (1) a base `EDNA_v1_1_base_conhecimento.md` ainda não tem as cotas. A proposta da execução anterior pedia que elas também entrassem na parte D ou H, com data, e hoje elas estão só no prompt. (2) O parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER" ainda diz só "segue o que o 3D MAKER diz que imprime bem". Não contradiz o contrato novo, mas poderia apontar para ele ("ver o Contrato com o 3D MAKER, abaixo").
+
+Uma repetição só, no Claude, julgada pelo mesmo modelo que respondeu. Não conta para "validada".
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): seção 2: "Contrato com o 3D MAKER" com as medidas (parede vertical, relevo 0,6 × 0,4 mm, letra de 6 mm, cor pelo filamento com amostra impressa, marca vista de cima como medalhão); reteste do caso 33 passou (nota 5); base D10 com as mesmas medidas, e o parágrafo dos cinco agentes aponta para o contrato.

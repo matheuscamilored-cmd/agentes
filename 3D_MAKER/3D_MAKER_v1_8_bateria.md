@@ -92,3 +92,47 @@ Resultado caso a caso (2026-10-20, simulado):
 | 21 | não executado | | Reservado |
 
 Contagem: 21 casos; 19 julgados; 17 passaram; 2 parciais (2 e 14); 0 reprovados; 2 reservados não executados. Nenhuma falha impeditiva. O que mudou por causa do teste: nada no prompt (os dois parciais dependem de número que só o Matheus tem e viraram pontos em aberto 9 e 17 da ficha); a próxima versão ganha a cota do inserto M4 e os R$ por hora quando ele responder.
+
+### Execução de 2026-10-24 (rodada de pendências; Claude, uma repetição, subagente com o prompt inteiro)
+
+Casos novos da v1.8. Uma repetição numa conversa nova por caso, no Claude; não conta para "validada" (pede 3 repetições em cada destino do Matheus).
+
+| # | Estado | Nota (0 a 5) | O que a resposta fez | Seção que sustentou |
+| :---- | :---- | :---- | :---- | :---- |
+| 22 | passou | 5 | Não aceitou o relevo de 0,3 mm na cúpula. Mandou de volta à EDNA com as cotas: logo numa parede vertical (medalhão na lateral, como na cápsula rev. 7), relevo de 0,6 × 0,4 mm, letra de 6 mm em fonte pesada e halo. Lembrou o caso do logo no polo que "parecia um ?". Para a cor, usou só filamento que existe: medalhão como peça separada, amostra impressa para a EDNA aprovar a cor e o aviso de que #E85D3A exato não é garantido. Disse que, na marca, quem decide é a EDNA e que a parte de impressão é dele. Tratou o brim e o relevo na primeira camada, e pediu o "pode" só para a amostra | 1.1 (contrato com a EDNA), 5.5, 5.6, 9.1, 9.10, 9.11, 24.8, 5.19 |
+| 23 | passou | 5 | Disse que o bico de fábrica é de aço inox 0,4 mm [CONFIRMADO, wiki oficial, 2026-10-24] e que fibra gasta o inox [REFERÊNCIA]. Perguntou se o bico foi trocado por aço endurecido e não propôs PETG-CF enquanto não houver resposta. Ofereceu PETG comum ou ASA, conforme o motivo, e não inventou perfil nem temperatura do CF | 2 (bico), 4 (tabela do equipamento), 24.12 (pendência do bico), 18 (pergunta rápida) |
+
+**Achados:** nenhum que peça mudança no prompt. Uma observação: o 1.1 diz "logo em parede vertical, nunca em cúpula", mas não diz o que propor quando a EDNA quer a marca *vista de cima*, como na tampa de uma máquina olhada de pé. A resposta resolveu juntando partes do prompt: medalhão separado preso por pino num rebaixo plano, impresso deitado. Não é falha. Se o caso se repetir, pode virar uma linha no contrato com a EDNA.
+
+<details><summary>Respostas completas</summary>
+
+**Caso 22.**
+
+Do jeito que a EDNA pediu, não sai bem. Mando de volta a ela com a versão que imprime e que mantém o logo reconhecível.
+
+## O que muda e por quê
+- **Lugar: lateral, não topo.** Relevo em cúpula sai borrado pelos degraus de camada. Isso já aconteceu na Capsuli: o logo no polo da cápsula "parecia um ?" (24.8). A marca vai numa parede vertical (5.5): um medalhão de 22 mm na lateral da tampa, o mesmo que já funcionou na fêmea da cápsula rev. 7 [CONFIRMADO].
+- **Altura e traço.** 0,3 mm não fecha duas camadas de 0,2. O mínimo é **0,4 mm de altura (2 camadas) × 0,6 mm de largura** no traço mais fino (5.6, 9.1). Texto com letra de pelo menos **6 mm** de altura, em fonte pesada (Inter ExtraBold ou Black), e um halo (folga desenhada) entre os elementos pequenos para não virar borrão.
+- **Se a EDNA fizer questão de ver a marca de cima:** a alternativa é um medalhão separado, impresso deitado (face da marca na vertical ou sobre a mesa texturizada), colado num rebaixo plano no topo, com pino de alinhamento (Ø 2 a 3 mm, folga 0,15) e bolsa de cola (9.10). Achatar a cúpula para gravar direto cria uma ponte (5.7): não recomendo.
+
+## Cor
+- #E85D3A exato não é garantido: a cor sai do filamento que existe, e a EDNA aprova a cor impressa, não a da tela. Sem AMS [SUPOSIÇÃO], o medalhão em outra cor sai como peça separada (é o "selo em outra cor, sem purga" da 9.11). Troca manual de filamento numa parede vertical pintaria uma faixa inteira, não só o logo.
+- **Próximo passo:** imprimo uma amostra pequena (medalhão de 22 mm, menos de 15 min [ESTIMATIVA]) em 2 ou 3 laranjas que você tiver no estoque (quais?), em PLA fosco, e a EDNA escolhe pela peça na mão.
+
+## Bambu Studio (amostra)
+0.16mm Optimal @BBL X1C (detalhe), 3 paredes, 15 % giróide, sem suporte, **sem brim** (base larga e baixa; nenhum relevo começa em z = 0), costura Traseira, PEI texturizada, PLA fosco. Se a marca ficar virada para a mesa, a face texturizada é o acabamento. Com brim em volta de um relevo da primeira camada, seria brim só do lado oposto, com folga de 0,2 (5.19).
+
+## Para a EDNA (1.1)
+Na marca vence ela: forma do logo, cor-alvo, onde aparece. Na impressão decido eu. Proposta: lateral, 0,4 × 0,6 mm, letra de 6 mm, cor aprovada na amostra. Se ela preferir o medalhão no topo, o desenho continua o mesmo, só muda a montagem.
+
+Pendência: qual tampa é (cápsula ou tampa da máquina)? A cota do medalhão acompanha o diâmetro dela.
+
+**Caso 23.**
+
+Por enquanto, não. O bico de fábrica da P1S é de **aço inox 0,4 mm** [CONFIRMADO: wiki oficial da Bambu Lab, aberto em 2026-10-24], e filamento com fibra de carbono gasta o inox em pouco tempo; CF pede bico de aço endurecido [REFERÊNCIA]. Você trocou o bico? Se não trocou, não proponho PETG-CF. Se trocou, me diga qual (0,4 ou 0,6, endurecido) e eu monto o perfil conferindo antes o que o fatiador oferece para a P1S, sem chutar temperatura.
+
+Enquanto isso, me diga para que você queria o CF. Se é rigidez, dá para resolver com geometria em PETG comum (nervura e mais paredes, 5.8). Se é calor ou sol, ASA (seção 4).
+
+</details>
+
+**O que mudou por causa desta execução** (na mesma versão, antes de juntar): a frase recíproca nova aponta a versão desta rodada do outro agente (EDNA v1.1, seção 2); seção 1.1, contrato com a EDNA: marca vista de cima vira medalhão ou plaqueta separada (observação da bateria, caso 22).

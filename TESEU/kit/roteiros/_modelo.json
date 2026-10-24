@@ -36,6 +36,7 @@
         { "conferir": { "texto": "Mensagem de sucesso", "ate_ms": 8000 } },
         { "conferir": { "desativado": { "papel": "button", "nome": "Enviar" } } },
         { "print": "resultado" },
+        { "abrir": "/o/token-invalido", "status_esperado": 404, "nota": "Página que DEVE dar erro: com status_esperado, o 404 é o certo (outra resposta vira S2) e o aviso de rede e de console desse 404 não vira achado. Sem status_esperado, 404 ou 500 num abrir é S1." },
         { "explorar": { "max_cliques": 20 } }
       ]
     }

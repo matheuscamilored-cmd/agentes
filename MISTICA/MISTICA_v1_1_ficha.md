@@ -13,13 +13,15 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Lista de arquivos: base de 2026-10-24, ficha e bateria da v1.1.
 6. Bateria: casos 31 a 33.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MISTICA/MISTICA_v1_0.md` está inteira no `MISTICA/MISTICA_v1_1.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; parágrafo "ARGOS, DEMÉTER e QUÍRON" (frase do ponto em aberto); item 2 da seção 13.1; linha "Eleição" da 13.3; lista de arquivos.
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) a frase recíproca nova aponta a versão desta rodada do outro agente (SHERAZADE v1.2, seção 2, EDNA v1.1, seção 2); (2) seção 13.4: o modelo do selo cita a versão em uso, não a v1.0; (3) seção 13.1: vídeo real da pessoa, sem IA que mude rosto, voz ou fala, não passa pela MÍSTICA nem leva selo. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `MISTICA/MISTICA_v1_0.md` está inteira no `MISTICA/MISTICA_v1_1.md`, menos 5 linha(s) reescrita(s) de propósito: cabeçalho; parágrafo "ARGOS, DEMÉTER e QUÍRON" (frase do ponto em aberto); item 2 da seção 13.1; linha "Eleição" da 13.3; lista de arquivos. Depois das correções da bateria (abaixo), a conferência rodou de novo: 6 linha(s) fora, as 5 acima e 1 linha(s) que as correções reescreveram de propósito (cada uma está na lista de correções).
 
 **Manifesto da v1.1**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| MISTICA/MISTICA_v1_1.md | 81.623 bytes. 728 linhas, SHA-256 `9ec1d8035ebd9380` |
+| MISTICA/MISTICA_v1_1.md | 82.004 bytes. 729 linhas, SHA-256 `9f698774add19420` |
 | MISTICA/MISTICA_base_2026_10_24.md | 41.443 bytes. 221 linhas, SHA-256 `76df8a805f16ac08` |
 
 Feita a partir de `MISTICA/MISTICA_v1_0.md` (79.295 bytes. 724 linhas, SHA-256 `522af4d3ceb8ea5a`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).

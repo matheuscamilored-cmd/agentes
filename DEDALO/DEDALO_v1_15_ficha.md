@@ -13,14 +13,19 @@ Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Re
 5. Tabela de limites nova `DEDALO_v1_15_limites_plataformas.md`.
 6. Bateria: casos 52 a 54.
 
-**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `DEDALO/DEDALO_v1_14.md` está inteira no `DEDALO/DEDALO_v1_15.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; lista dos arquivos do DÉDALO (seção 26); parágrafo dos links conferidos (seção 26).
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 15.2: o teto de leituras sai da cota (cota ÷ grupos) e o subagente para e retoma quando a cota acaba; (2) seção 15.2: os scripts de reciprocidade e de conferência de perda ficam em `DEDALO/scripts/`. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `DEDALO/DEDALO_v1_14.md` está inteira no `DEDALO/DEDALO_v1_15.md`, menos 3 linha(s) reescrita(s) de propósito: cabeçalho; lista dos arquivos do DÉDALO (seção 26); parágrafo dos links conferidos (seção 26). Depois das correções da bateria (abaixo), a conferência rodou de novo: 3 linha(s) fora, as 3 acima; as correções só acrescentaram texto.
 
 **Manifesto da v1.15**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| DEDALO/DEDALO_v1_15.md | 130.676 bytes. 767 linhas, SHA-256 `50022ccbfa5ca5f3` |
+| DEDALO/DEDALO_v1_15.md | 131.281 bytes. 767 linhas, SHA-256 `2b472ae7f915c4b0` |
 | DEDALO/DEDALO_v1_15_limites_plataformas.md | 18.348 bytes. 91 linhas, SHA-256 `8ab73d3c313bf730` |
+| DEDALO/scripts/reciprocidade.py | 2.023 bytes. 39 linhas, SHA-256 `7ed993de32132b3d` |
+| DEDALO/scripts/conferir_perda.py | 1.076 bytes. 25 linhas, SHA-256 `828231122e6a2812` |
+| DEDALO/scripts/LEIA-ME.md | 914 bytes. 12 linhas, SHA-256 `3ed73a2b1de557e9` |
 
 Feita a partir de `DEDALO/DEDALO_v1_14.md` (126.517 bytes. 761 linhas, SHA-256 `2b116b4b91e419f1`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
 
