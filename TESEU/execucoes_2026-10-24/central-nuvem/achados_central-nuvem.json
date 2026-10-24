@@ -1,0 +1,51 @@
+[
+  {
+    "id": "T01",
+    "sev": "S4",
+    "tipo": "toque",
+    "titulo": "6 alvo(s) de toque menores que 44 px no celular",
+    "onde": {
+      "jornada": "Visão geral",
+      "passo": "Print \"visao-geral\"",
+      "aparelho": "celular",
+      "tema": "claro",
+      "url": "http://127.0.0.1:38335/central-dos-agentes.html"
+    },
+    "obtido": "select#fAg \"Agente\" 143x33 px; select#fResp \"Responsável\" 342x33 px; button \"Em aberto\" 84x32 px; button \"Fechados\" 81x32 px; button \"Todos\" 60x32 px; input#fQ 297x37 px; button.btn.primary \"Conversar com ARGOS\" 189x37 px; button#clr \"Nova conversa\" 139x37 px; button#cp \"Copiar apresentação\" 177x37 px; a.btn \"Abrir o Claude\" 114x37 px; select#pResp \"Responsável\" 342x33 px; input#pQ 297x37 px; button \"Todos\" 59x32 px; button \"Passou\" 67x32 px; button \"Parcial\" 65x32 px; button.btn.primary \"Conversar com DÉDALO\" 195x37 px",
+    "esperado": "Botões e links com pelo menos 44 x 44 px no celular (dedo de idoso).",
+    "passos": [
+      "Abrir /central-dos-agentes.html",
+      "Esperar aparecer \"DÉDALO\""
+    ],
+    "evidencia": "prints/visao-geral-01-visao-geral-celular-claro.png",
+    "ondes": [
+      "celular · claro",
+      "celular · escuro"
+    ],
+    "telas": [
+      "Visão geral → Print \"visao-geral\"",
+      "Visão geral → Print \"visao-geral-fim\"",
+      "Abrir um agente e ver as abas → Print \"argos-resumo\"",
+      "Abrir um agente e ver as abas → Print \"argos-pontos\"",
+      "Abrir um agente e ver as abas → Print \"argos-testes\"",
+      "Abrir um agente e ver as abas → Print \"argos-arquivos\"",
+      "Abrir um agente e ver as abas → Print \"argos-conversa\"",
+      "Buscar ponto em aberto → Print \"busca-bateria\"",
+      "Buscar ponto em aberto → Print \"busca-vazia\""
+    ],
+    "vezes": 18,
+    "obtidos": [
+      "select#fAg \"Agente\" 143x33 px; select#fResp \"Responsável\" 342x33 px; button \"Em aberto\" 84x32 px; button \"Fechados\" 81x32 px; button \"Todos\" 60x32 px; input#fQ 297x37 px",
+      "button.btn.primary \"Conversar com ARGOS\" 189x37 px",
+      "button#clr \"Nova conversa\" 139x37 px",
+      "button#cp \"Copiar apresentação\" 177x37 px",
+      "a.btn \"Abrir o Claude\" 114x37 px",
+      "select#pResp \"Responsável\" 342x33 px",
+      "input#pQ 297x37 px",
+      "button \"Todos\" 59x32 px",
+      "button \"Passou\" 67x32 px",
+      "button \"Parcial\" 65x32 px",
+      "button.btn.primary \"Conversar com DÉDALO\" 195x37 px"
+    ]
+  }
+]

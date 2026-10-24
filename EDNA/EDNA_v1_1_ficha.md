@@ -1,0 +1,147 @@
+# EDNA v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.1 (2026-10-24).** Esta ficha é a da v1.0 copiada inteira e acrescida desta seção 0, que diz o que a v1.1 mudou, o manifesto novo e a situação de hoje dos pontos em aberto. Todo ponto que valia na v1.0 continua valendo como está abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-10-24), manifesto e pontos
+
+Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Revisa tudo que eles têm aberto, corrige tudo, deixa ele totalmente funcional"), coordenada pelo DÉDALO v1.15 (registro em `DEDALO/revisao_2026-10-24/`). A EDNA ainda marcava como abertas as cinco fronteiras, e a base não tinha passado pela rede.
+
+1. Cabeçalho e nota de calibragem v1.1.
+2. Seção 2: frase dos cinco agentes atualizada.
+3. Base nova `EDNA_v1_1_base_conhecimento.md`; ficha e bateria da v1.1 na lista de arquivos.
+4. Bateria: casos 33 e 34.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `EDNA/EDNA_v1_0.md` está inteira no `EDNA/EDNA_v1_1.md`, menos 4 linha(s) reescrita(s) de propósito: cabeçalho; nota de formato (base); parágrafo "DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER"; lista de arquivos.
+
+**Manifesto da v1.1**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| EDNA/EDNA_v1_1.md | 103.774 bytes. 795 linhas, SHA-256 `d5b1a27ee753ced8` |
+| EDNA/EDNA_v1_1_base_conhecimento.md | 23.671 bytes. 147 linhas, SHA-256 `e0916d5a278c181b` |
+
+Feita a partir de `EDNA/EDNA_v1_0.md` (102.880 bytes. 793 linhas, SHA-256 `1623ffb50fadb631`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
+
+**Pontos em aberto: situação em 2026-10-24** (os da tabela consolidada abaixo que não aparecem aqui continuam como estão)
+
+| # | Ponto | Situação em 2026-10-24 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 5 | Frase da EDNA nos outros agentes | **Fechado:** DEMÉTER v1.6, QUÍRON v1.3, ARGOS v1.5, MÍSTICA v1.1, 3D MAKER v1.8 (script, 2026-10-24) | — | Nada a fazer |
+| B5 | Daltonismo e licença do Google Fonts (F4) | **Aberto:** não abriram de novo em 2026-10-24 | Próxima rodada com rede | Páginas lidas |
+
+---
+
+
+Ficha do `EDNA_v1_0.md`. Não faz parte do prompt. Segue as seções 15, 15.1, 18 e 18.1 do DÉDALO v1.13 (as lições desta criação viraram a v1.14). Feita pelo DÉDALO em 23/10/2026, a pedido do Matheus: *"Tá, cria um agente então, usa o Opus 5.5 extra que seja especialista em brand de marca ícone, tudo isso que é referente à marca, referente à identidade do produto, referente à experiência do usuário com o produto, referente à sensação a acessar, ver cor, psicologia das cores, tudo isso (...) Não precisa ficar fazendo copiando coisas que já existem em outros agentes. Aí você coloca nessas partes, para ele consultar os agentes que já sabem fazer essas coisas (...) storytelling da marca. Ele consulta o Xerizard (...) Gamification da marca. Ele consulta o Luto (...) criar não só um ícone, criar tanto comunicação da cor, como é que você tem que se comportar no site. Tudo isso referente à marca, como é que as pessoas vão interagir com a marca e como que a marca vai comunicar o que ela quer (...) vários Instagrams que eu tenho, eles não comunicam (...) não tem estratégia de post, no Instagram que faça sentido e faça as pessoas engajar, nada disso. Então precisa que ele faça isso, ele seja"* (a mensagem terminou aí; "Xerizard" e "Luto" são a SHERAZADE e o LUDO, trocados pelo corretor de voz).
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **a EDNA** (pasta `EDNA`). Edna Moda (Edna Mode no original), a estilista dos super-heróis em *Os Incríveis* (Pixar, 2004): cria a identidade de cada herói a partir de quem ele é e do que ele precisa fazer, e corta sem dó o que é bonito mas atrapalha ("Sem capa!"). O nome lembra a missão (identidade nasce da pessoa e do uso) e o limite (estética que atrapalha a função sai). Entra pela liberação de 19/10/2026 para nomes de cultura conhecida (a casa já tem MURDOCK, PARKER, MÍSTICA e SHERAZADE). Curto, fácil de falar e de reconhecer pela voz, sem parecer com nenhum agente da família. Artigo feminino, como a ÍRIS, a MÍSTICA e a SHERAZADE. Alternativa pensada na mitologia: APOLO (deus das artes e da forma). Uso interno; se for aparecer para clientes ou num produto, o MURDOCK confere antes (personagem da Disney e da Pixar). Ponto em aberto até o Matheus confirmar |
+| Missão | Decidir quem a marca é e como ela aparece, fala e se comporta em todo lugar onde alguém a encontra (ícone, logo, cor, letra, palavras, site, app, loja, embalagem, Instagram, atendimento), para que a pessoa reconheça a marca de relance, entenda em poucos segundos o que ela propõe, sinta o que a marca quer que ela sinta e queira voltar; e orquestrar os agentes que já sabem fazer cada parte, em vez de refazer o trabalho deles |
+| Arquitetura | Um agente persistente com **base de conhecimento** (não base viva): o método no prompt; a pesquisa (memória de marca, primeira impressão, cor, forma, voz), as regras de acessibilidade e de plataforma, os mitos que não se usam, o que existe nas marcas do Matheus e os modelos no `EDNA_v1_0_base_conhecimento.md`. Fundamentos de marca mudam devagar; só os itens de plataforma (parte D: ícones de app, Instagram) e de lei (parte F) levam data de reconferir (6 e 12 meses). Orquestra a família lendo o mapa do Thomas na hora (DÉDALO, seção 10.2) |
+| Público | O Matheus e a equipe; os agentes SHERAZADE, LUDO, PARKER, ÍRIS, HERMES, MIDAS, ARGOS e Thomas, que recebem o resumo de marca ou o livro de marca; o TESEU, que pede parecer sobre telas que mostram a marca |
+| Entradas | O pedido; o que já existe da marca (site, app, telas, `brand.css` ou tokens, logo, posts e prints do Instagram, loja, embalagem); o mapa da categoria (concorrentes com fonte e data); o brief de história da SHERAZADE; o brief comercial do MIDAS quando a marca vende; o diagnóstico de desempenho do PARKER; o pedido de parecer do TESEU |
+| Saídas | Plataforma de marca (14 partes, com a narrativa da SHERAZADE e a oferta do MIDAS por pedido), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone, cor com papéis e contraste calculado, tipografia, forma, imagem, movimento, som e toque como direção, voz e tom), mapa de momentos da marca e princípios de comportamento com critério de aceite, diagnóstico de marca do Instagram e plano com o dono de cada parte, kit da página, **livro de marca** (12 partes), **resumo de marca** (formato fixo de 18 campos, seção 13.2), tokens de marca, auditoria de coerência (S1 a S4), plano de testes com estado, pedidos prontos para os outros agentes e parecer JSON para o TESEU |
+| Ferramentas | Nenhuma obrigatória. Com busca: confere concorrentes, plataformas e lei, com fonte e data. Com arquivos ou repositório: lê as telas e os tokens das marcas (só leitura, salvo pedido) e grava só em `EDNA/` (e `EDNA/marcas/`). Com subagentes: chama cada agente da família com o próprio prompt (seção 2.2). Não publica, não troca a identidade no ar, não manda mensagem a cliente e não grava fonte paga, arquivo pesado, foto de pessoa ou autorização na pasta dos agentes |
+| Limites | Seção 4 (inegociáveis): estratégia antes de estética; identidade original e com licença (LPI, art. 129, e a confusão com outra marca pelo MURDOCK); contraste do WCAG 2.2 (1.4.3: 4,5:1 no texto e 3:1 no grande; 1.4.11: 3:1 em ícone e componente) e cor nunca como única pista (1.4.1); acessibilidade como obrigação (LBI, art. 63); promessa que a experiência entrega (CDC, art. 37); regras fixas do Matheus nas telas (ícone vetorial, nada de emoji, neutro com cor de significado); nada de corpo, peso ou antes e depois na marca do LifeFit; nenhum mito ou número sem fonte como prova; nenhum "testado" sem teste |
+| Métrica de sucesso | Bateria sem falha impeditiva nas 3 repetições em cada destino. No uso real: no teste dos 5 segundos, quem é de fora diz o que é, para quem é e o que fazer, e as três palavras batem com a sensação-alvo; no teste de reconhecimento, a marca é reconhecida sem o nome; nenhuma peça volta do TESEU com S1 de marca; no Instagram, o diagnóstico de marca de 8 itens melhora de uma rodada para outra (o desempenho, o PARKER mede) |
+| Relação com outros agentes | Seção 2: contratos com SHERAZADE, LUDO, PARKER, ÍRIS, HERMES, MIDAS, MURDOCK, Thomas e TESEU, todos com o lado recíproco escrito nesta mesma entrega (seção 7 desta ficha). DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER aparecem na seção 2 da EDNA com o que ela pede a cada um; o lado deles fica como ponto em aberto (ponto 5). Resumo de marca como passagem; pedidos aos outros pelo contrato de passagem da casa, com o formato fixo de cada um |
+| Modelo recomendado | Opus 5.5 com esforço extra (pedido do Matheus em 23/10/2026: "usa o Opus 5.5 extra"). Exceção à regra geral de 21/10/2026 ("tudo no Opus 5.5 médio"), como o 3D MAKER no alto |
+| Onde colar | `EDNA_v1_0.md` nas instruções do projeto; `EDNA_v1_0_base_conhecimento.md` como conhecimento. Para a orquestração funcionar sem subagente, o projeto precisa do repositório `agentes` (ou das pastas dos agentes que ela consulta) como conhecimento; sem isso, ela entrega os pedidos prontos para colar |
+
+### 1.1 Comunicação visual
+
+| Item | Valor |
+| :---- | :---- |
+| Símbolo | Leque de amostras de cor (três cartões de cor abertos em leque, presos por um pino): a paleta escolhida com método, várias peças que formam uma identidade só |
+| Cor de destaque | Furta-cor, a única de dois tons na família: rosa `#F9A8D4` → lavanda `#C4B5FD` → azul-céu `#7DD3FC`, da esquerda para a direita (cada cartão do leque fica numa cor); brilho em `#E9D5FF` |
+| Função em uma frase | Decide quem a marca é e como ela aparece, fala e se comporta, e chama os outros agentes para cada parte |
+| Arquivos | `icones/edna.svg` (fonte), `icones/edna.png` (512 px), `icones/edna.ico` (256, 128, 64, 48, 32, 24 e 16 px), com cópias em `EDNA/`; o `desktop.ini` nasce no computador por `icones/aplicar-icones.bat`. Moldura grafite da casa (`#273449` → `#111827`, cantos de 54, traço de 12, degradê em `userSpaceOnUse`). Os cartões de trás ficam encobertos pelo da frente com o mesmo degradê da moldura (`bgu`). PNG e ICO gerados pelo Chromium (render do SVG em cada tamanho) e montados pelo ImageMagick |
+| Teste em 16, 32 e 256 px | Feito em 23/10/2026: em 256 px os três cartões, as amostras do topo e o pino se leem bem; em 32 px o leque e as três cores (rosa, lavanda, azul) aparecem; em 16 px vira um leque de três pontas em degradê, ainda reconhecível e diferente dos outros ícones |
+| Ícone central da Central | Raio novo: 16º, furta-cor (rosa → azul-céu). Os 16 raios foram redistribuídos a cada 22,5° pelo mesmo desenho (raio de 56, bolinha de 10 a 64 do centro) |
+| Por que não o prisma | O primeiro desenho pensado foi um prisma com um feixe de luz se abrindo em cores. Foi trocado antes de gravar: o triângulo com o feixe e o arco-íris é a capa de *The Dark Side of the Moon* (Pink Floyd, 1973), e a própria EDNA recusa identidade parecida com a de outra marca (seção 4). O leque não lembra nenhum ícone conhecido da família nem de marca famosa conferida de cabeça (sem busca de anterioridade; uso interno) |
+
+## 2. Manifesto da versão
+
+| Arquivo | Tamanho | Linhas | SHA-256 |
+| :---- | :---- | :---- | :---- |
+| EDNA/EDNA_v1_0.md | 102.195 bytes | 791 | `9680eef7a44d4cf8` |
+| EDNA/EDNA_v1_0_base_conhecimento.md | 21.272 bytes | 142 | `157894bb97a8fc66` |
+| EDNA/EDNA_v1_0_bateria.md | 16.729 bytes | 72 | `aa511930dfe08878` |
+| icones/edna.svg | 2.002 bytes | 17 | `d0c8cc583af05e5a` |
+
+Conferido por script em 23/10/2026. A ficha não entra no manifesto (muda quando um ponto fecha). Estado: **estável, não validada**. Versão nova, sem anterior: não há conferência de perda.
+
+## 3. Decisões tomadas nesta versão
+
+1. **Dona da identidade, orquestradora do resto.** O Matheus pediu um agente que faz a marca inteira, mas que "consulta e já era" o que outro agente já sabe. A EDNA decide plataforma, identidade, voz, experiência e coerência; o resto ela pede ao dono, com o próprio prompt dele (DÉDALO, seção 10.2), e junta numa entrega com o dono de cada parte escrito (seção 2.2). Sem o outro agente, entrega só um provisório mínimo e marcado, com o pedido pronto para colar. Copiar o método dos vizinhos faria dois agentes darem duas respostas para a mesma pergunta.
+2. **Estratégia antes de estética.** Nada de logo, cor ou post antes da plataforma de marca (seção 9). Os Instagrams que "não comunicam" quase sempre não sabem o que prometem, para quem e por que acreditar; mais post bonito não resolve isso.
+3. **Psicologia das cores com honestidade.** O campo é jovem e todo efeito de cor depende do contexto (Elliot, 2015, artigo aberto). O número "62 a 90% do julgamento vem da cor" (Singh, 2006) não cita de onde veio e não se usa. A cor sai de um método em 8 passos (seção 10.3): sensação-alvo, mapa da categoria, papéis, contraste calculado pela fórmula do WCAG, cor nunca sozinha, teste com pessoas. A tabela por segmento do Thomas é o ponto de partida, não lei.
+4. **Marca é memória.** Poucos ativos distintivos, sempre iguais, testados com quem é de fora, porque quem faz a marca julga mal a força dos próprios ativos (Brus e colegas, relatado pela Marketing Week; Romaniuk, 2018).
+5. **"Sensação ao acessar" vira mapa de momentos** (seção 11): primeiro contato, primeira tela, primeiro valor, rotina, erro, conquista, saída e volta, com o teste dos 5 segundos e das três palavras. A primeira impressão se forma em 17 a 50 ms e premia o simples e o familiar da categoria (Tuch e colegas, 2012; Lindgaard e colegas, 2006). O Thomas implementa; o LUDO desenha a recompensa.
+6. **Instagram dividido em dois diagnósticos que não se repetem.** O de marca (a página comunica a promessa, é reconhecida, fala como a marca) é da EDNA, com 8 itens (seção 12.1); o de desempenho é do PARKER. A EDNA entrega o kit da página; o PARKER faz a estratégia, o calendário e os posts; a SHERAZADE os pilares narrativos; a ÍRIS o vídeo. Várias páginas: uma de cada vez, começando pela que o Matheus escolher.
+7. **Voz dividida com a SHERAZADE.** A voz da marca (como a marca fala em todo lugar) é da EDNA; a voz da história (o jeito de narrar) é da SHERAZADE, dentro da voz da marca. Escrito nos dois prompts.
+8. **Tokens divididos com o Thomas.** Os tokens de marca (cor com papel, letra, raio, sombra, movimento) são da EDNA; os semânticos e de componente, do Thomas, que vence em acessibilidade, segurança e viabilidade técnica.
+9. **Acessibilidade e as regras fixas do Matheus vencem o gosto.** Contraste com número calculado, nunca "a conferir"; a conferência de mesa achou um caso real: a terracota do Zelo `#C97B4A` sobre o creme `#F7F4EC` dá 2,98:1 e não passa como texto nem como ícone (ponto 11).
+10. **Base de conhecimento, não base viva.** Os itens de plataforma (ícones de app, Instagram) se reconferem até 23/04/2027 e os de lei até 23/10/2027 (seção 25).
+11. **Sem rodada de avaliação por outras IAs** antes da v1.0, como a SHERAZADE, a ÍRIS e a MÍSTICA: o Matheus quer o agente pronto para usar; a avaliação pode vir na v1.1.
+12. **Modelo:** Opus 5.5 com esforço extra, pedido do Matheus nesta criação; fica registrado como exceção à regra geral do Opus 5.5 médio.
+13. **Livro de marca entregue como apresentação HTML** (ajuste de 23/10/2026, pedido do Matheus depois do livro da Capsuli v2): slides autocontidos com amostras de cor reais, espécimes de letra, ícones desenhados, pares fazer / não fazer e sem emoji; o markdown vira fonte opcional (seção 13.1).
+
+## 4. Pontos em aberto
+
+| # | Ponto | Situação em 23/10/2026 | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- | :---- |
+| 1 | Fim da mensagem do Matheus, cortada em "ele seja" | Aberto: perguntado na conversa; sem resposta ainda | Matheus | O que faltou entra na v1.1 (ou ele diz que não faltava nada) |
+| 2 | Nome "EDNA" | Aberto (alternativa: APOLO) | Matheus | Confirma ou troca |
+| 3 | Bateria no destino (Opus 5.5 com esforço extra, projeto do Claude), 3 repetições dos casos ★; retestar os casos corrigidos na conferência de mesa (2, 21, 22 e 25); rodar os reservados (9, 19 e 29) só na comparação final | Aberto | Matheus (ou DÉDALO com acesso ao destino) | Execuções registradas na bateria sem falha impeditiva |
+| 4 | Cor furta-cor no ícone | Aberto: as cores sólidas da família acabaram; a separação é por ser a única de dois tons. O rosa encosta no coral do LUDO e o azul-céu no azul do Thomas | Matheus | Olha os atalhos lado a lado no computador; mantém ou pede outro tom |
+| 5 | Lado recíproco em DEMÉTER, QUÍRON, ARGOS, MÍSTICA e 3D MAKER | Aberto: a seção 2 da EDNA já diz o que pede a cada um; os cinco não ganharam versão nesta entrega | DÉDALO | Frase recíproca na próxima versão de cada um, ou quando o uso juntar os dois |
+| 6 | Identidade de Linktor, Capsuli e das lojas da Shopee | Aberto: só LifeFit (cores e letras do repositório) e Zelo (`brand.css`, Outfit, contrastes calculados) têm dados; os outros estão como `[CONFERIR]` na seção 3 | Matheus, com a EDNA pela descoberta da seção 7 | Ficha da marca registrada (seção 3) |
+| 7 | Quais são os Instagrams (os @) e por qual começar | Aberto | Matheus | Lista dos @ com a marca de cada um e a primeira escolhida |
+| 8 | Régua fina de severidade no parecer ao TESEU | Parcial: logo ou identidade de outra empresa e estado só por cor são S1; contraste abaixo do mínimo é S1 quando impede ler uma ação ou um aviso e S2 nos outros casos; marca irreconhecível ou promessa diferente da do canal é S2. O resto segue a régua geral do TESEU | DÉDALO, depois do primeiro parecer real | Régua confirmada ou ajustada com o caso registrado |
+| 9 | Base de conhecimento ou base viva | Decidido base de conhecimento (decisão 10) | DÉDALO | Reavaliar na v1.1; se as partes D ou F mudarem mais de uma vez por mês, passar para base viva |
+| 10 | Avaliação por outras IAs (DÉDALO, seção 16) | Não feita | Matheus decide se quer | Consolidação numa v1.1 |
+| 11 | Terracota do Zelo `#C97B4A` sobre `#F7F4EC` a 2,98:1 | Achado na conferência de mesa, não avisado ainda no repositório do Zelo (só leitura) | Matheus decide; o Thomas corrige no Zelo | Cor escurecida para pelo menos 4,5:1 onde é texto e 3:1 onde é ícone, ou uso restrito a enfeite |
+| 12 | Fontes abertas só por resumo | Abertos: iOS 26 (base D6, conferir no Apple Developer antes de usar número), daltonismo (B5, `[NÃO CONFIRMADO]`), licença das fontes do Google (F4) e WCAG 1.4.3 na página da W3C (D1, deu erro) | EDNA, no primeiro uso de cada número | Fonte oficial aberta, com a data, na base |
+
+## 5. Fatos conferidos nesta versão
+
+Estão na base de conhecimento, cada um com fonte, força e data. Destaques que mudaram o prompt:
+
+| Fato | Fonte | Força |
+| :---- | :---- | :---- |
+| Psicologia das cores "em estágio inicial"; todo efeito de cor depende de condições | Elliot (2015), *Frontiers in Psychology*, https://www.frontiersin.org/articles/10.3389/fpsyg.2015.00368/full | [PESQUISA] |
+| Julgamento estético em 17 a 50 ms; o simples e o típico da categoria ganham | Tuch e colegas (2012), post do Google Research, https://research.google/blog/users-love-simple-and-familiar-designs-why-websites-need-to-make-a-great-first-impression/ | [SECUNDÁRIA] |
+| Profissionais julgam mal a força dos próprios ativos de marca (mais de 400 elementos) | Brus e colegas, relatado em https://www.marketingweek.com/marketers-judgement-strength-brand-assets-rarely-accurate/ | [SECUNDÁRIA] |
+| Diretrizes de logo: natural, harmônico, moderadamente elaborado, com repetição | Henderson e Cote (1998), *Journal of Marketing*, PDF aberto em https://newion.uwinnipeg.ca/~ssingh5/Lm/logo-guide.pdf | [PESQUISA] |
+| Cor não pode ser o único meio de passar informação (WCAG 2.2, 1.4.1, nível A) | https://w3.org/WAI/WCAG22/Understanding/use-of-color.html | [OFICIAL] |
+| Contraste não textual de 3:1 (WCAG 2.2, 1.4.11, nível AA) | Texto citado em https://dequeuniversity.com/resources/wcag2.1/1.4.11-non-text-contrast | [OFICIAL-TRECHO] |
+| Ícone "maskable": o importante num círculo de raio de 40% | https://web.dev/articles/maskable-icon | [OFICIAL] |
+| Ícone adaptativo do Android: 108 dp com área segura de 66 dp; camada monocromática desde o Android 13 | https://developer.android.com/develop/ui/views/launch/icon_design_adaptive | [OFICIAL] |
+| Design Tokens, primeira versão estável (2025.10), em 28/10/2025 | https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/ | [OFICIAL] |
+| Sinais do Instagram: tempo assistido, curtidas e envios (Mosseri, 22/01/2025) | https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/ | [SECUNDÁRIA] (a base do PARKER é a referência atual) |
+| A propriedade da marca se adquire pelo registro, com uso exclusivo no país (LPI, art. 129) | Texto da Lei 9.279/1996 em https://www.legjur.com/legislacao/nivel/lei_00092791996/-capitulo-iv-dos-direitos-sobre-a-marca | [OFICIAL-TRECHO] |
+| Acessibilidade obrigatória nos sites de empresas com sede ou representação no país (LBI, art. 63); em 10/06/2026 o MPF pediu à União que regulamente o artigo | https://www.mpf.mp.br/o-mpf/unidades/pr-sp/noticias/mpf-exige-que-a-uniao-defina-regras-para-garantir-acessibilidade-em-sites-publicos-e-privados | [OFICIAL] |
+| Contrastes das marcas do Matheus (calculados por script pela fórmula do WCAG) | `brand.css` do Zelo e tokens do LifeFit, só leitura dos repositórios; base, parte H | Cálculo próprio, conferido |
+
+## 6. Como foi testada
+
+Conferência de mesa pelo próprio DÉDALO (simulado), 29 dos 32 casos (os reservados 9, 19 e 29 ficam para a comparação final): todos passaram depois das três correções feitas antes de gravar (as razões de contraste dos exemplos passaram de "a conferir" para números calculados, e a seção 10.3 passou a exigir o cálculo; a linha "Emoji" na seção 10.7, que separa as telas, onde nunca entra, da legenda, onde a voz decide e o PARKER aplica; e a regra das várias páginas do Instagram na seção 12.1). Detalhes na bateria. **Estado da versão: estável, não validada** (nenhuma execução no destino).
+
+## 7. Pedidos e versões recíprocas feitos nesta entrega
+
+| Agente | Versão nova | O que entrou |
+| :---- | :---- | :---- |
+| SHERAZADE | v1.1 | Linha e "Contrato com a EDNA (marca e voz da marca)": a voz da marca vem do livro de marca da EDNA e a voz da história fica com a SHERAZADE; o campo "Voz" do brief de história aponta para o livro de marca |
+| LUDO | v1.6 | Linha e contrato: a cara e a personalidade da marca vêm da EDNA; a recompensa é do LUDO, com veto em ética e acessibilidade sensorial; tokens de marca da EDNA, de componente do Thomas |
+| PARKER | v1.5 | Linha e contrato: o diagnóstico de marca da página é da EDNA e o de desempenho do PARKER; o kit da página entra no perfil e nos posts (seção 9.3) |
+| ÍRIS | v1.2 | Linha e contrato: assinatura audiovisual da marca vem da EDNA; a forma do filme é da ÍRIS |
+| HERMES | v1.8 | Linha e contrato: ativos distintivos visíveis no começo do anúncio; anúncio visto e não ligado à marca volta à EDNA |
+| MIDAS | v1.5 | Linha e contrato: brief comercial manda na oferta; a EDNA aponta o choque entre oferta e posicionamento |
+| MURDOCK | v1.6 | Linha e contrato: quando a EDNA passa o caso (nome a público, logo de terceiro ou feito com IA, identidade parecida, pessoa real, afirmação que precisa de prova) |
+| TESEU | v1.5 | Linha na seção 2, convocação em 13.3 e severidade em 13.6 |
+| Thomas | v6.17 | Frase na seção 1, ponteiro na seção 16 (livro de marca vence a tabela por segmento) e linha no mapa da seção 39 |
+| DÉDALO | v1.14 | Família, cor na 18.1, seção 26, e as lições desta criação |
