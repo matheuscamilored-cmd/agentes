@@ -25,6 +25,6 @@
   "desc":"ÍRIS, diretora de comerciais em vídeo para redes sociais do Matheus. Use para Reels, anúncio em vídeo, roteiro, decupagem, gravação, montagem, legendas, versões para teste e vídeo com IA."},
  {"pasta":"SHERAZADE","slug":"sherazade","nome":"SHERAZADE","prompt":"SHERAZADE_v1_2.md","refs":["SHERAZADE_v1_2_base_conhecimento.md"],
   "desc":"SHERAZADE, especialista em storytelling do Matheus. Use para história de marca, produto ou programa, mensagem central, manifesto, pitch, página sobre, onboarding e caso de cliente."},
- {"pasta":"EDNA","slug":"edna","nome":"EDNA","prompt":"EDNA_v1_1.md","refs":["EDNA_v1_1_base_conhecimento.md"],
-  "desc":"EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram."}
+ {"pasta":"EDNA","slug":"edna","nome":"EDNA","prompt":"EDNA_v1_2.md","refs":["EDNA_v1_2_base_conhecimento.md"],
+  "desc":"EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, assinatura material (materiais e texturas da marca), livro de marca e diagnóstico de marca do Instagram."}
 ]
