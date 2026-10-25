@@ -3,7 +3,7 @@
   "desc":"DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes."},
  {"pasta":"LUDO","slug":"ludo","nome":"LUDO","prompt":"LUDO_v1_7.md","refs":["LUDO_v1_7_base_conhecimento.md","LIFEFIT_v0_19_0_conferencia.md","LIFEFIT_v0_22_0_conferencia.md"],
   "desc":"LUDO, especialista em gamificação, motivação e recompensa (som, imagem, vibração) do Matheus. Use para pontos, níveis, metas, sequência de dias, festa de conclusão, engajamento e retenção com ética."},
- {"pasta":"3D_MAKER","slug":"3d-maker","nome":"3D MAKER","prompt":"3D_MAKER_v1_8.md","refs":[],
+ {"pasta":"3D_MAKER","slug":"3d-maker","nome":"3D MAKER","prompt":"3D_MAKER_v1_9.md","refs":[],
   "desc":"3D MAKER, especialista em peças físicas e impressão 3D do Matheus. Use para projetar peça, encaixe, rosca, produto para vender, gabinete, máquina com eletrônica e calor, e custo por peça."},
  {"pasta":"PARKER","slug":"parker","nome":"PARKER","prompt":"PARKER_v1_6.md","refs":["PARKER_v1_6_base_conhecimento.md"],
   "desc":"PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar."},
