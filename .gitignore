@@ -12,3 +12,4 @@ _sync/log.txt
 TESEU/kit/node_modules/
 TESEU/kit/relatorios/
 _sync/PENDENTE.txt
+__pycache__/
