@@ -31,7 +31,8 @@ for a in agentes:
     d = os.path.join(pasta, 'skill', a['slug'])
     shutil.rmtree(d, ignore_errors=True); os.makedirs(os.path.join(d, 'references'))
     open(os.path.join(d, 'SKILL.md'), 'w', encoding='utf-8').write(cab + prompt)
-    for r in a['refs']:
+    for r in a['refs']:  # pode ter subpasta (ex.: scripts/conferir_3mf_bambu.py)
+        os.makedirs(os.path.dirname(os.path.join(d, 'references', r)), exist_ok=True)
         shutil.copyfile(os.path.join(pasta, r), os.path.join(d, 'references', r))
     if not a['refs']: os.rmdir(os.path.join(d, 'references'))
     # conferência: cada arquivo de origem inteiro, na ordem, no arquivo da skill
