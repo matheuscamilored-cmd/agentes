@@ -7,10 +7,10 @@ sozinho: o DÉDALO copia a cada versão nova (`DEDALO/revisao_2026-10-20/espelho
 
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
-| `DEDALO/` | DÉDALO | v1.15 | Arquiteto de agentes: cria, revisa e versiona os outros agentes (método da casa; revisão geral da família na seção 15.2) |
-| `THOMAS/` | Thomas | v6.18 | Engenharia, design e segurança dos softwares (documento unificado e biblioteca com o mesmo número) |
+| `DEDALO/` | DÉDALO | v1.16 | Arquiteto de agentes: cria, revisa e versiona os outros agentes (método da casa; revisão geral da família na seção 15.2) |
+| `THOMAS/` | Thomas | v6.21 | Engenharia, design e segurança dos softwares (documento unificado e biblioteca com o mesmo número) |
 | `LUDO/` | LUDO | v1.7 | Gamificação e recompensa (som, imagem, vibração, níveis), por constância, nunca por peso |
-| `3D_MAKER/` | 3D MAKER | v1.8 | Peças para impressão 3D na Bambu Lab P1S que encaixam na primeira impressão |
+| `3D_MAKER/` | 3D MAKER | v1.10 | Peças para impressão 3D na Bambu Lab P1S que encaixam na primeira impressão (multicor **com** AMS é da ARACNE; **sem** AMS continua aqui) |
 | `HERMES/` | HERMES | v1.9 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão (oferta e preço vêm do brief comercial do MIDAS) |
 | `PARKER/` | PARKER | v1.6 | Instagram comercial: crescimento da página, perfil, conteúdo orgânico com posts prontos, comunidade e Direct, metas de seguidores com o investimento e quais posts turbinar no app (a campanha no Gerenciador fica com o HERMES) |
 | `MIDAS/` | MIDAS | v1.6 | Estratégia comercial: oferta, preço e pacotes, margem e custo máximo por cliente, psicologia da venda, textos e roteiros de venda em qualquer canal, objeções, negociação e pós-venda, pelo lucro que fica, sem dar problema (entrega o brief comercial ao HERMES, ao PARKER e ao ARGOS) |
@@ -23,6 +23,7 @@ sozinho: o DÉDALO copia a cada versão nova (`DEDALO/revisao_2026-10-20/espelho
 | `MISTICA/` | MÍSTICA | v1.1 | Gêmeo digital de pessoa real (rosto, voz, avatar falante) só com o consentimento documentado da própria pessoa: portão do consentimento, captura, construção na nuvem ou em GPU alugada, tomadas para a ÍRIS, teste cego, rótulo de IA e selo de uso, cofre fora do repositório, revogação. Nunca menor de 18, nudez, política ou golpe. Primeiro uso: projeto da Tati |
 | `SHERAZADE/` | SHERAZADE | v1.2 | Storytelling: a história de marcas, de produtos e de programas com objetivo (o que muda, para quem, em quanto tempo e como se mede). Descobre a história verdadeira (entrevista e banco de fatos com fonte), escolhe a mensagem central e o arco, escreve em várias medidas (uma linha, parágrafo, 15, 30 e 60 s falados, página), plataforma narrativa, manifesto, pilares e teoria da mudança, e entrega o brief de história à ÍRIS, ao PARKER, ao HERMES, ao MIDAS e ao Thomas. Pessoa real só com autorização escrita; dramatização com rótulo. Base de conhecimento em `SHERAZADE_v1_0_base_conhecimento.md` |
 | `EDNA/` | EDNA | v1.1 | Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), nome, logo, ícone de app, cor com psicologia e contraste calculado, tipografia, movimento, voz e tom, a sensação ao abrir o site ou o app (mapa de momentos, teste dos 5 segundos), diagnóstico de marca do Instagram e kit da página, livro de marca e resumo de marca. Não copia os outros: pede a história à SHERAZADE, a recompensa ao LUDO, a página ao PARKER, o vídeo à ÍRIS, o anúncio ao HERMES, a oferta ao MIDAS, a lei ao MURDOCK e a tela ao Thomas, e junta numa entrega só. Roda no Opus 5.5 com esforço extra |
+| `ARACNE/` | ARACNE | v1.0 | Pintura de modelos 3D com os filamentos do AMS: lê a referência visual, fecha a paleta nos espaços do AMS, separa a malha pelos vincos da escultura, pinta triângulo a triângulo e entrega o projeto do Bambu já pintado, com a tabela do AMS e os números do fatiador (trocas de cor, tempo, gramas e purga). Mais cores que espaços: junta cores, corta a peça com encaixe e só em último caso pede pausa. Primeiro agente da família de outro dono: o sócio do Matheus, com a Bambu Lab A1 + AMS lite da fábrica |
 | `PAINEL/` | | | A Central dos Agentes (`central-dos-agentes.html`, publicada em https://claude.ai/artifact/9X2VyrHXxMDtcBNt9uP8RN): um bot de cada agente, versões, testes e pontos em aberto |
 | `TREINAMENTO/` | | | Apresentação e treino dos agentes (`TREINAMENTO_AGENTES_v1_2.md`, com os 16 agentes; slides em https://claude.ai/artifact/9DQeMyqvW81ZZDCUjoE2pP, fonte em `slides/`) |
 | `icones/` | | | Ícones de cada agente (.svg, .png, .ico) e `aplicar-icones.bat`, que aplica os ícones às pastas no computador (o `desktop.ini` não vai para o git) |
@@ -31,7 +32,7 @@ sozinho: o DÉDALO copia a cada versão nova (`DEDALO/revisao_2026-10-20/espelho
 
 Arquivos na raiz:
 
-- `AVISO_AGENTES_v1_4.md`: o texto para colar nas instruções de cada projeto que usa os agentes (com o QUÍRON, a ÍRIS, a MÍSTICA, a SHERAZADE e a EDNA; substitui a v1.3, que fica como histórico com a v1.2, a v1.1 e a v1.0).
+- `AVISO_AGENTES_v1_5.md`: o texto para colar nas instruções de cada projeto que usa os agentes (com a ARACNE e o item 13, cor na peça impressa; substitui a v1.4, que fica como histórico com a v1.3, a v1.2, a v1.1 e a v1.0).
 - `PEDIDO-DE-AVALIACAO.md`: o pedido padrão para outras IAs avaliarem um agente (bloco geral mais os blocos do LUDO e do DÉDALO).
 - `ACESSO.md`: como outras IAs acessam o repositório (por ora, sem token: decisão do Matheus de 19/10/2026).
 

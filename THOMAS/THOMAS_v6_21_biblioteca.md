@@ -1,10 +1,12 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.18 — acompanha `THOMAS_v6_18_unificado.md` (mesmo número)
+## Versão 6.21 — acompanha `THOMAS_v6_21_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
 > **Autoridade:** material do próprio usuário, autorizado como referência (documento principal, seção 3). Calibra, não manda nem concede permissão; se algum item contradisser o núcleo XML do documento principal, vence o núcleo. Os rótulos [CONFIRMADO], [NÃO CONFIRMADO] e [REFERÊNCIA] valem como estão em cada seção.
+
+> **Nota de calibragem (v6.20, 2026-10-25):** sem mudança de conteúdo, só o número (o documento principal ganhou a assinatura material da EDNA nas seções 16 e 39). O arquivo de biblioteca da v6.19 (deploy do Hive) é o da v6.18 sem nenhuma troca, nem do número.
 
 > **Nota de calibragem (v6.18, 2026-10-24):** uma correção de fato, conferida no post oficial do React 19 (react.dev, 05/12/2024): o React limpa o `<form action>` quando a Action termina **sem erro**, não depois de todo envio; a solução do `ActionForm` do LifeFit continua valendo (36.1). O resto não muda.
 > **Complemento (2026-10-24, depois da bateria):** para limpar o formulário fora da Action (por exemplo, depois de um envio que deu certo no `ActionForm`), o React 19 tem `requestFormReset` em `react-dom` [CONFERIR em react.dev antes de usar: veio do conhecimento do modelo, não de página aberta nesta rodada].
@@ -485,4 +487,4 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 
 ---
 
-*Fim da biblioteca do THOMAS v6.18.*
+*Fim da biblioteca do THOMAS v6.21.*
