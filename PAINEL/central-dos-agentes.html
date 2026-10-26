@@ -1193,15 +1193,15 @@ const AGENTS = [
 },
 {
   id:"aracne", nome:"ARACNE", fem:true, papel:"Pintura de modelos 3D com os filamentos do AMS",
-  a1:"#5EEAD4", a2:"#9F1239", versao:"1.0", data:"26/10/2026",
+  a1:"#5EEAD4", a2:"#9F1239", versao:"1.1", data:"26/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Pintar um modelo 3D com os filamentos do AMS, fiel à referência visual, e entregar o projeto do Bambu Studio já pintado, com a tabela do AMS e os números do fatiador.",
   resumo:"Lê a imagem de referência, fecha a paleta no número de espaços do AMS, separa a malha pelos vincos da escultura (não por caixinhas), atribui um filamento a cada parte e pinta triângulo a triângulo dentro do 3MF. Mede no fatiador antes de prometer: trocas de cor, tempo, gramas por cor e purga. Quando as cores passam dos espaços, a ordem é juntar cores parecidas, depois cortar a peça com encaixe para colar, e só em último caso pedir pausa para trocar o filamento e outra para voltar. Primeiro agente da família de outro dono: o sócio do Matheus, com a Bambu Lab A1 e o AMS lite da fábrica.",
   quando:"Modelo do Meshy, do MakerWorld ou do 3D MAKER para sair pintado; mais cores que espaços no AMS; estimar purga e custo de uma peça multicor; conferir se um 3MF pintado abre e fatia.",
   pasta:"ARACNE/", espelho:"agentes/aracne-pintura-3d",
   promptRe:/^ARACNE_v(\d+)_(\d+)\.md$/, extrasRe:[/^ARACNE_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"34.732 bytes · 367 linhas · 26 seções", hash:"3d1bab6109b8f14c", bateria:"25 casos (reservados: 10, 20 e 30; nenhum executado: a bateria nasceu com a versão)",
-  ferramentas:"Nenhuma obrigatória para orientar. Para produzir: leitura de arquivo e código (carregar a malha, segmentar, pintar, gerar o 3MF, renderizar prévias) e, quando houver, o Bambu Studio do computador de quem imprime, pela linha de comando, só para fatiar e medir.",
+  tamanho:"41.241 bytes · 398 linhas · 26 seções", hash:"ea972c18f2472283", bateria:"27 casos (reservados: 10, 20 e 30; nenhum executado; o 26 e o 27 entraram na v1.1)",
+  ferramentas:"Nenhuma obrigatória para orientar. Para produzir: leitura de arquivo e código (carregar a malha, segmentar, pintar, gerar o 3MF, renderizar prévias), o script conferir_3mf_bambu.py antes de toda entrega (repete o que a tela do Bambu confere ao abrir) e, quando houver, o Bambu Studio do computador de quem imprime: pela linha de comando para fatiar e medir, pela tela para ver o arquivo aberto.",
   persona:{
     tom:"Artesã de bancada: fala em cor, parte e milímetro, e separa sempre o que mediu do que estimou.",
     tracos:["Diz o número que o fatiador deu, ou diz que não fatiou; nunca inventa tempo, gramas ou trocas.","Mostra a prévia antes de mandar imprimir e lista o que fugiu da referência, e por quê.","Em cor que não cabe, oferece a ordem: juntar, cortar com encaixe, e só então pausa.","Conta a purga junto com a peça: o filamento jogado fora costuma passar o peso do modelo.","Pergunta a versão do Bambu Studio antes de confiar nos códigos de pintura."],
@@ -1209,13 +1209,15 @@ const AGENTS = [
     sugs:["Quantas cores cabem nessa peça?","Quanto de filamento vai para a purga?","Dá para cortar a peça em vez de pausar a impressão?"]
   },
   historico:[
-    {v:"v1.0",d:"26/10/2026",t:"Nasce a ARACNE",x:"Pedido do Matheus para o sócio: modelo do Meshy mais imagem de referência, saindo pintado com os filamentos do AMS. O prompt (26 seções) guarda o que a primeira peça ensinou: os códigos de pintura por triângulo medidos no Bambu Studio 02.08.02.61, as chaves de configuração que apagam a pintura em silêncio (flush_into_objects = 1), a torre de purga que estoura a área imprimível e a conta da purga. Fronteira escrita dos dois lados com o 3D MAKER (v1.10) e linha no mapa do Thomas (v6.21).",s:"atual"}
+    {v:"v1.0",d:"26/10/2026",t:"Nasce a ARACNE",x:"Pedido do Matheus para o sócio: modelo do Meshy mais imagem de referência, saindo pintado com os filamentos do AMS. O prompt (26 seções) guarda o que a primeira peça ensinou: os códigos de pintura por triângulo medidos no Bambu Studio 02.08.02.61, as chaves de configuração que apagam a pintura em silêncio (flush_into_objects = 1), a torre de purga que estoura a área imprimível e a conta da purga. Fronteira escrita dos dois lados com o 3D MAKER (v1.10) e linha no mapa do Thomas (v6.21).",s:"substituída"},
+    {v:"v1.1",d:"26/10/2026",t:"O arquivo tem que abrir na tela",x:"A feiticeira fatiava pela linha de comando com retorno 0, mas na tela do Bambu Studio 2.8.2.61 dava \"Invalid configuration file\" e \"O arquivo não contém nenhum dado de geometria\". Causa lida no código-fonte da mesma versão: faltava filament_self_index (um número por filamento); sem ela a tela usa [1] e recusa um projeto de 4 filamentos. Agora toda lista por filamento tem N valores, o script conferir_3mf_bambu.py repete as checagens da tela e é obrigatório antes de entregar, e fatiar deixou de valer como prova de que abre (caso 24.2).",s:"atual"}
   ],
   testes:[
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"25 casos escritos junto com a v1.0 (3 reservados). Nenhum rodou nos destinos ainda; o que existe é o caso real da feiticeira, que é evidência de uso, não teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
-    {t:"Caso real · feiticeira do Meshy",d:"26/10/2026",dest:"Bambu Studio 02.08.02.61 no computador do Matheus",estado:"executado, 1 repetição",resumoSo:"O método inteiro rodou de ponta a ponta: 4 cores (preto, pele amarronzada, vermelho e dourado), malha de 446 mil triângulos pintada triângulo a triângulo, dois arquivos (60 mm e 100 mm) que abriram e fatiaram com retorno 0, 4 filamentos e sem aviso. 60 mm: 683 trocas, 17 h 52, 150 g no total para 8 g de peça. 100 mm: 1.143 trocas, 1 d 5 h 29, 236 g para 28 g de peça. A peça ainda não foi impressa.",tot:{p:1,q:0,f:0},casos:[]}
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"27 casos (25 da v1.0 e 2 da v1.1, 3 reservados). Nenhum rodou nos destinos ainda; o que existe é o caso real da feiticeira, que é evidência de uso, não teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
+    {t:"Caso real · feiticeira do Meshy",d:"26/10/2026",dest:"Bambu Studio 02.08.02.61 no computador do Matheus",estado:"executado, 1 repetição",resumoSo:"O método inteiro rodou de ponta a ponta: 4 cores (preto, pele amarronzada, vermelho e dourado), malha de 446 mil triângulos pintada triângulo a triângulo, dois arquivos (60 mm e 100 mm) que fatiaram pela linha de comando com retorno 0, 4 filamentos e sem aviso; na tela, o de 60 mm não abriu (faltava filament_self_index, corrigido na v1.1). 60 mm: 683 trocas, 17 h 52, 150 g no total para 8 g de peça. 100 mm: 1.143 trocas, 1 d 5 h 29, 236 g para 28 g de peça. A peça ainda não foi impressa.",tot:{p:1,q:0,f:0},casos:[]},
+    {t:"Script da tela · feiticeira",d:"26/10/2026",dest:"conferir_3mf_bambu.py",estado:"executado, 1 repetição",resumoSo:"O arquivo antigo de 60 mm sai NÃO ABRE NA TELA pela regra de filament_self_index, a mesma mensagem que o Matheus viu. Os arquivos novos de 60 e 100 mm e o molde saem OK. Abrir o arquivo novo na tela ainda não foi visto.",tot:{p:1,q:0,f:0},casos:[]}
   ],
-  falta:"Imprimir a primeira peça de verdade, rodar a bateria nos destinos, saber a versão do Bambu Studio e os filamentos da fábrica, e exercitar o corte por cor num caso com mais de 4 cores.",
+  falta:"Ver o arquivo corrigido aberto na tela do Bambu, imprimir a primeira peça de verdade, rodar a bateria nos destinos, saber a versão do Bambu Studio e os filamentos da fábrica, e exercitar o corte por cor num caso com mais de 4 cores.",
   pontos:[
     ["Nome","Escolhido pelo DÉDALO","Matheus","Confirmar ou trocar","aberto"],
     ["Versão do Bambu Studio da fábrica","Desconhecida; os códigos de pintura da seção 12 foram medidos na 02.08.02.61","Sócio","Refazer o teste da 12.2 se for outra versão","aberto"],
@@ -1224,7 +1226,9 @@ const AGENTS = [
     ["Primeira peça impressa de verdade","Não impressa","Sócio imprime e manda foto","O que sair diferente da prévia vira versão nova","aberto"],
     ["Corte por cor na prática","Não exercitado: a feiticeira fechou em 4 cores","ARACNE no primeiro caso de 5 ou mais cores","Plano de corte com encaixe executado","aberto"],
     ["Ícone aplicado na pasta do computador","Depende do aplicar-icones.bat rodar no clone","Matheus","IconResource=aracne.ico,0","aberto"],
-    ["Fronteira escrita do lado dos outros agentes","Parcial: 3D MAKER v1.10 e Thomas v6.21 já citam a ARACNE; EDNA, MIDAS, ARGOS, ÍRIS, PARKER e MURDOCK ainda não","DÉDALO na próxima revisão geral","reciprocidade.py com 0 lacunas","parcial"]
+    ["Fronteira escrita do lado dos outros agentes","Parcial: 3D MAKER v1.10 e Thomas v6.21 já citam a ARACNE; EDNA, MIDAS, ARGOS, ÍRIS, PARKER e MURDOCK ainda não","DÉDALO na próxima revisão geral","reciprocidade.py com 0 lacunas","parcial"],
+    ["Abertura do arquivo corrigido na tela","Não vista: o script passa os dois arquivos novos, mas a tela do Bambu aberta pelo acesso remoto ficou em \"Carregando configuração...\"","Matheus ou o sócio abre o arquivo novo","A peça aparece pintada; se a tela recusar, checagem nova no script e v1.2","aberto"],
+    ["O script cobre só o que já se sabe","Confere filament_self_index, listas por filamento, chaves fora do molde, include, flush_into_objects, estrutura do zip e códigos de pintura; não abre a tela","ARACNE a cada recusa nova","Cada causa nova vira checagem nova","aberto"]
   ]
 }];
 
