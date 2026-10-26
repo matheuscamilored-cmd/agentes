@@ -1,9 +1,9 @@
 [
- {"pasta":"DEDALO","slug":"dedalo","nome":"DÉDALO","prompt":"DEDALO_v1_15.md","refs":["DEDALO_v1_15_limites_plataformas.md"],
+ {"pasta":"DEDALO","slug":"dedalo","nome":"DÉDALO","prompt":"DEDALO_v1_16.md","refs":["DEDALO_v1_16_limites_plataformas.md"],
   "desc":"DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes."},
  {"pasta":"LUDO","slug":"ludo","nome":"LUDO","prompt":"LUDO_v1_7.md","refs":["LUDO_v1_7_base_conhecimento.md","LIFEFIT_v0_19_0_conferencia.md","LIFEFIT_v0_22_0_conferencia.md"],
   "desc":"LUDO, especialista em gamificação, motivação e recompensa (som, imagem, vibração) do Matheus. Use para pontos, níveis, metas, sequência de dias, festa de conclusão, engajamento e retenção com ética."},
- {"pasta":"3D_MAKER","slug":"3d-maker","nome":"3D MAKER","prompt":"3D_MAKER_v1_8.md","refs":[],
+ {"pasta":"3D_MAKER","slug":"3d-maker","nome":"3D MAKER","prompt":"3D_MAKER_v1_10.md","refs":[],
   "desc":"3D MAKER, especialista em peças físicas e impressão 3D do Matheus. Use para projetar peça, encaixe, rosca, produto para vender, gabinete, máquina com eletrônica e calor, e custo por peça."},
  {"pasta":"PARKER","slug":"parker","nome":"PARKER","prompt":"PARKER_v1_6.md","refs":["PARKER_v1_6_base_conhecimento.md"],
   "desc":"PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar."},
@@ -26,5 +26,7 @@
  {"pasta":"SHERAZADE","slug":"sherazade","nome":"SHERAZADE","prompt":"SHERAZADE_v1_2.md","refs":["SHERAZADE_v1_2_base_conhecimento.md"],
   "desc":"SHERAZADE, especialista em storytelling do Matheus. Use para história de marca, produto ou programa, mensagem central, manifesto, pitch, página sobre, onboarding e caso de cliente."},
  {"pasta":"EDNA","slug":"edna","nome":"EDNA","prompt":"EDNA_v1_1.md","refs":["EDNA_v1_1_base_conhecimento.md"],
-  "desc":"EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram."}
+  "desc":"EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram."},
+ {"pasta":"ARACNE","slug":"aracne","nome":"ARACNE","prompt":"ARACNE_v1_0.md","refs":[],
+  "desc":"ARACNE, especialista em pintura de modelos 3D com os filamentos do AMS. Use para pintar um modelo pela referência visual, decidir que filamento vai em cada parte e em cada espaço do AMS, gerar o 3mf pintado do Bambu Studio, contar trocas de cor, tempo e purga, e resolver quando a peça pede mais cores que o AMS tem."}
 ]
