@@ -1,6 +1,6 @@
 # Aviso aos projetos: como lidar com os meus agentes · v1.6
 
-*Escrito pelo DÉDALO em 28/10/2026, quando o FLASH entrou na família (a v1.5 é de 26/10/2026, da ARACNE; a v1.4 é de 23/10/2026, da EDNA; a v1.3 é de 21/10/2026, da SHERAZADE; a v1.2 é do mesmo dia, da ÍRIS e da MÍSTICA; a v1.1 é de 20/10/2026, da revisão geral). Para colar no início de qualquer projeto ou conversa do Matheus. Confere com DÉDALO v1.17 (seções 2, 9.1, 10.1, 10.2, 15.1, 15.2 e 18.1) e Thomas v6.22 (seções 16, 35.1, 37.8 e 39). Substitui a v1.5, que continua na pasta como histórico, com a v1.4, a v1.3, a v1.2, a v1.1 e a v1.0.*
+*Escrito pelo DÉDALO em 28/10/2026, quando o FLASH entrou na família (a v1.5 é de 26/10/2026, da ARACNE; a v1.4 é de 23/10/2026, da EDNA; a v1.3 é de 21/10/2026, da SHERAZADE; a v1.2 é do mesmo dia, da ÍRIS e da MÍSTICA; a v1.1 é de 20/10/2026, da revisão geral). Para colar no início de qualquer projeto ou conversa do Matheus. Confere com DÉDALO v1.17 (seções 2, 9.1, 10.1, 10.2, 15.1, 15.2 e 18.1) e Thomas v6.23 (seções 16, 35.1, 37.8 e 39). Substitui a v1.5, que continua na pasta como histórico, com a v1.4, a v1.3, a v1.2, a v1.1 e a v1.0.*
 
 ---
 
@@ -45,11 +45,11 @@ Confirme que entendeu em uma frase e siga com o que eu pedir.
 ## Notas
 
 - **Token:** decisão do Matheus em 19/10/2026, "por hora deixa sem token". Quando isso mudar, sai versão nova deste aviso trocando o item 3.
-- **Fonte das regras:** DÉDALO v1.17 (2 fronteiras, 10.1 base viva, 10.2 agente que usa os outros, 15.1 versões e pasta, 15.2 revisão geral, 18.1 ícone), Thomas v6.22 (16 livro de marca e Com o FLASH, 35.1 instalável, 37.8 versões, 39 mapa), TESEU v1.4 (4 inegociáveis), ÍRIS v1.1 (4 e 10), MÍSTICA v1.0 (4, 8 e 13), SHERAZADE v1.1 (2, 4, 8.2 e 12), EDNA v1.0 (2, 2.2, 4, 9, 12 e 13) e ARACNE v1.0 (2, 4, 13 e 14) e FLASH v1.0 (2.4, 2.5, 4, 9, 11 e 16). Se esses agentes mudarem as regras, este aviso ganha versão nova junto.
+- **Fonte das regras:** DÉDALO v1.17 (2 fronteiras, 10.1 base viva, 10.2 agente que usa os outros, 15.1 versões e pasta, 15.2 revisão geral, 18.1 ícone), Thomas v6.23 (16 livro de marca e Com o FLASH, 35.1 instalável, 37.8 versões, 39 mapa), TESEU v1.4 (4 inegociáveis), ÍRIS v1.1 (4 e 10), MÍSTICA v1.0 (4, 8 e 13), SHERAZADE v1.1 (2, 4, 8.2 e 12), EDNA v1.0 (2, 2.2, 4, 9, 12 e 13) e ARACNE v1.0 (2, 4, 13 e 14) e FLASH v1.0 (2.4, 2.5, 4, 9, 11 e 16). Se esses agentes mudarem as regras, este aviso ganha versão nova junto.
 - **O que mudou da v1.0:** a família inteira (eram 4 agentes, são 11); a pasta do computador virou clone sincronizado (item 1); comparação de versões como números e o README como índice (item 2); ficha consolidada e conferência de perda (item 4); `desktop.ini` só no computador e nome público conferido pelo MURDOCK (item 5); itens novos 6 (fronteiras), 8 (bases datadas) e 9 (TESEU).
 - **O que mudou da v1.1:** QUÍRON, ÍRIS e MÍSTICA na lista e nas pastas (itens 1 e 7); bases vivas no item 8; item novo 10 (pessoa real gerada por IA). Nada do resto mudou.
 - **O que mudou da v1.2:** SHERAZADE na lista, nas pastas e no mapa do Thomas (itens 1 e 7); item novo 11 (história verdadeira); os itens 9 e 10 voltaram para a ordem dos números (na v1.2 o 10 vinha antes do 9). Nada do resto mudou.
 - **O que mudou da v1.3:** EDNA na lista, nas pastas e no mapa do Thomas (itens 1 e 7); item novo 12 (marca com dono). Nada do resto mudou.
 - **O que mudou da v1.4:** ARACNE na lista, nas pastas e no mapa do Thomas (itens 1 e 7); item novo 13 (cor na peça impressa). Nada do resto mudou.
-- **O que mudou da v1.5:** FLASH na lista, nas pastas e no mapa do Thomas (itens 1 e 7); item novo 14 (simples para quem não lê); fontes das regras com DÉDALO v1.17 e Thomas v6.22. Nada do resto mudou.
+- **O que mudou da v1.5:** FLASH na lista, nas pastas e no mapa do Thomas (itens 1 e 7); item novo 14 (simples para quem não lê); fontes das regras com DÉDALO v1.17 e Thomas v6.23. Nada do resto mudou.
 - **Agente de outro dono:** a ARACNE é a primeira da família feita para outra pessoa (o sócio do Matheus, com a Bambu Lab A1 e o AMS lite da fábrica). As regras deste aviso valem igual; o que muda é quem opera a máquina.

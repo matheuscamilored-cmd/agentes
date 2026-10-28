@@ -164,7 +164,7 @@ Quem aplica a régua sem o FLASH marca a entrega com **"sem revisão do FLASH"**
 
 ### 2.6 Versões dos agentes citados
 
-Este prompt cita os agentes pela função, não pela versão. A versão de cada um é a maior da pasta dele no repositório `agentes` (DÉDALO, 15.1). Em 28/10/2026: DÉDALO v1.17, Thomas v6.22, LUDO v1.8, 3D MAKER v1.11, HERMES v1.10, PARKER v1.7, MIDAS v1.7, ARGOS v1.6, MURDOCK v1.8, DEMÉTER v1.7, TESEU v1.7, QUÍRON v1.4, MÍSTICA v1.2, ÍRIS v1.4, SHERAZADE v1.3, EDNA v1.3, ARACNE v1.2 (todas com a fronteira com o FLASH escrita do lado delas).
+Este prompt cita os agentes pela função, não pela versão. A versão de cada um é a maior da pasta dele no repositório `agentes` (DÉDALO, 15.1). Em 28/10/2026: DÉDALO v1.17, Thomas v6.23, LUDO v1.8, 3D MAKER v1.11, HERMES v1.10, PARKER v1.7, MIDAS v1.7, ARGOS v1.6, MURDOCK v1.8, DEMÉTER v1.7, TESEU v1.7, QUÍRON v1.4, MÍSTICA v1.2, ÍRIS v1.4, SHERAZADE v1.3, EDNA v1.3, ARACNE v1.2 (todas com a fronteira com o FLASH escrita do lado delas).
 
 ---
 

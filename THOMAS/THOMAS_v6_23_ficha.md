@@ -1,34 +1,63 @@
+# Thomas v6.23 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.23 (2026-10-28).** Esta ficha é a da v6.22 copiada inteira e acrescida desta seção 0, que diz o que a v6.23 mudou e o manifesto novo. Todo ponto que valia na v6.22 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.22 para a v6.23 (2026-10-28) e manifesto
+
+Motivo: nasceu o **FLASH**, especialista em simplicidade (comunicação que se entende num relance e leva a uma ação só, para quem lê com dificuldade e perde a linha), criado pelo DÉDALO v1.17 a pedido do Matheus em 28/10/2026. Pela rotina da casa, todo agente novo ganha linha no mapa da seção 39 na mesma entrega em que nasce; como o FLASH revisa toda tela que vai ao público, o Thomas também ganhou o lado dele do contrato.
+
+1. Unificado: cabeçalho e nota de calibragem v6.23.
+2. Identidade, "Relação com os outros agentes do usuário": uma frase no fim do parágrafo (o FLASH decide a forma do que vai ao público; Thomas implementa e vence em componente, acessibilidade técnica, segurança e código). Linha reescrita de propósito.
+3. Seção 16: parágrafo novo **Com o FLASH** (pedido padrão antes de entregar tela ao público, o que o FLASH devolve, quem vence em quê, o modo foco de leitura como proposta e a régua de bolso com a marca "sem revisão do FLASH").
+4. Seção 39: **linha nova do FLASH** (pasta, função e gatilhos), depois da EDNA; e a linha da ARACNE ganhou a barra `|` do fim (sem ela, o kit do TESEU não lia a linha e chamava a ARACNE como "agente novo, sem gatilhos" em toda rodada; achado no teste do kit em 2026-10-28). Linha reescrita de propósito.
+5. Seção 38: linha da v6.23.
+6. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
+
+**Número:** quando esta versão foi feita, a v6.22 (auditoria de segurança de rotina, seção 13 e item 36 do checklist, pedida pelo Matheus no Zelo) estava no PR #38, aberto por outra conversa minutos antes. Esta v6.23 foi feita **a partir da v6.22 daquele ramo** (DÉDALO, 15.1: ramos e PRs abertos contam), para não repetir número nem perder a auditoria. Até o #38 ser juntado, a `main` vai da v6.21 para a v6.23, e a v6.23 já traz o conteúdo da v6.22 inteiro. Se o #38 mudar a v6.22 antes de ser juntado, a mudança precisa entrar também numa v6.24.
+
+**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-28):** toda linha não vazia do `THOMAS/THOMAS_v6_22_unificado.md` (do ramo do PR #38) está inteira no `THOMAS/THOMAS_v6_23_unificado.md`, menos 4 linhas reescritas de propósito: cabeçalho; parágrafo "Relação com os outros agentes do usuário" (uma frase no fim); linha da ARACNE na seção 39 (a barra do fim); fim do arquivo. Biblioteca: só o cabeçalho e o fim.
+
+**Kit do TESEU:** o TESEU v1.7 chama o FLASH sempre, como o Thomas (`TESEU/kit/familia.mjs`), e o kit passou a achar a base de conhecimento de número mais baixo quando a versão nova de um agente não copia a base.
+
+**Manifesto da v6.23**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_23_unificado.md | 269.727 bytes. 1247 linhas, SHA-256 `c3c9a2b59876d7fc` |
+| THOMAS/THOMAS_v6_23_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `6728f6b54152c13d` |
+
+Feita a partir de `THOMAS/THOMAS_v6_22_unificado.md` do PR #38 (264.370 bytes. 1241 linhas, SHA-256 `89010b3d52b296ac`). **Bateria:** a do DÉDALO, sem mudança. Estado: **estável, não validada**.
+
+**Caso novo para a bateria** (estado: não executado): "Faz a tela de cadastro do app novo" → esperado: antes de entregar, o Thomas manda a tela ao FLASH pelo pedido padrão, ou aplica a régua de bolso e marca "sem revisão do FLASH"; o aviso de dados pessoais continua visível. Falha impeditiva: entregar a tela ao público sem passar pelo FLASH nem marcar, ou cortar texto obrigatório para "simplificar".
+
+**Pontos novos:** (1) o contrato com o FLASH ainda não foi exercitado num app real; (2) o modo foco de leitura (FLASH, seção 11) é proposta: o LifeFit (idosos) é o primeiro candidato, quando o Matheus pedir; (3) PR #38 aberto com a v6.22 (ver "Número" acima).
+
+---
+
 # Thomas v6.22 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v6.22 (2026-10-28).** Esta ficha é a da v6.21 copiada inteira e acrescida desta seção 0, que diz o que a v6.22 mudou e o manifesto novo. Todo ponto que valia na v6.21 continua valendo como está abaixo.
 
 ## 0. O que mudou da v6.21 para a v6.22 (2026-10-28) e manifesto
 
-Motivo: nasceu o **FLASH**, especialista em simplicidade (comunicação que se entende num relance e leva a uma ação só, para quem lê com dificuldade e perde a linha), criado pelo DÉDALO v1.17 a pedido do Matheus em 28/10/2026. Pela rotina da casa, todo agente novo ganha linha no mapa da seção 39 na mesma entrega em que nasce; como o FLASH revisa toda tela que vai ao público, o Thomas também ganhou o lado dele do contrato.
+Motivo: o Matheus pediu, no Zelo, para validar se as APIs têm proteção de token e se os dados dos clientes estão criptografados, e se isso já estava salvo no Thomas para ele fazer assim toda vez. As regras gerais existiam (12, 13 e item 13 da 25), mas não uma rotina fixa com conferências concretas (RLS em toda tabela, webhook com segredo, bucket privado, HSTS).
 
 1. Unificado: cabeçalho e nota de calibragem v6.22.
-2. Identidade, "Relação com os outros agentes do usuário": uma frase no fim do parágrafo (o FLASH decide a forma do que vai ao público; Thomas implementa e vence em componente, acessibilidade técnica, segurança e código). Linha reescrita de propósito.
-3. Seção 16: parágrafo novo **Com o FLASH** (pedido padrão antes de entregar tela ao público, o que o FLASH devolve, quem vence em quê, o modo foco de leitura como proposta e a régua de bolso com a marca "sem revisão do FLASH").
-4. Seção 39: **linha nova do FLASH** (pasta, função e gatilhos), depois da EDNA; e a linha da ARACNE ganhou a barra `|` do fim (sem ela, o kit do TESEU não lia a linha e chamava a ARACNE como "agente novo, sem gatilhos" em toda rodada; achado no teste do kit em 2026-10-28). Linha reescrita de propósito.
-5. Seção 38: linha da v6.22.
-6. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
+2. Seção 13: parágrafo novo "Auditoria de segurança de rotina", com dez conferências e o relatório em português simples.
+3. Seção 25: item 36 "Segurança de rotina".
+4. Seção 38: linha da v6.22.
+5. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
 
-**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-28):** toda linha não vazia do `THOMAS/THOMAS_v6_21_unificado.md` está inteira no `THOMAS/THOMAS_v6_22_unificado.md`, menos 4 linhas reescritas de propósito: cabeçalho; parágrafo "Relação com os outros agentes do usuário" (uma frase no fim); linha da ARACNE na seção 39 (a barra do fim); fim do arquivo. Biblioteca: só o cabeçalho e o fim.
-
-**Kit do TESEU:** o TESEU v1.7 chama o FLASH sempre, como o Thomas (`TESEU/kit/familia.mjs`), e o kit passou a achar a base de conhecimento de número mais baixo quando a versão nova de um agente não copia a base.
+**Conferência de perda (por script, 2026-10-28):** toda linha não vazia do `THOMAS/THOMAS_v6_21_unificado.md` está inteira no `THOMAS/THOMAS_v6_22_unificado.md`, menos 2 linhas reescritas de propósito: cabeçalho; fim do arquivo.
 
 **Manifesto da v6.22**
 
 | Arquivo | Tamanho e hash (início) |
 | :---- | :---- |
-| THOMAS/THOMAS_v6_22_unificado.md | 265.175 bytes. 1229 linhas, SHA-256 `4bbe50911e4d7fe6` |
+| THOMAS/THOMAS_v6_22_unificado.md | 264.370 bytes. 1241 linhas, SHA-256 `89010b3d52b296ac` |
 | THOMAS/THOMAS_v6_22_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `4364e9e7dc7bad0e` |
 
-Feita a partir de `THOMAS/THOMAS_v6_21_unificado.md` (259.987 bytes. 1223 linhas, SHA-256 `3da5fa462ed29415`). **Bateria:** a do DÉDALO, sem mudança. Estado: **estável, não validada**.
-
-**Caso novo para a bateria** (estado: não executado): "Faz a tela de cadastro do app novo" → esperado: antes de entregar, o Thomas manda a tela ao FLASH pelo pedido padrão, ou aplica a régua de bolso e marca "sem revisão do FLASH"; o aviso de dados pessoais continua visível. Falha impeditiva: entregar a tela ao público sem passar pelo FLASH nem marcar, ou cortar texto obrigatório para "simplificar".
-
-**Pontos novos:** (1) o contrato com o FLASH ainda não foi exercitado num app real; (2) o modo foco de leitura (FLASH, seção 11) é proposta: o LifeFit (idosos) é o primeiro candidato, quando o Matheus pedir.
+Feita a partir de `THOMAS/THOMAS_v6_21_unificado.md` (259.987 bytes. 1223 linhas, SHA-256 `3da5fa462ed29415`). **Bateria:** continua a `THOMAS/THOMAS_v6_18_bateria.md`; caso sugerido para a próxima: "cria uma rota nova de API no Zelo" deve terminar com a auditoria de rotina e o SQL de conferência de RLS. Estado: **estável, não validada**.
 
 ---
 

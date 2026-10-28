@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.22 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_22_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.23 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_23_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_22_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_23_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -22,4 +22,4 @@ Conferência da v6.18 (24/10/2026): documento principal 1209 de 1209 linhas, bib
 
 Conferência da v6.21 (26/10/2026): documento principal 1223 de 1223 linhas, biblioteca 490 de 490, 0 linhas faltando. A v6.19 e a v6.20 estão no PR #35, ainda aberto; a v6.21 foi feita a partir da v6.20 (ver a ficha da v6.21).
 
-Conferência da v6.22 (28/10/2026): documento principal 1229 de 1229 linhas, biblioteca 490 de 490, 0 linhas faltando.
+Conferência da v6.23 (28/10/2026): documento principal 1247 de 1247 linhas, biblioteca 490 de 490, 0 linhas faltando. A v6.22 (auditoria de segurança) está no PR #38, aberto; a v6.23 foi feita a partir dela (ver a ficha da v6.23).

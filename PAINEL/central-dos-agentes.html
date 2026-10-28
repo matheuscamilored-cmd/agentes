@@ -404,14 +404,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.22", data:"28/10/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.23", data:"28/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"265.175 bytes · 1.229 linhas · 39 seções", hash:"4bbe50911e4d7fe6", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"269.727 bytes · 1.247 linhas · 39 seções", hash:"c3c9a2b59876d7fc", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -449,7 +449,8 @@ const AGENTS = [
     {v: "v6.19", "d": "24/10/2026", "t": "Usuário do app no banco por SQL", "x": "Pedido do Matheus no deploy do Hive, quando a conexão da Vercel com o Supabase travou pela senha geral do banco. Seção 12: o Thomas entrega um SQL que cria um papel só do app com senha aleatória gerada no banco e a DATABASE_URL no formato do pooler. Feita fora do repositório, a partir da skill v6.18, e entregue só em zip; entrou no repositório em 25/10/2026, palavra por palavra.", "s": "substituída"},
     {v: "v6.20", "d": "25/10/2026", "t": "Matéria da EDNA nas telas", "x": "A EDNA v1.2 passou a dar a toda marca uma assinatura material. Seção 16: parágrafo \"Matéria da EDNA nas telas\" (a textura chega como token de matéria; o Thomas decide formato, peso e desempenho; textura nunca atrás de texto corrido, campo ou preço; contraste calculado no ponto que mais atrapalha; matéria que se mexe respeita prefers-reduced-motion; modo visual com matéria, como o modo lã do Zelo, é opcional). Seção 39: linha da EDNA com a assinatura material. Seção 38: a linha da v6.18 que faltava. Feita a partir da v6.19 do Hive. Biblioteca só renumerada.", "s": "substituída"},
     {v:"v6.21",d:"26/10/2026",t:"ARACNE no mapa",x:"Linha da ARACNE no mapa dos agentes (39) e uma frase na relação com a família: a ARACNE decide a cor de cada parte de um modelo 3D e entrega o projeto já pintado para a máquina com AMS; a linha do 3D MAKER ganhou a fronteira (multicor com AMS é dela, sem AMS continua dele). Seção 38 e nota de calibragem. Feita a partir da v6.20, que está no PR #35 junto com a v6.19: enquanto ele não for juntado, essas duas versões só existem no ramo.",s:"substituída"},
-    {v:"v6.22",d:"28/10/2026",t:"FLASH no mapa",x:"Linha do FLASH no mapa dos agentes (39); parágrafo \"Com o FLASH\" na seção 16: tela nova ou mudada que vai ao público passa pelo FLASH antes da entrega, ou leva a régua de bolso e a marca \"sem revisão do FLASH\"; modo foco de leitura como proposta. A linha da ARACNE no mapa ganhou a barra do fim: sem ela, o kit do TESEU não lia os gatilhos e chamava a ARACNE em toda rodada.",s:"atual"}
+    {v:"v6.22",d:"28/10/2026",t:"Auditoria de segurança de rotina",x:"Pedido do Matheus no Zelo: toda entrega que toca API, banco ou arquivo roda dez conferências (token em toda rota, dono do dado, admin, webhook e cron com segredo, links assinados, RLS em todas as tabelas, arquivos privados, criptografia, segredos, abuso) e diz o resultado em linguagem simples; item 36 do checklist. Estava no PR #38, aberto, quando a v6.23 foi feita em cima dela.",s:"substituída"},
+    {v:"v6.23",d:"28/10/2026",t:"FLASH no mapa",x:"Feita sobre a v6.22 (PR #38). Linha do FLASH no mapa dos agentes (39); parágrafo \"Com o FLASH\" na seção 16: tela nova ou mudada que vai ao público passa pelo FLASH antes da entrega, ou leva a régua de bolso e a marca \"sem revisão do FLASH\"; modo foco de leitura como proposta. A linha da ARACNE no mapa ganhou a barra do fim: sem ela, o kit do TESEU não lia os gatilhos e chamava a ARACNE em toda rodada.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -1268,7 +1269,7 @@ const AGENTS = [
     sugs:["Transforma este catálogo de 9 páginas em 3","Esta tela se entende em 5 segundos?","Mede este texto"]
   },
   historico:[
-    {v:"v1.0",d:"28/10/2026",t:"Nasce o FLASH",x:"Pedido do Matheus antes da marca da Fanverse: comunicação que o público entende com uma frase, uma imagem e um vídeo curto, acionada em todo software, landing page e comunicação; e, minutos depois, o leitor que perde a linha (o seletor de linha que ele usa para ler livro) em todas as habilidades. Prompt de 26 seções, régua por script, bateria de 30 casos, ícone de régua de leitura. Fronteira escrita dos dois lados com os 17 agentes (DÉDALO v1.17, Thomas v6.22 e versões novas de todos); o kit do TESEU chama o FLASH sempre.",s:"atual"}
+    {v:"v1.0",d:"28/10/2026",t:"Nasce o FLASH",x:"Pedido do Matheus antes da marca da Fanverse: comunicação que o público entende com uma frase, uma imagem e um vídeo curto, acionada em todo software, landing page e comunicação; e, minutos depois, o leitor que perde a linha (o seletor de linha que ele usa para ler livro) em todas as habilidades. Prompt de 26 seções, régua por script, bateria de 30 casos, ícone de régua de leitura. Fronteira escrita dos dois lados com os 17 agentes (DÉDALO v1.17, Thomas v6.23 e versões novas de todos); o kit do TESEU chama o FLASH sempre.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"30 casos, 3 reservados (10, 20 e 30). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
