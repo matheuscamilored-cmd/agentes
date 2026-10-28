@@ -56,6 +56,19 @@ function promptDoAgente(pasta) {
   for (const f of fs.readdirSync(dir)) {
     if (f.includes(tag) && /(_base_conhecimento|_biblioteca)\.md$/.test(f)) extras.push(f);
   }
+  // Sem base de mesmo número, vale a de maior número abaixo do prompt (desde o TESEU v1.7: a versão nova de um agente
+  // nem sempre copia a base; o LUDO v1.8 lê a LUDO_v1_7_base_conhecimento.md).
+  for (const tipo of ['_base_conhecimento', '_biblioteca']) {
+    if (extras.some((e) => e.endsWith(`${tipo}.md`))) continue;
+    let achado = null;
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.startsWith(pasta + '_v') || !f.endsWith(`${tipo}.md`)) continue;
+      const v = versaoDe(f);
+      if (!v || maior(v, melhor.v)) continue;
+      if (!achado || maior(v, achado.v)) achado = { f, v };
+    }
+    if (achado) extras.push(achado.f);
+  }
   // Base viva (DÉDALO 10.1): a de data mais recente.
   const bases = fs.readdirSync(dir).filter((f) => /_base_\d{4}_\d{2}_\d{2}\.md$/.test(f)).sort();
   if (bases.length) extras.push(bases[bases.length - 1]);
@@ -133,6 +146,7 @@ for (const a of familia) {
   else if (opc.todos) motivo = 'rodada com todos';
   else if (sempre.includes(id) || sempre.includes(idPasta)) motivo = 'o roteiro pede este agente sempre';
   else if (a.pasta === 'THOMAS') motivo = 'sempre: design, acessibilidade e engenharia da tela';
+  else if (a.pasta === 'FLASH') motivo = 'sempre: primeira impressão e quanto se lê (FLASH, desde o TESEU v1.7)';
   else if (!a.gatilhos) motivo = 'agente novo, sem gatilhos no mapa: ele mesmo diz se a tela é do assunto dele';
   // Dois gatilhos diferentes na tela, no mínimo: um só costuma ser coincidência de palavra.
   else if (bateram.length >= MINIMO) motivo = `gatilhos na tela: ${bateram.slice(0, 5).join('; ')}`;
