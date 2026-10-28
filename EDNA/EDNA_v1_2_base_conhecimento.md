@@ -1,4 +1,8 @@
-# EDNA v1.1 — Base de conhecimento
+# EDNA v1.2 — Base de conhecimento
+
+> Base da v1.2 (2026-10-25): a base da v1.1 copiada inteira, com três acréscimos para a assinatura material (seção 10.8 do prompt): a linha do livro de marca do Zelo na parte H, os modelos I7 (entrega da assinatura material) e I8 (frase de estilo) e a parte J (matéria, textura e esforço percebido). Acompanha `EDNA_v1_2.md`. Nenhum item antigo mudou.
+
+Título da base anterior: # EDNA v1.1 — Base de conhecimento
 
 > Base conferida em 2026-10-24 com rede (WebFetch); o que mudou: D1 (WCAG 1.4.3) subiu para [OFICIAL] na página da W3C, sem mudar o fato; entrou o D6.1 (página oficial do Icon Composer: camadas e modos Default, Dark e Mono; pede macOS Tahoe 26.4); B5 (daltonismo) e F4 (licença do Google Fonts) não abriram de novo e continuam como estavam. Acompanha `EDNA_v1_0.md` (o prompt não muda). Linhas antigas inteiras; as reescritas estão listadas em `DEDALO/revisao_2026-10-24/fatos_TECNICO.md`.
 
@@ -105,9 +109,28 @@ Rede no dia: a busca devolvia títulos e endereços; as páginas marcadas como a
 | :---- | :---- | :---- |
 | LifeFit v0.22.0 | Visual da v0.15.0: bege `#f5eee4`, creme `#fffbf5`, tinta `#1d2b3a`, azul `#2766a8` (navegação e conversa), laranja `#ee7b39` (fundo e energia), verde `#25d366` (só confirmar), dourado `#f2c94c`, perigo `#b42318`; Hanken Grotesk (títulos, pesos 300 a 500) e DM Sans (texto); ícones `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `badge-72.png` em `public/`; personagens em `public/personagem/`; contraste por script: branco sobre `#ee7b39` 2,79:1 (não passa como texto), tinta `#1d2b3a` sobre `#ee7b39` 5,16:1, branco sobre `#25d366` 1,98:1 (por isso o produto usa `#0b3b24` sobre o verde, 6,36:1) | `src/app/globals.css`, `src/app/layout.tsx`, `public/`, `CLAUDE.md` |
 | Zelo v1.96 | `#F7F4EC` fundo, `#1C8558` verde, `#166B46` verde escuro, `#C97B4A` terracota, `#2B2320` texto, `#6B6058` texto suave, `#E7E0D2` borda, `#B3453A` perigo, `#B8862F` atenção; Outfit; logo em texto peso 800; `favicon.svg`, `favicon.ico`, `icon-192.png`, `icon-512.png`, `icon-badge.png`, `apple-touch-icon.png`; título do site "Agenda online para psicólogos, com portal do paciente e sessão por vídeo"; contraste por script: branco sobre `#1C8558` 4,62:1, branco sobre `#166B46` 6,51:1, `#2B2320` sobre `#F7F4EC` 14,01:1, `#6B6058` sobre `#F7F4EC` 5,56:1, `#C97B4A` sobre `#F7F4EC` 2,98:1 (não passa como texto nem como ícone) | `brand.css`, `index.html`, `README.md` |
+| Zelo, livro de marca v1 (2026-10-25) | Propósito, promessa ("Menos tempo no WhatsApp. Mais tempo com seus pacientes."), arquétipo "o Cuidador, com mão de artesão", traços calmo, cuidadoso, prático e próximo; paleta do livro `#1C8558`, `#166B46`, `#F7F4EC`, `#D3F0DF`, `#E9DDC4`, `#151515`, `#2B2320`, `#6B6058`, proporção creme 55, verde 25, verde escuro 10, areia 6, preto 4; regra "sem laranja, terracota, rosa ou vermelho, nem em detalhe"; a Maria (psicóloga de argila) como avatar; **assinatura material** "mundo de argila e lã" (argila, lã, feltro e algodão, com papel creme e madeira clara). Contraste por script em 2026-10-25: `#166B46` sobre `#F7F4EC` 5,92:1; `#1C8558` sobre `#F7F4EC` 4,20:1 (texto grande, ícone e borda; não texto corrido); `#2B2320` sobre `#E9DDC4` 11,44:1; `#6B6058` sobre `#E9DDC4` 4,54:1; `#2B2320` sobre o fundo de lã `#EDE6D8` 12,40:1 (sem contar as fibras do SVG por cima) | Apresentação "Livro da marca Zelo" no claude.ai (https://claude.ai/artifact/Sa59Md8sLUP6ayNBHHPeYs), lida em 2026-10-25; `img/argila/`, `img/la/`, `modo-la.css` (repositório do Zelo); prompts em `Projetos ativos\Zelo\Landing de argila\prompts e modelo\prompts-imagens-e-videos.md`, `Projetos ativos\Zelo\Modo lã\prompts-agenda-de-la.md` e `prompts-argila-e-plantas.md` |
 | Linktor v5.2.9 | Não conferido nesta versão | Repositório `mobpad` |
 | Capsuli | Não conferido | — |
 | Lojas na Shopee | Não conferido | Central de Lojas, ARGOS |
+
+**Frase de estilo do Zelo em uso** (a "mensagem de estilo" dos prompts do site em argila, copiada palavra por palavra de `Projetos ativos\Zelo\Landing de argila\prompts e modelo\prompts-imagens-e-videos.md`, "Mensagem 1: o estilo", em 2026-10-25). Vai com a `hero-v1.png` anexada, numa conversa só com o gerador, e vale como está: a EDNA não reescreve, só aponta e confere cada imagem contra o livro. O algodão do Zelo está aqui ("feltro, lã e algodão, com fibras visíveis"), embora o livro v1 não o cite. Os prompts de cada cena e as correções rápidas ficam no mesmo arquivo.
+
+```
+Vou te pedir várias ilustrações para o site do Zelo, uma agenda online para psicólogos. Todas seguem o estilo da imagem anexa: miniatura 3D feita à mão, como stop-motion. Bonecos de massinha/argila fosca com leves marcas de dedo. Roupas, poltronas e tecidos de feltro, lã e algodão, com fibras visíveis. Papel artesanal. Luz natural suave de janela, sombras macias, desfoque leve no fundo (efeito miniatura).
+
+Cores: creme claro, areia, bege, madeira clara e verde-esmeralda, com verde escuro nos detalhes. Blocos de horário marcados são sempre verdes; horários vazios, areia. Nunca use vermelho, rosa, laranja ou terracota (a imagem anexa tem quadradinhos rosados: não copie isso).
+
+Elenco fixo, idêntico em todas as cenas:
+- Psicóloga: mulher de argila, rostinho simples (olhinhos pretos de conta, sobrancelhas finas, sorriso leve), pele clara, cabelo castanho ondulado e volumoso na altura do ombro, blusa creme de tricô fino com mangas dobradas, calça bege, mocassim marrom.
+- Paciente: homem de argila, rostinho no mesmo estilo, pele bege-dourada, cabelo castanho curto e bem cacheado, barba curta, suéter verde-escuro de tricô, calça bege, tênis branco.
+- Patinha de gato de lã cinza-claro com almofadinhas de feltro creme (só a pata, nunca o gato inteiro; aparece só na cena do novelo).
+- O fichário do Zelo: fichário de feltro verde-esmeralda com alça e botão de madeira clara, páginas creme. Sem letras e sem logo na capa.
+
+Regras: clima calmo, acolhedor e profissional. Rostinhos simples como os da imagem anexa: olhinhos pretos de conta, sobrancelhas finas, sorriso leve. Expressões sempre serenas, ninguém triste. Relógios sem números. Nenhum texto, letra, número escrito ou logo na imagem. A ação fica sempre no centro e as bordas ficam livres, porque vou recortar.
+
+Responda só "entendido". Nas próximas mensagens eu mando cada cena.
+```
 
 ---
 
@@ -146,3 +169,51 @@ Doze adjetivos em ordem aleatória, seis da sensação-alvo e seis contrários o
 
 | Concorrente | Logo (print) | Cor principal | Letra | Imagem | Voz (frase típica) | Promessa | Instagram (o que mostra) | Data |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+
+### I7. Assinatura material (modelo de entrega)
+
+```markdown
+# Assinatura material: [marca] — EDNA vX.Y — [AAAA-MM-DD] — Estado: [proposta / aprovada em AAAA-MM-DD]
+A ideia em uma frase: [o que a matéria diz da marca]
+Da plataforma para o toque: [sensação-alvo e traços → temperatura, dureza, superfície, peso, origem, tempo, luz]
+Inventário (o que já existia): [matérias que a marca já usava, com onde e desde quando]
+Candidatos e filtros: [8 a 15 materiais; os que saíram e por qual filtro: promessa, verdade, distinção, produção, acessibilidade, peso digital, cultura, licença]
+Materiais e papéis: Principal [ ] · Apoio [ ] · Base [ ] · Detalhe [ ] (de 2 a 4 no total)
+Por que cada um: [a parte da plataforma que cada material prova]
+Gramática: acabamento [ ] · imperfeição permitida e proibida [ ] · luz [ ] · escala e câmera [ ] · cor (só a paleta) [ ] · movimento [ ] · som [ ]
+Onde aparece: [site, app, Instagram, vídeo, anúncio, embalagem, papelaria]
+Onde nunca: [atrás de texto corrido, campo, preço, aviso; matérias proibidas]
+Frase de estilo: [texto fixo] · Referência aprovada: [caminho]
+Fazer / não fazer: [pares de imagens]
+Tokens de matéria para o Thomas: [texturas com caminho, ladrilho, sombra, raio]
+Teste de matéria: [não testado / conferido em mesa / testado com N pessoas em AAAA-MM-DD: resultado]
+```
+
+### I8. Frase de estilo (modelo para gerador de imagem e para quem produz)
+
+```text
+Vou te pedir imagens para [marca], [o que é, em uma frase]. Todas seguem o estilo da imagem anexa: [técnica, ex.: miniatura 3D feita à mão, como stop-motion]. Matérias: [principal, com acabamento], [apoio], [base], [detalhe]. Luz [ ], sombras [ ], câmera [ ].
+Cores: [só as da paleta, com nomes simples]. Nunca use [cores e matérias proibidas].
+Personagens fixos (se houver), descritos iguais em todo pedido: [descrição completa].
+Regras: nenhum texto, letra, número ou logo na imagem; [fundo liso de que cor, quando vai ser recortada]; sem pessoa real; clima [as três palavras da sensação-alvo].
+Responda só "entendido". Nas próximas mensagens eu mando cada imagem.
+```
+
+Uma mensagem por pedido, na mesma conversa, com a referência aprovada anexada na primeira (o jeito que deu certo no Zelo). Correções curtas prontas: "refaça igual, sem nenhum texto"; "troque [cor proibida] por [cor da paleta]"; "o personagem tem de ser igual ao da primeira imagem".
+
+---
+
+## J. Matéria, textura e esforço percebido (assinatura material, desde 2026-10-25)
+
+Os títulos, os autores, as revistas e os anos foram conferidos por busca em 2026-10-25 (páginas das universidades e repositórios); os artigos não foram abertos por inteiro, e o resumo do achado vem da leitura conhecida dos artigos. Por isso a etiqueta é `[SECUNDÁRIA]`: reabrir os textos antes de citar número.
+
+| # | Achado | Fonte | Força | Conferido |
+| :---- | :---- | :---- | :---- | :---- |
+| J1 | **Efeito "feito à mão":** produto apresentado como feito à mão é percebido como contendo "amor" e é preferido, com efeito mais forte quando é presente para alguém próximo. | Fuchs, C., Schreier, M. e van Osselaer, S. M. J. (2015), "The Handmade Effect: What's Love Got to Do with It?", *Journal of Marketing*, 79(2), 98-110. Registro na Universidade de Viena: https://mib.univie.ac.at/en/research/recent-publications/publikationen-detailansicht/pure/b4c66f26-9ce8-4460-a816-7f46a6c4cd0c/show/publ/Pure | [SECUNDÁRIA] (registro aberto pela busca; artigo não aberto) | 2026-10-25 |
+| J2 | **Heurística do esforço:** o que parece ter levado mais esforço para ser feito é julgado de mais qualidade e mais valor. | Kruger, J., Wirtz, D., Van Boven, L. e Altermatt, T. W. (2004), "The effort heuristic", *Journal of Experimental Social Psychology*, 40(1), 91-98. Resumo: https://en.wikipedia.org/wiki/Effort_heuristic | [SECUNDÁRIA] | 2026-10-25 |
+| J3 | **Marketing sensorial:** os sentidos (inclusive o toque e a textura) mudam percepção, julgamento e comportamento do consumidor; revisão integradora. | Krishna, A. (2012), "An integrative review of sensory marketing: Engaging the senses to affect perception, judgment and behavior", *Journal of Consumer Psychology*, 22(3), 332-351. Registro: https://deepblue.lib.umich.edu/items/145a573e-5926-4e28-8762-e46ff0302ff0 | [SECUNDÁRIA] (registro aberto pela busca; artigo não aberto) | 2026-10-25 |
+| J4 | **Necessidade de toque:** as pessoas diferem na vontade de tocar para julgar um produto (escala "need for touch"); quem precisa mais de toque sofre mais quando não pode tocar. | Peck, J. e Childers, T. L. (2003), "Individual Differences in Haptic Information Processing: The 'Need for Touch' Scale", *Journal of Consumer Research*, 30(3), 430-442. Registro: https://ideas.repec.org/a/oup/jconrs/v30y2003i3p430-42.html | [SECUNDÁRIA] | 2026-10-25 |
+| J5 | **Matéria como ativo distintivo:** estilo de imagem e de publicidade está entre os tipos de ativo que podem disparar a marca, como cor, forma e personagem; o valor vem da fama e da unicidade (A5). Que a assinatura material vire ativo é aplicação disso, não achado testado. | Romaniuk, J. (2018), *Building Distinctive Brand Assets* (A5) | [SECUNDÁRIA] (livro não lido); aplicação = regra de prática | 2026-10-25 |
+| J6 | **Regras de prática da casa** (não são pesquisa): de 2 a 4 materiais com papel; a matéria obedece à paleta; nunca atrás de texto corrido; frase de estilo fixa com referência aprovada; matéria real do produto físico como candidata obrigatória. Vêm do que funcionou no Zelo (site em argila, 21/10/2026; modo lã, v1.80) e das regras de acessibilidade (D1, WCAG). | Prompt, seção 10.8; repositório do Zelo | Regra de prática | 2026-10-25 |
+
+**O que não se usa:** "textura aumenta a conversão em X%" ou "material natural vende mais" sem o estudo, o contexto e a amostra (parte G). A pesquisa acima explica a direção do efeito, não o tamanho dele numa marca do Matheus: a matéria vai a teste (prompt, seção 15).
