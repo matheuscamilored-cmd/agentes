@@ -9,7 +9,7 @@
   "desc":"PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar."},
  {"pasta":"MIDAS","slug":"midas","nome":"MIDAS","prompt":"MIDAS_v1_7.md","refs":["MIDAS_v1_6_base_conhecimento.md"],
   "desc":"MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, textos e roteiros de venda, objeções, negociação e pós-venda."},
- {"pasta":"ARGOS","slug":"argos","nome":"ARGOS","prompt":"ARGOS_v1_6.md","refs":["ARGOS_base_2026_10_24.md","ARGOS_v1_3_pedido_central.md"],
+ {"pasta":"ARGOS","slug":"argos","nome":"ARGOS","prompt":"ARGOS_v1_7.md","refs":["ARGOS_base_2026_10_24.md","ARGOS_v1_3_pedido_central.md"],
   "desc":"ARGOS, especialista em Shopee do Matheus. Use para anúncio e busca na Shopee, Shopee Ads pelo método da Central de Lojas, campanhas, reputação, logística, relatórios, tarifas e tendências."},
  {"pasta":"MURDOCK","slug":"murdock","nome":"MURDOCK","prompt":"MURDOCK_v1_8.md","refs":["MURDOCK_v1_7_base_conhecimento.md"],
   "desc":"MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps."},
@@ -29,6 +29,6 @@
   "desc":"EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram."},
  {"pasta":"ARACNE","slug":"aracne","nome":"ARACNE","prompt":"ARACNE_v1_2.md","refs":["scripts/conferir_3mf_bambu.py"],
   "desc":"ARACNE, especialista em pintura de modelos 3D com os filamentos do AMS. Use para pintar um modelo pela referência visual, decidir que filamento vai em cada parte e em cada espaço do AMS, gerar o 3mf pintado do Bambu Studio e conferir que ele abre na tela, contar trocas de cor, tempo e purga, e resolver quando a peça pede mais cores que o AMS tem, ou quando o Bambu diz Invalid configuration file ao abrir."},
- {"pasta":"FLASH","slug":"flash","nome":"FLASH","prompt":"FLASH_v1_0.md","refs":["scripts/medir_texto.py"],
+ {"pasta":"FLASH","slug":"flash","nome":"FLASH","prompt":"FLASH_v1_1.md","refs":["scripts/medir_texto.py"],
   "desc":"FLASH, especialista em simplicidade do Matheus. Use antes de entregar ao público qualquer tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem, para que se entenda num relance e leve a uma ação só, para quem lê com dificuldade e perde a linha; e para medir um texto."}
 ]
