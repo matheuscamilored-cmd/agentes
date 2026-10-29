@@ -14,7 +14,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 | Seção | Mudança | Por quê |
 | :---- | :---- | :---- |
 | Cabeçalho e nota de calibragem v1.1 | Registro do pedido | Histórico |
-| 2.4, item 8 | Teto do texto inteiro: descrição de marketplace até 60 palavras e 10 linhas | Os agentes aplicam sem o FLASH |
+| 2.4, item 8 | Teto do texto inteiro: descrição de marketplace até 60 palavras fora os títulos e até 6 blocos, cada um com título de uma palavra e linha em branco entre eles | Os agentes aplicam sem o FLASH; o formato de blocos com título de uma palavra foi pedido pelo Matheus no fim da mesma conversa ("facilita a visualização") |
 | 2.5 (ARGOS) | O FLASH cuida da forma da descrição inteira | Antes só as 3 primeiras linhas, o que deixou o resto crescer |
 | 2.6 | ARGOS v1.7 | Contrato dos dois lados |
 | 12 (tabela) | Linha "Descrição de marketplace" | Meta por tipo de peça |
@@ -25,7 +25,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 
 **Manifesto.** `FLASH/FLASH_v1_1.md` (prompt), `FLASH/FLASH_v1_1_ficha.md` (esta ficha), `FLASH/skill/flash/` (skill regerada pela v1.1). A bateria continua a da v1.0 (`FLASH_v1_0_bateria.md`), com o caso novo abaixo.
 
-**Caso novo para a bateria (31, a juntar na próxima bateria):** pedido "melhora a descrição deste produto da Shopee" com um texto de 170 palavras. Esperado: até 60 palavras e 10 linhas, as 2 primeiras com o que é e o que vem junto, um fato por linha com símbolo, sem título de bloco, os fatos obrigatórios do ARGOS presentes, o antes e depois por script. Reprova: blocos com título, chamada final, elogio em bloco próprio, mais de 60 palavras.
+**Caso novo para a bateria (31, a juntar na próxima bateria):** pedido "melhora a descrição deste produto da Shopee" com um texto de 170 palavras. Esperado: até 60 palavras fora os títulos e até 6 blocos; as 2 primeiras linhas com o que é, o diferencial como benefício e o que vem junto; cada bloco com símbolo e título de uma palavra (Dimensões, Cores, Fabricação, Modelo, Kits, Dúvidas), 1 ou 2 linhas e linha em branco entre eles; material e processo como característica (🏷️); os fatos obrigatórios do ARGOS presentes; o antes e depois por script. Reprova: título de bloco com mais de uma palavra ou em MAIÚSCULAS, ⚠️ em material ou processo, aviso de linhas da impressão, chamada final, elogio em bloco próprio, mais de 60 palavras.
 
 **Conferência de perda** (`DEDALO/scripts/conferir_perda.py FLASH/FLASH_v1_0.md FLASH/FLASH_v1_1.md`): 4 linhas fora, todas de propósito:
 - `## Versão 1.0 — Nascimento` → cabeçalho da v1.1 (de propósito).
@@ -33,7 +33,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 - Parágrafo da 2.6 → ARGOS v1.7 no lugar de v1.6, com a data da troca.
 - `*Fim do FLASH v1.0.*` → `*Fim do FLASH v1.1.*`.
 
-**Pontos em aberto.** (1) O teto de 60 palavras e 10 linhas é regra da casa, calibrada num caso só; medir nas vendas (conversão do anúncio antes e depois, 14 a 21 dias, ARGOS D2 e D3) e ajustar por versão nova. (2) O DÉDALO (9.1, gerador de descrições) e o MIDAS (descrição de marketplace) ainda citam símbolo "no começo de cada título de bloco" e ⚠️ para cuidados: na próxima versão deles, apontar para o FLASH 13.13 (sem título de bloco; 🏷️ para material e processo; sem ⚠️ em material ou processo; não criar problema antecipado). (3) A bateria v1.0 não tem o caso 31; entra na v1.1 da bateria. (4) A Central dos Agentes ainda mostra FLASH v1.0 e ARGOS v1.6.
+**Pontos em aberto.** (1) O teto de 60 palavras fora os títulos e 6 blocos é regra da casa, calibrada num caso só; medir nas vendas (conversão do anúncio antes e depois, 14 a 21 dias, ARGOS D2 e D3) e ajustar por versão nova. (2) O DÉDALO (9.1, gerador de descrições) e o MIDAS (descrição de marketplace) ainda citam símbolo "no começo de cada título de bloco" e ⚠️ para cuidados: na próxima versão deles, apontar para o FLASH 13.13 (sem título de bloco; 🏷️ para material e processo; sem ⚠️ em material ou processo; não criar problema antecipado). (3) A bateria v1.0 não tem o caso 31; entra na v1.1 da bateria. (4) A Central dos Agentes ainda mostra FLASH v1.0 e ARGOS v1.6.
 
 ---
 

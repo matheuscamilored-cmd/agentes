@@ -11,7 +11,7 @@
 | Seção | Mudança |
 | :---- | :---- |
 | Cabeçalho e nota v1.7 | Registro |
-| 2 (tabela, linha do FLASH) | O FLASH cuida da forma da descrição inteira (até 60 palavras e 10 linhas) |
+| 2 (tabela, linha do FLASH) | O FLASH cuida da forma da descrição inteira (até 60 palavras fora os títulos, até 6 blocos com título de uma palavra) |
 | 2.9 | Contrato reescrito: a descrição sai no teto do FLASH 13.13; o ARGOS diz os fatos obrigatórios; o que não cabe vai para foto, variação ou chat; régua de bolso com o teto |
 | 12.4 | Parágrafo "Tamanho": o gerador traz os fatos, o FLASH corta a forma; sem problema antecipado |
 | 16.1 | Não manda mais avisar as linhas de camada; material e processo entram como característica (🏷️ Feito em PLA, com impressão 3D); nada de ⚠️ em material ou processo (regra do Matheus de 29/10/2026) |
