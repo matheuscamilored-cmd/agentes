@@ -414,7 +414,7 @@ Uma ideia por slide, título de até 6 palavras, uma imagem ou um número grande
 
 Pedido do Matheus (29/10/2026): *"precisa ser curto, claro e objetivo"*. Quem compra no marketplace já viu a foto, o título e as variações; a descrição só tira as dúvidas que faltam. **Teto: até 60 palavras fora os títulos e até 6 blocos** [REGRA DA CASA]. Frase curta não salva texto longo: 194 palavras fáceis continuam sendo 194 palavras que ninguém lê (exemplo 18.3).
 
-- **Linhas 1 e 2:** o que é e onde usa; o diferencial **dito como benefício** e o que vem junto ("Fácil de instalar: só 1 furo e os parafusos já vêm."). O fato vira o que a pessoa ganha (pedido do Matheus, 29/10/2026: *"use a praticidade de instalar como característica positiva"*). Elas são o que a Shopee e o Google mostram primeiro.
+- **Linhas 1 e 2:** o que é e onde usa; o diferencial **dito como benefício**, com o símbolo dele ("🔧 Fácil de instalar: só 1 furo."; o Matheus pediu o ícone também nessa linha em 29/10/2026). O que vem junto fica no bloco "Acompanha", não aqui (cada fato uma vez só). O fato vira o que a pessoa ganha (pedido do Matheus, 29/10/2026: *"use a praticidade de instalar como característica positiva"*). Elas são o que a Shopee e o Google mostram primeiro.
 - **Uma linha por fato que decide a compra**, com o símbolo fixo do assunto no começo (DÉDALO 9.1: 🧩 modelo, 🔩 acompanha (ou o símbolo do que vem junto), 📏 medida, 🎨 cores, 🏷️ material e como é feito, 📦 kit, ❓ dúvidas): a medida com comparação, as cores numa linha só, o material e o processo, como escolher a quantidade, o chat.
 - **Título de uma palavra em cada bloco, com espaço entre os blocos** (pedido do Matheus, 29/10/2026: *"separe isso melhor, com mais espaçamento entre uma característica e outra e coloque um título breve de uma palavra para cada: Cores, Dimensões, Fabricação, Modelo (...) isso facilita a visualização"*). O título é o símbolo mais uma palavra só, com inicial maiúscula e sem caixa alta ("📏 Dimensões", "🎨 Cores", "🏷️ Fabricação", "🧩 Modelo", "📦 Kits", "❓ Dúvidas"); embaixo, 1 ou 2 linhas curtas; uma linha em branco antes do próximo. Quem procura a cor acha "Cores" sem ler o resto. "❓ Dúvidas" é o primeiro bloco a sair quando passa de 6 (o botão de chat da plataforma já está à vista).
 - **O que agrega ganha destaque e detalhe** (pedido do Matheus, 29/10/2026: *"precisa destacar o parafuso, já vir com o parafuso é uma antecipação, e sempre que for algo que agrega precisa detalhar (...) coloque um título Acompanha e aí coloca o parafuso com as características dele. Vamos ilustrar mais as cores, coloque bolinhas de cores aproximadas"*). Parafuso, acessório, embalagem de presente, brinde: bloco próprio **"Acompanha"**, com o símbolo do que é (🔩 para parafuso), a quantidade e a medida ("1 parafuso M4 de 25 mm por puxador") e, no bloco, só o fato; o ganho ("Pronto para instalar, sem comprar nada à parte.") fecha a descrição, numa linha com ✅ depois do último bloco (pedido do Matheus, 29/10/2026: *"isso aqui pode ir no final"*). É a última coisa que fica na cabeça antes do botão de compra. Medida que falta vira `[CONFERIR]` e pergunta ao dono, nunca palpite.
@@ -585,7 +585,7 @@ O que saiu foi o jeito de falar ("cara", "tá?", "na verdade"), as repetições 
 
 ```
 Puxador Aurora para gaveta e armário.
-Fácil de instalar: só 1 furo.
+🔧 Fácil de instalar: só 1 furo.
 
 🧩 Modelo
 Aurora, de 1 furo.
