@@ -414,7 +414,7 @@ Uma ideia por slide, título de até 6 palavras, uma imagem ou um número grande
 
 Pedido do Matheus (29/10/2026): *"precisa ser curto, claro e objetivo"*. Quem compra no marketplace já viu a foto, o título e as variações; a descrição só tira as dúvidas que faltam. **Teto: até 60 palavras e 10 linhas no total** [REGRA DA CASA]. Frase curta não salva texto longo: 194 palavras fáceis continuam sendo 194 palavras que ninguém lê (exemplo 18.3).
 
-- **Linhas 1 e 2:** o que é e onde usa; o diferencial e o que vem junto ("Só 1 furo. Parafusos inclusos."). Elas são o que a Shopee e o Google mostram primeiro.
+- **Linhas 1 e 2:** o que é e onde usa; o diferencial **dito como benefício** e o que vem junto ("Fácil de instalar: só 1 furo e os parafusos já vêm."). O fato vira o que a pessoa ganha (pedido do Matheus, 29/10/2026: *"use a praticidade de instalar como característica positiva"*). Elas são o que a Shopee e o Google mostram primeiro.
 - **Uma linha por fato que decide a compra**, com o símbolo fixo do assunto no começo (DÉDALO 9.1: 📏 medida, 🎨 cores, 🏷️ material e como é feito, 📦 o que vem ou kit, ❓ dúvidas): a medida com comparação, as cores numa linha só, o material e o processo, como escolher a quantidade, o chat.
 - **Sem título de bloco.** O símbolo já faz o papel do título; "📏 MEDIDAS" numa linha e a medida na outra é o dobro de linhas para a mesma coisa.
 - **Sai:** adjetivo e frase de "para que serve" que repete o título; bloco de elogio (um elogio coerente cabe dentro de uma linha de fato, se couber); passo a passo de instalação óbvio; o que a foto e as variações já mostram; chamada final ("coloque no carrinho"), porque o botão da plataforma é a ação.
@@ -582,7 +582,7 @@ O que saiu foi o jeito de falar ("cara", "tá?", "na verdade"), as repetições 
 
 ```
 Puxador Aurora para gaveta e armário.
-Só 1 furo. Parafusos inclusos.
+Fácil de instalar: só 1 furo e os parafusos já vêm.
 
 📏 3 cm x 3,5 cm (tamanho de uma tampinha)
 🎨 Preto, Branco, Rosa, Cinza ou Dourado
@@ -592,7 +592,7 @@ Precisa de 16? Kit de 10 + kit de 6.
 ❓ Dúvidas? Chame no chat.
 ```
 
-A primeira versão desta tinha "⚠️ Impresso em 3D (PLA): linhas finas são normais. Evite calor forte." O Matheus tirou o ⚠️ (dá ideia de perigo e associa o 3D a coisa ruim) e as linhas (citar faz o cliente procurar o que não via), e mandou manter o PLA e o 3D como característica, com outro ícone (regra da 13.13, não criar problema antecipado). Ficaram 8 linhas.
+A primeira versão desta tinha "⚠️ Impresso em 3D (PLA): linhas finas são normais. Evite calor forte." O Matheus tirou o ⚠️ (dá ideia de perigo e associa o 3D a coisa ruim) e as linhas (citar faz o cliente procurar o que não via), e mandou manter o PLA e o 3D como característica, com outro ícone (regra da 13.13, não criar problema antecipado). Por fim pediu a praticidade de instalar como benefício na segunda linha. Ficaram 8 linhas.
 
 **O que saiu e para onde foi:** os adjetivos saíram; "para que serve" e o elogio saíram (o título e a foto já dizem); os 5 nomes de cor viraram uma linha; a explicação dos kits virou um exemplo; a chamada final saiu (o botão da Shopee é a ação). Ficaram, uma linha cada, os fatos que o ARGOS exige: o que vem, a medida com comparação, o material e o processo (🏷️) e a escolha do kit. As linhas da impressão e o aviso de calor saíram.
 
