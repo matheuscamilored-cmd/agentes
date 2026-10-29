@@ -13,11 +13,12 @@
 | Cabeçalho e nota v1.7 | Registro |
 | 2 (tabela, linha do FLASH) | O FLASH cuida da forma da descrição inteira (até 60 palavras e 10 linhas) |
 | 2.9 | Contrato reescrito: a descrição sai no teto do FLASH 13.13; o ARGOS diz os fatos obrigatórios; o que não cabe vai para foto, variação ou chat; régua de bolso com o teto |
-| 12.4 | Parágrafo "Tamanho": o gerador traz os fatos, o FLASH corta a forma |
+| 12.4 | Parágrafo "Tamanho": o gerador traz os fatos, o FLASH corta a forma; sem problema antecipado |
+| 16.1 | Não manda mais avisar as linhas de camada; material e processo entram como característica (🏷️ Feito em PLA, com impressão 3D); nada de ⚠️ em material ou processo (regra do Matheus de 29/10/2026) |
 
 **Manifesto.** `ARGOS/ARGOS_v1_7.md`, `ARGOS/ARGOS_v1_7_ficha.md`, `ARGOS/skill/argos/` (regerada). Base viva sem mudança (`ARGOS_base_2026_10_24.md`); bateria continua a da v1.5.
 
-**Conferência de perda** (`DEDALO/scripts/conferir_perda.py ARGOS/ARGOS_v1_6.md ARGOS/ARGOS_v1_7.md`): 5 linhas fora, todas de propósito (cabeçalho, linha do FLASH na tabela da seção 2, contrato 2.9, 12.4 com o parágrafo do tamanho, linha final).
+**Conferência de perda** (`DEDALO/scripts/conferir_perda.py ARGOS/ARGOS_v1_6.md ARGOS/ARGOS_v1_7.md`): 6 linhas fora, todas de propósito (cabeçalho, linha do FLASH na tabela da seção 2, contrato 2.9, 12.4 com o parágrafo do tamanho, 16.1 sem o aviso das linhas de camada, linha final).
 
 **Pontos novos.** (1) Medir a conversão do Aurora antes e depois da descrição curta (D2 e D3, 14 a 21 dias). (2) O gerador de descrições do DÉDALO (9.1) ainda manda título por bloco; ajustar na próxima versão do DÉDALO para apontar ao FLASH 13.13.
 

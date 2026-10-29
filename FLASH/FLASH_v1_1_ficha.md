@@ -21,6 +21,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 | 13.13 (nova) | Receita da descrição de marketplace | O como, passo a passo |
 | 18.3 (novo) | O caso do Aurora, antes, reprovado e depois | Exemplo real medido |
 | 19, item 15 | A peça inteira cabe no teto | Checagem antes de entregar |
+| 13.13 e 19, item 16 | Não criar problema antecipado: material e processo como característica com 🏷️; sem detalhe que soa como defeito (linhas da impressão); nunca ⚠️ em material ou processo | O Matheus tirou "⚠️ Impresso em 3D (PLA): linhas finas são normais": o ⚠️ associa o 3D a coisa ruim e citar as linhas faz o cliente procurar o que não via; depois mandou manter PLA e 3D como característica, com outro ícone |
 
 **Manifesto.** `FLASH/FLASH_v1_1.md` (prompt), `FLASH/FLASH_v1_1_ficha.md` (esta ficha), `FLASH/skill/flash/` (skill regerada pela v1.1). A bateria continua a da v1.0 (`FLASH_v1_0_bateria.md`), com o caso novo abaixo.
 
@@ -32,7 +33,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 - Parágrafo da 2.6 → ARGOS v1.7 no lugar de v1.6, com a data da troca.
 - `*Fim do FLASH v1.0.*` → `*Fim do FLASH v1.1.*`.
 
-**Pontos em aberto.** (1) O teto de 60 palavras e 10 linhas é regra da casa, calibrada num caso só; medir nas vendas (conversão do anúncio antes e depois, 14 a 21 dias, ARGOS D2 e D3) e ajustar por versão nova. (2) O DÉDALO (9.1, gerador de descrições) e o MIDAS (descrição de marketplace) ainda citam símbolo "no começo de cada título de bloco": na próxima versão deles, apontar para o FLASH 13.13 (sem título de bloco na descrição de marketplace). (3) A bateria v1.0 não tem o caso 31; entra na v1.1 da bateria. (4) A Central dos Agentes ainda mostra FLASH v1.0 e ARGOS v1.6.
+**Pontos em aberto.** (1) O teto de 60 palavras e 10 linhas é regra da casa, calibrada num caso só; medir nas vendas (conversão do anúncio antes e depois, 14 a 21 dias, ARGOS D2 e D3) e ajustar por versão nova. (2) O DÉDALO (9.1, gerador de descrições) e o MIDAS (descrição de marketplace) ainda citam símbolo "no começo de cada título de bloco" e ⚠️ para cuidados: na próxima versão deles, apontar para o FLASH 13.13 (sem título de bloco; 🏷️ para material e processo; sem ⚠️ em material ou processo; não criar problema antecipado). (3) A bateria v1.0 não tem o caso 31; entra na v1.1 da bateria. (4) A Central dos Agentes ainda mostra FLASH v1.0 e ARGOS v1.6.
 
 ---
 
