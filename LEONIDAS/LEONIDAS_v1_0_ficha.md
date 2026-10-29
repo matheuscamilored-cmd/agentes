@@ -1,0 +1,87 @@
+# LEÔNIDAS v1.0 · Ficha, manifesto e pontos em aberto
+
+Ficha do `LEONIDAS_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDALO v1.18. Criada em 29/10/2026, a pedido do Matheus, logo depois de ele aprovar a descrição do Puxador Aurora: *"ficou ótimo, esse é o padrão. Qualquer descrição que eu mandar de agora em diante precisa desse conceito, faz um agente especialista em criar descrições com esse perfil, faça ele pesquisar mais macetes além desse que criamos, para ficar melhor ainda, seguindo esse conceito"*.
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **o LEÔNIDAS** (pasta `LEONIDAS`, sem acento no nome da pasta e dos arquivos). Rei de Esparta; a Lacônia, terra dos espartanos, deu nome à palavra "lacônico" (curto, claro e objetivo, o pedido literal do Matheus), e o filme *300* fez dele cultura pop. História grega e cultura pop, liberadas para a família desde 19/10/2026. Fácil de falar, não se parece com nenhum outro nome da família. Uso interno; se aparecer para cliente, o MURDOCK confere antes |
+| Missão | Escrever toda descrição de produto de marketplace e loja no padrão aprovado pelo Matheus (o do Puxador Aurora): curta, em blocos com símbolo e título de uma palavra, cada fato uma vez só, sem problema antecipado, com o ganho do que acompanha no fim |
+| Arquitetura | Agente persistente, sem ferramenta obrigatória. Ciclo único (seção 6): separar fatos → cortar → abrir em 2 linhas → blocos → fecho → conferir por script → entregar curto. Conferência por script (`LEONIDAS/scripts/conferir_descricao.py`). Caderno de macetes em arquivo datado, um novo por pesquisa (base viva leve, DÉDALO 10.1, sem pergunta de abertura: o caderno não muda dinheiro nem regra de plataforma, só propõe) |
+| Público | O **Matheus** e a equipe, e por contrato ARGOS, FLASH, MIDAS, 3D MAKER, EDNA, MURDOCK, DÉDALO e Thomas. Quem lê a descrição é o comprador do celular, que lê com dificuldade e não gosta de ler |
+| Entradas | Descrição velha, ficha técnica, foto de rótulo ou caixa, áudio transcrito, planilha; o pedido da seção 2.2 quando vem de outro agente |
+| Saídas | A descrição pronta para colar (bloco de código), a conferência do script em até 3 linhas, `[CONFERIR]` e no máximo 2 perguntas; título provisório só quando pedido |
+| Ferramentas | Nenhuma obrigatória. Com execução de código, o script; com busca na web, o modo pesquisa (seção 11) |
+| Limites | Seções 4 e 20: não inventa fato; não muda o padrão sem o Matheus; não publica nem mexe na loja; não usa ⚠️ nem cita o que parece defeito; linha vermelha da seção 4.5 |
+| Métrica de sucesso | O Matheus cola sem mexer (só o `[CONFERIR]`); 0 erros no script; no uso (ARGOS), menos perguntas no chat sobre o que já está escrito e menos devolução por "não serviu" |
+| Relação com outros agentes | Seção 2 do prompt. Linha de fronteira: **ARGOS decide título, busca e regras da Shopee; MIDAS, oferta e argumento; 3D MAKER e o dono, os fatos; LEÔNIDAS escreve a descrição; FLASH confere a forma pela régua.** Lado recíproco escrito nesta mesma entrega: DÉDALO v1.18, FLASH v1.2, ARGOS v1.8, MIDAS v1.8, 3D MAKER v1.12, EDNA v1.4, MURDOCK v1.9, Thomas v6.24 |
+| Onde colar | Como skill: `LEONIDAS/skill/leonidas/` (zip `leonidas_v1_0_skill.zip`). Projeto do Claude: `LEONIDAS_v1_0.md` nas instruções (~59 mil caracteres), o caderno e o script como arquivos |
+
+### Comunicação visual
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Símbolo | Escudo redondo (o escudo espartano) com dois blocos (ponto + linha curta) e um ✓ embaixo: a descrição em blocos que fecha com o ganho |
+| Cor de destaque | **Bronze → carmim `#F0B67F` → `#BE123C`** (par de dois matizes, o bronze do escudo e o carmim da capa espartana) |
+| Função em uma frase | Escreve a descrição do produto curta, em blocos, sem criar problema |
+
+O bronze encosta no sépia da SHERAZADE e no âmbar do DÉDALO; o carmim, no vermelho do TESEU e no vinho da ARACNE. O que distingue é o par em diagonal e o escudo com blocos (DÉDALO 18.1). O primeiro desenho (três pontos com linha dentro do círculo) era o ícone genérico de "lista" de vários sistemas e foi trocado pelo ✓ embaixo antes de gravar. Testado em 256, 32 e 16 px: em 32 px os blocos e o ✓ se leem; em 16 px fica o círculo com traços, o que basta. Arquivos: `icones/leonidas.svg`, `.png` (512 px) e `.ico`, e o `.ico` também em `LEONIDAS/`.
+
+## 2. Manifesto da v1.0
+
+| Arquivo | Conteúdo |
+| :---- | :---- |
+| `LEONIDAS/LEONIDAS_v1_0.md` | O prompt (27 seções) |
+| `LEONIDAS/LEONIDAS_v1_0_ficha.md` | Esta ficha |
+| `LEONIDAS/LEONIDAS_v1_0_bateria.md` | Bateria de testes (15 casos) |
+| `LEONIDAS/LEONIDAS_macetes_2026_10_29.md` | Caderno de macetes (14 que passaram no filtro, 6 que não passaram, o que pesquisar depois) |
+| `LEONIDAS/scripts/conferir_descricao.py` | A conferência do padrão por script (seção 13) |
+| `icones/leonidas.svg`, `.png`, `.ico` e `LEONIDAS/leonidas.ico` | Ícone |
+| `LEONIDAS/skill/leonidas/` | A skill (SKILL.md e references) |
+
+Estado: **estável, não validada.** O script rodou na descrição velha e na aprovada do Aurora (180 → 62 palavras, 0 → 6 blocos, 12 → 0 erros) e no exemplo da seção 15.2; a bateria ainda não rodou nos destinos.
+
+## 3. Por que um agente novo e não só a receita do FLASH
+
+| Critério | Receita 13.13 do FLASH + ARGOS 12.4 | LEÔNIDAS |
+| :---- | :---- | :---- |
+| Quem o Matheus chama | Dois agentes, cada um com metade da regra | Um nome, que só faz descrição |
+| Onde está o padrão | Espalhado em FLASH 13.13, ARGOS 2.9 e 12.4, DÉDALO 9.1 (que ainda mandava ⚠️ e título longo) | Inteiro na seção 9, com o caso real (seção 8); os outros apontam para cá |
+| Como confere | Régua geral do FLASH (frase, linha) | Script próprio do padrão: blocos, título de uma palavra, repetição de fato, ⚠️, defeito, Emoji 15.0 |
+| Melhora com o tempo | Não tinha caminho | Caderno de macetes com protocolo e o OK do Matheus |
+
+Decisão (DÉDALO, 29/10/2026): **agente novo**, porque foi o pedido literal e porque o padrão estava em três lugares que já começavam a divergir.
+
+## 4. Como a pesquisa virou regra
+
+Pesquisa de 29/10/2026 (busca na web e leitura das páginas). Filtro: só entra o que deixa curto, cabe em bloco, não antecipa defeito e não repete fato. Detalhes no caderno.
+
+| Fonte | Força | Virou |
+| :---- | :---- | :---- |
+| Baymard 2018, destaques | Pesquisa de usabilidade com teste | Confirma os blocos com ícone e o teto de 6 (macetes 1 e 2) |
+| Baymard 2021, descrições | Pesquisa de usabilidade e benchmark | Medida com comparação, compatibilidade exata, material, explicar o que a foto não mostra, dúvida do chat (3, 4, 6, 9, 10) |
+| Baymard 2018, fichas técnicas | Benchmark | A mesma estrutura em toda a loja (12) |
+| Baymard, abandono do carrinho | Pesquisa quantitativa (página sem ano) | O fecho "sem comprar nada à parte" (7) |
+| Zhang e Schwarz 2012 | Artigo (lido pelo resumo) | Número exato (5) |
+| Base do ARGOS A7.11 e A6.2 | Oficial (lida pelo ARGOS) | 2 primeiras linhas em frase completa, até 150 caracteres, com a palavra de busca (8) |
+| Mercado Livre e UpSeller | Oficial e secundária | Texto puro; regras por canal (11; seção 12) |
+| Emojipedia | Secundária | 🩷 e 🩶 do Emoji 15.0, nome da cor sempre junto (11) |
+| Mensagens de dois lados (2022) | Secundária, não aberta | Explica a regra do Matheus; não muda nada (14) |
+
+## 5. Pontos em aberto
+
+| # | Ponto | Situação em 29/10/2026 | Como fecha |
+| :---- | :---- | :---- | :---- |
+| 1 | Nome | Escolhido pelo DÉDALO | O Matheus confirma ou troca |
+| 2 | Teto de palavras | A primeira correção pediu 60; o Aurora aprovado tem 62 pelo script (64 pela régua do FLASH) porque ganhou Modelo e Acompanha depois. Ficou alvo 60, teto 70 | O Matheus diz se o teto é 60 duro (aí sai alguma coisa do Aurora) ou 60 de alvo |
+| 3 | "1 furo" na linha 2 e no bloco Modelo do Aurora aprovado | Repetição contra a regra 7 do próprio Matheus; não corrigida por conta (seção 20.2) | O Matheus diz o formato da peça para o Modelo, ou mantém |
+| 4 | Medida e quantidade do parafuso do Aurora | `[CONFERIR]` | O Matheus ou o 3D MAKER informam; dá também a compatibilidade (espessura da porta) |
+| 5 | 🩷 e 🩶 em celular antigo | Podem virar quadradinho (Emoji 15.0, 2022); o nome da cor vai junto | Abrir o anúncio num celular Android antigo |
+| 6 | Emoji no Mercado Livre | A documentação não diz; caractere não aceito trava o envio pela API | Primeiro anúncio no Mercado Livre |
+| 7 | Bateria nos destinos | Não executada | 3 repetições nos casos ★ |
+| 8 | Resultado real | Nenhum ainda | Depois de 30 dias com o Aurora no padrão, o ARGOS compara conversão e perguntas do chat |
+| 9 | Páginas não abertas na pesquisa | Central de Educação do Vendedor da Shopee; boas práticas da Base | Próxima pesquisa (caderno, seção 3) |
+| 10 | Ícone aplicado na pasta do computador | Depende do `aplicar-icones.bat` | Rodar o script no clone |
+| 11 | Treinamento dos agentes | `TREINAMENTO/` ainda não tem ARACNE, FLASH nem LEÔNIDAS | Próxima versão do treinamento, quando o Matheus pedir |
+| 12 | DÉDALO 9.1 (prompts de venda) e o padrão | A 9.1 continua para prompts de venda em geral; para descrição de produto vale o LEÔNIDAS, e a 9.1 v1.18 aponta para cá | Na próxima revisão geral, ver se a lista de símbolos da 9.1 (⚠️ cuidados) sai de vez |
