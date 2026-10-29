@@ -22,6 +22,7 @@ Ficha do `FLASH_v1_0.md`. Não faz parte do prompt. Segue a seção 18 do DÉDAL
 | 18.3 (novo) | O caso do Aurora, antes, reprovado e depois | Exemplo real medido |
 | 19, item 15 | A peça inteira cabe no teto | Checagem antes de entregar |
 | 13.13 (Acompanha e cores) | O que agrega ganha bloco "Acompanha" com quantidade e medida; cores uma por linha com bolinha de cor aproximada (🩷 e 🩶 para rosa e cinza, que não têm bolinha); "❓ Dúvidas" é o primeiro bloco a sair | Pedido do Matheus no fim da conversa: "já vir com o parafuso é uma antecipação (...) precisa detalhar" e "coloque bolinhas de cores aproximadas" |
+| 13.13 e 19, item 17 | Cada fato uma vez só | "Tá repetindo o parafuso duas vezes" (topo e bloco Acompanha) |
 | 13.13 e 19, item 16 | Não criar problema antecipado: material e processo como característica com 🏷️; sem detalhe que soa como defeito (linhas da impressão); nunca ⚠️ em material ou processo | O Matheus tirou "⚠️ Impresso em 3D (PLA): linhas finas são normais": o ⚠️ associa o 3D a coisa ruim e citar as linhas faz o cliente procurar o que não via; depois mandou manter PLA e 3D como característica, com outro ícone |
 
 **Manifesto.** `FLASH/FLASH_v1_1.md` (prompt), `FLASH/FLASH_v1_1_ficha.md` (esta ficha), `FLASH/skill/flash/` (skill regerada pela v1.1). A bateria continua a da v1.0 (`FLASH_v1_0_bateria.md`), com o caso novo abaixo.
