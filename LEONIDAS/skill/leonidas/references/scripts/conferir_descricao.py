@@ -1,12 +1,13 @@
 """Confere uma descrição de produto no padrão do LEÔNIDAS (seção 9 do prompt).
 
 uso:  python3 conferir_descricao.py descricao.txt
+      python3 conferir_descricao.py --motivo "por que passou de 70" descricao.txt
       python3 conferir_descricao.py antes.txt depois.txt     (compara)
 Python 3, sem instalar nada. Erro reprova a descrição; aviso é para olhar e decidir.
 """
 import re, sys, unicodedata
 
-ALVO_PALAVRAS, TETO_PALAVRAS, TETO_BLOCOS, TETO_LINHA, TETO_ABERTURA = 60, 70, 6, 60, 150
+TETO_PALAVRAS, TETO_BLOCOS, TETO_LINHA, TETO_ABERTURA = 70, 6, 60, 150  # regra do Matheus, 29/10/2026: "a regra é 70 no máximo"
 MARCA = re.compile(r'\[CONFERIR[^\]]*\]')  # o que falta conta como 1 palavra de 8 letras (vai ser trocado)
 PERIGO = ['⚠', '❗', '❕', '⛔', '🚫', '☠', '🔥', '‼']
 EMOJI15 = {'🩷': 'rosa', '🩶': 'cinza', '🩵': 'azul-claro'}
@@ -81,7 +82,7 @@ def partes(texto):
     return abertura, blocos, fecho, soltos, grupos
 
 
-def conferir(caminho, mostrar=True):
+def conferir(caminho, mostrar=True, motivo=None):
     texto = ler(caminho)
     linhas = texto.split('\n')
     abertura, blocos, fecho, soltos, grupos = partes(texto)
@@ -91,8 +92,9 @@ def conferir(caminho, mostrar=True):
     largura = lambda l: len(MARCA.sub('XXXXXXXX', l))
     maior = max((largura(l) for l in linhas), default=0)
 
-    if n_pal > TETO_PALAVRAS: erros.append(f'{n_pal} palavras fora os títulos (teto {TETO_PALAVRAS}; alvo {ALVO_PALAVRAS})')
-    elif n_pal > ALVO_PALAVRAS: avisos.append(f'{n_pal} palavras fora os títulos: acima do alvo de {ALVO_PALAVRAS} (o Aurora aprovado passa um pouco); algo pode sair?')
+    if n_pal > TETO_PALAVRAS:
+        if motivo: avisos.append(f'{n_pal} palavras fora os títulos, acima de {TETO_PALAVRAS} por necessidade: {motivo} (diga o motivo na entrega)')
+        else: erros.append(f'{n_pal} palavras fora os títulos (a regra é até {TETO_PALAVRAS}; passar só se necessário, com --motivo)')
     if len(blocos) > TETO_BLOCOS: erros.append(f'{len(blocos)} blocos (teto {TETO_BLOCOS})')
     if not blocos: erros.append('nenhum bloco com título de uma palavra (símbolo + palavra)')
     for l in linhas:
@@ -163,7 +165,7 @@ def conferir(caminho, mostrar=True):
          'erros': erros, 'avisos': avisos, 'titulos': [t for t, _ in blocos]}
     if mostrar:
         print(f'== {caminho}')
-        print(f'palavras fora os títulos: {n_pal} (alvo {ALVO_PALAVRAS}, teto {TETO_PALAVRAS}) | blocos: {len(blocos)} (até {TETO_BLOCOS}) '
+        print(f'palavras fora os títulos: {n_pal} (até {TETO_PALAVRAS}) | blocos: {len(blocos)} (até {TETO_BLOCOS}) '
               f'| maior linha: {maior} caracteres (até {TETO_LINHA}) | [CONFERIR]: {conferir_n}')
         print('títulos:', ', '.join(r['titulos']) or '-')
         for e in erros: print('ERRO  ', e)
@@ -174,9 +176,12 @@ def conferir(caminho, mostrar=True):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    motivo = None
+    if args[:1] == ['--motivo'] and len(args) > 1:
+        motivo, args = args[1], args[2:]
     if not args:
         print(__doc__); sys.exit(2)
-    rs = [conferir(a) for a in args]
+    rs = [conferir(a, motivo=motivo) for a in args]
     if len(rs) == 2:
         a, d = rs
         print(f'== antes → depois: palavras {a["palavras"]} → {d["palavras"]}; blocos {a["blocos"]} → {d["blocos"]}; '

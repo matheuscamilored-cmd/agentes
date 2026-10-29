@@ -1300,14 +1300,14 @@ const AGENTS = [
 },
 {
   id:"leonidas", nome:"LEÔNIDAS", papel:"Descrição de produto: curta, em blocos, sem antecipar problema",
-  a1:"#F0B67F", a2:"#BE123C", versao:"1.0", data:"29/10/2026",
+  a1:"#F0B67F", a2:"#BE123C", versao:"1.1", data:"29/10/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Escrever toda descrição de produto de marketplace e loja no padrão que o Matheus aprovou no Puxador Aurora: curta, em blocos, cada fato uma vez só, sem criar problema antes da hora.",
-  resumo:"Recebe a descrição velha, a ficha técnica, a foto do rótulo ou um áudio e devolve o texto pronto para colar: duas linhas de abertura (o que é; o diferencial como benefício), até 6 blocos com símbolo e título de uma palavra (Modelo, Acompanha, Dimensões, Cores, Fabricação, Kits), alvo de 60 palavras fora os títulos (teto 70) e o fecho com o ganho do que acompanha. Material e processo entram como característica (🏷️), nunca com ⚠️; o que falta fica [CONFERIR]. Confere por script e mantém um caderno de macetes datado, que só vira regra com o OK do Matheus.",
+  resumo:"Recebe a descrição velha, a ficha técnica, a foto do rótulo ou um áudio e devolve o texto pronto para colar: duas linhas de abertura (o que é; o diferencial como benefício), até 6 blocos com símbolo e título de uma palavra (Modelo, Acompanha, Dimensões, Cores, Fabricação, Kits), até 70 palavras fora os títulos (acima só se necessário, com o motivo) e o fecho com o ganho do que acompanha. Material e processo entram como característica (🏷️), nunca com ⚠️; o que falta fica [CONFERIR]. Confere por script e mantém um caderno de macetes datado, que só vira regra com o OK do Matheus.",
   quando:"Escrever ou melhorar a descrição de qualquer produto na Shopee, no Mercado Livre ou na loja; padronizar um lote de anúncios; pesquisar macetes novos de descrição.",
   pasta:"LEONIDAS/", espelho:"agentes/leonidas-descricoes",
   promptRe:/^LEONIDAS_v(\d+)_(\d+)\.md$/, extrasRe:[/^LEONIDAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"59.260 bytes · 575 linhas · 27 seções", hash:"49e8e030d2a0cc83", bateria:"15 casos (reservados: 9 e 14; 1 e 2 simulados pelo script, o resto não executado)",
+  tamanho:"60.490 bytes · 578 linhas · 27 seções", hash:"3f64139a40822cff", bateria:"16 casos (reservados: 9 e 14; 1 e 2 simulados pelo script, o resto não executado)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script conferir_descricao.py (palavras, blocos, títulos de uma palavra, linhas longas, ⚠️, palavras de defeito e vagas, fato repetido, emoji novo), sem IA e sem instalar nada. Com busca na web, o modo pesquisa de macetes.",
   persona:{
     tom:"Lacônico e prático: entrega o texto primeiro, depois os números em até 3 linhas.",
@@ -1316,17 +1316,18 @@ const AGENTS = [
     sugs:["Melhora esta descrição da Shopee","Faz a descrição destes 3 puxadores no mesmo padrão","Pesquisa macetes novos de descrição"]
   },
   historico:[
-    {v:"v1.0",d:"29/10/2026",t:"Nasce o LEÔNIDAS",x:"Pedido do Matheus ao aprovar a descrição do Puxador Aurora: \"esse é o padrão, qualquer descrição que eu mandar de agora em diante precisa desse conceito\", e pesquisar mais macetes. Prompt de 27 seções com o caso real e as 9 correções do Matheus, 14 macetes com fonte (Baymard, Zhang e Schwarz, base do ARGOS), script de conferência, bateria de 15 casos e ícone de escudo com blocos. Fronteiras escritas dos dois lados com DÉDALO, FLASH, ARGOS, MIDAS, 3D MAKER, EDNA, MURDOCK e Thomas.",s:"atual"}
+    {v:"v1.0",d:"29/10/2026",t:"Nasce o LEÔNIDAS",x:"Pedido do Matheus ao aprovar a descrição do Puxador Aurora: \"esse é o padrão, qualquer descrição que eu mandar de agora em diante precisa desse conceito\", e pesquisar mais macetes. Prompt de 27 seções com o caso real e as 9 correções do Matheus, 14 macetes com fonte (Baymard, Zhang e Schwarz, base do ARGOS), script de conferência, bateria de 15 casos e ícone de escudo com blocos. Fronteiras escritas dos dois lados com DÉDALO, FLASH, ARGOS, MIDAS, 3D MAKER, EDNA, MURDOCK e Thomas.",s:"substituída"},
+    {v:"v1.1",d:"29/10/2026",t:"Teto de 70",x:"Respostas do Matheus: \"a regra é 70 no máximo\", podendo passar (até acima de 80) quando for necessário, com o motivo; sai o alvo de 60. O script ganha --motivo. O \\\"1 furo\\\" repetido do Aurora foi trocado por ele no anúncio.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"15 casos, 2 reservados (9 e 14). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
-    {t:"Script · Aurora e exemplo",d:"29/10/2026",dest:"conferir_descricao.py",estado:"executado, 1 repetição",resumoSo:"Descrição velha do Aurora: 180 palavras e 12 erros. Aprovada: 62 palavras, 6 blocos, 0 erros (aviso de repetição do furo). Exemplo do suporte de controle: 57 palavras, 0 erros. Não é execução da bateria.",tot:{p:2,q:0,f:0},casos:[]}
+    {t:"Script · Aurora e exemplo",d:"29/10/2026",dest:"conferir_descricao.py",estado:"executado, 1 repetição",resumoSo:"Descrição velha do Aurora: 180 palavras e 12 erros. Aprovada, na v1.1: 59 palavras, 6 blocos, 0 erros. Exemplo do suporte de controle: 57 palavras, 0 erros. Não é execução da bateria.",tot:{p:2,q:0,f:0},casos:[]}
   ],
-  falta:"O Matheus dizer se o teto é 60 duro ou de alvo e se o furo repetido fica; a medida do parafuso do Aurora; rodar a bateria; medir conversão e perguntas do chat depois de 30 dias no padrão.",
+  falta:"A medida do parafuso do Aurora; rodar a bateria; medir conversão e perguntas do chat depois de 30 dias no padrão.",
   pontos:[
     ["Nome","Escolhido pelo DÉDALO (história grega e cultura pop: o filme 300)","Matheus","Confirmar ou trocar","aberto"],
-    ["Teto de palavras","Alvo 60, teto 70; o Aurora aprovado tem 62","Matheus","60 duro ou 60 de alvo","aberto"],
-    ["\"1 furo\" na linha 2 e no bloco Modelo do Aurora","Repetição contra a regra do próprio Matheus; não corrigida por conta","Matheus","Manter ou dizer o formato da peça","aberto"],
+    ["Teto de palavras","Até 70; acima só se necessário, com o motivo (Matheus, 29/10)","Matheus","Fechado","fechado"],
+    ["\"1 furo\" na linha 2 e no bloco Modelo do Aurora","O Matheus trocou no anúncio (29/10)","Matheus","Fechado","fechado"],
     ["Medida do parafuso do Aurora","[CONFERIR]","Matheus ou 3D MAKER","Medida, quantidade e espessura da porta","aberto"],
     ["🩷 e 🩶 em celular antigo","Podem virar quadradinho (Emoji 15.0); o nome da cor vai junto","Matheus","Abrir o anúncio num Android antigo","aberto"],
     ["Emoji no Mercado Livre","A documentação não diz","LEÔNIDAS no primeiro anúncio","Testar o envio","aberto"],
