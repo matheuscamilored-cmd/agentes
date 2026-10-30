@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de preço Shopee</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E7490'/%3E%3Cpath d='M20 24h24l-2 26H22z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 24a6 6 0 0 1 12 0' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M27 38h10M32 33v10' stroke='%23FCD34D' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #F3F5F8; --card: #FFFFFF; --ink: #0F1B2D; --ink2: #4A5568; --ink3: #6B7280; --line: #E3E7ED; --soft: #F7F9FB;
+  --navy: #0F1B2D; --navy2: #17263D; --gold: #C9A227; --teal: #0E7490; --teal-bg: #E6F4F8;
+  --green: #15803D; --green-bg: #E8F6EC; --red: #B91C1C; --red-bg: #FDECEC; --amber: #92400E; --amber-bg: #FFF6E0; --amber-line: #F3D9A4;
+  --field: #FFFFFF; --field-line: #C9D1DB; --focus: #0E7490; --sum: #FFF8E1;
+  --shadow: 0 1px 2px rgba(15,27,45,.06), 0 4px 16px rgba(15,27,45,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1420; --card: #131E2E; --ink: #E8EDF4; --ink2: #B6C0CE; --ink3: #8B97A8; --line: #243246; --soft: #172437;
+    --teal: #38BDF8; --teal-bg: #10304A; --green: #4ADE80; --green-bg: #0F2E1D; --red: #F87171; --red-bg: #3A1616;
+    --amber: #FBBF24; --amber-bg: #33270C; --amber-line: #5C4714; --field: #0F1928; --field-line: #33445C; --focus: #38BDF8; --sum: #2A2410;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1420; --card: #131E2E; --ink: #E8EDF4; --ink2: #B6C0CE; --ink3: #8B97A8; --line: #243246; --soft: #172437;
+  --teal: #38BDF8; --teal-bg: #10304A; --green: #4ADE80; --green-bg: #0F2E1D; --red: #F87171; --red-bg: #3A1616;
+  --amber: #FBBF24; --amber-bg: #33270C; --amber-line: #5C4714; --field: #0F1928; --field-line: #33445C; --focus: #38BDF8; --sum: #2A2410;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.topo { background: var(--navy); color: #fff; }
+.topo .dentro { max-width: 1280px; margin: 0 auto; padding: 18px 16px 20px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.marca { display: flex; gap: 12px; align-items: center; }
+.marca svg { flex: none; }
+.rotulo { font-size: 12px; letter-spacing: .14em; font-weight: 700; color: var(--gold); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.rotulo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+h1 { margin: 2px 0 0; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.versao { font-size: 13px; color: #B9C4D4; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--field-line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 9px 14px; cursor: pointer; font-weight: 600; font-size: 15px; }
+.btn:hover { border-color: var(--teal); }
+.topo .btn { background: var(--navy2); border-color: #2C3E58; color: #fff; }
+.topo .btn:hover { border-color: var(--gold); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+main { max-width: 1280px; margin: 0 auto; padding: 20px 16px 48px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 920px) { main { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px; margin-bottom: 16px; min-width: 0; }
+.card h2 { font-size: 17px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+.card h2 .num { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-bg); color: var(--teal); font-size: 14px; display: inline-grid; place-items: center; flex: none; }
+.card .ajuda { color: var(--ink3); font-size: 14px; margin: 0 0 12px; }
+.campo { margin: 12px 0 0; }
+.campo label, .campo .lab { display: block; font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+.campo .dica { display: block; color: var(--ink3); font-size: 13px; margin-top: 4px; }
+.entrada { display: flex; align-items: stretch; border: 1.5px solid var(--field-line); border-radius: 10px; background: var(--field); overflow: hidden; }
+.entrada:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
+.entrada span { padding: 10px 10px; color: var(--ink3); background: var(--soft); font-weight: 600; display: grid; place-items: center; min-width: 44px; }
+.entrada input { border: 0; outline: 0; background: transparent; padding: 10px 12px; width: 100%; min-width: 0; font-size: 17px; }
+.entrada input::placeholder { color: var(--ink3); opacity: .8; }
+select { width: 100%; border: 1.5px solid var(--field-line); border-radius: 10px; background: var(--field); padding: 10px 12px; font-size: 16px; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .dupla { grid-template-columns: 1fr; } }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--field-line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: var(--field); padding: 10px 6px; cursor: pointer; font-size: 14px; font-weight: 600; line-height: 1.2; border-left: 1px solid var(--field-line); }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.filamento { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1.5px solid var(--amber-line); background: var(--amber-bg); }
+.filamento .entrada { background: var(--field); }
+.tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.tres .entrada span { min-width: 34px; padding: 10px 8px; }
+.tres .campo label { min-height: 2.9em; }
+@media (max-width: 480px) { .tres { grid-template-columns: 1fr 1fr; } .tres .campo:last-child { grid-column: 1 / -1; } }
+.insumo { display: grid; grid-template-columns: minmax(0, 1fr) 130px 40px; gap: 8px; margin-top: 8px; align-items: center; }
+.insumo .entrada input { font-size: 16px; }
+.insumo .tira { width: 40px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; display: grid; place-items: center; color: var(--ink3); }
+.insumo .tira:hover { color: var(--red); border-color: var(--red); }
+.insumo .tira svg { width: 18px; height: 18px; }
+.total-ins { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 700; }
+.link-btn { background: none; border: 0; color: var(--teal); font-weight: 700; cursor: pointer; padding: 8px 0; display: inline-flex; gap: 6px; align-items: center; font-size: 15px; }
+.link-btn svg { width: 18px; height: 18px; }
+details.mais { margin-top: 6px; }
+details.mais summary { cursor: pointer; color: var(--teal); font-weight: 700; padding: 6px 0; list-style: none; display: flex; gap: 6px; align-items: center; }
+details.mais summary::-webkit-details-marker { display: none; }
+details.mais summary svg { width: 18px; height: 18px; transition: transform .2s; }
+details.mais[open] summary svg { transform: rotate(90deg); }
+.chave { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+.chave input { width: 20px; height: 20px; accent-color: var(--teal); }
+.selo { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line); vertical-align: middle; margin-left: 6px; }
+/* resultado */
+.lado { position: sticky; top: 12px; min-width: 0; }
+@media (max-width: 920px) { .lado { position: static; } }
+.heroi { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .heroi { grid-template-columns: 1fr; } }
+.preco-label { color: var(--ink2); font-size: 15px; font-weight: 600; }
+.preco-grande { font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.preco-sub { color: var(--ink3); font-size: 14px; }
+.etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+@media (max-width: 560px) { .etapas { grid-template-columns: 1fr; } }
+.etapa { border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: var(--soft); }
+.etapa .t { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--ink2); }
+.etapa .t svg { width: 20px; height: 20px; flex: none; }
+.etapa .v { font-size: 30px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.etapa .s { font-size: 13px; color: var(--ink3); }
+.etapa.e1 { background: var(--teal-bg); border-color: transparent; }
+.etapa.e1 .t, .etapa.e1 .v { color: var(--teal); }
+.etapa.e2.bom { background: var(--green-bg); border-color: transparent; }
+.etapa.e2.bom .t, .etapa.e2.bom .v { color: var(--green); }
+.etapa.e2.ruim { background: var(--red-bg); border-color: transparent; }
+.etapa.e2.ruim .t, .etapa.e2.ruim .v { color: var(--red); }
+.avisos { margin-top: 14px; display: grid; gap: 8px; }
+.aviso { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 10px; background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--ink); font-size: 14px; }
+.aviso svg { width: 20px; height: 20px; color: var(--amber); flex: none; margin-top: 1px; }
+.aviso.grave { background: var(--red-bg); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
+.aviso.grave svg { color: var(--red); }
+.testar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.testar .campo { margin: 0; }
+/* conta por conta */
+.conta { width: 100%; border-collapse: collapse; }
+.conta td { padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.conta td.val { text-align: right; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.conta .nome { font-weight: 600; }
+.conta .como { display: block; color: var(--ink3); font-size: 13.5px; font-weight: 400; margin-top: 2px; }
+.conta tr.cab td { border-top: 0; padding-top: 18px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.conta tr.sub td { background: var(--soft); font-weight: 700; }
+.conta tr.forte td { background: var(--sum); font-weight: 800; font-size: 17px; }
+.conta tr.zero td { color: var(--ink3); }
+.conta tr.zero td.val { font-weight: 400; }
+.mini { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mini th, .mini td { text-align: left; padding: 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.mini th { font-size: 13px; color: var(--ink2); background: var(--soft); border-top: 0; }
+.mini td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabela-rolagem { overflow-x: auto; }
+.passo { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 14.5px; }
+.passo b { font-variant-numeric: tabular-nums; }
+.passo ol { margin: 6px 0 0; padding-left: 20px; }
+.passo li { margin: 4px 0; }
+.lista { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; color: var(--ink2); }
+.lista li { margin: 6px 0; }
+.ok-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); }
+.ok-tag svg { width: 14px; height: 14px; }
+.nao-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); }
+.nao-tag svg { width: 14px; height: 14px; }
+.status { font-size: 14px; color: var(--green); font-weight: 600; min-height: 20px; }
+footer { max-width: 1280px; margin: 0 auto; padding: 0 16px 40px; color: var(--ink3); font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  body { background: #fff; }
+  .topo .acoes, .testar, .link-btn, .insumo .tira { display: none !important; }
+  main { display: block; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .lado { position: static; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="dentro">
+    <div class="marca">
+      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E7490"/><path d="M20 24h24l-2 26H22z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M26 24a6 6 0 0 1 12 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 38h10M32 33v10" stroke="#FCD34D" stroke-width="4" stroke-linecap="round"/></svg>
+      <div>
+        <div class="rotulo">Ferramentas · Argos</div>
+        <h1>Calculadora de preço Shopee</h1>
+        <div class="versao">v1.0.0 · taxas oficiais conferidas em 30/10/2026</div>
+      </div>
+    </div>
+    <div class="acoes">
+      <button class="btn" type="button" id="copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar resumo</button>
+      <button class="btn" type="button" id="imprimir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+      <button class="btn" type="button" id="limpar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Começar de novo</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-label="O que você preenche">
+    <div class="card">
+      <h2><span class="num">1</span>O seu produto</h2>
+      <p class="ajuda">Tudo por unidade vendida.</p>
+      <div class="campo">
+        <label for="busca">Escolher da sua planilha Custo 3d</label>
+        <div class="entrada"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="busca" list="lista-produtos" autocomplete="off" placeholder="Digite o nome ou o SKU"></div>
+        <datalist id="lista-produtos"></datalist>
+        <span class="dica" id="busca-dica">178 produtos copiados da planilha em 30/10/2026. O programa puxa as gramas e o tempo; você só coloca o preço do filamento.</span>
+      </div>
+      <div class="campo">
+        <label for="nome">Nome do produto</label>
+        <div class="entrada"><input id="nome" type="text" autocomplete="off" placeholder="Ex.: Luminária Nuvem"></div>
+      </div>
+      <div class="filamento">
+        <div class="campo" style="margin-top:0">
+          <label for="f-kg">Preço do filamento deste produto</label>
+          <div class="entrada"><span>R$</span><input id="f-kg" inputmode="decimal" placeholder="ex.: 61,00"><span>/kg</span></div>
+          <span class="dica">Você preenche. Muda conforme o modelo e onde comprou (a planilha Custo 3d usa R$ 37,90).</span>
+        </div>
+        <div class="tres">
+          <div class="campo"><label for="f-g">Filamento usado</label><div class="entrada"><input id="f-g" inputmode="decimal" placeholder="0"><span>g</span></div></div>
+          <div class="campo"><label for="f-h">Tempo de impressão</label><div class="entrada"><input id="f-h" inputmode="decimal" placeholder="1:40"><span>h</span></div></div>
+          <div class="campo"><label for="f-rh">Impressora por hora</label><div class="entrada"><span>R$</span><input id="f-rh" inputmode="decimal" placeholder="0,50"></div></div>
+        </div>
+        <span class="dica" style="display:block;color:var(--ink3);font-size:13px;margin-top:6px">Tempo: 1:40 é 1 hora e 40 minutos. Mesma conta da planilha Custo 3d: gramas × preço do quilo ÷ 1.000 + horas × custo da impressora.</span>
+        <div class="passo" id="f-conta" aria-live="polite"></div>
+      </div>
+      <div class="campo">
+        <label for="custo">Custo do produto <span class="selo" id="fonte-selo" hidden>CALCULADO PELO FILAMENTO</span></label>
+        <div class="entrada"><span>R$</span><input id="custo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+        <span class="dica">Sai da conta acima. Se preferir, digite o custo direto aqui.</span>
+      </div>
+
+      <div class="campo">
+        <span class="lab">Insumos (embalagem e o que vai junto)</span>
+        <div id="insumos"></div>
+        <span class="dica" style="display:block;color:var(--ink3);font-size:13px;margin-top:6px">Os três primeiros são os R$ 0,11 + R$ 0,15 + R$ 0,23 da planilha Custo 3d (ela não diz qual é qual). Troque os nomes quando souber.</span>
+        <button class="link-btn" type="button" id="add-insumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar insumo</button>
+        <div class="total-ins"><span>Total dos insumos</span><span id="total-ins">R$ 0,00</span></div>
+        <div class="total-ins" style="border-top:0;margin-top:2px;padding-top:0"><span>Seu custo (produto + insumos)</span><span id="total-custo">R$ 0,00</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>Quanto você quer que sobre</h2>
+      <div class="campo">
+        <span class="lab" id="modo-lab">Como medir o lucro</span>
+        <div class="seg" role="group" aria-labelledby="modo-lab">
+          <button type="button" data-modo="custo" aria-pressed="true">% sobre o custo</button>
+          <button type="button" data-modo="preco" aria-pressed="false">% do que o cliente paga</button>
+          <button type="button" data-modo="rs" aria-pressed="false">Valor fixo em R$</button>
+        </div>
+        <span class="dica" id="modo-dica"></span>
+      </div>
+      <div class="campo" id="campo-m">
+        <label for="m">Lucro</label>
+        <div class="entrada"><input id="m" inputmode="decimal" placeholder="20"><span>%</span></div>
+      </div>
+      <div class="campo" id="campo-v" hidden>
+        <label for="v">Lucro por venda</label>
+        <div class="entrada"><span>R$</span><input id="v" inputmode="decimal" placeholder="5,00"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>Desconto e cupom</h2>
+      <p class="ajuda">O programa já sobe o preço para pagar o desconto e o cupom.</p>
+      <div class="campo">
+        <label for="d">Desconto no preço</label>
+        <div class="entrada"><input id="d" inputmode="decimal" placeholder="0"><span>%</span></div>
+        <span class="dica">A promoção de desconto do anúncio (o cliente vê o preço riscado).</span>
+      </div>
+      <div class="dupla">
+        <div class="campo">
+          <label for="cr">Cupom da loja em R$</label>
+          <div class="entrada"><span>R$</span><input id="cr" inputmode="decimal" placeholder="0,00"></div>
+        </div>
+        <div class="campo">
+          <label for="cp">Cupom da loja em %</label>
+          <div class="entrada"><input id="cp" inputmode="decimal" placeholder="0"><span>%</span></div>
+        </div>
+      </div>
+      <span class="dica" style="display:block;color:var(--ink3);font-size:13px;margin-top:6px">O cupom da loja sai do seu bolso, mas a Shopee calcula as taxas depois de tirá-lo.</span>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span>Sua loja e o imposto</h2>
+      <div class="campo">
+        <label for="loja-preset">Loja</label>
+        <select id="loja-preset">
+          <option value="ilum">Agelux Iluminação (sem taxa adicional)</option>
+          <option value="deco">Agelux Decoração (taxa adicional de 5%)</option>
+          <option value="outra">Outra loja</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="adic">Taxa de serviço adicional</label>
+        <div class="entrada"><input id="adic" inputmode="decimal" placeholder="0"><span>%</span></div>
+        <span class="dica">Aparece no extrato do pedido como "Taxa de serviço adicional". Na Decoração é 5%.</span>
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo de cadastro</label>
+        <select id="tipo">
+          <option value="cnpj">CNPJ</option>
+          <option value="cpf">CPF, até 450 pedidos em 90 dias</option>
+          <option value="cpf450">CPF, mais de 450 pedidos em 90 dias (+ R$ 3 por item)</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="imp">Imposto</label>
+        <div class="entrada"><input id="imp" inputmode="decimal" placeholder="10"><span>%</span></div>
+        <span class="dica">A Shopee não desconta imposto: você paga na guia do contador. Confirme a sua alíquota com ele.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">5</span>Opcionais</h2>
+      <p class="ajuda">Deixe em branco o que você não usa.</p>
+      <div class="dupla">
+        <div class="campo">
+          <label for="ads">Shopee Ads</label>
+          <div class="entrada"><input id="ads" inputmode="decimal" placeholder="0"><span>%</span></div>
+          <span class="dica">ROAS 10 = 10% · ROAS 5 = 20%</span>
+        </div>
+        <div class="campo">
+          <label for="af">Afiliado</label>
+          <div class="entrada"><input id="af" inputmode="decimal" placeholder="0"><span>%</span></div>
+          <span class="dica">Mínimo 4%, só CNPJ</span>
+        </div>
+        <div class="campo">
+          <label for="frete">Frete pago pela loja</label>
+          <div class="entrada"><span>R$</span><input id="frete" inputmode="decimal" placeholder="0,00"></div>
+          <span class="dica">Nos seus pedidos foi R$ 0</span>
+        </div>
+        <div class="campo">
+          <label for="camp">Adicional de campanha <span class="selo">NÃO CONFIRMADO</span></label>
+          <div class="entrada"><input id="camp" inputmode="decimal" placeholder="0"><span>%</span></div>
+          <span class="dica">Só se aparecer no extrato</span>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="chave"><input type="checkbox" id="dev"> Minha loja está no Devolução Fácil (R$ 0,49 por pedido)</label>
+      </div>
+      <div class="campo">
+        <label class="chave"><input type="checkbox" id="r90" checked> Sugerir preço terminando em ,90</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="lado" aria-label="Resultado">
+    <div class="card" id="resultado" aria-live="polite">
+      <div class="heroi">
+        <div>
+          <div class="preco-label" id="h-label">Anuncie por</div>
+          <div class="preco-grande" id="h-preco">R$ 0,00</div>
+          <div class="preco-sub" id="h-sub"></div>
+        </div>
+        <div>
+          <div class="preco-label">O cliente paga</div>
+          <div class="preco-grande" style="font-size:32px" id="h-cliente">R$ 0,00</div>
+          <div class="preco-sub" id="h-cliente-sub"></div>
+        </div>
+      </div>
+      <div class="etapas">
+        <div class="etapa e1">
+          <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Etapa 1 · A Shopee te paga</div>
+          <div class="v" id="r-rep">R$ 0,00</div>
+          <div class="s" id="r-rep-s"></div>
+        </div>
+        <div class="etapa e2 bom" id="etapa2">
+          <div class="t"><svg id="e2-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Etapa 2 · Sobra para você</span></div>
+          <div class="v" id="r-lucro">R$ 0,00</div>
+          <div class="s" id="r-lucro-s"></div>
+        </div>
+      </div>
+      <div class="avisos" id="avisos"></div>
+      <div class="testar">
+        <div class="campo">
+          <label for="pteste">Quer testar outro preço?</label>
+          <div class="entrada"><span>R$</span><input id="pteste" inputmode="decimal" placeholder="Digite um preço de anúncio"></div>
+        </div>
+        <button class="btn" type="button" id="voltar-sug" hidden>Voltar ao sugerido</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Conta por conta</h2>
+      <p class="ajuda" id="conta-intro">Cada linha mostra de onde vem o valor.</p>
+      <div class="tabela-rolagem"><table class="conta" id="conta"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Como o preço sugerido foi calculado</h2>
+      <div id="como-preco"></div>
+    </div>
+
+    <div class="card">
+      <h2>Como a Shopee cobra</h2>
+      <p class="ajuda">Tabela oficial para vendedor CNPJ, conferida em 30/10/2026 nas páginas da Shopee e no extrato de 15 pedidos das suas lojas (todos bateram no centavo).</p>
+      <div class="tabela-rolagem">
+        <table class="mini">
+          <thead><tr><th>Preço do item (com desconto)</th><th>Comissão</th><th>Tarifa por item</th><th>Subsídio Pix</th></tr></thead>
+          <tbody>
+            <tr><td>Abaixo de R$ 9</td><td class="n">20%</td><td>metade do preço</td><td>–</td></tr>
+            <tr><td>De R$ 9 a R$ 79,99</td><td class="n">20%</td><td class="n">R$ 4,50</td><td>–</td></tr>
+            <tr><td>De R$ 80 a R$ 99,99</td><td class="n">14%</td><td class="n">R$ 16,00</td><td class="n">5%</td></tr>
+            <tr><td>De R$ 100 a R$ 199,99</td><td class="n">14%</td><td class="n">R$ 20,00</td><td class="n">5%</td></tr>
+            <tr><td>De R$ 200 a R$ 499,99</td><td class="n">14%</td><td class="n">R$ 26,00</td><td class="n">5%</td></tr>
+            <tr><td>R$ 500 ou mais</td><td class="n">14%</td><td class="n">R$ 26,00</td><td class="n">até 8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="lista">
+        <li>A comissão já inclui a taxa de transação. No extrato ela aparece em duas partes: 18,6% de "comissão bruta" e 1,4% de "taxa de transação", cada uma arredondada ao centavo.</li>
+        <li>As taxas são calculadas sobre o preço com desconto menos o cupom da sua loja. Nunca sobre o frete.</li>
+        <li>O cupom da Shopee não custa nada para você: o extrato devolve o mesmo valor como "Ajuste por participação em ação comercial".</li>
+        <li>Pedido com 2 unidades paga a tarifa duas vezes. Um kit cadastrado como 1 item paga uma vez só.</li>
+        <li>Vendedor CPF com mais de 450 pedidos em 90 dias paga mais R$ 3 por item. Abaixo de R$ 12 esse valor é menor, mas a Shopee não publicou quanto; aqui entra o valor cheio, do lado seguro.</li>
+        <li>Subsídio Pix (de R$ 80 para cima): o cliente paga menos no Pix e a nota sai menor, mas o que você recebe não muda.</li>
+        <li>Faixas em que subir o preço faz sobrar menos: de R$ 80 a R$ 87,78, de R$ 100 a R$ 104,64 e de R$ 200 a R$ 206,96 a Shopee te paga menos do que no teto da faixa de baixo.</li>
+        <li>O dinheiro cai na carteira de 24 horas a 7 dias depois da entrega (no máximo 10 dias corridos). Nenhuma página oficial fala em taxa de saque.</li>
+        <li>Cadastre peso e caixa certos: se a Shopee medir maior, cobra a diferença do frete até 90 dias depois da entrega.</li>
+      </ul>
+      <h2 style="margin-top:18px">O que não está confirmado</h2>
+      <ul class="lista">
+        <li><span class="nao-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Não confirmado</span> Adicional de 2% a 2,5% por campanha de destaque: só em blogs de 2025 e fevereiro de 2026.</li>
+        <li><span class="nao-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Não confirmado</span> Shopee Antecipa a 3,5%: só um blog de novembro de 2025.</li>
+        <li><span class="nao-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Falta saber</span> De qual programa vem a taxa adicional de 5% da Agelux Decoração (o valor está confirmado no extrato).</li>
+      </ul>
+      <p class="ajuda" style="margin-top:12px">Fontes: artigos 18483, 26839, 18484, 23431, 4478, 2856, 2909, 3757, 27298, 24595 e 23254 do Centro de Educação do Vendedor (seller.shopee.com.br/edu/article/…) e os extratos dos pedidos. A lista completa está na planilha, aba "Fontes".</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Calculadora de preço Shopee v1.0.0 · feita pelo ARGOS em 30/10/2026 · funciona sem internet · lembra o último preenchimento só neste computador.
+  <div class="status" id="status" role="status"></div>
+</footer>
+
+<script id="motor">
+/* Motor das contas. As mesmas regras da planilha Calculadora_Taxas_Shopee_v1_0.xlsx. */
+var TAXAS = {
+  conferidas: '30/10/2026',
+  transacao: 0.014,          // parte da comissão que o extrato mostra como "taxa de transação"
+  limiteMetade: 9,           // abaixo disso a tarifa fixa é metade do preço
+  cpfAdicional: 3,           // CPF com mais de 450 pedidos em 90 dias
+  devFacil: 0.49,
+  faixas: [
+    { de: 0,   ate: 8.99,   c: 0.20, fixo: 0,    nome: 'abaixo de R$ 9', metade: true },
+    { de: 9,   ate: 79.99,  c: 0.20, fixo: 4.5,  nome: 'de R$ 9 a R$ 79,99' },
+    { de: 80,  ate: 99.99,  c: 0.14, fixo: 16,   nome: 'de R$ 80 a R$ 99,99' },
+    { de: 100, ate: 199.99, c: 0.14, fixo: 20,   nome: 'de R$ 100 a R$ 199,99' },
+    { de: 200, ate: 499.99, c: 0.14, fixo: 26,   nome: 'de R$ 200 a R$ 499,99' },
+    { de: 500, ate: 1e12,   c: 0.14, fixo: 26,   nome: 'R$ 500 ou mais' }
+  ]
+};
+
+// arredonda ao centavo, meio para cima, sem o erro de ponto flutuante (0,945 vira 0,95)
+function R(x) {
+  var s = Number((x * 100).toPrecision(12));
+  return (s < 0 ? -Math.round(-s) : Math.round(s)) / 100;
+}
+
+function faixaDe(pd) {
+  for (var i = 0; i < TAXAS.faixas.length; i++) if (pd <= TAXAS.faixas[i].ate + 1e-9) return i;
+  return TAXAS.faixas.length - 1;
+}
+
+/* e: custo, insumos, desc, cupomRs, cupomPct, imposto, adic, tipo, afiliado, ads, devFacil, campanha, frete */
+function calcula(P, e) {
+  var r = { P: P };
+  r.desconto = R(P * e.desc);
+  r.pd = R(P - r.desconto);
+  r.cupom = Math.min(R(R(r.pd * e.cupomPct) + e.cupomRs), r.pd);
+  r.b = R(r.pd - r.cupom);
+  r.faixa = faixaDe(r.pd);
+  var f = TAXAS.faixas[r.faixa];
+  r.c = f.c;
+  r.metade = r.pd < TAXAS.limiteMetade;
+  r.fixo = r.metade ? R(r.pd / 2) : f.fixo;
+  r.cpf = e.tipo === 'cpf450' ? TAXAS.cpfAdicional : 0;
+  r.bruta = R(r.b * (r.c - TAXAS.transacao));
+  r.trans = R(r.b * TAXAS.transacao);
+  r.serv = R(r.b * e.adic);
+  r.afi = R(r.b * e.afiliado);
+  r.camp = R(r.b * e.campanha);
+  r.dev = e.devFacil ? TAXAS.devFacil : 0;
+  r.frete = e.frete;
+  r.taxas = R(r.bruta + r.trans + r.fixo + r.cpf + r.serv + r.afi + r.camp + r.dev + r.frete);
+  r.repasse = R(r.b - r.taxas);
+  r.imp = R(r.pd * e.imposto);
+  r.ads = R(r.b * e.ads);
+  r.custo = e.custo; r.insumos = e.insumos;
+  r.lucro = R(r.repasse - r.imp - r.ads - e.custo - e.insumos);
+  return r;
+}
+
+function alvo(r, modo, m) {
+  if (modo === 'custo') return R(m * (r.custo + r.insumos));
+  if (modo === 'preco') return R(m * r.b);
+  return m;
+}
+
+/* Preço por faixa: preço com desconto = (lucro pedido + valores fixos) / (parte da venda que fica com você).
+   Fica o menor preço que cai dentro da sua faixa. Depois confere centavo a centavo e sobe até bater. */
+function analitico(modo, m, e) {
+  var X = e.custo + e.insumos;
+  var mb = modo === 'preco' ? m : 0, kc = modo === 'custo' ? m : 0, V0 = modo === 'rs' ? m : 0;
+  var cpf = e.tipo === 'cpf450' ? TAXAS.cpfAdicional : 0, dev = e.devFacil ? TAXAS.devFacil : 0;
+  var best = null;
+  TAXAS.faixas.forEach(function (f, i) {
+    var h = f.metade ? 0.5 : 0;
+    var A = 1 - f.c - e.adic - e.afiliado - e.campanha - e.ads;
+    var den = (1 - e.cupomPct) * (A - mb) - e.imposto - h;
+    var num = V0 + kc * X + e.cupomRs * (A - mb) + f.fixo + cpf + dev + e.frete + X;
+    if (den <= 0) return;
+    var pd = Math.max(num / den, f.de);
+    if (pd <= f.ate && (best === null || pd < best.pd)) best = { pd: pd, i: i, A: A, den: den, num: num, h: h, X: X, mb: mb, kc: kc, V0: V0, cpf: cpf, dev: dev };
+  });
+  if (!best) return null;
+  best.P0 = Math.ceil(Number(((best.pd / (1 - e.desc) - 1e-7) * 100).toPrecision(12))) / 100;
+  return best;
+}
+
+function precoPara(modo, m, e) {
+  var a = analitico(modo, m, e);
+  if (!a) return null;
+  for (var k = 0; k < 60; k++) {
+    var P = R(a.P0 + k / 100), r = calcula(P, e);
+    if (r.b > 0 && r.lucro >= alvo(r, modo, m) - 1e-9) return { P: P, k: k, a: a, r: r };
+  }
+  return null;
+}
+
+function preco90(P, modo, m, e) {
+  var q = R(Math.ceil(P - 0.9 - 1e-7) + 0.9);
+  var r = calcula(q, e);
+  return r.lucro >= alvo(r, modo, m) - 1e-9 ? q : P;
+}
+
+// se o preço caiu numa faixa mais cara, quanto sobraria no teto da faixa de baixo
+function faixaRuim(r, e) {
+  if (r.faixa < 2) return null;
+  var teto = TAXAS.faixas[r.faixa - 1].ate;
+  var P = Math.floor(Number((teto / (1 - e.desc) * 100).toPrecision(12)) + 1e-7) / 100;
+  var r2 = calcula(P, e);
+  if (r2.faixa !== r.faixa - 1) return null;
+  return r2.lucro > r.lucro ? r2 : null;
+}
+
+if (typeof module !== 'undefined') module.exports = { TAXAS: TAXAS, R: R, calcula: calcula, alvo: alvo, analitico: analitico, precoPara: precoPara, preco90: preco90, faixaRuim: faixaRuim };
+</script>
+
+<script>
+(function () {
+  var CHAVE = 'calculadora-shopee-v1';
+  // copiado da planilha "Custo 3d" em 30/10/2026: n = nome, s = SKU, g = gramas, h = horas de impressão
+  var PRODUTOS = [{"n":"Porta Escova","s":"10001","g":46.37,"h":1.6667},{"n":"Porta lápis ou Escova Redondo","s":"10002","g":45.05,"h":1.6167},{"n":"Porta controle Duplo","s":"10003","g":81.4,"h":2.3833},{"n":"Porta fone de ouvido","s":"10004","g":72.13,"h":2.2333},{"n":"Suporte Escova redondo kit","s":"10005","g":110.93,"h":3.0167},{"n":"Suporte Escova redondo unidade","s":"10005","g":42.63,"h":1.45},{"n":"Porta celular","s":"10006","g":16.14,"h":0.5667},{"n":"Porta Controle Ind.","s":"10007","g":23.2,"h":0.7167},{"n":"Porta toalha","s":"10008","g":29.12,"h":0.9},{"n":"Suporte Alexa","s":"10009","g":147.65,"h":4.3667},{"n":"Vaso Decorativo","s":"10010","g":95.95,"h":2.35},{"n":"Porta Papel Hig.","s":"10011","g":40.17,"h":0.85},{"n":"Saboneteira Espiral","s":"10012","g":54.25,"h":3.7},{"n":"Segura rodinha cadeira x5","s":"10013","g":134.54,"h":3.5167},{"n":"Prendedor de toalha/pano de prato","s":"10014","g":20.14,"h":1.0833},{"n":"Porta Controle/celular triplo","s":"10016","g":66.16,"h":1.3667},{"n":"Suporte controle vídeo game","s":"10018","g":25.29,"h":12.72,"a":"Na planilha o tempo está como 0,53, que vira 12,7 h. Se forem 53 minutos, mude o tempo."},{"n":"Volante Nintendo Switch","s":"10019","g":30.23,"h":1.7333},{"n":"Porta controle Switch","s":"10020","g":50.53,"h":1.8167},{"n":"Suporte controle remoto duplo","s":"10021","g":47.28,"h":2.1333},{"n":"Suporte Controle Canelado","s":"10022","g":24.87,"h":1.35},{"n":"Suporte triplo controle","s":"10023","g":67.14,"h":2.0},{"n":"Suporte notebook em pé","s":"10024","g":34.92,"h":1.15},{"n":"Porta maquiagem","s":"10025","g":80.81,"h":2.9167},{"n":"Porta escova de dente de parede 4","s":"10029","g":11.2,"h":0.4167},{"n":"Alça dupla A","s":"10030","g":4.24,"h":0.33},{"n":"Suporte PS5","s":"10031","g":41.3,"h":1.2},{"n":"Suporte triplo celular pobre","s":"10032","g":39.69,"h":0.9},{"n":"Saboneteira espiral menor","s":"10037","g":52.49,"h":2.65},{"n":"suporte controle AR","s":"10040","g":21.1,"h":1.3667},{"n":"Gato kit2 decorativo","s":"10041","g":38.04,"h":1.5333},{"n":"Suporte Maquiagem","s":"10043","g":95.38,"h":4.3167},{"n":"Porta Celular","s":"10050","g":17.74,"h":1.0833},{"n":"Suporte controle PS","s":"10051","g":48.93,"h":1.9667},{"n":"Puxador armário reto","s":"10055","g":15.56,"h":0.5667},{"n":"Puxador armário concha","s":"10056","g":7.44,"h":0.3},{"n":"Puxador armário arco","s":"10057","g":14.0,"h":0.5333},{"n":"Puxador armario 9,6 cm","s":"10058-96","g":7.4,"h":0.2333},{"n":"Puxador armario 12,8 cm","s":"10058-128","g":9.76,"h":0.2833},{"n":"Puxador armario 16,0 cm","s":"10058-160","g":12.03,"h":0.35},{"n":"Puxador armario 19,2 cm","s":"10058-192","g":14.17,"h":0.3833},{"n":"Puxador armario 22,4 cm","s":"10058-224","g":16.65,"h":0.45},{"n":"Puxador rosas","s":"10063","g":6.12,"h":0.6667},{"n":"Puxador armario vitoria","s":"10064","g":3.13,"h":0.2411},{"n":"Porta escova de dente parede","s":"10073","g":45.93,"h":1.2667},{"n":"Puxador redondo 96","s":"10074","g":10.84,"h":0.3778},{"n":"Puxador redondo 128","s":"10075","g":13.76,"h":0.45},{"n":"Puxador redondo 160","s":"10076","g":17.23,"h":0.5167},{"n":"Puxador redondo 192","s":"10077","g":19.99,"h":0.5833},{"n":"Puxador colorido 96","s":"10078","g":7.46,"h":0.4628},{"n":"Puxador Alça 256","s":"10088","g":20.7,"h":0.6436},{"n":"placa de reparo universal","s":"10089","g":9.78,"h":0.3894},{"n":"Reparo salva abas","s":"10090","g":2.48,"h":0.1378},{"n":"Puxador Paris","s":"10092","g":4.99,"h":0.3736},{"n":"Puxador Luxor","s":"10093","g":9.06,"h":0.3333},{"n":"Puxador Achatado","s":"10095","g":2.72,"h":0.2333},{"n":"Caixa Copa","s":"10096","g":2.72,"h":0.2333},{"n":"Coelho escultura 3 tamanhos","s":"10101","g":98.09,"h":5.1667},{"n":"Ovo e Coelho sentado","s":"10102","g":15.16,"h":1.6},{"n":"Kit Cortador de biscoito","s":"10103","g":37.84,"h":1.1833},{"n":"Coelho vazado com base","s":"10106","g":34.37,"h":1.7167},{"n":"Escultura coelho","s":"10107","g":42.82,"h":1.8833},{"n":"Coelho com cesta","s":"10110","g":55.24,"h":3.1667},{"n":"Taça Copa","s":"10111","g":110.0,"h":4.0},{"n":"Porta Chaves","s":"10124","g":153.74,"h":3.6167},{"n":"Suporte Celular Minimal","s":"10125","g":15.71,"h":0.6667},{"n":"Vaso Bonito","s":"10126","g":38.65,"h":1.7333},{"n":"Porta Chaves Desenhado","s":"10127","g":161.17,"h":4.5667},{"n":"Porta Escova","s":"10128","g":34.06,"h":1.6667},{"n":"Botao Fogao","s":"10129","g":5.1,"h":0.4333},{"n":"Puxador Dini","s":"10130","g":9.74,"h":0.7},{"n":"Puxador Madeira","s":"10131","g":42.0,"h":1.1667},{"n":"Puxador Meio Circulo","s":"10132","g":31.69,"h":1.2833},{"n":"Puxador pequeno estiloso","s":"10133","g":6.04,"h":0.4739},{"n":"Puxador corpo violao","s":"10134","g":7.74,"h":0.3294},{"n":"Puxador Morango","s":"10135","g":34.7,"h":2.0667},{"n":"Puxador Cereja","s":"10136","g":30.35,"h":1.6667},{"n":"Puxador Animais","s":"10137","g":9.09,"h":0.5167},{"n":"Puxador Nuvem 2","s":"10138","g":24.38,"h":2.1333},{"n":"Puxador Quadrado","s":"10139","g":7.12,"h":0.4617},{"n":"Puxador Animais 2","s":"10140","g":25.21,"h":1.2},{"n":"Puxador Cogumelo","s":"10141","g":44.6,"h":2.1167},{"n":"Puxador quadrado com mecanismo","s":"10142","g":11.44,"h":0.4},{"n":"Suporte Varao","s":"10143","g":42.5,"h":1.7667},{"n":"Puxador Piramide","s":"10144","g":7.29,"h":0.7167},{"n":"Puxador Jao","s":"10145","g":18.6,"h":1.15},{"n":"Puxador Piramide Quadriculada","s":"10146","g":22.06,"h":1.2333},{"n":"Puxador Cone","s":"10147","g":16.07,"h":0.9964},{"n":"Vaso Venus","s":"10148","g":27.42,"h":1.0333},{"n":"Vaso Maior","s":"10149","g":28.75,"h":5.0833},{"n":"Vaso Galao","s":"10150","g":58.87,"h":3.05},{"n":"Vaso Menor Trio","s":"10151","g":54.59,"h":1.4},{"n":"Bixinhos","s":"10152","g":20.0,"h":1.5},{"n":"Spider Pipoca","s":"10153","g":79.1,"h":4.0333},{"n":"Spider Pipoca Tamnho 2","s":"10154","g":208.65,"h":8.7167},{"n":"Spider Minecraft","s":"10155","g":46.0,"h":3.1333},{"n":"Vaso Maiorzinho Espiral","s":"10156","g":35.84,"h":3.5667},{"n":"Vaso Menorzinho Espiral","s":"10157","g":17.51,"h":1.65},{"n":"Fidget","s":"10158","g":69.8,"h":3.7833},{"n":"Fidget Pokebola","s":"10159","g":75.39,"h":3.8667},{"n":"Rodinha da Caneta","s":"10160","g":4.6,"h":0.5339},{"n":"Dragao","s":"10161","g":55.0,"h":5.5},{"n":"Fidget Press","s":"10162","g":9.93,"h":1.1667},{"n":"Lip Balm","s":"10163","g":26.69,"h":2.25},{"n":"Rosa 10063 maior","s":"10164","g":13.0,"h":0.4167},{"n":"Hulk Minecraft","s":"10166","g":30.25,"h":3.2333},{"n":"Venom Minecraft","s":"10167","g":32.52,"h":2.9833},{"n":"Iron Man Minecraft","s":"10168","g":25.39,"h":2.4833},{"n":"Deadpool Minecraft","s":"10169","g":335.19,"h":9.6333},{"n":"Ciclope Minecraft","s":"10170","g":360.64,"h":20.5},{"n":"Magneto Minecraft","s":"10171","g":411.39,"h":14.5167},{"n":"Groot Minecraft","s":"10172","g":17.13,"h":1.85},{"n":"Fidget Triangulo","s":"10174","g":1.93,"h":0.2036},{"n":"Fidget Coracao","s":"10175","g":7.63,"h":0.3392},{"n":"Unicornio","s":"10176","g":20.41,"h":2.25},{"n":"Dinossauro","s":"10177","g":55.0,"h":6.0},{"n":"vaso robert","s":"10179","g":10.39,"h":1.2167},{"n":"vaso elevado","s":"10180","g":114.0,"h":2.9833},{"n":"vaso cacto love","s":"10181","g":117.68,"h":5.9167},{"n":"vaso origami","s":"10184","g":43.07,"h":1.5},{"n":"porta controle vazado","s":"10186","g":52.08,"h":1.5167},{"n":"porta controle de pe","s":"10187","g":93.69,"h":3.9},{"n":"porta batom","s":"10188","g":57.02,"h":2.0667},{"n":"porta controle de pe duplo","s":"10189","g":80.19,"h":3.2333},{"n":"porta controle de pe quadruplo","s":"10190","g":131.77,"h":4.15},{"n":"porta controle fininho","s":"10191","g":37.37,"h":0.9889},{"n":"porta controle grande","s":"10192","g":94.64,"h":4.1333},{"n":"5 pequenos vasos robert","s":"10193","g":131.16,"h":4.4},{"n":"porta roteador de parede","s":"10194","g":45.66,"h":1.6167},{"n":"porta celular com buraco","s":"10195","g":31.78,"h":1.2667},{"n":"bonequinhos natal","s":"10196","g":13.0,"h":0.4167},{"n":"placa feliz natal","s":"10197","g":46.41,"h":1.65},{"n":"guardanapo","s":"10198","g":38.1,"h":1.8667},{"n":"vesa monitor","s":"10199","g":48.8,"h":1.7},{"n":"papai noel pequeno","s":"10200","g":33.0,"h":2.0},{"n":"ovo dragao","s":"10201","g":7.0,"h":0.5},{"n":"puxador saida quadrada","s":"10205","g":5.31,"h":0.5},{"n":"puxador retis","s":"10206","g":34.38,"h":1.0667},{"n":"puxador curvo","s":"10207","g":31.68,"h":1.9833},{"n":"puxador alça 2 64mm","s":"10208","g":11.46,"h":0.5},{"n":"puxador alça 2 96mm","s":"10209","g":14.04,"h":0.5833},{"n":"puxador alça 2 128mm","s":"10210","g":16.6,"h":0.6586},{"n":"puxador alça 2 160mm","s":"10211","g":19.18,"h":0.7361},{"n":"puxador alça 2 192mm","s":"10212","g":21.8,"h":0.8217},{"n":"puxador alça 2 224mm","s":"10213","g":24.3,"h":0.8911},{"n":"puxador alça 2 256mm","s":"10214","g":27.85,"h":0.9647},{"n":"puxador quadrado 2","s":"10215","g":6.97,"h":0.5172},{"n":"placa hohoho","s":"10216","g":89.46,"h":3.0333},{"n":"segura chave simplao","s":"10217","g":37.29,"h":1.3333},{"n":"apoio de cozinha","s":"10218","g":95.66,"h":4.7},{"n":"jose maria jesus","s":"10219","g":66.83,"h":9.25},{"n":"chapeu papai noel arvore","s":"10220","g":7.13,"h":0.3},{"n":"pratinho arvore natal","s":"10221","g":22.99,"h":0.7425},{"n":"porta chave gato","s":"10222","g":44.83,"h":1.7667},{"n":"porta copo noel 1","s":"10223","g":19.95,"h":0.8875},{"n":"porta copo noel 2","s":"10224","g":19.95,"h":0.8875},{"n":"porta copo noel 3","s":"10225","g":19.95,"h":0.8875},{"n":"porta copo noel combo 3","s":"10226","g":61.38,"h":2.7667},{"n":"porta alexa pop","s":"10227","g":53.0,"h":2.3333},{"n":"porta alexa echo","s":"10228","g":32.55,"h":1.2333},{"n":"enfeite pra arvore natal","s":"10229","g":2.08,"h":0.1453},{"n":"bola vazada para arvore natal","s":"10230","g":18.38,"h":1.5167},{"n":"bola cheia para arvore natal","s":"10231","g":48.32,"h":2.4833},{"n":"apoio de bolsa/pano de prato","s":"10232","g":11.09,"h":0.5},{"n":"nossa senhora","s":"10233","g":28.89,"h":3.2667},{"n":"arvore miniatura","s":"10234","g":32.39,"h":2.5833},{"n":"bola vazada para arvore natal 2","s":"10235","g":25.29,"h":1.65},{"n":"bola vazada para arvore natal 3","s":"10236","g":28.3,"h":2.1},{"n":"moldes natalinos","s":"10237","g":93.94,"h":3.4167},{"n":"bola japandi para arvore de natal","s":"10238","g":35.37,"h":2.3},{"n":"porta oculos carro","s":"10239","g":27.39,"h":1.05},{"n":"pá areia de gato","s":"10240","g":65.16,"h":2.5},{"n":"coçador ouriço","s":"10241","g":51.93,"h":1.9333},{"n":"prendedor de lençol","s":"10242","g":152.78,"h":4.9333},{"n":"bebedouro pet automatico","s":"10243","g":142.83,"h":5.0667},{"n":"presepio natal","s":"10244","g":89.63,"h":7.45},{"n":"bebedouro pet automatico 2","s":"10245","g":83.9,"h":2.0},{"n":"marcador de brigadeiro","s":"10246","g":25.73,"h":4.8167}];
+  var PADRAO = {
+    nome: '', custo: '', fonte: 'manual', insumos: [
+      { n: 'Insumo de envio 1', v: '0,11' }, { n: 'Insumo de envio 2', v: '0,15' }, { n: 'Insumo de envio 3', v: '0,23' }
+    ],
+    modo: 'custo', m: '20', v: '5', d: '', cr: '', cp: '', preset: 'ilum', adic: '0', tipo: 'cnpj', imp: '10',
+    ads: '', af: '', frete: '', camp: '', dev: false, r90: true, pteste: '', fg: '', fkg: '', fh: '', frh: '0,50', aviso: ''
+  };
+  var st = carregar();
+  var $ = function (id) { return document.getElementById(id); };
+  var BRL = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function rs(x) { return (x < -0.0049 ? '− ' : '') + 'R$ ' + BRL.format(Math.abs(x)); }
+  function pct(x, casas) {
+    var c = casas == null ? (Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 ? 0 : 1) : casas;
+    return new Intl.NumberFormat('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: casas == null ? Math.max(c, 2) : c }).format(x * 100) + '%';
+  }
+  function num(s) {
+    if (s == null) return 0;
+    s = String(s).replace(/\s|R\$|%/g, '');
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  // aceita 1:40, 1:40:00 ou 1,67 (horas)
+  function horas(s) {
+    s = String(s || '').trim();
+    if (s.indexOf(':') >= 0) {
+      var p = s.split(':').map(function (x) { return parseFloat(x) || 0; });
+      return p[0] + (p[1] || 0) / 60 + (p[2] || 0) / 3600;
+    }
+    return num(s);
+  }
+  function hhmm(h) {
+    var t = Math.round(h * 3600), hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60;
+    return hh + ':' + (mm < 10 ? '0' : '') + mm + (ss ? ':' + (ss < 10 ? '0' : '') + ss : '');
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function carregar() {
+    try {
+      var s = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+      if (s && typeof s === 'object') return Object.assign(JSON.parse(JSON.stringify(PADRAO)), s);
+    } catch (err) {}
+    return JSON.parse(JSON.stringify(PADRAO));
+  }
+  function guardar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (err) {} }
+
+  var CAMPOS = { nome: 'nome', custo: 'custo', m: 'm', v: 'v', d: 'd', cr: 'cr', cp: 'cp', adic: 'adic', imp: 'imp', ads: 'ads', af: 'af', frete: 'frete', camp: 'camp', pteste: 'pteste', fg: 'f-g', fkg: 'f-kg', fh: 'f-h', frh: 'f-rh' };
+
+  function preencher() {
+    Object.keys(CAMPOS).forEach(function (k) { $(CAMPOS[k]).value = st[k] || ''; });
+    $('tipo').value = st.tipo; $('loja-preset').value = st.preset; $('dev').checked = !!st.dev; $('r90').checked = st.r90 !== false;
+    desenharInsumos(); marcarModo();
+  }
+
+  function desenharInsumos() {
+    var box = $('insumos'); box.innerHTML = '';
+    st.insumos.forEach(function (it, i) {
+      var row = document.createElement('div'); row.className = 'insumo';
+      row.innerHTML = '<div class="entrada"><input aria-label="Nome do insumo ' + (i + 1) + '" value="' + esc(it.n) + '" placeholder="Nome do insumo"></div>' +
+        '<div class="entrada"><span>R$</span><input aria-label="Valor de ' + esc(it.n || 'insumo') + '" inputmode="decimal" value="' + esc(it.v) + '" placeholder="0,00"></div>' +
+        '<button class="tira" type="button" aria-label="Tirar ' + esc(it.n || 'insumo') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+      var ins = row.querySelectorAll('input');
+      ins[0].addEventListener('input', function () { it.n = this.value; atualizar(); });
+      ins[1].addEventListener('input', function () { it.v = this.value; atualizar(); });
+      row.querySelector('button').addEventListener('click', function () { st.insumos.splice(i, 1); desenharInsumos(); atualizar(); });
+      box.appendChild(row);
+    });
+  }
+
+  function marcarModo() {
+    document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.modo === st.modo ? 'true' : 'false'); });
+    $('campo-m').hidden = st.modo === 'rs'; $('campo-v').hidden = st.modo !== 'rs';
+    $('modo-dica').textContent = st.modo === 'custo' ? 'Exemplo: 20% sobre um custo de R$ 10 = sobra de R$ 2 por venda.'
+      : st.modo === 'preco' ? 'Exemplo: 20% de cada venda (é o jeito da Central de Lojas).' : 'Um valor em reais que precisa sobrar em cada venda.';
+  }
+
+  function entradas() {
+    var ins = st.insumos.reduce(function (s, it) { return s + num(it.v); }, 0);
+    return {
+      custo: R(num(st.custo)), insumos: R(ins), desc: num(st.d) / 100, cupomRs: R(num(st.cr)), cupomPct: num(st.cp) / 100,
+      imposto: num(st.imp) / 100, adic: num(st.adic) / 100, tipo: st.tipo, afiliado: num(st.af) / 100, ads: num(st.ads) / 100,
+      devFacil: !!st.dev, campanha: num(st.camp) / 100, frete: R(num(st.frete))
+    };
+  }
+
+  function aviso(txt, grave) {
+    return '<div class="aviso' + (grave ? ' grave' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg><div>' + txt + '</div></div>';
+  }
+
+  function linha(nome, valor, como, cls) {
+    var z = Math.abs(valor) < 0.005 && !cls ? ' class="zero"' : (cls ? ' class="' + cls + '"' : '');
+    return '<tr' + z + '><td><span class="nome">' + nome + '</span>' + (como ? '<span class="como">' + como + '</span>' : '') + '</td><td class="val">' + rs(valor) + '</td></tr>';
+  }
+
+  var ultimo = null, avisosProduto = '';
+
+  function atualizar() {
+    // lê os campos
+    Object.keys(CAMPOS).forEach(function (k) { st[k] = $(CAMPOS[k]).value; });
+    if (st.fonte === 'filamento') { st.custo = BRL.format(custoFilamento().tot); $('custo').value = st.custo; }
+    $('fonte-selo').hidden = st.fonte !== 'filamento';
+    st.tipo = $('tipo').value; st.dev = $('dev').checked; st.r90 = $('r90').checked;
+    guardar();
+    var e = entradas();
+    var modo = st.modo, m = modo === 'rs' ? R(num(st.v)) : num(st.m) / 100;
+    var X = R(e.custo + e.insumos);
+    $('total-ins').textContent = rs(e.insumos);
+    $('total-custo').textContent = rs(X);
+    atualizarFilamento();
+    avisosProduto = st.aviso ? aviso(esc(st.aviso)) : '';
+    var cfx = custoFilamento();
+    if (st.fonte === 'filamento' && cfx.g > 0 && !(cfx.kg > 0)) avisosProduto += aviso('Preencha o preço do filamento deste produto. Sem ele o custo fica só com o tempo de impressora.', true);
+
+    var sug = precoPara(modo, m, e);
+    var zero = precoPara('rs', 0, e);
+    var P90 = sug ? (st.r90 ? preco90(sug.P, modo, m, e) : sug.P) : null;
+    var pt = num(st.pteste);
+    var testando = pt > 0;
+    $('voltar-sug').hidden = !testando;
+    var P = testando ? R(pt) : P90;
+    var avisos = avisosProduto;
+
+    if (P == null) {
+      $('h-label').textContent = 'Não dá para chegar nesse lucro';
+      $('h-preco').textContent = '—';
+      $('h-sub').textContent = 'As porcentagens somadas (taxas, imposto, anúncios e lucro) passam de 100% do preço. Baixe o lucro em % ou as taxas.';
+      $('h-cliente').textContent = '—'; $('h-cliente-sub').textContent = '';
+      $('r-rep').textContent = '—'; $('r-rep-s').textContent = ''; $('r-lucro').textContent = '—'; $('r-lucro-s').textContent = '';
+      $('avisos').innerHTML = aviso('Não existe preço que deixe esse lucro com essas taxas.', true);
+      $('conta').innerHTML = ''; $('como-preco').innerHTML = '';
+      ultimo = null;
+      return;
+    }
+    var r = calcula(P, e);
+    var meta = alvo(r, modo, m);
+
+    // topo
+    $('h-label').textContent = testando ? 'Preço que você está testando' : 'Anuncie por';
+    $('h-preco').textContent = rs(P);
+    var sub = [];
+    if (sug) sub.push((testando ? 'Sugerido: ' + rs(P90) + ' · ' : '') + 'mínimo exato ' + rs(sug.P));
+    if (zero) sub.push('abaixo de ' + rs(zero.P) + ' é prejuízo');
+    $('h-sub').textContent = sub.join(' · ');
+    $('h-cliente').textContent = rs(r.b);
+    $('h-cliente-sub').textContent = (r.desconto > 0 ? 'desconto de ' + rs(r.desconto) : 'sem desconto') + ' · ' + (r.cupom > 0 ? 'cupom de ' + rs(r.cupom) : 'sem cupom');
+    $('r-rep').textContent = rs(r.repasse);
+    $('r-rep-s').textContent = 'A Shopee fica com ' + rs(r.taxas) + (r.b > 0 ? ' (' + pct(r.taxas / r.b, 1) + ' do que o cliente paga)' : '');
+    $('r-lucro').textContent = rs(r.lucro);
+    var bom = r.lucro >= 0;
+    $('etapa2').className = 'etapa e2 ' + (bom ? 'bom' : 'ruim');
+    $('e2-ico').innerHTML = bom ? '<path d="M20 6 9 17l-5-5"/>' : '<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>';
+    $('r-lucro-s').textContent = bom
+      ? (r.b > 0 ? pct(r.lucro / r.b, 1) + ' do que o cliente paga' : '') + (X > 0 ? ' · ' + pct(r.lucro / X, 1) + ' sobre o seu custo' : '')
+      : 'Prejuízo: este preço não paga os custos.';
+
+    // avisos
+    if (e.custo <= 0) avisos += aviso('Preencha o custo do produto (ou escolha um da planilha) para o preço sugerido fazer sentido.', true);
+    if (testando && r.lucro < meta - 1e-9) avisos += aviso('Neste preço sobra ' + rs(r.lucro) + ', menos do que o lucro que você pediu (' + rs(meta) + ').', r.lucro < 0);
+    var ruim = faixaRuim(r, e);
+    if (ruim) avisos += aviso('A ' + rs(ruim.P) + ' sobraria mais (' + rs(ruim.lucro) + '), porque este preço caiu numa faixa de taxa mais cara (' + TAXAS.faixas[r.faixa].nome + ').', true);
+    if (!testando && sug && P90 === sug.P && st.r90 && Math.abs(sug.P * 100 % 100 - 90) > 0.5) avisos += aviso('O preço terminado em ,90 cairia numa faixa de taxa pior. Ficou o mínimo exato.');
+    if (r.metade) avisos += aviso('Abaixo de R$ 9 a tarifa fixa é metade do preço do item.');
+    else if (r.pd < 25) avisos += aviso('Abaixo de R$ 25 a tarifa fixa de R$ 4,50 come boa parte do preço. Um kit com mais unidades, cadastrado como um item, paga a tarifa uma vez só.');
+    if (e.tipo === 'cpf450' && r.pd < 12) avisos += aviso('CPF abaixo de R$ 12: a Shopee cobra um pouco menos que R$ 3 a mais, mas não publicou quanto. A conta usa o valor cheio.');
+    if (e.campanha > 0) avisos += aviso('O adicional de campanha não está confirmado pela Shopee. Use só se ele aparecer no extrato.');
+    $('avisos').innerHTML = avisos;
+
+    // conta por conta
+    var f = TAXAS.faixas[r.faixa];
+    var h = '';
+    h += '<tr class="cab"><td colspan="2">Etapa 1 · O que a Shopee te paga</td></tr>';
+    h += linha('Preço do anúncio', P, testando ? 'O preço que você digitou para testar.' : (st.r90 && P !== sug.P ? 'O primeiro preço terminado em ,90 a partir do mínimo exato (' + rs(sug.P) + ').' : 'O menor preço que deixa o lucro que você pediu.'), 'sub');
+    h += linha('Desconto da loja', -r.desconto, r.desconto > 0 ? pct(e.desc) + ' de ' + rs(P) + ' = ' + rs(r.desconto) + ' (arredondado ao centavo).' : 'Sem desconto.');
+    h += linha('Preço com desconto', r.pd, rs(P) + ' − ' + rs(r.desconto) + '. É por este preço que a Shopee escolhe a faixa: ' + f.nome + '.');
+    h += linha('Cupom da loja', -r.cupom, r.cupom > 0 ? (e.cupomPct > 0 ? pct(e.cupomPct) + ' de ' + rs(r.pd) + (e.cupomRs > 0 ? ' + ' + rs(e.cupomRs) : '') + ' = ' + rs(r.cupom) + '. ' : 'Cupom de ' + rs(r.cupom) + '. ') + 'Sai do seu bolso.' : 'Sem cupom.');
+    h += linha('O cliente paga pelo produto', r.b, rs(r.pd) + ' − ' + rs(r.cupom) + ' (sem o frete). Todas as taxas da Shopee são calculadas sobre este valor.', 'sub');
+    h += linha('Comissão', -r.bruta, pct(r.c - TAXAS.transacao, 1) + ' de ' + rs(r.b) + ' = ' + rs(r.bruta) + '. Nesta faixa a comissão é ' + pct(r.c) + '; o extrato mostra ' + pct(r.c - TAXAS.transacao, 1) + ' como comissão e 1,4% como taxa de transação.');
+    h += linha('Taxa de transação', -r.trans, '1,4% de ' + rs(r.b) + ' = ' + rs(r.trans) + '. Já faz parte da comissão de ' + pct(r.c) + '.');
+    h += linha('Taxa por item vendido', -r.fixo, r.metade ? 'Abaixo de R$ 9 é metade do preço: ' + rs(r.pd) + ' ÷ 2 = ' + rs(r.fixo) + '.' : 'Tarifa fixa da faixa ' + f.nome + ': ' + rs(r.fixo) + ' por unidade.');
+    h += linha('Adicional de vendedor CPF', -r.cpf, r.cpf > 0 ? 'R$ 3,00 por item, para CPF com mais de 450 pedidos em 90 dias.' : 'Não se aplica (CNPJ ou CPF com até 450 pedidos em 90 dias).');
+    h += linha('Taxa de serviço adicional', -r.serv, e.adic > 0 ? pct(e.adic) + ' de ' + rs(r.b) + ' = ' + rs(r.serv) + '.' : 'Sua loja não tem (0%).');
+    if (e.afiliado > 0) h += linha('Afiliado', -r.afi, pct(e.afiliado) + ' de ' + rs(r.b) + ' = ' + rs(r.afi) + ' (venda direta; na indireta paga 30% disso).');
+    if (e.devFacil) h += linha('Devolução Fácil', -r.dev, 'R$ 0,49 por pedido.');
+    if (e.campanha > 0) h += linha('Adicional de campanha (não confirmado)', -r.camp, pct(e.campanha) + ' de ' + rs(r.b) + ' = ' + rs(r.camp) + '.');
+    if (e.frete > 0) h += linha('Frete pago pela loja', -r.frete, 'Valor que você informou.');
+    h += linha('Total das taxas da Shopee', -r.taxas, r.b > 0 ? 'São ' + pct(r.taxas / r.b, 1) + ' do que o cliente paga.' : '', 'sub');
+    h += linha('A Shopee te paga', r.repasse, rs(r.b) + ' − ' + rs(r.taxas) + '. Cai na sua carteira de 1 a 10 dias depois da entrega.', 'forte');
+    h += '<tr class="cab"><td colspan="2">Etapa 2 · O que sobra depois de pagar tudo</td></tr>';
+    h += linha('A Shopee te paga', r.repasse, 'Resultado da etapa 1.', 'sub');
+    h += linha('Imposto', -r.imp, pct(e.imposto) + ' de ' + rs(r.pd) + ' (o preço com desconto, que vai na nota; do lado seguro, sem tirar o cupom) = ' + rs(r.imp) + '. Pago na guia do contador.');
+    if (e.ads > 0) h += linha('Shopee Ads', -r.ads, pct(e.ads) + ' de ' + rs(r.b) + ' = ' + rs(r.ads) + ' (ROAS ' + BRL.format(1 / e.ads) + ').');
+    var cf = custoFilamento();
+    h += linha('Custo do produto', -e.custo, st.fonte === 'filamento'
+      ? BRL.format(cf.g) + ' g × ' + rs(cf.kg) + '/kg ÷ 1.000 = ' + rs(cf.fil) + ' de filamento + ' + hhmm(cf.h) + ' h × ' + rs(cf.rh) + '/h = ' + rs(cf.imp) + ' de impressora. Total ' + rs(cf.tot) + ' (mesma conta da planilha Custo 3d).'
+      : e.custo > 0 ? 'O que você preencheu no item 1.' : 'Ainda não preenchido.');
+    var nomes = st.insumos.filter(function (it) { return num(it.v) > 0; }).map(function (it) { return esc(it.n || 'insumo') + ' ' + rs(num(it.v)); });
+    h += linha('Insumos', -e.insumos, nomes.length ? nomes.join(' + ') + ' = ' + rs(e.insumos) + '.' : 'Nenhum insumo preenchido.');
+    h += linha('Sobra para você', r.lucro, rs(r.repasse) + ' − ' + rs(r.imp) + (r.ads > 0 ? ' − ' + rs(r.ads) : '') + ' − ' + rs(e.custo) + ' − ' + rs(e.insumos) + ' = ' + rs(r.lucro) + '.', 'forte');
+    h += linha('Lucro que você pediu', meta, modo === 'custo' ? pct(m) + ' de ' + rs(X) + ' (seu custo: produto + insumos).' : modo === 'preco' ? pct(m) + ' de ' + rs(r.b) + ' (o que o cliente paga).' : 'Valor fixo que você pediu.');
+    $('conta').innerHTML = h;
+
+    // como o preço foi calculado
+    var c = '';
+    if (sug) {
+      var a = sug.a, fa = TAXAS.faixas[a.i];
+      var partes = ['comissão ' + pct(fa.c)];
+      if (e.adic > 0) partes.push('taxa adicional ' + pct(e.adic));
+      if (e.afiliado > 0) partes.push('afiliado ' + pct(e.afiliado));
+      if (e.campanha > 0) partes.push('campanha ' + pct(e.campanha));
+      if (e.ads > 0) partes.push('anúncios ' + pct(e.ads));
+      if (a.mb > 0) partes.push('lucro ' + pct(a.mb));
+      var fixos = [];
+      if (X > 0) fixos.push('seu custo ' + rs(X));
+      if (a.kc > 0) fixos.push('lucro ' + pct(a.kc) + ' do custo ' + rs(R(a.kc * X)));
+      if (a.V0 > 0) fixos.push('lucro fixo ' + rs(a.V0));
+      if (fa.fixo > 0) fixos.push('tarifa fixa ' + rs(fa.fixo));
+      if (a.cpf > 0) fixos.push('adicional CPF ' + rs(a.cpf));
+      if (a.dev > 0) fixos.push('Devolução Fácil ' + rs(a.dev));
+      if (e.frete > 0) fixos.push('frete ' + rs(e.frete));
+      if (e.cupomRs > 0) fixos.push('cupom ' + rs(e.cupomRs) + ' × ' + BRL.format(a.A - a.mb) + ' = ' + rs(R(e.cupomRs * (a.A - a.mb))));
+      c += '<div class="passo"><ol>';
+      c += '<li><b>Faixa:</b> o preço cai na faixa ' + fa.nome + ' (comissão ' + pct(fa.c) + (fa.metade ? ', tarifa de metade do preço' : ' + ' + rs(fa.fixo)) + ').</li>';
+      c += '<li><b>Parte de cada real que fica com você:</b> 100% − ' + partes.join(' − ') + ' = ' + pct(a.A - a.mb, 1) +
+        (e.cupomPct > 0 ? '; vezes ' + pct(1 - e.cupomPct) + ' por causa do cupom de ' + pct(e.cupomPct) : '') +
+        (e.imposto > 0 ? '; menos o imposto de ' + pct(e.imposto) : '') + (a.h > 0 ? '; menos 50% da tarifa de metade do preço' : '') +
+        ' = <b>' + pct(a.den, 2) + '</b>.</li>';
+      c += '<li><b>Valores fixos que o preço precisa pagar:</b> ' + (fixos.length ? fixos.join(' + ') : 'nenhum') + ' = <b>' + rs(a.num) + '</b>.</li>';
+      c += '<li><b>Preço com desconto:</b> ' + rs(a.num) + ' ÷ ' + pct(a.den, 2) + ' = <b>' + rs(R(a.pd)) + '</b>.</li>';
+      c += '<li><b>Preço do anúncio:</b> ' + (e.desc > 0 ? rs(R(a.pd)) + ' ÷ (100% − ' + pct(e.desc) + ' de desconto) = ' : '') + '<b>' + rs(a.P0) + '</b>.</li>';
+      c += '<li><b>Conferência centavo a centavo:</b> com os arredondamentos da Shopee, ' + (sug.k === 0 ? rs(a.P0) + ' já deixa o lucro pedido.' : 'foi preciso subir ' + sug.k + ' centavo' + (sug.k > 1 ? 's' : '') + ', para ' + rs(sug.P) + '.') + '</li>';
+      if (st.r90 && P90 !== sug.P) c += '<li><b>Preço bonito:</b> o primeiro preço terminado em ,90 a partir de ' + rs(sug.P) + ' é <b>' + rs(P90) + '</b>.</li>';
+      c += '</ol></div>';
+    }
+    if (zero) c += '<p class="ajuda" style="margin-top:12px">Preço em que a sobra fica perto de zero: ' + rs(zero.P) + '. Abaixo dele você paga para vender.</p>';
+    $('como-preco').innerHTML = c;
+
+    ultimo = { P: P, r: r, e: e, meta: meta, sug: sug, zero: zero, P90: P90 };
+  }
+
+  function custoFilamento() {
+    var g = num(st.fg), kg = num(st.fkg), hh = horas(st.fh), rh = num(st.frh);
+    var filx = g / 1000 * kg, impx = hh * rh;
+    return { g: g, kg: kg, h: hh, rh: rh, fil: R(filx), imp: R(impx), tot: R(filx + impx) };
+  }
+  function atualizarFilamento() {
+    var c = custoFilamento();
+    if (!(c.g > 0) && !(c.h > 0)) { $('f-conta').innerHTML = 'Escolha um produto da planilha ou preencha as gramas e o tempo.'; return c.tot; }
+    $('f-conta').innerHTML = 'Filamento: ' + BRL.format(c.g) + ' g × ' + rs(c.kg) + '/kg ÷ 1.000 = <b>' + rs(c.fil) + '</b><br>Impressora: ' + hhmm(c.h) + ' h (' + BRL.format(c.h) + ' h) × ' + rs(c.rh) + '/h = <b>' + rs(c.imp) + '</b><br>Total: <b>' + rs(c.tot) + '</b>';
+    return c.tot;
+  }
+
+  function status(t) { $('status').textContent = t; setTimeout(function () { if ($('status').textContent === t) $('status').textContent = ''; }, 4000); }
+
+  // eventos
+  // estes dois rodam antes da conta: custo digitado deixa de vir do filamento; mexer nas gramas ou no tempo tira o aviso do produto
+  $('custo').addEventListener('input', function () { st.fonte = 'manual'; st.aviso = ''; });
+  ['f-g', 'f-h'].forEach(function (id) { $(id).addEventListener('input', function () { st.aviso = ''; }); });
+  ['f-g', 'f-kg', 'f-h', 'f-rh'].forEach(function (id) { $(id).addEventListener('input', function () { st.fonte = 'filamento'; }); });
+  Object.keys(CAMPOS).forEach(function (k) { $(CAMPOS[k]).addEventListener('input', atualizar); });
+  var dl = $('lista-produtos');
+  PRODUTOS.forEach(function (p) { var o = document.createElement('option'); o.value = p.n + ' · SKU ' + p.s; dl.appendChild(o); });
+  $('busca').addEventListener('input', function () {
+    var v = this.value.trim().toLowerCase(), achou = null;
+    PRODUTOS.forEach(function (p) { if (!achou && (p.n + ' · SKU ' + p.s).toLowerCase() === v) achou = p; });
+    if (!achou) return;
+    st.nome = achou.n; $('nome').value = achou.n;
+    $('f-g').value = BRL.format(achou.g); $('f-h').value = hhmm(achou.h);
+    st.fonte = 'filamento'; st.aviso = achou.a || '';
+    atualizar();
+    status('Produto escolhido: ' + achou.n + '. Confira o preço do filamento.');
+    $('f-kg').focus(); $('f-kg').select();
+  });
+  ['tipo', 'dev', 'r90'].forEach(function (id) { $(id).addEventListener('change', atualizar); });
+  $('loja-preset').addEventListener('change', function () {
+    st.preset = this.value;
+    if (this.value === 'ilum') $('adic').value = '0';
+    if (this.value === 'deco') $('adic').value = '5';
+    atualizar();
+  });
+  $('adic').addEventListener('input', function () {
+    var a = num(this.value);
+    var p = a === 0 ? 'ilum' : a === 5 ? 'deco' : 'outra';
+    if (st.preset !== 'outra' || p !== 'outra') { st.preset = p; $('loja-preset').value = p; }
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { st.modo = b.dataset.modo; marcarModo(); atualizar(); });
+  });
+  $('add-insumo').addEventListener('click', function () {
+    st.insumos.push({ n: '', v: '' }); desenharInsumos(); atualizar();
+    var ins = $('insumos').querySelectorAll('.insumo'); ins[ins.length - 1].querySelector('input').focus();
+  });
+  $('voltar-sug').addEventListener('click', function () { $('pteste').value = ''; atualizar(); $('pteste').focus(); });
+  $('imprimir').addEventListener('click', function () { window.print(); });
+  var limparArmado = false;
+  $('limpar').addEventListener('click', function () {
+    if (!limparArmado) {
+      limparArmado = true; this.lastChild.textContent = 'Toque de novo para apagar';
+      var btn = this; setTimeout(function () { limparArmado = false; btn.lastChild.textContent = 'Começar de novo'; }, 4000);
+      return;
+    }
+    limparArmado = false; this.lastChild.textContent = 'Começar de novo';
+    st = JSON.parse(JSON.stringify(PADRAO)); $('busca').value = ''; preencher(); atualizar(); status('Tudo apagado. Começando de novo.');
+  });
+  $('copiar').addEventListener('click', function () {
+    if (!ultimo) return;
+    var u = ultimo, r = u.r;
+    var t = (st.nome ? st.nome + '\n' : '') +
+      'Preço do anúncio: ' + rs(u.P) + '\n' +
+      'O cliente paga: ' + rs(r.b) + ' (desconto ' + rs(r.desconto) + ', cupom ' + rs(r.cupom) + ')\n' +
+      'Etapa 1 · A Shopee te paga: ' + rs(r.repasse) + ' (taxas ' + rs(r.taxas) + ')\n' +
+      'Etapa 2 · Sobra para você: ' + rs(r.lucro) + ' (imposto ' + rs(r.imp) + ', custo ' + rs(u.e.custo) + ', insumos ' + rs(u.e.insumos) + (r.ads > 0 ? ', Ads ' + rs(r.ads) : '') + ')\n' +
+      (u.zero ? 'Abaixo de ' + rs(u.zero.P) + ' é prejuízo.\n' : '') + 'Taxas da Shopee conferidas em ' + TAXAS.conferidas + '.';
+    var feito = function () { status('Resumo copiado.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(feito, function () { copiaVelha(t); feito(); });
+    else { copiaVelha(t); feito(); }
+  });
+  function copiaVelha(t) {
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (err) {} document.body.removeChild(ta);
+  }
+
+  preencher();
+  atualizar();
+})();
+</script>
+</body>
+</html>

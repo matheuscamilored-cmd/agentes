@@ -1,0 +1,69 @@
+Criação e Edição de Anúncios
+Conheça a ferramenta Afiliados do Vendedor
+17-04-2026
+Os consumidores buscam cada vez mais opiniões antes de comprar. Para atender a essa demanda, a Shopee apresenta a ferramenta Afiliados do Vendedor, que recompensa quem gera vendas para a plataforma.
+Os Afiliados selecionam produtos da Shopee para recomendar por meio de links personalizados, recebendo comissões por cada venda realizada através deles. Essa ferramenta aumenta a visibilidade de produtos e marcas, permitindo a divulgação em redes sociais , Shopee Video e Shopee Live .
+Atualmente, a Shopee já conta com mais de 5 milhões de afiliados, que possuem diferentes canais de comunicação e uma ampla base de seguidores.
+📍 Importante A ferramenta está disponível apenas para vendedores CNPJ na Shopee.
+Quais os benefícios da ferramenta?
+A Afiliados do Vendedor conecta marcas a uma grande rede de afiliados, que criam conteúdos para divulgar produtos e aumentar suas vendas. Entre os benefícios, destacam-se:
+Maior alcance, levando a mensagem da marca para mais pessoas;
+Mais credibilidade, através de recomendações confiáveis;
+Parcerias flexíveis, adaptadas aos objetivos de cada marca.
+Como o Afiliados do Vendedor funciona?
+📍 Importante O vendedor pode definir o percentual de comissão que irá pagar ao afiliado que vender os produtos adicionados à sua campanha, com um mínimo de 4%;
+Se o vendedor criar uma campanha e decidir cancelá-la, o cancelamento será imediato, no entanto ela continuará ativa por mais 7 dias corridos e novos pedidos poderão surgir durante este período;
+A comissão é paga integralmente pelo vendedor caso a venda trazida pelo afiliado seja direta e validada (entregue e não devolvida);
+A comissão é paga parcialmente (30%) pelo vendedor caso a venda trazida pelo afiliado seja indireta e validada (entregue e não devolvida);
+As vendas diretas ocorrem quando o afiliado promove um link específico de um produto, o usuário clica no link compartilhado e realiza a compra deste mesmo produto ou de outro produto de sua loja que também tenha um link atribuído (ou seja, que tenha campanha ativa). O mesmo acontece com o compartilhamento das lojas;
+As vendas indiretas ocorrem quando o afiliado promove um link específico de um produto de outro vendedor, o usuário clica no link compartilhado mas realiza a compra deste mesmo produto na sua loja, desde que também tenha um link atribuído. Neste caso, será cobrado 30% do valor de uma venda direta.
+Como funciona a interação entre vendedor, afiliado e comprador?
+Entenda como funciona o fluxo de uma campanha em Afiliados do Vendedo r :
+Descoberta: onde os afiliados encontram os produtos?
+Todos os afiliados da Shopee são elegíveis para escolher os produtos das campanhas para divulgação. Eles encontram esses produtos por meio do selo Comissão Extra , que aparece nos itens. Os afiliados podem localizá-los ao navegar pela Shopee ou no Portal do Afiliado.
+Seleção: o que faz um afiliado escolher um produto?
+Os afiliados consideram uma série de fatores para escolher um produto para divulgação: o percentual de comissão oferecido pelo vendedor, familiaridade com o produto, potencial de viralização, avaliações do produto, entre outros.
+Finalização: como o afiliado calcula seus ganhos?
+Quando o afiliado avalia a comissão recebida, ele considera o valor total com base na seguinte fórmula:
+Comissão Total = Preço do Produto * Número de Pedidos Finalizados * Taxa de Comissão oferecida pelo vendedor.
+Como acessar a ferramenta?
+Na Central do Vendedor , acesse a Central de Marketing . Em seguida, clique em Afiliados do Vendedor . Ou clique em Afiliados do Vendedor no menu suspenso.
+Você também pode acessar através do widget , na tela inicial da Central do Vendedor.
+Quais são os recursos da Afiliados do Vendedor ?
+⚠️ Atenção Alguns recursos estão disponíveis apenas para vendedores selecionados.
+1) Campanha
+Neste espaço, você poderá criar uma campanha aberta para oferecer um percentual extra a quaisquer afiliados que divulgarem seus produtos ou sua loja inteira; ou uma campanha exclusiva, onde você pode escolher afiliados específicos para fechar parcerias. Para mais detalhes sobre este tema, confira o artigo .
+2) Criadores
+Aqui, você pode visualizar uma lista detalhada de afiliados, incluindo informações sobre o número total de seguidores nas redes sociais, cliques recebidos em seus links, além do total de pedidos e vendas realizadas. Também é possível aplicar filtros para identificar potenciais afiliados e estabelecer parcerias, seja para campanhas exclusivas ou para oferecer amostras grátis. Para mais detalhes sobre este tema, confira o artigo .
+3) Hub de Afiliados
+O Hub de Afiliados é composto por agências que gerenciam uma rede de afiliados especializados na produção de conteúdo. Ou seja, ao invés de falar diretamente com um afiliado, ao contatar um hub, você estará se comunicando com uma rede de afiliados. Nesse ambiente, você pode conhecer os hubs e seus principais afiliados, além de entrar em contato com eles para explorar potenciais parcerias. Para mais detalhes sobre este tema, confira o artigo .
+4) Desempenho
+Aqui, você pode acompanhar o desempenho de suas ações utilizando a ferramenta, além de acessar as principais análises, como: análise de campanha, conteúdo, produto e de afiliados. Dessa forma, será possível entender o que está gerando melhores resultados e ajustar suas estratégias conforme necessário. Para mais detalhes sobre este tema, confira o artigo .
+5) Relatório
+No Relatório, você pode consultar todos os pedidos gerados pelos afiliados por meio da ferramenta, assim como as transações realizadas. Além disso, é possível utilizar filtros para refinar sua busca. Para mais detalhes sobre este tema, confira o artigo .
+💡 Dicas Não é vendedor e quer ser afiliado? Conheça o Programa de Afiliados Shopee .
+Para mais informações sobre o Programa de Afiliados Shopee , confira o artigo .
+Detalhes sobre a cobrança de comissões de Afiliados
+Como é identificado que a venda veio através da atribuição do clique do Afiliado:
+O comprador deve comprar o item da sua loja através do link do Afiliado Shopee para que a venda seja identificada e atribuída como direta ou indireta
+O comprador tem até 7 dias para concluir a compra após clicar no link para que a venda seja considerada pela ferramenta, após o período não é cobrada a comissão;
+Cálculo da comissão será feito pela ferramenta e concedido com base no tipo de atribuição de referência:
+Nos pedidos Diretos: cobrança de 100% do valor da comissão extra definida pelo vendedor
+Nos pedidos Indiretos: cobrança parcial do valor da comissão extra (30%) definida pelo vendedor
+Pedidos pendentes ou fraudulentos não serão cobrados, apenas vendas concluídas e entregues.
+A comissão é cobrada na carteira do vendedor assim que o pedido for atualizado como concluído, ou seja, entregue ao comprador - após isso, o valor do pedido fica disponível também para saque do pedido. Em casos de Devolução e Reembolso , a comissão só será cobrada do vendedor se o reembolso for solicitado depois de o comprador confirmar a compra. Caso seja antes dos 7 dias de Garantia Shopee, o vendedor não será cobrado.
+Caso o vendedor não tenha saldo no momento do desconto do valor, ele receberá um link para pagamento via PIX. Se persistir inadimplente com a ferramenta, perderá o acesso.
+Como o vendedor visualiza nos pedidos
+No detalhe do pedido, ele terá acesso ao valor que foi descontado em comissões nos pedidos de Afiliados do Vendedor.
+Diferença entre comissão da loja e comissão do produto
+A comissão da loja é sempre considerada o “piso” das comissões, então nenhum produto deve ter uma comissão atribuída abaixo do valor. Porém, caso tenha uma campanha de produto ativa com uma comissão diferente, cada item será cobrado de acordo com o que foi criado pelo vendedor.
+Exemplo:
+Comissão da Loja: 5%
+Comissão do Produto - Camisa: 7%
+Pedido do comprador: 1 Camisa (7% de comissão) + 1 bolsa (item da loja que está na comissão de 5%) - cada item será cobrado individualmente, de acordo com a comissão definida.
+Exemplo de como é feita a cobrança de comissão de um produto em campanha:
+Dicas e boas práticas para o uso da ferramenta
+📍Importante Ao pausar ou cancelar uma campanha, você ainda poderá receber pedidos pela ferramenta pelos próximos 7 dias dos itens adicionados;
+Em caso de edição, a taxa de comissão sempre deve ser editada para um valor mais alto do que o atual;
+Ao definir uma campanha, você poderá encerrá-la a qualquer momento mas só poderá criar uma campanha novamente depois de 7 dias.
+Última atualização: 13de julho de 2026
