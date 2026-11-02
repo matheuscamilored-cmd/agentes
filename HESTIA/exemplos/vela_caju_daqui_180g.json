@@ -1,0 +1,48 @@
+{
+  "produto": "Vela Caju Daqui 180 g (MACAJU, coleção Quintal)",
+  "tipo": "vela",
+  "regime": "artesanal",
+  "peso_liquido_g": 180,
+  "sobra_enchimento_g": 3,
+  "unidades": 24,
+  "perda_pct": 3,
+  "validade_meses": 12,
+  "fragrancia": {
+    "nome": "Essência de caju para vela [CONFERIR fornecedor]",
+    "pct": 8,
+    "base": "cera",
+    "max_fabricante_cera_pct": 10,
+    "categoria_ifra": "12",
+    "limite_ifra_pct": null,
+    "preco_kg": 180.0
+  },
+  "componentes": [
+    {
+      "nome": "Cera de soja para pote [CONFERIR marca e ficha]",
+      "pct": 100,
+      "preco_kg": 32.0
+    }
+  ],
+  "por_unidade": [
+    {
+      "nome": "Pote de vidro 250 mL com tampa [CONFERIR]",
+      "custo": 6.5
+    },
+    {
+      "nome": "Pavio de algodão com base metálica [CONFERIR série e tamanho]",
+      "custo": 0.6
+    },
+    {
+      "nome": "Adesivo para fixar o pavio",
+      "custo": 0.08
+    },
+    {
+      "nome": "Rótulo e etiqueta de cuidados",
+      "custo": 0.55
+    }
+  ],
+  "mao_de_obra": {
+    "min_por_unidade": 6,
+    "custo_hora": 25.0
+  }
+}
