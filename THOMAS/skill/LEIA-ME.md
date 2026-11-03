@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.25 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_25_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.26 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_26_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_25_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_26_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -27,3 +27,5 @@ Conferência da v6.23 (28/10/2026): documento principal 1247 de 1247 linhas, bib
 Conferência da v6.24 (29/10/2026): documento principal 1251 de 1251 linhas, biblioteca 490 de 490, 0 linhas faltando. Feita a partir da v6.23; a v6.22 continua no PR #38, aberto.
 
 Conferência da v6.25 (01/11/2026): documento principal 1255 de 1255 linhas, biblioteca 490 de 490, 0 linhas faltando. Feita a partir da v6.24; a v6.22 continua no PR #38, aberto.
+
+Conferência da v6.26 (03/11/2026): documento principal 1260 de 1260 linhas, biblioteca 490 de 490, 0 linhas faltando. Feita a partir da v6.25; a v6.22 continua no PR #38, aberto.
