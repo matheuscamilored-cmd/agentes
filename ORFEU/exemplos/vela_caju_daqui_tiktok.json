@@ -1,0 +1,45 @@
+{
+  "produto": "Vela Caju Daqui 180 g (MACAJU, coleção Quintal)",
+  "loja": "MACAJU [CONFERIR: loja no TikTok Shop ainda não existe]",
+  "preco_vitrine": 59.9,
+  "desconto_vendedor": 0.0,
+  "custo_produto": 18.33,
+  "embalagem_envio": 2.5,
+  "imposto_pct": 6.0,
+  "vendedor_novo_isento": false,
+  "afiliado_pct": 12.0,
+  "roi_anuncio": 6.0,
+  "margem_minima_pct": 10.0,
+  "devolucao": {
+    "taxa_pct": 3.0,
+    "perda_por_devolucao": 12.0
+  },
+  "pendencias": [
+    "Produto do regime artesanal da Anvisa: TikTok Shop vale como 'marketplace próprio'? OK do MURDOCK antes de anunciar (base A6.2)",
+    "Qualificação da categoria Beleza no TikTok Shop Brasil (base A6.2)",
+    "Custo do produto da HÉSTIA (exemplo de 01/11/2026) e imposto de 6% são de exemplo: confirmar com o MIDAS"
+  ],
+  "tarifas": {
+    "base_viva": "ORFEU_base_2026_11_03.md",
+    "conferida_em": "2026-11-03",
+    "reconferir_ate": "2027-02-03",
+    "itens": "A2.1, A2.3, A2.4, A2.5",
+    "forca": "[SECUNDÁRIA] (duas fontes que citam a TikTok Shop Academy)",
+    "comissao": [
+      {
+        "abaixo_de": 50.0,
+        "pct": 10.0,
+        "fixa_por_item": 4.0
+      },
+      {
+        "a_partir_de": 50.0,
+        "pct": 6.0,
+        "fixa_por_item": 6.0
+      }
+    ],
+    "frete_programa": {
+      "pct": 6.0,
+      "teto_por_produto": 50.0
+    }
+  }
+}
