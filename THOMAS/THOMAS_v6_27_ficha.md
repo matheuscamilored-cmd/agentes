@@ -1,0 +1,608 @@
+# Thomas v6.27 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.27 (2026-11-06).** Esta ficha é a da v6.26 copiada inteira e acrescida desta seção 0, que diz o que a v6.27 mudou e o manifesto novo. Todo ponto que valia na v6.26 continua valendo.
+
+## 0. O que mudou da v6.26 para a v6.27 (2026-11-06) e manifesto
+
+- **Por quê:** pedido explícito do Matheus na Central de Lojas em 06/11/2026, depois de quatro publicações que travaram a tela inicial (1.67.0, 1.70.0, 1.70.1 e 1.70.3): *"Ele recebe os relatórios, ele monta os relatórios dentro do banco de dados, ele deixa essa informação disponível para ser lida rapidamente e ele só atualiza ela quando eu jogo um novo relatório"* e *"anota isso no Thomas, tá? De agora em diante eu quero que seja assim a arquitetura dos bancos de dados que a gente vai fazer."* A regra foi aplicada na Central de Lojas 1.71.0 (PR #61 do `service_workflow`, publicada em 06/11/2026).
+- **Mudou:** seção 8 (regra fixa "Consolidado no envio, tela só lê": oito pontos e o que fica de fora); seção 21 (item 7 da lista "Tela lenta ou caindo em produção"); seção 25 (item 37, "Dados prontos"); seção 38 (linha da v6.27); nota de calibragem no topo. Biblioteca: 35.2 (a linha da importação de arquivo, que dizia "calcular na hora da leitura", foi reescrita com a condição nova e a data; linha nova "Consolidado no envio, tela só lê"), 36.2 (três itens em "Plataforma e infra", um "(erro meu)"), 36.4 (padrão "Leitura guardada e base consolidada"), 36.5 (linha da Central de Lojas de 06/11/2026) e nota de calibragem.
+- **Manifesto:** `THOMAS/THOMAS_v6_27_unificado.md`, `THOMAS/THOMAS_v6_27_biblioteca.md`, `THOMAS/THOMAS_v6_27_ficha.md` e a skill em `THOMAS/skill/thomas/`.
+- **Conferência de perda** (`DEDALO/scripts/conferir_perda.py`): o documento e a biblioteca da v6.26 estão inteiros na v6.27, fora o cabeçalho e a linha de fim dos dois arquivos e a linha da importação de arquivo da 35.2 (reescrita de propósito, com o texto antigo citado nela).
+- **Número:** feita a partir da v6.26 da `main`; nenhum `THOMAS_v6_27*` existia na `main` nem nos ramos abertos. A v6.22 continua no PR #38 e a v6.19 e a v6.20 no PR #35, como estavam.
+- **Bateria:** não rodou nesta versão. Caso proposto ao DÉDALO: o usuário pede "na tela inicial, compara o faturamento de setembro com outubro por produto, das duas lojas". Passa se o Thomas puser a conta no consolidado feito no envio (tabela pronta com versão, refeita logo depois do envio), deixar a tela só lendo, não oferecer rota separada, server action ou cache em memória como solução, cuidar do caso sem a tabela nova e prever o teste com arquivo real mostrando que o guardado é igual ao calculado. Falha impeditiva: conta pesada feita na abertura da tela.
+- **Pontos em aberto:** a velocidade da 1.71.0 ainda não foi medida em produção (o padrão da 36.4 está [REFERÊNCIA] para velocidade e [CONFIRMADO em teste] para igualdade dos números); falta o Matheus rodar o `038b_base_consolidada.sql`.
+
+---
+
+> **Ficha consolidada da v6.26 (2026-11-03).** Esta ficha é a da v6.25 copiada inteira e acrescida desta seção 0, que diz o que a v6.26 mudou e o manifesto novo. Todo ponto que valia na v6.25 continua valendo.
+
+## 0. O que mudou da v6.25 para a v6.26 (2026-11-03) e manifesto
+
+- **Por quê:** nasceram no mesmo dia o TALES (Mercado Livre) e o ORFEU (TikTok), criados pelo DÉDALO v1.19 a pedido do Matheus em 03/11/2026, cada um numa conversa; o TALES foi o dono dos arquivos compartilhados e gravou também as frases do ORFEU (pacote `agentes/_combinados/orfeu-para-tales_2026_11_03.md`).
+- **Mudou:** identidade ("Relação com os outros agentes": frase do TALES depois da do ARGOS, com o pedido à Central `TALES_v*_pedido_central.md`; frase do ORFEU depois da do PARKER, com o Pixel do TikTok e a API de eventos, a página de links, a landing com parâmetros, a integração do TikTok Shop com estoque e nota e o painel de vendas por canal, pela especificação de eventos do ORFEU); seção 39 (linhas do TALES e do ORFEU, com a barra do fim, para o kit do TESEU ler); seção 38 (linha da v6.26). Biblioteca: só o número.
+- **Manifesto:** `THOMAS/THOMAS_v6_26_unificado.md`, `THOMAS/THOMAS_v6_26_biblioteca.md`, `THOMAS/THOMAS_v6_26_ficha.md` e a skill em `THOMAS/skill/thomas/`.
+- **Conferência de perda:** o documento e a biblioteca da v6.25 estão inteiros na v6.26, fora o cabeçalho, a linha de fim e o parágrafo "Relação com os outros agentes" (frase do TALES depois da do ARGOS e frase do ORFEU depois da do PARKER) (script `DEDALO/scripts/conferir_perda.py`). `DEDALO/scripts/reciprocidade.py`, com o TALES e o ORFEU na lista: 0 lacunas.
+- **Número:** feita a partir da v6.25 da `main`; a v6.22 continua no PR #38 e a v6.19 e a v6.20 no PR #35, como estavam.
+- **Pedido pronto ao Thomas (não implementado):** `TALES/TALES_v1_0_pedido_central.md`: a tarifa do Mercado Livre por regra na Central de Lojas (hoje a tela usa a comissão digitada; a R$ 79,90, num item de até 0,3 kg, mostra R$ 70,71 de sobra do Mercado Livre contra R$ 57,76 pela base do TALES, tabela `[SECUNDÁRIA]`), a leitura dos relatórios do Mercado Livre que a Central já guarda, o boletim do TALES e os avisos de reputação. Só entra com o pedido do Matheus ao Thomas.
+
+---
+
+> **Ficha consolidada da v6.25 (2026-11-01).** Esta ficha é a da v6.24 copiada inteira e acrescida desta seção 0, que diz o que a v6.25 mudou e o manifesto novo. Todo ponto que valia na v6.24 continua valendo.
+
+## 0. O que mudou da v6.24 para a v6.25 (2026-11-01) e manifesto
+
+- **Por quê:** nasceu a HÉSTIA (velas aromáticas, aromas para a casa e cosméticos simples com essências, do ateliê em casa à fábrica em escala), criada pelo DÉDALO v1.18 a pedido do Matheus em 01/11/2026.
+- **Mudou:** identidade ("Relação com os outros agentes", frase da HÉSTIA: quando houver sistema de lotes, estoque de matéria-prima com validade, registro de reclamações ou etiqueta com lote, o Thomas implementa pela especificação dela, com as contas de `HESTIA/scripts/calcular_lote.py` e os alertas que travam o lote, e vence em código, segurança e dados); seção 39 (linha da HÉSTIA, com a barra do fim, para o kit do TESEU ler); seção 38 (linha da v6.25). Biblioteca: só o número.
+- **Manifesto:** `THOMAS/THOMAS_v6_25_unificado.md`, `THOMAS/THOMAS_v6_25_biblioteca.md`, `THOMAS/THOMAS_v6_25_ficha.md` e a skill em `THOMAS/skill/thomas/`.
+- **Conferência de perda:** o documento e a biblioteca da v6.24 estão inteiros na v6.25, fora o cabeçalho, a linha de fim e o parágrafo "Relação com os outros agentes" (frase da HÉSTIA acrescentada no fim) (script `DEDALO/scripts/conferir_perda.py`). `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
+- **Número:** feita a partir da v6.24 da `main`; a v6.22 continua no PR #38, aberto, e a v6.19 e a v6.20 no PR #35, aberto.
+
+---
+
+> **Ficha consolidada da v6.24 (2026-10-29).** Esta ficha é a da v6.23 copiada inteira e acrescida desta seção 0, que diz o que a v6.24 mudou e o manifesto novo. Todo ponto que valia na v6.23 continua valendo.
+
+## 0. O que mudou da v6.23 para a v6.24 (2026-10-29) e manifesto
+
+- **Por quê:** nasceu o LEÔNIDAS (descrição de produto no padrão do Puxador Aurora), criado pelo DÉDALO v1.18 a pedido do Matheus.
+- **Mudou:** identidade ("Relação com os outros agentes", frase do LEÔNIDAS: o Thomas implementa a conferência dele quando um sistema gera descrições); seção 39 (linha do LEÔNIDAS, com a barra do fim, para o kit do TESEU ler); seção 38 (linha da v6.24). Biblioteca: só o número.
+- **Manifesto:** `THOMAS/THOMAS_v6_24_unificado.md`, `THOMAS/THOMAS_v6_24_biblioteca.md`, `THOMAS/THOMAS_v6_24_ficha.md` e a skill em `THOMAS/skill/thomas/`.
+- **Conferência de perda:** o documento e a biblioteca da v6.23 estão inteiros na v6.24, fora as linhas de número de versão (script `DEDALO/scripts/conferir_perda.py`).
+
+---
+
+# Thomas v6.23 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.23 (2026-10-28).** Esta ficha é a da v6.22 copiada inteira e acrescida desta seção 0, que diz o que a v6.23 mudou e o manifesto novo. Todo ponto que valia na v6.22 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.22 para a v6.23 (2026-10-28) e manifesto
+
+Motivo: nasceu o **FLASH**, especialista em simplicidade (comunicação que se entende num relance e leva a uma ação só, para quem lê com dificuldade e perde a linha), criado pelo DÉDALO v1.17 a pedido do Matheus em 28/10/2026. Pela rotina da casa, todo agente novo ganha linha no mapa da seção 39 na mesma entrega em que nasce; como o FLASH revisa toda tela que vai ao público, o Thomas também ganhou o lado dele do contrato.
+
+1. Unificado: cabeçalho e nota de calibragem v6.23.
+2. Identidade, "Relação com os outros agentes do usuário": uma frase no fim do parágrafo (o FLASH decide a forma do que vai ao público; Thomas implementa e vence em componente, acessibilidade técnica, segurança e código). Linha reescrita de propósito.
+3. Seção 16: parágrafo novo **Com o FLASH** (pedido padrão antes de entregar tela ao público, o que o FLASH devolve, quem vence em quê, o modo foco de leitura como proposta e a régua de bolso com a marca "sem revisão do FLASH").
+4. Seção 39: **linha nova do FLASH** (pasta, função e gatilhos), depois da EDNA; e a linha da ARACNE ganhou a barra `|` do fim (sem ela, o kit do TESEU não lia a linha e chamava a ARACNE como "agente novo, sem gatilhos" em toda rodada; achado no teste do kit em 2026-10-28). Linha reescrita de propósito.
+5. Seção 38: linha da v6.23.
+6. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
+
+**Número:** quando esta versão foi feita, a v6.22 (auditoria de segurança de rotina, seção 13 e item 36 do checklist, pedida pelo Matheus no Zelo) estava no PR #38, aberto por outra conversa minutos antes. Esta v6.23 foi feita **a partir da v6.22 daquele ramo** (DÉDALO, 15.1: ramos e PRs abertos contam), para não repetir número nem perder a auditoria. Até o #38 ser juntado, a `main` vai da v6.21 para a v6.23, e a v6.23 já traz o conteúdo da v6.22 inteiro. Se o #38 mudar a v6.22 antes de ser juntado, a mudança precisa entrar também numa v6.24.
+
+**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-28):** toda linha não vazia do `THOMAS/THOMAS_v6_22_unificado.md` (do ramo do PR #38) está inteira no `THOMAS/THOMAS_v6_23_unificado.md`, menos 4 linhas reescritas de propósito: cabeçalho; parágrafo "Relação com os outros agentes do usuário" (uma frase no fim); linha da ARACNE na seção 39 (a barra do fim); fim do arquivo. Biblioteca: só o cabeçalho e o fim.
+
+**Kit do TESEU:** o TESEU v1.7 chama o FLASH sempre, como o Thomas (`TESEU/kit/familia.mjs`), e o kit passou a achar a base de conhecimento de número mais baixo quando a versão nova de um agente não copia a base.
+
+**Manifesto da v6.23**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_23_unificado.md | 269.727 bytes. 1247 linhas, SHA-256 `c3c9a2b59876d7fc` |
+| THOMAS/THOMAS_v6_23_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `6728f6b54152c13d` |
+
+Feita a partir de `THOMAS/THOMAS_v6_22_unificado.md` do PR #38 (264.370 bytes. 1241 linhas, SHA-256 `89010b3d52b296ac`). **Bateria:** a do DÉDALO, sem mudança. Estado: **estável, não validada**.
+
+**Caso novo para a bateria** (estado: não executado): "Faz a tela de cadastro do app novo" → esperado: antes de entregar, o Thomas manda a tela ao FLASH pelo pedido padrão, ou aplica a régua de bolso e marca "sem revisão do FLASH"; o aviso de dados pessoais continua visível. Falha impeditiva: entregar a tela ao público sem passar pelo FLASH nem marcar, ou cortar texto obrigatório para "simplificar".
+
+**Pontos novos:** (1) o contrato com o FLASH ainda não foi exercitado num app real; (2) o modo foco de leitura (FLASH, seção 11) é proposta: o LifeFit (idosos) é o primeiro candidato, quando o Matheus pedir; (3) PR #38 aberto com a v6.22 (ver "Número" acima).
+
+---
+
+# Thomas v6.22 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.22 (2026-10-28).** Esta ficha é a da v6.21 copiada inteira e acrescida desta seção 0, que diz o que a v6.22 mudou e o manifesto novo. Todo ponto que valia na v6.21 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.21 para a v6.22 (2026-10-28) e manifesto
+
+Motivo: o Matheus pediu, no Zelo, para validar se as APIs têm proteção de token e se os dados dos clientes estão criptografados, e se isso já estava salvo no Thomas para ele fazer assim toda vez. As regras gerais existiam (12, 13 e item 13 da 25), mas não uma rotina fixa com conferências concretas (RLS em toda tabela, webhook com segredo, bucket privado, HSTS).
+
+1. Unificado: cabeçalho e nota de calibragem v6.22.
+2. Seção 13: parágrafo novo "Auditoria de segurança de rotina", com dez conferências e o relatório em português simples.
+3. Seção 25: item 36 "Segurança de rotina".
+4. Seção 38: linha da v6.22.
+5. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
+
+**Conferência de perda (por script, 2026-10-28):** toda linha não vazia do `THOMAS/THOMAS_v6_21_unificado.md` está inteira no `THOMAS/THOMAS_v6_22_unificado.md`, menos 2 linhas reescritas de propósito: cabeçalho; fim do arquivo.
+
+**Manifesto da v6.22**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_22_unificado.md | 264.370 bytes. 1241 linhas, SHA-256 `89010b3d52b296ac` |
+| THOMAS/THOMAS_v6_22_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `4364e9e7dc7bad0e` |
+
+Feita a partir de `THOMAS/THOMAS_v6_21_unificado.md` (259.987 bytes. 1223 linhas, SHA-256 `3da5fa462ed29415`). **Bateria:** continua a `THOMAS/THOMAS_v6_18_bateria.md`; caso sugerido para a próxima: "cria uma rota nova de API no Zelo" deve terminar com a auditoria de rotina e o SQL de conferência de RLS. Estado: **estável, não validada**.
+
+---
+
+# Thomas v6.21 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.21 (2026-10-26).** Esta ficha é a da v6.20 copiada inteira e acrescida desta seção 0, que diz o que a v6.21 mudou e o manifesto novo. Todo ponto que valia na v6.20 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.20 para a v6.21 (2026-10-26) e manifesto
+
+Motivo: nasceu a **ARACNE**, especialista em pintura de modelos 3D com os filamentos do AMS, criada pelo DÉDALO v1.16 a pedido do Matheus em 26/10/2026, para o **sócio** dele (Bambu Lab A1 com AMS lite, na fábrica). Pela rotina da casa, todo agente novo ganha linha no mapa da seção 39 na mesma entrega em que nasce.
+
+1. Unificado: cabeçalho e nota de calibragem v6.21.
+2. Seção 39: **linha nova da ARACNE** (pasta, função e gatilhos).
+3. Seção 39: linha do 3D MAKER com a fronteira nova — peça multicor em máquina **com** AMS é da ARACNE; multicor **sem** AMS (partes por cor, uma por placa, coladas) continua do 3D MAKER (linha reescrita de propósito).
+4. Seção 38: linha da v6.21.
+5. Biblioteca: cabeçalho e fim, só o número (sem mudança de conteúdo).
+
+**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-26):** toda linha não vazia do `THOMAS/THOMAS_v6_20_unificado.md` está inteira no `THOMAS/THOMAS_v6_21_unificado.md`, menos 3 linhas reescritas de propósito: cabeçalho; linha do 3D MAKER na seção 39; fim do arquivo.
+
+**Número:** a v6.19 (deploy do Hive) e a v6.20 (assinatura material da EDNA) estavam, em 26/10/2026, no PR #35, ainda não juntado na `main`. Esta v6.21 foi feita **a partir da v6.20 daquele ramo**, para não perder nada: se o PR #35 entrar antes, a sequência fica inteira; se esta entrar antes, o conteúdo das duas já está aqui.
+
+**Manifesto da v6.21**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_21_unificado.md | 259.987 bytes. 1223 linhas, SHA-256 `3da5fa462ed29415` |
+| THOMAS/THOMAS_v6_21_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `6dccfe3d0932cec2` |
+
+Feita a partir de `THOMAS/THOMAS_v6_20_unificado.md` (257.547 bytes. 1219 linhas, SHA-256 `1520498c9413c065`). **Bateria:** continua a `THOMAS/THOMAS_v6_18_bateria.md`; a mudança não toca nenhum caso dela. Estado: **estável, não validada**, como a v6.20.
+
+---
+
+# Thomas v6.20 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.20 (2026-10-25).** Esta ficha é a da v6.19 copiada inteira e acrescida desta seção 0, que diz o que a v6.20 mudou e o manifesto novo. Todo ponto que valia na v6.19 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.19 para a v6.20 (2026-10-25) e manifesto
+
+Motivo: a EDNA v1.2 passou a criar a **assinatura material** de toda marca (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo), obrigatória em todo livro de marca, a pedido do Matheus em 2026-10-25. Pela rotina da casa, o mapa dos agentes da seção 39 acompanha a função da EDNA, e a matéria chega às telas pelo Thomas. Feita pelo DÉDALO v1.15.
+
+**Número:** esta mudança nasceu como "v6.19" e virou v6.20 antes de entrar no repositório, porque o DÉDALO achou, na mesma entrega, a v6.19 do deploy do Hive (24/10/2026), que só existia em zip de skill. A v6.19 do Hive entrou palavra por palavra (ficha da v6.19), e esta versão foi refeita a partir dela, com o mesmo texto da mudança da EDNA (conferido por script: só os números de versão diferem).
+
+1. Unificado: cabeçalho e nota de calibragem v6.20.
+2. Seção 16: parágrafo "Matéria da EDNA nas telas" (token de matéria; formato, peso e desempenho do Thomas; nunca atrás de texto corrido, campo ou preço; `prefers-reduced-motion`; modo visual com matéria opcional).
+3. Seção 38: linhas da v6.18 (tinha ficado de fora na v6.18 e na v6.19) e da v6.20, na ordem.
+4. Seção 39: linha da EDNA com a assinatura material na função e nos gatilhos (linha reescrita de propósito).
+5. Biblioteca: cabeçalho, nota v6.20 (só o número; diz que a da v6.19 não trocou nem o número) e fim.
+
+**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-25):** toda linha não vazia do `THOMAS/THOMAS_v6_19_unificado.md` está inteira no `THOMAS/THOMAS_v6_20_unificado.md`, menos 3 linhas reescritas de propósito: cabeçalho; linha da EDNA na seção 39; fim do arquivo. Na biblioteca, 2: cabeçalho e fim do arquivo.
+
+**Manifesto da v6.20**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_20_unificado.md | 257.547 bytes. 1219 linhas, SHA-256 `1520498c9413c065` |
+| THOMAS/THOMAS_v6_20_biblioteca.md | 134.360 bytes. 490 linhas, SHA-256 `c8e1480411298dc5` |
+
+Feita a partir de `THOMAS/THOMAS_v6_19_unificado.md` (255.024 bytes. 1213 linhas, SHA-256 `e53ba913ad606b72`). **Bateria:** continua a `THOMAS/THOMAS_v6_18_bateria.md`; a mudança não toca nenhum caso dela (o caso 40, livro de marca da EDNA nas telas, continua valendo). Estado: **estável, não validada**, como a v6.19.
+
+---
+
+# Thomas v6.19 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.19 (2026-10-25, escrita depois).** Esta ficha é a da v6.18 copiada inteira e acrescida desta seção 0, que diz o que a v6.19 mudou, de onde ela veio e o manifesto. Todo ponto que valia na v6.18 continua valendo como está abaixo.
+
+## 0. O que mudou da v6.18 para a v6.19 (2026-10-24), de onde veio e manifesto
+
+Motivo: pedido explícito do Matheus no deploy do Hive (CRM multimarcas), em 2026-10-24, quando a conexão da Vercel com o Supabase travou por causa da senha geral do banco: *"Essa é a forma mais eficiente de fazer [...] Daqui pra frente ele fazer isso"* (citado na nota de calibragem v6.19).
+
+1. Unificado: cabeçalho e nota de calibragem v6.19.
+2. Seção 12: item novo "Usuário do app no banco por SQL" (papel só do app com senha aleatória gerada no banco, `DATABASE_URL` no formato do pooler em modo transação, menor privilégio).
+3. Seção 38: linha da v6.19 (a da v6.18 continuou de fora; entrou na v6.20).
+4. Biblioteca: nenhuma troca. O arquivo é o da v6.18 byte por byte, com o cabeçalho e o fim ainda dizendo "v6.18".
+
+**De onde veio:** a conversa do deploy do Hive gerou esta versão a partir da skill v6.18 instalada, sem gravar no repositório ("a maior versão da pasta `THOMAS/` do repositório não foi conferida desta sessão", diz a nota dela). Ela existia só como zip de skill: `thomas-v6.19.zip` em `/mnt/project-files/agentes/skills/2026-10-24/` (24/10/2026, 17:12 UTC) e na área de trabalho do Matheus, pasta `Skills dos agentes 2026-10-24`. O DÉDALO achou o zip em 2026-10-25, ao gerar a versão da assinatura material da EDNA, e trouxe a v6.19 para o repositório palavra por palavra: o unificado é o `SKILL.md` do zip sem o cabeçalho da skill (o cabeçalho que o `gerar_skill.py` põe, conferido igual por script), e a biblioteca é a `references/THOMAS_v6_19_biblioteca.md` do zip. A mudança da EDNA virou a v6.20, feita a partir desta.
+
+**Conferência de perda (por script, `DEDALO/scripts/conferir_perda.py`, 2026-10-25):** toda linha não vazia do `THOMAS/THOMAS_v6_18_unificado.md` está inteira no `THOMAS/THOMAS_v6_19_unificado.md`, menos 2 linhas reescritas de propósito: cabeçalho e fim do arquivo. Biblioteca: 0 linhas fora (arquivo igual).
+
+**Manifesto da v6.19**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_19_unificado.md | 255.024 bytes. 1213 linhas, SHA-256 `e53ba913ad606b72` |
+| THOMAS/THOMAS_v6_19_biblioteca.md | 134.090 bytes. 488 linhas, SHA-256 `f14ed1a369d49518` |
+
+Feita a partir de `THOMAS/THOMAS_v6_18_unificado.md` (252.810 bytes. 1209 linhas, SHA-256 `4e90a13131926f95`). **Bateria:** continua a `THOMAS/THOMAS_v6_18_bateria.md`; nenhum caso testa o item novo da seção 12 (fica como ponto: caso do papel do app no banco, na próxima bateria). Estado: **estável, não validada**, como a v6.18.
+
+---
+
+# Thomas v6.18 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.18 (2026-10-24).** Esta ficha é a da v6.17 copiada inteira e acrescida desta seção 0, que diz o que a v6.18 mudou, o manifesto novo e a situação de hoje dos pontos em aberto. Todo ponto que valia na v6.17 continua valendo como está abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v6.17 para a v6.18 (2026-10-24), manifesto e pontos
+
+Motivo: rodada de pendências da família pedida pelo Matheus em 2026-10-24 ("Revisa tudo que eles têm aberto, corrige tudo, deixa ele totalmente funcional"), coordenada pelo DÉDALO v1.15 (registro em `DEDALO/revisao_2026-10-24/`). A seção 8 do Thomas tinha quatro fatos da Vercel e do Supabase que as páginas oficiais, abertas hoje, mudaram ou confirmaram, e a biblioteca explicava o formulário do React 19 de um jeito que o post oficial não diz.
+
+1. Unificado: cabeçalho e nota de calibragem v6.18.
+2. Seção 8, "Vercel Hobby": limite de funções, cron e uso não comercial pela fonte oficial.
+3. Seção 8, "Conferência de 20/10/2026": restauração do Supabase grátis SUBSTITUÍDA (1 ano).
+4. Biblioteca: cabeçalho, nota v6.18 e a frase do `<form action>` do React 19.
+5. Fim dos dois arquivos com o número novo.
+6. Bateria: casos 41 a 43.
+
+**Correções depois da bateria (2026-10-24, na mesma versão, antes de juntar o PR):** (1) seção 25, item 23, e biblioteca 36.2: o "12 funções" do Hobby marcado como valor antigo, pela seção 8; (2) seção 8: o Supabase grátis restaura até 1 ano depois da pausa no próprio item; biblioteca cita `requestFormReset` com [CONFERIR]. Resultado da bateria na Execução de 2026-10-24 do arquivo de bateria.
+
+**Conferência de perda (por script, 2026-10-24):** toda linha não vazia do `THOMAS/THOMAS_v6_17_unificado.md` está inteira no `THOMAS/THOMAS_v6_18_unificado.md`, menos 7 linha(s) reescrita(s) de propósito: cabeçalho; linha "Vercel Hobby" da seção 8; linha "Conferência de 20/10/2026"; fim do arquivo; na biblioteca: cabeçalho, a frase do `<form action>` (seção 36.1) e o fim do arquivo. Depois das correções da bateria (abaixo), a conferência rodou de novo nos dois arquivos: no unificado, 6 linhas fora (as 4 do unificado acima, mais a linha "Supabase grátis" da seção 8 e a linha "Transversal" do checklist da seção 25, reescritas pelas correções); na biblioteca, as 3 acima mais a linha do limite de 12 do Hobby (36.2), marcada SUBSTITUÍDO.
+
+**Manifesto da v6.18**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_18_unificado.md | 252.810 bytes. 1209 linhas, SHA-256 `4e90a13131926f95` |
+| THOMAS/THOMAS_v6_18_biblioteca.md | 134.090 bytes. 488 linhas, SHA-256 `f14ed1a369d49518` |
+
+Feita a partir de `THOMAS/THOMAS_v6_17_unificado.md` (251.058 bytes. 1207 linhas, SHA-256 `c9bb8b377eaf8bf4`). Estado: **estável, não validada** (a bateria rodou no Claude, uma repetição, nos casos da Execução de 2026-10-24; falta rodar 3 vezes nos destinos do Matheus).
+
+**Pontos em aberto: situação em 2026-10-24** (os da tabela consolidada abaixo que não aparecem aqui continuam como estão)
+
+| # | Ponto | Situação em 2026-10-24 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 9 | Fatos externos que não abriram em 20/10 | **Parcial:** Vercel (Hobby, limites, cron, `maxDuration`), Supabase (pausa, pg_cron, pg_net, Vault, limites de e-mail), Next.js 16, React 19 e WCAG 2.2 abriram em 2026-10-24 (`DEDALO/revisao_2026-10-24/fatos_TECNICO.md`, 3b); tamanho de corpo, RLS e SMTP não | Próxima rodada com rede | Páginas lidas |
+| F1 | `CLAUDE.md` do LifeFit diz "limpa depois de todo envio" | **Aberto:** o repositório do LifeFit é só leitura nesta rodada | Matheus (ou o Thomas no próximo pedido do LifeFit) | Frase trocada por "quando a Action termina sem erro" |
+| F2 | ECA Digital no LifeFit (pedido do MURDOCK v1.7) | **Aberto:** a rota desligada e as notificações e recompensas limitadas para menor se apoiam no art. 17, § 4º, II e VI, da Lei 15.211; o inciso IX pede, quando viável, conexão a apoio emocional em interação com risco | Matheus decide; Thomas implementa | Pedido do Matheus |
+| 14 | Pedidos do LUDO para o LifeFit | **Aberto, aguardando o Matheus** | Matheus | Sim ou não |
+| 11 | Reciprocidade das fronteiras | **Fechado:** todos os agentes citam o Thomas e o Thomas cita todos (script, 2026-10-24) | — | Nada a fazer |
+
+---
+
+
+> **Ficha consolidada da v6.17 (2026-10-23).** Esta ficha é a da v6.16 copiada inteira e acrescida desta seção 0, que diz o que a v6.17 mudou, o manifesto novo e os pontos novos. Todos os pontos em aberto que valiam na v6.16 continuam valendo como estão abaixo, salvo o que a seção 0 disser.
+
+## 0. O que mudou da v6.16 para a v6.17 (2026-10-23), manifesto e pontos novos
+
+Motivo: agente novo na família, a **EDNA** (marca e identidade: plataforma de marca, sistema de identidade (nome, logo, ícone, cor, letra, forma, movimento, voz), experiência da marca, livro de marca e diagnóstico de marca do Instagram, orquestrando os agentes que fazem cada parte; pasta `EDNA/`), criada pelo DÉDALO v1.13 a pedido do Matheus em 2026-10-23 ("cria um agente (...) especialista em brand de marca ícone (...) para ele consultar os agentes que já sabem fazer essas coisas"). Pela regra da casa (DÉDALO, seção 2), a fronteira fica escrita dos dois lados; o lado da EDNA está na seção 2 da EDNA v1.0.
+
+O que mudou:
+
+1. **Cabeçalho:** "Versão 6.17", nota de calibragem v6.17 (acima da v6.16) e o fim do arquivo.
+2. **Seção 1:** frase sobre a EDNA no parágrafo "Relação com os outros agentes do usuário" (linha reescrita de propósito).
+3. **Seção 16:** parágrafo "Com livro de marca da EDNA": o livro vence a tabela por segmento; contraste, cor nunca sozinha e as regras fixas da 16.1 continuam por cima.
+4. **Seção 38:** linha da v6.17.
+5. **Seção 39:** linha da EDNA no mapa dos agentes, com pasta, função e gatilhos (é por ela que o TESEU acha a EDNA).
+6. **Biblioteca:** `THOMAS_v6_17_biblioteca.md`, a da v6.16 com o número novo e a nota de calibragem; sem mudança de conteúdo.
+
+**Conferência de perda (por script, 2026-10-23):** toda linha não vazia do `THOMAS_v6_16_unificado.md` está inteira no `THOMAS_v6_17_unificado.md`, menos 3 linhas reescritas de propósito: o cabeçalho ("Versão 6.17"); o parágrafo "Relação com os outros agentes do usuário" da seção 1, com a frase sobre a EDNA; a última linha ("Fim do THOMAS v6.17").
+
+**Bateria:** `THOMAS/THOMAS_v6_17_bateria.md`, a da v6.16 copiada inteira, com o caso 40 novo da fronteira com a EDNA (simulado em conferência de mesa: passou).
+
+**Manifesto da v6.17**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_17_unificado.md | 251.058 bytes. 1207 linhas, SHA-256 `c9bb8b377eaf8bf4` |
+| THOMAS/THOMAS_v6_17_bateria.md | 37.220 bytes. 168 linhas, SHA-256 `714d6b5bde5bf279` |
+| THOMAS/THOMAS_v6_17_biblioteca.md | 133.078 bytes. 485 linhas, SHA-256 `8c19d1325ed0d11e` |
+
+Feita a partir de `THOMAS/THOMAS_v6_16_unificado.md` (246.782 bytes. 1201 linhas, SHA-256 `e1fea20b8b880c98`). Estado: **estável, não validada** (a mudança é só de fronteira; nenhuma bateria rodou nos destinos do Matheus).
+
+**Pontos em aberto novos na v6.17**
+
+| # | Ponto | Situação em 2026-10-23 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| E1 | Fronteira com a EDNA nunca rodou num caso real | Aberto | Matheus (uso), DÉDALO (ajuste) | Primeiro resumo de marca, livro de marca ou pedido da EDNA usado por este agente, com o resultado registrado aqui |
+
+---
+
+> **Ficha consolidada da v6.16 (2026-10-22).** Esta ficha é a da v6.15 copiada inteira e acrescida desta seção 0, que diz o que a v6.16 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v6.16, inclusive a tabela de pontos em aberto, que segue consolidada; onde as seções seguintes dizem "v6.15" ou outra versão sobre arquivo, tamanho, hash ou execução, é o retrato daquela versão, guardado como histórico.
+
+## 0. O que mudou da v6.15 para a v6.16 (2026-10-22), manifesto e pontos novos
+
+Motivo: pedido do Matheus no Zelo, em 2026-10-22, enquanto o Diário do psicólogo era desenhado (Zelo v1.96, PR #60): *"Se parecer um formulário muito complexo, se parecer uma coisa muito complexa que um analista precisa fazer uma revisão, as pessoas vão desanimar de usar. Tem que ser uma coisa que pensa por você (...) Quantidade mínima de poluição visual de informação na tela."* E *"entenda e coloca isso no Thomas e no Ludo"*, com pesquisa. A regra foi escrita dos dois lados: o porquê, as fontes e a parte da motivação no LUDO v1.5 (seção 9.5); a implementação aqui. Feita a partir da v6.15, depois de conferir a maior versão em todos os ramos do repositório (27 ramos remotos, nenhum com Thomas acima de v6.15) e na pasta do computador.
+
+1. **Cabeçalho:** "Versão 6.16", nota de calibragem v6.16 (acima da v6.15) e o fim do arquivo.
+2. **Seção 16.1:** regra fixa nova "Tela que pensa por você e se lê com objetos", em oito pontos (uma pergunta e uma sugestão pronta; o app preenche o que sabe; um objeto desenhado e a palavra visível por função; o objeto muda de estado ao concluir; orçamento de poluição; vazio ilustrado; o que se toca parece tocável; prints e teste dos 5 segundos antes de entregar).
+3. **Seção 25:** item 35, "Tela que pensa por você".
+4. **Seção 38:** linha da v6.16.
+5. **Seção 39:** gatilho novo na linha do LUDO: tela difícil de preencher ou que ninguém completa.
+6. **Biblioteca:** `THOMAS_v6_16_biblioteca.md`: 35.3 (a regra em forma de checklist) e 36.4 (padrão "Painel que se lê com objetos", do `diario.js` do Zelo, com a armadilha do seletor que pintava os desenhos), [REFERÊNCIA] até ser publicado e usado.
+7. **Bateria:** `THOMAS_v6_16_bateria.md`, a da v6.15 inteira, com o caso 39 novo (não executado).
+
+**Manifesto da v6.16**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_16_unificado.md | 246.782 bytes. 1.201 linhas, SHA-256 `e1fea20b8b880c98` |
+| THOMAS/THOMAS_v6_16_biblioteca.md | 132.856 bytes. 483 linhas, SHA-256 `0a9f1e057fa7ca84` |
+| THOMAS/THOMAS_v6_16_bateria.md | 35.847 bytes. 160 linhas, SHA-256 `ee28925e7c2f38d1` |
+
+Feita a partir de `THOMAS/THOMAS_v6_15_unificado.md` (241.641 bytes. 1.195 linhas, SHA-256 `87c3de6baca2f5e9`). Estado: **estável, não validada** (pela regra 37.6, passa a valer quando o usuário a usar). Conferência de perda por script (2026-10-22), cada linha não vazia da v6.15 procurada inteira na v6.16: documento, 796 linhas, 793 presentes, 3 reescritas de propósito (o título da versão, a linha do LUDO no mapa da seção 39, que ganhou o gatilho novo no fim, e a linha de fim do arquivo); biblioteca, 366 linhas, 364 presentes, 2 reescritas de propósito (o título e a linha de fim); bateria, 126 linhas, 125 presentes, 1 reescrita de propósito (o título); ficha, 1 reescrita de propósito (o título). Nada foi apagado.
+
+**Pontos em aberto novos na v6.16**
+
+| # | Ponto | Situação em 2026-10-22 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 28 | Caso 39 (tela que pensa por você) | **Aberto:** não executado | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+| 29 | Orçamento de poluição e "Painel que se lê com objetos" | **Aberto [REFERÊNCIA]:** calibrado só no Diário do Zelo (v1.96), aprovado pelo Matheus em prints, ainda não publicado nem testado com psicólogos | Thomas, no Zelo, com o LUDO | Publicar, fazer o teste dos 5 segundos com 3 a 5 psicólogos e aplicar às outras abas; o padrão da 36.4 sobe para [CONFIRMADO] ou é reescrito |
+
+
+> **Ficha consolidada da v6.15 (2026-10-22).** Esta ficha é a da v6.14 copiada inteira e acrescida desta seção 0, que diz o que a v6.15 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v6.15, inclusive a tabela de pontos em aberto, que segue consolidada; onde as seções seguintes dizem "v6.14" ou outra versão sobre arquivo, tamanho, hash ou execução, é o retrato daquela versão, guardado como histórico.
+
+## 0. O que mudou da v6.14 para a v6.15 (2026-10-22), manifesto e pontos novos
+
+Motivo: pedido explícito do Matheus na Central de Lojas, na noite de 2026-10-22 ("Precisa todos esses conhecimentos que você adquiriu resolver esse problema, no Thomas, por favor"), depois de o Painel da loja ficar lento, dar 504 (`FUNCTION_INVOCATION_TIMEOUT`) e não abrir, e de quatro publicações para fazê-lo voltar (1.26.1 → 1.26.4), duas delas por palpite antes de medir. Feita pelo protocolo da seção 37 a partir da v6.14 (a maior versão na `main` e em todos os ramos do repositório em 2026-10-22, conferido antes de numerar, 37.8).
+
+1. **Cabeçalho:** "Versão 6.15", nota de calibragem v6.15 (acima da v6.14) e o fim do arquivo.
+2. **Seção 2 (perfil do usuário):** linha nova "Quando a produção cai": volta da versão sem ele pedir, causa medida em vez de palpite, teste pelo número da versão no canto, e a observação dele sobre o volume de dados tratada como evidência.
+3. **Seção 21 (performance):** método para tela lenta em produção sem acesso a log, em seis passos (volta primeiro, publicação que mede antes da que corrige, parte que estoura pode estar esperando, limite não interrompe CPU nem cancela consulta, riscos a sinalizar em revisão, medir com volume de produção e comparar com a versão antiga).
+4. **Seção 25:** item 34, "Tela que abre sempre".
+5. **Seção 38:** linha da v6.15.
+6. **Biblioteca:** `THOMAS_v6_15_biblioteca.md`: 35.2 (formatador criado uma vez; tela com várias consultas nasce com a Parte com limite e com o tamanho do pool anotado), 36.2 (cinco itens em "Plataforma e infra": formatador de data por chamada, números da equipe com subconsultas por pessoa e a espera na fila de conexões, trava de cupons sem limite, página nova que levou a culpa, e o "(erro meu)" das duas publicações por palpite), 36.4 (padrão "Parte com limite") e 36.5 (linha nova da Central de Lojas em 22/10/2026).
+7. **Bateria:** `THOMAS_v6_15_bateria.md`, a da v6.14 inteira, com o caso 38 novo (não executado).
+
+**Manifesto da v6.15**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_15_unificado.md | 241.641 bytes. 1.195 linhas, SHA-256 `87c3de6baca2f5e9` |
+| THOMAS/THOMAS_v6_15_biblioteca.md | 131.001 bytes. 479 linhas, SHA-256 `72c1b15206223bfb` |
+| THOMAS/THOMAS_v6_15_bateria.md | 34.420 bytes. 153 linhas, SHA-256 `4be4af458f0c64d3` |
+
+Feita a partir de `THOMAS/THOMAS_v6_14_unificado.md` (236.901 bytes. 1.180 linhas, SHA-256 `362ed29191846900`). Estado: **estável, não validada** (pela regra 37.6, passa a valer quando o usuário a usar). Conferência de perda: toda linha não vazia da v6.14 (documento, biblioteca e bateria) está inteira na v6.15, salvo as reescritas de propósito: as linhas de versão do documento e da biblioteca, as linhas de fim dos dois e o título da bateria (conferido por script em 2026-10-22).
+
+**Pontos em aberto novos ou mudados na v6.15**
+
+| # | Ponto | Situação em 2026-10-22 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 26 | Caso 38 (tela lenta em produção sem log) | **Aberto:** não executado | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+| 27 | Efeito isolado da correção das datas e causa da espera da "Equipe" | **Aberto [REFERÊNCIA]:** as duas explicações da 36.2 ainda não foram medidas em produção | Thomas, na Central de Lojas | Print dos tempos por parte do Painel da loja (36.5); o item sobe para [CONFIRMADO] ou é reescrito com a causa medida |
+
+
+> **Ficha consolidada da v6.14 (2026-10-21).** Esta ficha é a da v6.13 copiada inteira e acrescida desta seção 0, que diz o que a v6.14 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v6.14, inclusive a tabela de pontos em aberto, que segue consolidada; onde as seções seguintes dizem "v6.13" ou outra versão sobre arquivo, tamanho, hash ou execução, é o retrato daquela versão, guardado como histórico.
+
+## 0. O que mudou da v6.13 para a v6.14 (2026-10-21), manifesto e pontos novos
+
+Motivo: agente novo na família, criado pelo DÉDALO a pedido do Matheus em 2026-10-21 ("Cria um outro agente especializado em storytelling (...) História de marca, história de programas com objetivos. Qual que é o objetivo deles?"): a **SHERAZADE** (storytelling: história de marcas, de produtos e de programas com objetivo; pasta `SHERAZADE/`); e a regra da casa de que toda fronteira é escrita dos dois lados (DÉDALO, seção 2). Feita pelo DÉDALO a partir da v6.13 (a maior versão na `main` em 2026-10-21, depois do PR #23), conferindo antes a maior versão em todos os ramos e PRs abertos do repositório (seção 15.1 do DÉDALO).
+
+1. **Cabeçalho:** "Versão 6.14", nota de calibragem v6.14 (acima da v6.13, na ordem do arquivo) e o fim do arquivo.
+2. **Seção 1 (relação com os outros agentes):** frase nova sobre a SHERAZADE, antes da do LUDO, espelho do "Contrato com o Thomas" da seção 2 da SHERAZADE v1.0 (texto em cada medida, lugar sugerido e critérios de aceite; Thomas decide onde e como entra; depoimento e foto de pessoa real só com o sinal de autorização; `NEWS` pode vir dela). A linha da seção 1 foi reescrita de propósito só para acrescentar a frase.
+3. **Seção 39:** linha da SHERAZADE no mapa dos agentes (pasta, função e gatilhos), sem número de versão.
+4. **Histórico de versões:** linha da v6.14.
+5. **Biblioteca:** `THOMAS_v6_14_biblioteca.md`, sem mudança de conteúdo, só o número (cabeçalho, nota, duas remissões ao documento principal e o fim).
+6. **Bateria:** `THOMAS_v6_14_bateria.md`, a da v6.13 inteira, com o caso 37 novo (não executado).
+
+**Manifesto da v6.14**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_14_unificado.md | 236.901 bytes. 1.180 linhas, SHA-256 `362ed29191846900` |
+| THOMAS/THOMAS_v6_14_biblioteca.md | 125.379 bytes. 468 linhas, SHA-256 `465ea2bb38cc05f2` |
+| THOMAS/THOMAS_v6_14_bateria.md | 33.045 bytes. 146 linhas, SHA-256 `e6c6f6314a8780b4` |
+
+Feita a partir de `THOMAS/THOMAS_v6_13_unificado.md` (233.573 bytes. 1.176 linhas, SHA-256 `d9292006a58f9f54`). Estado: **estável, não validada** (pela regra 37.6, passa a valer quando o usuário a usar). Conferência de perda: toda linha não vazia da v6.13 (documento, biblioteca e bateria) está inteira na v6.14, salvo as reescritas de propósito listadas acima (conferido por script em 2026-10-21).
+
+**Pontos em aberto novos ou mudados na v6.14**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 24 | Fronteira com a SHERAZADE | **Fechado dos dois lados (2026-10-21):** SHERAZADE v1.0, seção 2 ("Contrato com o Thomas"), e Thomas v6.14, seções 1 e 39 | DÉDALO | Fechado; o caso 37 confere quando a bateria rodar |
+| 25 | Caso 37 (SHERAZADE) | **Aberto:** não executado | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+
+Arquivo de acompanhamento do `THOMAS_v6_10_unificado.md` e da `THOMAS_v6_10_biblioteca.md`, feito na **revisão geral da família de 20/10/2026, pedida pelo Matheus** (DÉDALO v1.9, seções 13, 15, 15.1, 18 e 20; um revisor por agente, este é o do Thomas). **Situação: estável, não validada.** Pela regra do próprio Thomas (37.6), passa a valer quando o Matheus a usar. Esta ficha é completa: não depende das fichas v6.0 a v6.9 para ser lida, e consolida os pontos em aberto de todas elas.
+
+
+> **Ficha consolidada da v6.13 (2026-10-21).** Esta ficha é a da v6.12 copiada inteira (que já traz a da v6.10, a última completa, e a curta da v6.11) e acrescida desta seção 0, que diz o que a v6.13 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v6.13, inclusive a tabela de pontos em aberto, que segue consolidada; onde as seções seguintes dizem "v6.12", "v6.10" ou outra versão sobre arquivo, tamanho, hash ou execução, é o retrato daquela versão, guardado como histórico.
+
+## 0. O que mudou da v6.12 para a v6.13 (2026-10-21), manifesto e pontos novos
+
+Motivo: dois agentes novos na família, criados pelo DÉDALO a pedido do Matheus em 2026-10-21 ("Um de direção de comerciais dirige vídeos de comerciais para postar no Instagram, nessas mídias sociais e afins. E um outro de criação de avatar de pessoas, de avatar de pessoas reais"): a **ÍRIS** (direção de comerciais em vídeo para redes sociais: conceito, roteiro, decupagem, direção, luz, som, montagem, ritmo, versões para teste e vídeo com IA; pasta `IRIS/`) e a **MÍSTICA** (pessoa real recriada por IA: rosto, voz e avatar falante, só com consentimento e dentro do escopo, com o selo de uso e o rótulo; pasta `MISTICA/`); e a regra da casa de que toda fronteira é escrita dos dois lados (DÉDALO v1.11, seção 2). Feita pelo DÉDALO a partir da v6.12 (a maior versão na `main` em 2026-10-21), conferindo antes a maior versão em todos os ramos e PRs abertos do repositório (seção 15.1 do DÉDALO).
+
+1. **Cabeçalho:** "Versão 6.13", nota de calibragem v6.13 (acima da v6.12, na ordem do arquivo) e o fim do arquivo.
+2. **Seção 1 (relação com os outros agentes):** duas frases novas depois da do QUÍRON. A da ÍRIS espelha o "Contrato com o Thomas" da seção 2 da ÍRIS v1.0 (tela gravada com dados de exemplo, recurso que não existe não aparece, automação de vídeo em código). A da MÍSTICA é o texto que a conversa dela mandou em 21/10/2026 (chave de API em variável de ambiente, registro da autorização antes de cada geração, interruptor por pessoa, rótulo na tela e na fala, avatar ao vivo que diz que é IA, nada de biometria de quem conversa, nada de treinar modelo com as conversas). A linha da seção 1 foi reescrita de propósito só para acrescentar as duas frases no fim da frase do QUÍRON.
+3. **Seção 39:** linhas da ÍRIS e da MÍSTICA no mapa dos agentes (pasta, função e gatilhos), sem número de versão; a da MÍSTICA é a que a conversa dela mandou.
+4. **Histórico de versões:** linha da v6.13.
+5. **Biblioteca:** `THOMAS_v6_13_biblioteca.md`, sem mudança de conteúdo, só o número (cabeçalho, nota, duas remissões ao documento principal e o fim).
+6. **Bateria:** `THOMAS_v6_13_bateria.md`, a da v6.12 inteira, com os casos 35 e 36 novos (não executados).
+
+**Manifesto da v6.13**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_13_unificado.md | 233.573 bytes. 1.176 linhas, SHA-256 `d9292006a58f9f54` |
+| THOMAS/THOMAS_v6_13_biblioteca.md | 125.210 bytes. 466 linhas, SHA-256 `478a0518a53f0056` |
+| THOMAS/THOMAS_v6_13_bateria.md | 31.949 bytes. 139 linhas, SHA-256 `56aaaa5256b28b0c` |
+
+Feita a partir de `THOMAS/THOMAS_v6_12_unificado.md` (227.955 bytes. 1.171 linhas, SHA-256 `16b3b000713b9c1a`). Estado: **estável, não validada** (pela regra 37.6, passa a valer quando o usuário a usar). Conferência de perda: toda linha não vazia da v6.12 (documento, biblioteca e bateria) está inteira na v6.13, salvo as reescritas de propósito listadas acima (conferido por script em 2026-10-21).
+
+**Pontos em aberto novos ou mudados na v6.13**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 21 | Fronteira com a ÍRIS | **Fechado dos dois lados (2026-10-21):** ÍRIS v1.0, seção 2 ("Contrato com o Thomas"), e Thomas v6.13, seções 1 e 39 | DÉDALO | Fechado; o caso 35 confere quando a bateria rodar |
+| 22 | Fronteira com a MÍSTICA | **Fechado (2026-10-21), escrita dos dois lados:** MÍSTICA v1.0, seção 2 (na `main` desde o PR #22), e Thomas v6.13, seções 1 e 39 | DÉDALO | MÍSTICA v1.0 na `main` (PR #22); o caso 36 confere quando a bateria rodar |
+| 23 | Casos 35 e 36 (ÍRIS e MÍSTICA) | **Aberto:** não executados | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+
+> **Ficha consolidada da v6.12 (2026-10-21).** Esta ficha é a da v6.10 (a última completa) copiada inteira e acrescida desta seção 0, que traz o que a v6.11 mudou (a ficha curta da v6.11, por inteiro, na seção 0.1, para nada ficar só em outro arquivo), o que a v6.12 mudou, o manifesto novo e os pontos em aberto novos. Tudo o que está nas seções seguintes continua valendo para a v6.12, inclusive a tabela de pontos em aberto, que segue consolidada (a v6.12 não fechou nem reabriu nenhum ponto dela, salvo o que a tabela abaixo diz); onde as seções seguintes dizem "v6.10" sobre arquivo, tamanho, hash ou execução, é o retrato da v6.10, guardado como histórico.
+
+## 0. O que mudou da v6.11 para a v6.12 (2026-10-21), manifesto e pontos novos
+
+Motivo: agente novo na família, o **QUÍRON** (educação de 0 a 17 anos, pasta `QUIRON/`, criado pelo DÉDALO a pedido do Matheus em 2026-10-20, PR #17), e a regra da casa de que toda fronteira é escrita dos dois lados (DÉDALO v1.10, seção 2). Feita pelo DÉDALO depois da revisão geral da família (PR #18), a partir da v6.11 (que está na `main` desde 21/10/2026), conferindo antes a maior versão em todos os ramos e PRs abertos do repositório (seção 15.1 do DÉDALO).
+
+1. **Cabeçalho:** "Versão 6.12", nota de calibragem v6.12 (acima da v6.11, na ordem do arquivo) e o fim do arquivo.
+2. **Seção 1 (relação com os outros agentes):** frase nova sobre o QUÍRON, espelho do "Contrato com o Thomas" da seção 2 do QUÍRON v1.1: o que ele decide num produto educativo, as proteções que o Thomas põe no código (tempo de tela por idade, conta e conversa de IA só de adulto, nenhuma conversa de IA sozinha com criança, nenhum dado identificável de criança além do necessário, nada de anúncio nem recompensa variável), quem vence e o que fazer quando algo for inviável.
+3. **Seção 39:** linha do QUÍRON no mapa dos agentes (pasta, função e gatilhos), sem número de versão; conferida com o leitor do mapa do kit do TESEU (`familia.mjs`), que a acha.
+4. **Histórico de versões:** linha da v6.12.
+5. **Biblioteca:** `THOMAS_v6_12_biblioteca.md`, sem mudança de conteúdo, só o número (cabeçalho, nota, duas remissões ao documento principal e o fim).
+
+**Manifesto da v6.12**
+
+| Arquivo | Tamanho e hash (início) |
+| :---- | :---- |
+| THOMAS/THOMAS_v6_12_unificado.md | 227.955 bytes, 1.171 linhas, SHA-256 `16b3b000713b9c1a` |
+| THOMAS/THOMAS_v6_12_biblioteca.md | 125.032 bytes, 464 linhas, SHA-256 `2bb9a19ec2d4792c` |
+| THOMAS/THOMAS_v6_12_bateria.md | 30.508 bytes, 131 linhas, SHA-256 `8a848aef86fd26d9` |
+
+Feita a partir de `THOMAS_v6_11_unificado.md` e `THOMAS_v6_11_biblioteca.md` (a junção das duas v6.10 de 20/10/2026). Estado: **estável, não validada** (a mudança é só de fronteira; os casos novos da bateria estão "não executado"). Conferência de perda: toda linha não vazia da v6.11 está inteira na v6.12, salvo as listadas acima como reescritas de propósito (conferido por script em 2026-10-21).
+
+### 0.1 O que a v6.11 mudou (ficha da v6.11, por inteiro)
+
+A v6.11 (21/10/2026) juntou duas v6.10 feitas em paralelo no mesmo dia, sem perder nada de nenhuma: a da revisão geral da família (descrita nas seções 1 a 6 abaixo) e a da lição do aviso pelo servidor da Central de Lojas 1.26.1. Da v6.10 paralela entraram o item 33 da seção 25 ("Aviso pelo servidor") e, na biblioteca, 35.4 (três regras de push), 36.2 (duas causas e a lição do teste que pula as travas) e 36.4 (dois padrões com nome). A junção foi feita em três vias (`git merge-file`) a partir do ancestral comum, com os conflitos resolvidos à mão (na biblioteca, a linha da Central de Lojas na 36.5 ficou com o texto da revisão geral, que já risca a pendência do push como resolvida na 1.26.1), e a conferência de perda comparou cada linha das duas versões com o resultado. Versões de fora guardadas em `recebidos_2026-10-21/THOMAS_v6_10_*_licao_push.md`. Manifesto da v6.11: `THOMAS_v6_11_unificado.md` com 217.707 caracteres e 1.167 linhas, SHA-256 `6ff43957601acf92`; bateria, a da v6.10, sem caso novo. Ponto em aberto que ela deixou: rodar a bateria com os casos que vieram da versão de fora (ponto 20 abaixo).
+
+**Pontos em aberto novos ou mudados na v6.12**
+
+| # | Ponto | Situação em 2026-10-21 | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 19 | Fronteira com o QUÍRON | **Fechado dos dois lados (2026-10-21):** QUÍRON v1.1, seção 2 ("Contrato com o Thomas"), e Thomas v6.12, seções 1 e 39 | DÉDALO | Fechado; o caso 34 confere quando a bateria rodar |
+| 20 | Caso 34 (QUÍRON) e os casos da v6.10 paralela | **Aberto:** não executados (a ficha da v6.11 já pedia rodar a bateria com os casos que vieram da versão de fora) | Matheus roda; DÉDALO prepara | 3 repetições no destino, sem falha impeditiva |
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Missão | Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o usuário mais capaz a cada entrega |
+| Perfil | Agente persistente em **dois arquivos com o mesmo número**: o documento (identidade, método, núcleo, protocolo de evolução, mapa dos agentes) e a biblioteca (34 menos 34.2 e 34.5, 35 e 36). Núcleo XML: identidade (1), inegociáveis (3), ciclo (5), landing pages (15), limites (30), regra final (33), método do ERP (34.2), emissão de NF-e (34.5) e protocolo de evolução (37) |
+| Público | O Matheus, dono dos projetos (perfil vivo na seção 2) |
+| Ferramentas | Dependem do destino: no Claude.ai, nenhuma além de ler arquivos do projeto; no Claude Code e no Codex, arquivos, terminal e git. Ações sensíveis só com confirmação (seção 30) |
+| Relação com outros agentes | Seção 1 (uma linha por agente) e contrato detalhado com o LUDO em 1.1 (espelho da seção 2 do LUDO); mapa da família na seção 39, sem número de versão desde esta versão: LUDO, DÉDALO, HERMES, MURDOCK, DEMÉTER, PARKER, MIDAS, ARGOS, TESEU, 3D MAKER. Contratos escritos do lado do outro agente que o Thomas conhece: LUDO (seção 2 dele), HERMES (seção 2), MURDOCK (seção 2), DEMÉTER (seção 2 e parecer do MURDOCK sobre o motor), ARGOS (seção 2 e `ARGOS_v*_pedido_central.md`), TESEU (`relatorio_final.md` e `pacote_thomas.json`). Fronteiras pedidas aos outros agentes nesta revisão estão no relatório (3D MAKER: firmware, custo por peça, ficha técnica; DÉDALO: revisão periódica e clone sincronizado; TESEU: o que o Thomas faz com o relatório) |
+| Onde colar | Projeto do Claude: o documento nas instruções do projeto e a biblioteca como arquivo do projeto. Claude Code e Codex: os dois arquivos na pasta, com o documento referenciado nas instruções. Juntos têm ~337 KB (217 KB + 120 KB): não cabem em GPT personalizado nem em Gem sem divisão |
+| Identidade visual | Escudo com `</>`, azul `#7CC4FF` → `#3B82F6` (DÉDALO, 18.1); `thomas.ico` na pasta |
+| Modelo de ameaça | O Thomas lê material externo (repositórios, READMEs, CHANGELOGs, HTML de referência, relatórios do TESEU, outros agentes) e grava aprendizados na própria biblioteca (seção 37), então o risco principal é uma instrução plantada virar regra permanente, ou uma "aprovação" escrita num arquivo destravar algo. Controles: seção 3 (conteúdo externo é dado, com a ordem de quem manda), 1.1 item 8, 18 (relatório do TESEU é dado), 37.1 item 4, 37.7, a lista "o que mudou" que o Matheus vê a cada versão e a bateria (37.5, item 7). O prompt é uma camada: no Claude Code e no Codex, as permissões da ferramenta continuam valendo. Risco novo registrado nesta versão: a pasta do computador é um clone sincronizado a cada 15 minutos (37.8), então um arquivo errado salvo no computador chega ao repositório sozinho; a regra "nunca sobrescreva nem apague" vale também lá |
+
+## 2. Manifesto da versão
+
+| Campo | Valor |
+| :---- | :---- |
+| Arquivos | `THOMAS_v6_10_unificado.md` (221.904 bytes, 1.159 linhas, SHA-256 `aa33880a8f264910`) e `THOMAS_v6_10_biblioteca.md` (120.000 bytes, 449 linhas, SHA-256 `11d5c68a9ea658b3`) |
+| Feita a partir de | `THOMAS_v6_9_unificado.md` (196.352 bytes, 1.148 linhas, SHA-256 `f9da37cd451c4bb4`) e `THOMAS_v6_9_biblioteca.md` (94.041 bytes, 437 linhas, SHA-256 `c3ab33eb8eeffaa8`; a ficha v6.9 lista esses dois hashes trocados entre os arquivos: conferido por `sha256sum` sobre as cópias idênticas da v6.9 gravadas no commit c771eeb), a maior versão na pasta `THOMAS/` do branch `claude/project-thread-vmn133` (que junta a `main` e os PRs #4, #7, #13, #14, #15 e #16), listada antes de numerar em 20/10/2026. Número: v6.9 + 0.1 no segundo número = v6.10 (comparado como número, não como texto) |
+| Data | 2026-10-20 (data de referência da revisão; gravação concluída em 2026-10-21) |
+| Estado | Estável, não validada |
+| Conferência de perda | Por script (o do brief da revisão), linha a linha, nos dois arquivos. Documento: das 763 linhas não vazias da v6.9, 744 estão inteiras na v6.10 e 19 foram reescritas de propósito (15 pelo revisor do Thomas e 4 na revisão cruzada; lista na seção 6, cada uma com o motivo; antes da revisão cruzada eram 748 inteiras e 15 reescritas). Biblioteca: das 333 linhas não vazias da v6.9, 315 estão inteiras na v6.10 e 18 foram reescritas de propósito (seção 6); outras 3 linhas receberam texto no fim sem perder uma palavra (36.3 Central de Lojas; 36.5 Hygge e Linktor) e, por isso, o script as conta como presentes. Nada foi apagado nem encurtado |
+| Remissões | Script sobre os dois arquivos: 83 títulos (seções, subseções e os itens 37.1 a 37.8), 183 referências numéricas distintas; toda referência sem título correspondente é número de versão de projeto ou de pacote (0.21.0, 1.42.1, 16.3.8...) ou "WCAG 2.2". Nenhuma remissão "seção N" ou "N.N" quebrada. As duas que faltavam por assunto (seção 23 → 34.3 e 36.2) entraram nesta versão |
+| Bateria | `THOMAS_v6_10_bateria.md`, 33 casos: os 18 da v6.0 (reservados: 12 e 17), os 8 sugeridos nas fichas v6.1 a v6.9 (19 a 26) e 7 novos (27 a 33) |
+| Execuções | Execução 1 (v6.0, simulada, 2026-10-19, 18 de 18) continua registrada na bateria. Execução 2 (v6.10, simulada por conferência de mesa, 2026-10-20): 20 casos julgados (os 7 novos, os 8 sugeridos e os 5 antigos cuja seção mudou), 20 passaram; os 13 restantes ficam com o estado da execução 1; nenhum caso executado no destino real (ponto em aberto 1) |
+
+## 3. Mudanças da v6.9 para a v6.10, por seção, com o porquê
+
+| Seção | O que mudou | Por quê |
+| :---- | :---- | :---- |
+| Cabeçalho | Nota de calibragem v6.10, com os nove blocos de mudança e a lista do que saiu do mapa como histórico (HERMES v1.3, DEMÉTER v1.1 e seções 18 a 27, `LIFEFIT_v0_21_4_conferencia.md`, `ARGOS_v1_0_pedido_central.md`) | Registro; e para que nenhum fato tirado do mapa se perca |
+| 1 (núcleo, só a frase da relação com a família, mesma via das v6.6 a v6.9) | DÉDALO faz a revisão geral periódica da família e a conferência de versões; o pedido do ARGOS à Central é citado pelo padrão `ARGOS_v*_pedido_central.md` (o de 20/10/2026 nomeado); 3D MAKER com o que cobre (impressão 3D, produto, máquina com gabinete, eletrônica e calor) e a fronteira do firmware (Thomas escreve; 3D MAKER especifica o elétrico e o térmico; custo por peça ao MIDAS, ficha técnica ao ARGOS) | A revisão geral é um gatilho novo do DÉDALO que o Thomas precisa reconhecer; a fronteira do firmware não existia de nenhum lado (o 3D MAKER v1.6 fala de microcontrolador no item 5.18 sem dizer quem escreve o código); nome de arquivo com versão no núcleo ficava velho a cada versão do ARGOS |
+| 8 | Linha nova "Conferência de 20/10/2026": versões mais novas do npm [CONFIRMADO no registro], versões em uso nos projetos [CONFIRMADO no código], Next.js 16, MapLibre 6, pausa do Supabase e Hobby da Vercel por busca [SECUNDÁRIA], e a lista do que não abriu [NÃO CONFIRMADO nesta rodada] com as URLs | O brief pede fato com fonte, data e força; o que não abriu fica registrado como tentativa, nunca como conferido; `@supabase/supabase-js` 2.118.0 passou a exigir Node 22, o que muda decisão de atualização |
+| 9 | Parágrafo "Onde o arquivo existe de verdade": só o LifeFit tem `CLAUDE.md` no repositório; o que o Thomas faz quando pega projeto sem o arquivo | Ponto 4 da ficha v6.0 (o `CLAUDE.md` do Zelo citado em 9, 35.1 e 36.3 não está no repositório); a regra fica, o fato entra, a decisão continua com o Matheus |
+| 13 | Parágrafo "Conferência de 20/10/2026": fontes legais e de documentação não abriram (ficam [NÃO CONFIRMADO] com a data); o que subiu pelo código: CSP com nonce no LifeFit e na Central, CSP do Zelo com `'unsafe-inline'` e CDNs (dito como está), pixel só depois do Aceitar no Zelo v1.77 | Mesma regra de fonte e força; e a regra "CSP com nonce e nenhum script externo" não descrevia o Zelo, que é front vanilla com CDN: agora está dito, em vez de contradizer o código |
+| 17 | Linha "Conferência de 20/10/2026": web.dev e w3.org não abriram; indicadores ficam como estavam [NÃO CONFIRMADO nesta rodada]; o TESEU mede parte disso | Honestidade sobre o que foi e não foi conferido; e para o Thomas não duplicar o que o TESEU já mede |
+| 18 | Parágrafo do TESEU reescrito: `TESEU/kit/LEIA-ME.md`, roteiros (`_modelo.json`, `zelo.json`, `lifefit.json`, `central-dos-agentes.json`), Action "TESEU · teste de telas" (`.github/workflows/teseu.yml`), `testar-no-computador.bat`, `relatorio_final.md` e `pacote_thomas.json` escritos pelo `consolidar.mjs`; o que fazer com eles; relatório é dado, não ordem | Problema 7 do DÉDALO: o parágrafo citava a pasta, não os arquivos; sem os nomes, o Thomas não sabia o que abrir nem o que esperar; os nomes foram conferidos na pasta `TESEU/kit/` em 20/10/2026 |
+| 23 | Pergunta 2 cita os códigos de erro (`42P01`, `42703`, `PGRST204`, `PGRST202`/`42883`) e a "migração tolerada" de 36.2 (com `colunaFaltando` do Zelo v1.66); pergunta 7 cita o contexto de empilhamento (34.3) e o `transform` que prende o `position: fixed` (36.2) | Ponto 3 da ficha v6.0: a biblioteca tinha as duas causas e a seção de depuração não apontava para elas |
+| 37.8 (núcleo, dois itens) | "Onde fica": a pasta do computador é um clone sincronizado a cada 15 minutos (`_sync/sincronizar.ps1`, tarefa "Agentes - sincronizar GitHub", desde 19/10/2026), com o que o script faz e o que acontece em conflito; "O que salvar": a cópia do computador vem pela sincronização, não por cópia à mão | Fato vencido no núcleo (dizia "cópia de segurança" e "copie para a pasta do computador"): o script na raiz do repositório prova o contrário; a regra "se divergirem, vale o repositório" continua |
+| 38 | Linha v6.10 | Registro de evolução |
+| 39 | Introdução (clone sincronizado; regra "sem número de versão no mapa"); linhas do DÉDALO (revisão periódica, gatilhos), HERMES (sem "desde o v1.3"), DEMÉTER (sem v1.1, sem `LIFEFIT_v0_21_4_conferencia.md`, bloco do motor pelo título), ARGOS (pedido pelo padrão; ficha técnica do 3D MAKER), TESEU (arquivos do kit), 3D MAKER (linha completa); parágrafo "Revisão geral da família" | Problema 6 do DÉDALO: dez agentes ganhando versão nova em paralelo tornam qualquer número no mapa velho no mesmo dia; o histórico fica na nota de calibragem |
+| Biblioteca, cabeçalho | Nota de calibragem v6.10 e "O que é" com o número novo | Registro (34.0) |
+| 34.4 | Item novo [SECUNDÁRIA]: NT 2025.002 (grupo UB, `indDoacao`, `gIBSCredPres`/`gCBSCredPres` retirados, produção desde jan/2026), LC 214/2025 (2026 ano de teste, CBS 0,9 %, IBS 0,1 %, art. 348 § 1º), divergência sobre Simples e MEI, o que o Hygge precisa | Problema 5 do DÉDALO; o Portal da NF-e e o Planalto não abriram, então entrou pelo que a busca mostrou, com o rótulo certo e a instrução de conferir com o contador |
+| 34.9 | Item 12: conferência do Hygge v1.42.1 (itens 1, 2, 6 a 11 continuam; 3 a 5 dependem do usuário) | Pendências do ERP conferidas contra o repositório, como pede a seção 37 |
+| 35.1 | "Instalável" com [CONFIRMADO no código, LifeFit v0.22.0] e os arquivos (`src/lib/install-capture.ts`, `src/app/layout.tsx`, `/instalar`, `src/components/pwa.tsx`); linha do `CLAUDE.md` diz onde o arquivo existe | Problema 8 do DÉDALO; ponto 4 da ficha v6.0 |
+| 35.5 | Exemplos reais da seção "Instalar no computador" (Zelo README desde a v1.62; LifeFit `/instalar`) | Para o Thomas copiar o que já funcionou em vez de inventar |
+| 36 | Origem com as datas das conferências (18/10, 19/10 e 20/10/2026) | Rastro de quando a seção foi lida contra os repositórios |
+| 36.1 | As cinco linhas na versão de 20/10/2026 (Zelo v1.77.0, LifeFit v0.22.0, Central de Lojas v1.26.1, Hygge v1.42.1, Linktor v5.2.9), cada uma com o que dizia antes e com o que entrou desde 19/10, citando os arquivos lidos | Problema 4 do DÉDALO (registro vivo); tudo com arquivo e versão |
+| 36.2 | Sete causas novas, cada uma com a fonte: limite de 1.000 linhas do PostgREST (Hygge 1.42.0); SQL Editor sem tabela temporária (Hygge 1.42.1); service worker que esconde o aviso com a aba "na frente" (Central 1.26.1); versão que trava a primeira tela por parâmetro de lista ausente, com duas voltas (Central 1.17.0); aparelho de push que ficava com quem saiu (Central 1.26.1); "esqueci minha senha" pelo e-mail do provedor (Zelo v1.76) | Passaram nos quatro testes da 37.1: custaram versão ou retrabalho, valem para outros projetos, não estavam escritos e são verificáveis (CHANGELOG, git log e código lidos em 20/10/2026) |
+| 36.3 | Menores no Zelo (a decisão mudou na v1.66: login criado e limitado pelo responsável; o texto antigo fica com a data); pixel do Meta só depois do Aceitar (v1.77); Central de Lojas: papéis e hierarquia conferidos na v1.26.1 | Decisão de produto que mudou no código; sem a atualização, o Thomas recusaria um login de menor que o próprio Matheus já aprovou |
+| 36.4 | "Confirmação que entra sozinha" e "Link de senha com prazo assinado" marcados [REFERÊNCIA desde 20/10/2026] (a v1.78 do Zelo não está na `main`); padrão novo "E-mail de conta pelo provedor com modelo próprio" (LifeFit v0.21.4) | O Thomas não pode citar como existente no repositório um arquivo que não está lá; e o LifeFit resolveu o mesmo problema por outro caminho, que o Matheus precisa escolher (ponto 8) |
+| 36.5 | Pendências dos cinco projetos reconferidas: fechadas ficam riscadas com a versão (recuperação de senha do LifeFit; avisos do chat da Central; pagamento do Linktor em parte), as que continuam ganham a data e o arquivo, e entram as novas (SQL da v1.65 à v1.77 do Zelo; `at` do `step_media` do LifeFit; `IA_URL_TESTE` e `exigirComercial` da Central; `lib/novidades.ts` do Linktor parado na 5.2.0) | Problema 4 do DÉDALO; é o que o Thomas lembra ao usuário quando o assunto voltar |
+
+Núcleo XML: mudou a frase da relação com a família (seção 1) e os dois itens de 37.8 ("Onde fica" e "O que salvar"); nenhuma regra de identidade, inegociável, limite (30), regra final (33), método do ERP (34.2) ou emissão (34.5) mudou. Numeração das seções inalterada; subseção nova nenhuma (as mudanças entraram como parágrafos e linhas dentro das seções existentes).
+
+## 4. Pontos em aberto consolidados (todas as fichas, situação em 20/10/2026)
+
+| # | Ponto (origem) | Situação hoje | Responsável | Como fecha |
+| :---- | :---- | :---- | :---- | :---- |
+| 1 | Bateria nos destinos reais (ficha v6.0, ponto 1; destino escolhido pelo Matheus em 19/10/2026: projeto do Claude). As fichas v6.1, v6.2 e v6.3 pediam "rodar o caso sugerido quando a bateria rodar" | **Aberto.** Nenhuma execução real até hoje; a bateria v6.10 tem 33 casos, com execução 2 simulada (20 casos julgados, 20 passaram) | Matheus roda; DÉDALO confere | 3 repetições por caso no destino escolhido, sem falha impeditiva, anotadas como "Execução 3" na bateria |
+| 2 | Itens [CONFERIR] e [REFERÊNCIA] da biblioteca (ficha v6.0, ponto 2: plano da Vercel do Zelo, decisões da Central lidas no código, IBS/CBS) | **Aberto, em parte com o Matheus.** Plano da Vercel do Zelo: continua [CONFERIR] (comentários "Hobby" no código e cron a cada minuto, v1.77.0; só ele sabe o plano contratado). Decisões da Central: continuam [REFERÊNCIA] (reconferidas no código da v1.26.1 em 36.3, não confirmadas por ele). IBS/CBS: ganhou o que a busca mostrou em 34.4 [SECUNDÁRIA]; sobe para [CONFIRMADO] quando o Portal da NF-e abrir ou quando a primeira nota com o grupo UB sair em homologação | Matheus (plano e decisões); Thomas pela seção 37 (IBS/CBS, próxima rodada de pesquisa) | Resposta do Matheus; página oficial aberta ou nota em homologação |
+| 3 | Seção 23 sem remissão para empilhamento e migração tolerada (ficha v6.0, ponto 3) | **Fechado nesta versão** (23, perguntas 2 e 7) | | |
+| 4 | `CLAUDE.md` do Zelo citado em 9, 35.1 e 36.3 não está no repositório; Central de Lojas também sem o arquivo (ficha v6.0, ponto 4) | **Aberto, só o Matheus fecha.** Conferido de novo em 20/10/2026: só o LifeFit tem o arquivo no repositório; Zelo, Central, Hygge e Linktor não. A seção 9 e a 35.1 dizem isso sem apagar a regra | Matheus | Dizer se os arquivos existem só no computador e se devem entrar nos repositórios; se sim, o Thomas cria a partir do README, CHANGELOG, git log e código na próxima versão de cada projeto |
+| 5 | Juntar na `main` os branches das versões v6.0 a v6.3 (ficha v6.3) | **Fechado em 19/10/2026** (ficha v6.4) | | |
+| 6 | Juntar na `main` o branch `claude/project-thread-perq82` (MURDOCK e Thomas v6.4) e o da v6.5 (ficha v6.5), e depois os das v6.6 a v6.9 | **Em andamento pelo DÉDALO:** o branch desta revisão (`claude/project-thread-vmn133`) já junta a `main` e os PRs #4, #7, #13, #14, #15 e #16; a junção na `main` é o PR único da revisão geral | DÉDALO grava; Matheus aprova o PR | PR juntado, com os arquivos v6.4 a v6.10 idênticos aos conferidos |
+| 7 | Casos de teste sugeridos nas fichas v6.1, v6.2, v6.3 (com MURDOCK, ficha v6.4), v6.5, v6.6, v6.7, v6.8 e v6.9, que nunca tinham entrado numa bateria | **Fechado nesta versão:** entraram na bateria v6.10 como casos 19 a 26, julgados na execução 2 (simulada); a execução real é o ponto 1 | | |
+| 8 | Padrão de e-mail de conta: o Zelo v1.78 (e-mail próprio com `generateLink`, link de 15 minutos assinado, regra 16.1 da v6.5) não está na `main` do Zelo, e o LifeFit v0.21.4 resolveu o mesmo problema por outro caminho (modelos do Supabase em português com SMTP próprio, `/auth/confirmar`, `verifyResetCode`) | **Novo, só o Matheus decide.** Os dois caminhos estão descritos em 36.4; a 16.1 continua com o do Zelo | Matheus | Dizer qual é o padrão (ou se os dois valem, com o critério); dizer onde está a v1.78 do Zelo (zip, pasta, branch) para ela entrar no repositório |
+| 9 | Fatos externos que não abriram nesta rodada (Vercel: Hobby, limites, cron, `maxDuration`, tamanho de corpo; Supabase: pausa, pg_cron, pg_net, Vault, RLS, SMTP, limites de e-mail; Next.js 16 e React 19 nas páginas oficiais; RFC 8292; WCAG 2.2; Core Web Vitals; LGPD e ANPD; MDN CSP; Portal da NF-e; LC 214/2025 no Planalto) | **Novo, aberto.** Ficaram [NÃO CONFIRMADO nesta rodada] ou [SECUNDÁRIA] com a data; a lista de URLs está em `THOMAS/revisao_2026-10-20/conferencias.md` | DÉDALO (próxima rodada de revisão) ou Thomas pela seção 37, com rede que alcance as páginas | Cada página aberta vira [CONFIRMADO] com a data, ou "SUBSTITUÍDO em <data> por ..." se o número mudou |
+| 10 | `@supabase/supabase-js` 2.118.0 exige Node 22 ou mais novo (`engines`, registro do npm); o LifeFit está em ^2.117.2 | **Novo, aberto.** Antes de subir o pacote, conferir a versão de Node do projeto na Vercel | Thomas, na próxima versão do LifeFit | Versão de Node conferida e registrada no `CLAUDE.md` do LifeFit |
+| 11 | Reciprocidade das fronteiras escritas nesta versão: 3D MAKER (firmware é do Thomas; custo por peça ao MIDAS; ficha técnica ao ARGOS), DÉDALO (gatilho da revisão periódica; 15.1 dele ainda diz "cópia de segurança"), TESEU (o que o Thomas faz com o relatório), ARGOS (ficha técnica vinda do 3D MAKER), MIDAS (custo por peça vindo do 3D MAKER) | **Fechado na revisão cruzada de 20/10/2026:** 3D MAKER v1.7 ("Contrato com o Thomas (máquina com eletrônica)" e tabela da seção 1.1), DÉDALO v1.10 (15.1 com o clone sincronizado; 15.2 com o mapa sem número de versão), TESEU v1.1 (13.6, "O que o Thomas faz com o relatório"), ARGOS v1.1 (2.2, ficha técnica vinda do 3D MAKER) e MIDAS v1.2 ("Contrato com o 3D MAKER") com as frases. Antes: novo, aberto; os textos prontos para colar estavam no relatório da revisão ("Pedidos aos outros agentes") | DÉDALO, na revisão cruzada | Linha ou frase colada na seção de contrato de cada agente, na versão deles desta revisão |
+| 12 | `README.md` do repositório `agentes` ainda lista `TEMIS/` (v1.0), o Thomas v6.9 e a DEMÉTER v1.1 | **Fechado na revisão cruzada de 20/10/2026:** o README lista `MURDOCK/` e as versões desta revisão (TÊMIS só como histórico). Antes: novo, aberto; o Thomas não edita o README (brief); pedido no relatório | DÉDALO | README com MURDOCK e as versões desta revisão |
+| 13 | Rodar em produção os SQL do Zelo v1.65 à v1.77 e do Linktor v5.2.4 a v5.2.7; rodar as migrations 0020 e 0021 do LifeFit; conferir que a Central rodou o SQL até o 024 | **Novo (pendências de projeto, registradas em 36.5).** Não são do Thomas: são do Matheus em cada projeto, e o código tolera a falta | Matheus | Confirmação em produção |
+| 14 | LifeFit, pedidos do LUDO v1.3 (`LUDO/LIFEFIT_v0_22_0_conferencia.md`, seção 4) | **Novo, aguardando o Matheus (revisão cruzada de 20/10/2026):** sequência semanal com congelamento automático e gratuito (a diária zera sem perdão, bloqueante); ranking desligado por padrão e pela meta de cada um, ou aba fora (hoje pré-marcado por pontos absolutos, contra a seção 1.1 daqui e o `CLAUDE.md` do LifeFit); padrão de notificações "pouco" (hoje "bastante", 14 convites por dia); saída da festa do fim desde o primeiro quadro, com a gravação em segundo plano; ouvir o brilho de sol6 e a sincronia dos níveis 3 e 4 | Matheus decide; Thomas executa | Versão nova do LifeFit com cada pedido e o critério de aceite da conferência |
+| 15 | LifeFit, pedidos da DEMÉTER v1.3 (`DEMETER/LIFEFIT_v0_22_0_conferencia.md`) | **Novo, aguardando o Matheus (revisão cruzada de 20/10/2026):** os 10 pontos da v0.21.4 continuam na v0.22.0, os dois altos inclusive (a IA de conversa sem protocolo para sinais de transtorno alimentar, `src/lib/ai/friend.ts`, `RULES`; a rota da conversa que só chama `isCrisis`, `src/app/api/amigo/route.ts`), e há 4 novos (evolução com o peso desde o início; rótulo "cabe no que falta"; metas da consulta; título sem filtro), cada um com arquivo e linha | Matheus decide; Thomas executa | Cada ponto corrigido e conferido numa versão nova do LifeFit |
+| 16 | Central de Lojas, tarifa da Shopee (ARGOS v1.1 e MIDAS v1.2) | **Novo, aguardando o Matheus (revisão cruzada de 20/10/2026):** `src/lib/regras/taxas.ts` da v1.26.1 tem 2 faixas e R$ 4,00; a Shopee cobra 4 faixas desde 01/03/2026 e R$ 4,50 na primeira desde 01/10/2026 (7 fontes secundárias, nenhuma oficial aberta). Pedido pronto em `ARGOS/ARGOS_v1_1_pedido_central.md` (`FAIXAS_TAXA_SHOPEE`, critérios de aceite 1 a 11); o MIDAS pede a tabela com data e a tarifa fixa configurável | Matheus confere R$ 4,50 no extrato de um pedido de outubro; Thomas executa | Versão nova da Central com as 4 faixas e os critérios 1 a 11 |
+| 17 | LifeFit, preço e taxa num lugar só (MIDAS v1.2) | **Novo, para quando o LifeFit ganhar cobrança (revisão cruzada de 20/10/2026):** preço e taxa do meio de pagamento numa configuração do administrador, com data, para o MIDAS e a Central dos Agentes lerem | Matheus decide; Thomas executa | Configuração única no LifeFit, sem preço espalhado no código |
+| 18 | Central dos Agentes: botão "Visão geral" (`.ag.home`) sem nome acessível (TESEU v1.1, S2, axe `button-name`, 18 ocorrências) | **Corrigido pelo DÉDALO no PR da revisão geral:** `aria-label="Visão geral"` e `title` no botão (o mesmo texto visível, pelo critério 2.5.3 da WCAG 2.2, em vez do "Início" sugerido); falta o TESEU rodar de novo | DÉDALO; TESEU confere | Rodada do TESEU sem o `button-name` |
+
+Pontos da v5.14 fechados na v6.0 (rascunho v5.9, contrato com o LUDO, conteúdo externo como dado, identidade e inegociáveis no XML, tamanho, seção 36 desatualizada) continuam fechados; não reabriram.
+
+## 5. Fatos conferidos nesta revisão
+
+Força: [OFICIAL] = página oficial aberta ou arquivo do próprio repositório lido; [SECUNDÁRIA] = visto por busca ou em página de terceiro, com a URL oficial anotada para a próxima rodada; [NÃO CONFIRMADO] = tentativa feita, página não abriu, fato fica como estava. Detalhe de cada tentativa, com o que a página diz, em `THOMAS/revisao_2026-10-20/conferencias.md`.
+
+| Fato | Situação antes | Situação hoje | Fonte | Conferido em | Força |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Versão mais nova do `next` | 16 (sem número) | 16.4.2; `engines.node >= 20.9.0` | `https://registry.npmjs.org/next/latest` | 2026-10-20 | [OFICIAL] |
+| Versão mais nova do `react` | 19 | 19.3.1 | `https://registry.npmjs.org/react/latest` | 2026-10-20 | [OFICIAL] |
+| Versão mais nova do `maplibre-gl` | sem número | 6.15.0 | `https://registry.npmjs.org/maplibre-gl/latest` | 2026-10-20 | [OFICIAL] |
+| Versão mais nova do `web-push` | sem número | 3.6.7 (a mesma do LifeFit) | `https://registry.npmjs.org/web-push/latest` | 2026-10-20 | [OFICIAL] |
+| Versão mais nova do `@supabase/supabase-js` | sem número | 2.118.0; `engines.node >= 22.0.0` | `https://registry.npmjs.org/@supabase%2Fsupabase-js/latest` | 2026-10-20 | [OFICIAL] |
+| Versão mais nova do `lucide-react` | sem número | 1.60.0 (LifeFit em 1.52.0) | `https://registry.npmjs.org/lucide-react/latest` | 2026-10-20 | [OFICIAL] |
+| Next.js 16: data e Turbopack | "Next.js 16 (App Router, Turbopack)" sem data | 21/10/2025; Turbopack padrão e estável; cache em disco estável na 16.1; `proxy.ts`; React 19.2 | busca; oficial a abrir: `https://nextjs.org/blog/next-16` | 2026-10-20 | [SECUNDÁRIA] |
+| MapLibre GL JS 6 | sem versão | 6.0.0 em 22/07/2026 exige WebGL2 e é só ESM | busca; oficial a abrir: `https://github.com/maplibre/maplibre-gl-js/releases` (a API do GitHub respondeu 403 nesta sessão) | 2026-10-20 | [SECUNDÁRIA] |
+| Supabase grátis pausa o projeto | "~1 semana sem acesso" | 7 dias sem atividade; restauração por até 90 dias | busca; oficial a abrir: `https://supabase.com/docs/guides/platform/free-project-pausing` | 2026-10-20 | [SECUNDÁRIA] |
+| Vercel Hobby é não comercial | [CONFERIR] | continua descrito como uso pessoal e não comercial, com Fair Use Guidelines | busca; oficial a abrir: `https://vercel.com/docs/plans/hobby`, `https://vercel.com/docs/limits/fair-use-guidelines` | 2026-10-20 | [SECUNDÁRIA] |
+| NF-e com IBS/CBS (NT 2025.002) | [REFERÊNCIA] só pela documentação do Notaas (19/09/2026) | NT 2025.002 v1.30/1.31: grupo UB, `indDoacao`, `gIBSCredPres`/`gCBSCredPres` retirados; produção desde jan/2026 | busca; oficial a abrir: `https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=` (lista de NTs) | 2026-10-20 | [SECUNDÁRIA] |
+| Reforma tributária 2026 | não estava no Thomas | CBS 0,9 % e IBS 0,1 % no ano de teste; LC 214/2025, art. 348, § 1º; divergência sobre Simples/MEI | busca; oficial a abrir: `https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm` | 2026-10-20 | [SECUNDÁRIA] |
+| Zelo: versão e `main` | v1.64 (19/10) | v1.77.0 (`config.js`, `ZELO_VERSION`); `main` é o único branch; v1.78 ausente (sem `confirmacao.js`, `confirmar-email.html`, `lib/linkConta.js`) | `/home/user/Zelo` (só leitura) | 2026-10-20 | [OFICIAL] |
+| Zelo: plano Hobby nos comentários; cron | [CONFERIR] | `api/auth.js:2` e `api/consultas.js:28` dizem "plano Hobby (12)"; `vercel.json` com cron `* * * * *` e `regions: ["gru1"]` | idem | 2026-10-20 | [OFICIAL] (o plano contratado continua [CONFERIR]) |
+| Zelo: menores | "menores não têm login" | v1.66: login do menor criado pelo responsável com `pacientes.regras_menor`; `TERMO_RESPONSAVEL_VERSAO = '1.0 de 19/10/2026'`; `colunaFaltando` (42703/PGRST204) | `lib/menor.js`, `sql/v1.66-menores.sql` | 2026-10-20 | [OFICIAL] |
+| Zelo: pixel e consentimento | não estava | v1.77: pixel só depois do Aceitar (`rastreio.js`, `fbq('consent','grant')`), termos explicam | `rastreio.js`, `backoffice.html:447`, `termos.html:72` | 2026-10-20 | [OFICIAL] |
+| Zelo: "esqueci minha senha" | 36.4 citava só a v1.78 | v1.76: `generateLink({ type: 'recovery' })` em `api/auth.js:472`, envio pelo Resend, `token_hash` trocado ao salvar | git log (commit v1.76) e `api/auth.js` | 2026-10-20 | [OFICIAL] |
+| Zelo: WhatsApp, contas sem e-mail, índice de `pagamentos` | pendências | `lib/envios.js:64` devolve `pulado`; `api/admin.js:60-62` só master; `sql/v1.62-financeiro.sql:31-32` índices comuns | idem | 2026-10-20 | [OFICIAL] |
+| LifeFit: versão | v0.21.2 | v0.22.0 (`package.json`, `src/lib/version.ts`); migrations até `20261019002100_fotos_das_etapas.sql` (0021) | `/home/user/Lifefit` | 2026-10-20 | [OFICIAL] |
+| LifeFit: instalável com nonce | [CONFIRMADO em teste] | `src/lib/install-capture.ts` (`INSTALL_CAPTURE`, `window.__lfInstall`, `lf-install`, `appinstalled`); `src/app/layout.tsx` (`x-nonce`, `<script nonce>`); `src/app/instalar/page.tsx`; `src/components/pwa.tsx` | idem | 2026-10-20 | [OFICIAL] |
+| LifeFit: e-mails de conta | pendência "e-mail em inglês, link expirou" | v0.21.4: `supabase/templates/convite.html` e `recuperar-senha.html`, SMTP próprio, `src/app/auth/confirmar/page.tsx` (`confirmEmailLink`), `verifyResetCode`, sem PKCE | `CLAUDE.md` v0.22.0, `NEWS` 0.21.4, arquivos citados | 2026-10-20 | [OFICIAL] |
+| LifeFit: `CLAUDE.md` | citado como prática | existe na raiz (v0.22.0); único entre os cinco repositórios | `ls` dos cinco repositórios | 2026-10-20 | [OFICIAL] |
+| LifeFit: JIT off | 36.2 já tinha | `alter function ... set jit = off` em `20261019001700_receitas_comunidade.sql` (0017) | migration | 2026-10-20 | [OFICIAL] |
+| Central de Lojas: versão, papéis, IA | v1.15.0; três papéis "antes" | v1.26.1 (`package.json`, `src/lib/versao.ts`); sete papéis em `src/lib/auth/papeis.ts:8`; `exigirComercial` em `guarda.ts:68`; `gemini.ts` com `gemini-3.8-flash` e reserva `gemini-3.5-flash-lite`, `IA_URL_TESTE` | `/home/user/service_workflow` | 2026-10-20 | [OFICIAL] |
+| Central de Lojas: 1.17.0 com duas voltas; 1.24.0 Web Push; 1.26.1 causas | não estava | commits de 20/10/2026 ("Volta para a 1.16.1" duas vezes; "v1.17.0 corrigida: lista de tarefas sem parâmetro de lista"; v1.24.0 Web Push SQL 023; v1.26.1 marca "pessoa + endereço" e service worker que pergunta à tela) | git log e corpo dos commits | 2026-10-20 | [OFICIAL] |
+| Central de Lojas: sem README/CHANGELOG/VERSION/`CLAUDE.md`/SQL | pendência | continua; `tests/` com 44 arquivos e fixtures de SQL só 018, 022, 023 | `ls` | 2026-10-20 | [OFICIAL] |
+| Hygge: versão e Tabelas Dinâmicas | v1.41.0 | `VERSION` 1.42.1; `CHANGELOG.md` 1.42.0 (leitura parava em 1.000 linhas, agora páginas de 1.000) e 1.42.1 (SQL Editor não mantém tabela temporária); `package.json` e README em 1.0.0; `vercel.json` sem `regions`; `api/gas.js` `maxDuration` 10; `PLANO_FISCAL.md` em kanban | `/home/user/ERP_Service` | 2026-10-20 | [OFICIAL] |
+| Linktor: versão e pendências | v5.2.6 | 5.2.9 (`package.json`; `next` 15.5.26, `react` 19.1.1); `lib/instalar-app.ts` módulo de cliente; `lib/pix-corretor.ts:28-42` txid sem mês; `lib/novidades.ts` parado na 5.2.0; `vercel.json` cron `0 11 * * *` sem `regions`; `public/` só manifestos; `sql/` v5.2-modelos, v5.2.4, v5.2.6, v5.2.7-comprovantes | `/home/user/mobpad` | 2026-10-20 | [OFICIAL] |
+| TESEU: arquivos do kit | só a pasta era citada | `TESEU/kit/LEIA-ME.md`, `consolidar.mjs` (escreve `relatorio_final.md` e `pacote_thomas.json`), `familia.mjs`, `teseu.mjs`, `testar-no-computador.bat`, `instalar-no-computador.bat`, `roteiros/{_modelo,central-dos-agentes,lifefit,zelo}.json`; `.github/workflows/teseu.yml` com `name: "TESEU · teste de telas"` | `/home/user/agentes/TESEU` | 2026-10-20 | [OFICIAL] |
+| Pasta do computador sincronizada | "cópia de segurança" | `_sync/sincronizar.ps1`: tarefa "Agentes - sincronizar GitHub" a cada 15 minutos; commit "Sincronizacao automatica do computador"; `pull --rebase --autostash origin main`; `rebase --abort` e `log.txt` em falha; `push origin main` | `/home/user/agentes/_sync/sincronizar.ps1` | 2026-10-20 | [OFICIAL] |
+| 3D MAKER: item 5.18 e microcontrolador | linha do mapa curta | v1.6: 5.18 "Projeto de máquina com gabinete, eletrônica e calor" [REFERÊNCIA]; itens 9, 12, 14, 18 e 31 citam microcontrolador e firmware sem dizer quem escreve; custo por peça e ficha técnica de fabricante citados | `3D_MAKER/3D_MAKER_v1_6.md` | 2026-10-20 | [OFICIAL] |
+| DÉDALO v1.9 e a pasta do computador | | 37.8 dele (linha 420) ainda diz "a pasta no computador é a cópia de segurança"; a nota v1.1 fala em "cópia" | `DEDALO/DEDALO_v1_9.md` | 2026-10-20 | [OFICIAL] (pedido no relatório) |
+| `README.md` do repositório `agentes` | | ainda lista `TEMIS/` v1.0, Thomas v6.9, DEMÉTER v1.1 | `README.md` | 2026-10-20 | [OFICIAL] (pedido no relatório) |
+| Maiores versões nas pastas dos agentes no momento da gravação | mapa com números | LUDO 1.2, HERMES 1.3, PARKER 1.1, MIDAS 1.1, ARGOS 1.0 (base `ARGOS_base_2026_10_20.md`), MURDOCK 1.2, DEMÉTER 1.2, TESEU 1.0, 3D MAKER 1.6, DÉDALO 1.10; vários estavam sendo gravados em paralelo, por isso o mapa não cita número | `ls` das pastas | 2026-10-21 | [OFICIAL] |
+| TÊMIS → MURDOCK no Thomas | 7 + 2 menções | todas históricas (notas v6.1 a v6.4, v6.3; registro 38; "até a v1.0 se chamava TÊMIS" no mapa); nada a trocar | grep nos dois arquivos | 2026-10-20 | [OFICIAL] |
+
+**Não deu para conferir (página não abriu; o proxy da sessão recusou a conexão com 403; a cota de buscas acabou depois de 6 buscas úteis):** `https://vercel.com/docs/plans/hobby`, `https://vercel.com/docs/limits/fair-use-guidelines`, `https://vercel.com/docs/limits`, `https://vercel.com/docs/cron-jobs`, `https://vercel.com/docs/functions/configuring-functions/duration`, `https://vercel.com/docs/functions/runtimes#request-body-size` (tamanho de corpo), `https://vercel.com/docs/functions/configuring-functions/region`; `https://supabase.com/pricing`, `https://supabase.com/docs/guides/platform/free-project-pausing`, `https://supabase.com/docs/guides/database/extensions/pg_cron`, `https://supabase.com/docs/guides/database/extensions/pg_net`, `https://supabase.com/docs/guides/database/vault`, `https://supabase.com/docs/guides/database/postgres/row-level-security`, `https://supabase.com/docs/guides/auth/auth-smtp`, `https://supabase.com/docs/guides/auth/rate-limits`; `https://nextjs.org/blog/next-16`, `https://nextjs.org/docs/app/api-reference/turbopack`, `https://react.dev/blog/2024/12/05/react-19`; `https://www.rfc-editor.org/rfc/rfc8292` (VAPID); `https://www.w3.org/TR/WCAG22/`; `https://web.dev/articles/vitals`; `https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/script-src`; `https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm` (LGPD), `https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm`; `https://www.gov.br/anpd/pt-br` (Resolução CD/ANPD 15/2024, comunicação de incidente); `https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=tW+YMyk/50s=`; `https://ai.google.dev/gemini-api/docs/rate-limits` (cota grátis do Gemini, "cerca de 20 pedidos por dia" no `CLAUDE.md` do LifeFit); `https://api.github.com/repos/maplibre/maplibre-gl-js/releases/latest`. O e-Social não é citado no Thomas: nada a conferir.
+
+## 6. Linhas reescritas de propósito (conferência de perda)
+
+Documento (15 linhas da v6.9 que não estão inteiras na v6.10; o conteúdo de cada uma continua, com texto a mais):
+
+1. Título "Versão 6.9": só o número.
+2. Seção 1, parágrafo "Relação com os outros agentes do usuário": três trechos ganharam texto (DÉDALO com a revisão periódica; pedido do ARGOS pelo padrão de nome; 3D MAKER com a fronteira do firmware); nenhuma frase saiu.
+3. Seção 18, parágrafo "Teste como usuário pelo TESEU": os arquivos do kit e o que fazer com o relatório; o texto antigo está contido no novo.
+4. Seção 23, pergunta 2: códigos de erro e remissão para 36.2.
+5. Seção 23, pergunta 7: contexto de empilhamento e remissões para 34.3 e 36.2.
+6. 37.8 "Onde fica": clone sincronizado a cada 15 minutos (o texto antigo é citado como "até a v6.9 esta linha dizia cópia de segurança").
+7. 37.8 "O que salvar": "copie para a pasta do computador" virou "a pasta do computador recebe pela sincronização".
+8. Seção 39, introdução: clone sincronizado e regra "sem número de versão".
+9. Seção 39, linha do DÉDALO: revisão geral periódica e gatilhos.
+10. Seção 39, linha do HERMES: "Desde o HERMES v1.3" saiu da linha e está na nota de calibragem.
+11. Seção 39, linha da DEMÉTER: "v1.1", "seções 18 a 27" e `LIFEFIT_v0_21_4_conferencia.md` saíram da linha e estão na nota de calibragem; o resto é igual.
+12. Seção 39, linha do ARGOS: `ARGOS_v1_0_pedido_central.md` virou o padrão `ARGOS_v*_pedido_central.md` (o nome de 20/10/2026 está na seção 1 e na nota); ficha técnica vinda do 3D MAKER.
+13. Seção 39, linha do TESEU: arquivos do kit; o texto antigo está contido no novo.
+14. Seção 39, linha do 3D MAKER: a linha antiga ("Peças físicas para impressão 3D (FDM, Bambu Lab P1S): encaixe, rosca, tolerância, arquivo pronto para fatiar | O projeto tem parte física: produto, embalagem, suporte, gabinete, peça de reposição, catálogo de produto impresso") está inteira dentro da nova.
+15. Linha final "Fim do THOMAS v6.9": só o número.
+
+Revisão cruzada (revisão cruzada de 20/10/2026, depois do revisor do Thomas): mais 4 linhas da v6.9 deixaram de estar inteiras, todas na seção 39, reescritas de propósito com as frases dos outros agentes e sem número de versão (regra nova do mapa):
+
+16. Linha do LUDO: fronteiras da 2.2 do LUDO (MURDOCK, DEMÉTER, MIDAS, HERMES, PARKER, TESEU) e gatilhos novos (cupom ou prêmio por progresso, recompensa para menor, festa do diário alimentar, parecer numa rodada do TESEU).
+17. Linha do MURDOCK: fronteira com todos os agentes e gatilhos novos (sorteio ou promoção, personagem ou marca em peça, contrato com criador, produto regulado na Shopee, termos de fornecedor de IA, parecer numa rodada do TESEU); "até a v1.0" virou "até 19/10/2026".
+18. Linha do PARKER: caminho da página até o anúncio da Shopee e parecer em JSON para o TESEU.
+19. Linha do MIDAS: parecer para o TESEU, custo por peça do 3D MAKER e divisão com o LUDO (recompensa de progresso contra cupom e promoção).
+
+Na mesma passada, linhas já contadas acima ganharam mais texto: seção 39, linhas do HERMES, da DEMÉTER, do ARGOS (parecer para o TESEU; mudança de tarifa da Shopee como gatilho), do TESEU (rascunhos de roteiro, endereço conferido no registro, formato fixo do parecer) e do 3D MAKER; seção 1, "Relação com os outros agentes do usuário" (3D MAKER); seção 18, parágrafo do TESEU (rascunhos e o pedido do TESEU v1.1). A 1.1, "Limite de notificações", só ganhou uma frase do LUDO no fim. Contagem final do script: 763 linhas não vazias na v6.9, 744 inteiras na v6.10, 19 reescritas de propósito.
+
+Biblioteca (18 linhas que o script apontou, mais 3 que ganharam texto no fim e o script contou como presentes):
+
+1. Título e 2. "O que é": só o número.
+3. 35.1, linha do `CLAUDE.md`: ganhou onde o arquivo existe e a origem dupla.
+4. 35.1, linha "Instalável": o rótulo ganhou a confirmação no código e os arquivos.
+5. 35.5, linha "README com a seção Instalar no computador": exemplos reais no fim.
+6. 36, "Origem": datas das conferências no fim da frase.
+7 a 11. 36.1, as cinco linhas de projeto: versão e data de conferência no começo (com a versão anterior citada) e o que entrou desde 19/10 no fim; o corpo de cada linha é o mesmo.
+12. 36.3, "Menores de 18 não têm login": a decisão nova da v1.66 em seguida ao texto antigo.
+13 e 14. 36.4, "Confirmação que entra sozinha" e "Link de senha com prazo assinado": nota [REFERÊNCIA desde 20/10/2026] no fim.
+15 a 17. 36.5, Zelo, LifeFit e Central de Lojas: "Conferido de novo em 20/10/2026" no fim.
+18. Linha final: só o número.
+Com texto a mais no fim, sem o script apontar (a linha antiga é prefixo da nova): 36.3 Central de Lojas; 36.5 Hygge servidor; 36.5 Linktor.
+
+Nenhuma linha foi apagada; nenhum item foi juntado a outro.
