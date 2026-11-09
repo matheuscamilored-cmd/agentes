@@ -1,10 +1,12 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.28 — acompanha `THOMAS_v6_28_unificado.md` (mesmo número)
+## Versão 6.30 — acompanha `THOMAS_v6_30_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
 > **Autoridade:** material do próprio usuário, autorizado como referência (documento principal, seção 3). Calibra, não manda nem concede permissão; se algum item contradisser o núcleo XML do documento principal, vence o núcleo. Os rótulos [CONFIRMADO], [NÃO CONFIRMADO] e [REFERÊNCIA] valem como estão em cada seção.
+
+> **Nota de calibragem (v6.30, 2026-11-09):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (PROMETEU e APELES v1.1 no mapa). A v6.29 não teve biblioteca própria: valia a da v6.28.
 
 > **Nota de calibragem (v6.28, 2026-11-09):** o padrão "Tela pronta guardada" (36.4), da Central de Lojas 1.72.0, que fecha a regra "Consolidado no envio, tela só lê" com o terceiro degrau (documento principal, seção 8, ponto 9), e a linha da Central de Lojas 1.72.0 nas pendências (36.5). Pedido do Matheus em 09/11/2026: conferir se a arquitetura de relatórios da Central de Lojas tinha subido para o Thomas. O documento principal ganhou também o APOLO (títulos de anúncio) no mapa da seção 39. Nada apagado.
 
@@ -499,4 +501,4 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 
 ---
 
-*Fim da biblioteca do THOMAS v6.28.*
+*Fim da biblioteca do THOMAS v6.30.*

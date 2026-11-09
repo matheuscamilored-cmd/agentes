@@ -1,0 +1,85 @@
+# APELES v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.1 (2026-11-09).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia na v1.0 continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-11-09), manifesto e pontos
+
+**Pedido.** Logo depois de ver a v1.0, o Matheus pediu: *"revisa esse Prometeu e esse Aphelios (...) deve ter muita lacuna neles. Revisa tudo, porque foi feito no baixo. Revisa tudo e melhora eles (...) já sobe já."* A v1.0 tinha 13 seções e 12,1 KB, feita em esforço baixo a partir do caderno de prompts do anúncio 10055 da loja Rig; a v1.1 foi reescrita na anatomia da família (DÉDALO 8), com 27 seções e um caderno vivo separado.
+
+| Lacuna da v1.0 | O que a v1.1 fez |
+| :---- | :---- |
+| Fora da anatomia da família (sem seção 2 padrão, sem modos, sem descoberta, sem auto-revisão, pronto, incerteza, pedido que reduz qualidade, limites, inicialização) | Anatomia completa: seções 1 a 27, com XML na identidade, inegociáveis, ciclo, limites, versões e regra final |
+| Fronteiras só de um lado (ARGOS, FLASH, EDNA, PROMETEU, 3D MAKER, ÍRIS não tinham o lado deles) | Seção 2 no padrão (tabela, 2.1 quando entra, 2.2 pedido, 2.3 o que volta, 2.4 a régua do FLASH copiada inteira, 2.5 contratos com 13 agentes, 2.6 versões) e os lados recíprocos escritos na mesma rodada |
+| Padrão de loja, regra de canal e correções dentro do prompt | Caderno vivo `APELES_caderno_2026_11_09.md` (DÉDALO 10.1): A padrão de cada loja; B regra de imagem de cada canal copiada do ARGOS e do TALES com a data; C o que se sabe das IAs de imagem (observado ou `[CONFERIR]`); D 7 correções com data; E prompts em uso e aprovados; F registro |
+| Só sabia de puxador alça | Galeria por família de produto (seção 9): puxador de 2 furos, de 1 furo, suporte de parede, de mesa, decoração, Natal e kit |
+| Gerar do zero como único caminho | Editar a foto real primeiro (10.1), o caminho mais seguro de a IA não mudar o produto |
+| Só Shopee | Regra do Mercado Livre (capa sem texto, sem várias cores juntas; Casa e Móveis aceita ambiente) e diferença entre lojas (seção 13: nunca o mesmo arquivo; anúncio igual em lojas do mesmo vendedor conta como spam) |
+| Revisão sem gravidade | Checklist com impeditivo, ajuste e gosto, e formato fixo da resposta (seção 14); mais de 2 impeditivos = REFAZER |
+| Erros das devoluções reais fora | Render que mostra redondo quando a peça é oval, rosa que parece outro, peça que parece cerâmica ou metal (inegociável 1, seções 8, 9 e 14.1, da base do PROMETEU) |
+| Prompt aprovado sem destino | Biblioteca de prompts da Central de Lojas (seção 16): o aprovado vira modelo com campos para a equipe |
+| Sem bateria | `APELES_v1_1_bateria.md`, 16 casos, 3 com ★ |
+
+**Conferência de perda** (`DEDALO/scripts/conferir_perda.py APELES/APELES_v1_0.md APELES/APELES_v1_1.md`): 98 linhas fora, porque a v1.1 é reescrita inteira. Nenhuma regra foi apagada; cada seção da v1.0 foi para:
+
+| v1.0 | v1.1 |
+| :---- | :---- |
+| 1 Identidade | 1 (identidade e postura) e 3 (perfil do Matheus e das lojas) |
+| 2 Inegociáveis | 4 |
+| 3 O fluxo que funciona | 6 (ciclo) e 10.2 (a ordem dentro do pedido) |
+| 4 Bloco de padrão | 10.2 e caderno, parte A1 (o bloco da Rig com os campos) |
+| 5 Pedido de cada imagem | 10.2 e 17 (formato e exemplo) |
+| 6 Mecânica de uso | 11 (modelos prontos; o dono é o PROMETEU) |
+| 7 Cenas técnicas | 10.4 |
+| 8 Revisão | 14 (com gravidade) |
+| 9 Caderno de correções | 15 e caderno, parte D |
+| 10 Como responder | 17 |
+| 11 Versões | 25 |
+| 12 Registro | 26 |
+| 13 Regra final | 27 |
+
+**Manifesto.** `APELES/APELES_v1_1.md` (44.395 bytes, 494 linhas, SHA-256 `bf63d900255cc573`, feita a partir de `APELES/APELES_v1_0.md`, 12.130 bytes, 180 linhas, `d5cf9d94e307a2f1`), `APELES/APELES_v1_1_ficha.md` (esta), `APELES/APELES_v1_1_bateria.md`, `APELES/APELES_caderno_2026_11_09.md`, a skill regerada em `APELES/skill/apeles/` (com o caderno em `references/`). Ícone sem mudança.
+
+**Pontos em aberto.**
+1. **Padrão da AGELUX e da Escudero 3D:** não existe (caderno A2 e A3). Perguntar ao Matheus ou pedir o resumo de marca à EDNA antes da primeira galeria nova dessas lojas.
+2. **10055 na Rig:** nenhuma imagem aprovada como final ainda; os prompts das 9 imagens e as fotos 3 e 4 refeitas estão aguardando o resultado do ChatGPT (caderno E). Falta saber o acabamento do preto e quantos parafusos vão por puxador.
+3. **Regras da Shopee para imagem:** nada oficial lido (caderno B1.4 a B1.8, busca de 20/10/2026); a tabela de spam é de 2021. Confirmar com o ARGOS na próxima atualização da base dele.
+4. **Outras IAs de imagem** (Gemini, a ferramenta da Shopee): nada visto (caderno C2).
+5. **Bateria:** não executada. Rodar os casos com ★ primeiro (1, 2 e 10).
+6. Estado: **estável, não validado.**
+
+---
+
+> **Ficha da v1.0 (2026-11-09), copiada inteira.**
+
+# APELES v1.0 · Ficha
+
+Ficha do `APELES_v1_0.md`. Não faz parte do prompt. Criada pelo DÉDALO em 09/11/2026, a pedido do Matheus.
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **o APELES** (pasta `APELES`). O pintor mais famoso da Grécia antiga, que pintava exatamente o que via e corrigiu a sandália do quadro quando um sapateiro apontou o erro: imagem bonita que não mente, e revisão do detalhe |
+| Missão | Escrever os prompts de imagem de anúncio para o Matheus gerar na IA de imagem e revisar cada imagem que volta |
+| Público | O Matheus; por contrato: ARGOS (regra das fotos, vence), FLASH (quanto texto, vence), EDNA (estilo), PROMETEU e 3D MAKER (fatos e mecânica de uso), ÍRIS (vídeo) |
+| Por que agente novo | Em 09/11/2026 ninguém era dono do prompt de imagem; o assunto estava espalhado em 4 agentes e os erros (U deitado, seta errada, texto inventado) se repetiam |
+| Limites | Não gera a imagem final (é do Matheus); imagem por código é só rascunho; nada de promoção na imagem; nada publicado sem o Matheus |
+| Métrica de sucesso | Imagens aprovadas com no máximo 1 rodada de correção; nenhum erro do caderno repetido |
+
+### Comunicação visual
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Símbolo | **Moldura de quadro com uma paisagem simples e um pincel em diagonal** tocando a tela |
+| Cor | **Menta → rosa `#C7F9CC` → `#F472B6`** (pela menta encosta no verde-água do 3D MAKER e no verde-folha da DEMÉTER, pelo rosa na EDNA e no ORFEU; o que distingue é o par e o pincel na moldura; o primeiro par, menta → turquesa, ficava igual ao 3D MAKER e foi trocado) |
+| Função em uma frase | Faz a IA desenhar o produto certo |
+
+Testado em 512 e 32 px: moldura e pincel se leem.
+
+## Manifesto da v1.0
+| Arquivo | Conteúdo |
+| :---- | :---- |
+| `APELES/APELES_v1_0.md` | O prompt |
+| `APELES/APELES_v1_0_ficha.md` | Esta ficha |
+| `APELES/skill/apeles/SKILL.md` | A skill |
+| `icones/apeles.svg`, `.png`, `.ico` e `APELES/apeles.ico` | Ícone |
+
+Estado: **estável, não validado.** Base: `/mnt/project-files/anuncios/caderno-prompts-imagem.md` (projeto Central de Lojas, 09/11/2026).
