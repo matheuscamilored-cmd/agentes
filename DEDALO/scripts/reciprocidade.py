@@ -8,7 +8,7 @@ import glob, os, re, sys
 
 NOMES = {'DEDALO': 'DÉDALO', 'THOMAS': 'Thomas', 'LUDO': 'LUDO', '3D_MAKER': '3D MAKER', 'HERMES': 'HERMES',
          'PARKER': 'PARKER', 'MIDAS': 'MIDAS', 'ARGOS': 'ARGOS', 'MURDOCK': 'MURDOCK', 'DEMETER': 'DEMÉTER',
-         'TESEU': 'TESEU', 'QUIRON': 'QUÍRON', 'MISTICA': 'MÍSTICA', 'IRIS': 'ÍRIS', 'SHERAZADE': 'SHERAZADE', 'EDNA': 'EDNA', 'ARACNE': 'ARACNE', 'FLASH': 'FLASH', 'LEONIDAS': 'LEÔNIDAS', 'HESTIA': 'HÉSTIA', 'TALES': 'TALES', 'ORFEU': 'ORFEU', 'APOLO': 'APOLO', 'PROMETEU': 'PROMETEU', 'APELES': 'APELES'}
+         'TESEU': 'TESEU', 'QUIRON': 'QUÍRON', 'MISTICA': 'MÍSTICA', 'IRIS': 'ÍRIS', 'SHERAZADE': 'SHERAZADE', 'EDNA': 'EDNA', 'ARACNE': 'ARACNE', 'FLASH': 'FLASH', 'LEONIDAS': 'LEÔNIDAS', 'HESTIA': 'HÉSTIA', 'TALES': 'TALES', 'ORFEU': 'ORFEU', 'APOLO': 'APOLO', 'PROMETEU': 'PROMETEU', 'APELES': 'APELES', 'VITRUVIO': 'VITRÚVIO'}
 # Arquivos que não são o prompt (a versão compara como números: v1.10 vem depois de v1.9).
 NAO_PROMPT = re.compile(r'_(ficha|bateria|base|pedido|limites|biblioteca|plano|rascunho|troca)')
 

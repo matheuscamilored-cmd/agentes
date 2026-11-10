@@ -1,0 +1,24 @@
+{
+  "casa": "apartamento, 2 quartos (casa inventada para testar; sem endereço)",
+  "norte": "cima",
+  "porta_entrada": "baixo",
+  "tensao": "220",
+  "comodos": [
+    {"nome": "Sala", "tipo": "sala", "largura": 3.40, "comprimento": 4.80, "pe_direito": 2.60, "x": 0, "y": 0,
+     "janelas": [{"largura": 2.00, "altura": 1.20}], "portas": 2, "pessoas": 4, "sol": "tarde", "eletronicos": 2},
+    {"nome": "Cozinha", "tipo": "cozinha", "largura": 2.60, "comprimento": 3.00, "pe_direito": 2.60, "x": 3.40, "y": 0,
+     "janelas": [{"largura": 1.20, "altura": 1.00, "abre": 0.5}], "portas": 1},
+    {"nome": "Área de serviço", "tipo": "servico", "largura": 2.60, "comprimento": 1.80, "pe_direito": 2.60,
+     "x": 3.40, "y": 3.00, "janelas": [{"largura": 1.00, "altura": 1.00, "abre": 0.5}], "portas": 1},
+    {"nome": "Corredor", "tipo": "circulacao", "largura": 6.00, "comprimento": 1.00, "pe_direito": 2.60,
+     "x": 0, "y": 4.80, "janelas": [], "portas": 0},
+    {"nome": "Quarto do casal", "tipo": "quarto", "largura": 3.00, "comprimento": 3.20, "pe_direito": 2.60,
+     "x": 0, "y": 5.80, "janelas": [{"largura": 1.50, "altura": 1.20, "abre": 0.5}], "portas": 1, "pessoas": 2,
+     "sol": "tarde", "eletronicos": 0},
+    {"nome": "Quarto 2", "tipo": "quarto", "largura": 3.00, "comprimento": 3.00, "pe_direito": 2.60,
+     "x": 3.00, "y": 5.80, "janelas": [{"largura": 1.20, "altura": 1.20, "abre": 0.5}], "portas": 1, "pessoas": 1,
+     "sol": "manha", "eletronicos": 1},
+    {"nome": "Banheiro", "tipo": "banheiro", "largura": 1.60, "comprimento": 2.40, "pe_direito": 2.40,
+     "x": 6.00, "y": 4.80, "janelas": [{"largura": 0.60, "altura": 0.60, "abre": 1}], "portas": 1}
+  ]
+}
