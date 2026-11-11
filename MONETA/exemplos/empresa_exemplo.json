@@ -1,8 +1,9 @@
 {
-  "_leia": "Empresa INVENTADA para os exemplos da MONETA (seções 11, 10 e 31). Nenhum número é do Matheus. Dado real de empresa (CNPJ, extrato, faturamento) fica no caderno da empresa, fora do repositório.",
+  "_leia": "Empresa INVENTADA para os exemplos da MONETA (seções 10, 11 e 30) e do NESTOR (seção 27). Nenhum número é do Matheus. Dado real de empresa (CNPJ, extrato, faturamento) fica no caderno da empresa, fora do repositório.",
   "empresa": "Oficina Exemplo 3D (inventada)",
   "mes": "outubro de 2026",
-  "regime": "Simples Nacional, Anexo I (comércio); a alíquota efetiva veio do NESTOR",
+  "regime": "Simples Nacional, Anexo II (indústria: a oficina fabrica o que vende); RBT12 de R$ 330.000,00 (a empresa cresceu rápido e outubro é o mês forte antes da Black Friday); alíquota efetiva de 6,00% dada pelo NESTOR (python3 NESTOR/scripts/calcular_impostos.py simples --anexo II --rbt12 330000)",
+  "rbt12": 330000,
   "dre": {
     "receita_bruta": {
       "Shopee": 38000,
@@ -41,24 +42,89 @@
     "caixa_minimo": 18000,
     "_caixa_minimo": "um mês de despesas fixas (seção 10.3); a empresa decide e escreve aqui",
     "semanas": [
-      {"rotulo": "semana 1 (01 a 07/11: aluguel, salário e pró-labore)",
-       "entradas": {"Repasse Shopee": 8500, "Repasse Mercado Livre": 4200, "Venda direta": 3000},
-       "saidas": {"Aluguel": 3200, "Salário": 3800, "Pró-labore": 6000, "Embalagem": 1200}},
-      {"rotulo": "semana 2 (08 a 14/11: anúncios e contas fixas)",
-       "entradas": {"Repasse Shopee": 8800, "Repasse Mercado Livre": 4300, "Venda direta": 3200},
-       "saidas": {"Anúncios": 2450, "Frete": 1500, "Contador, sistemas e energia": 2200, "Embalagem": 1200}},
-      {"rotulo": "semana 3 (15 a 21/11: filamento da Black Friday e DAS)",
-       "entradas": {"Repasse Shopee": 8600, "Repasse Mercado Livre": 4100, "Venda direta": 3000},
-       "saidas": {"Filamento (estoque da Black Friday)": 24000, "DAS de outubro (vence 20/11)": 4200, "Parcela da impressora nova": 1900}},
-      {"rotulo": "semana 4 (22 a 28/11: Black Friday)",
-       "entradas": {"Repasse Shopee": 9000, "Repasse Mercado Livre": 4500, "Venda direta": 3500},
-       "saidas": {"Anúncios da Black Friday": 3500, "Frete": 1600, "Embalagem": 1500}},
-      {"rotulo": "semana 5 (29/11 a 05/12: repasse da Black Friday, 13º e salários)",
-       "entradas": {"Repasse Shopee": 14500, "Repasse Mercado Livre": 7000, "Venda direta": 3000},
-       "saidas": {"Aluguel": 3200, "Salário": 3800, "Pró-labore": 6000, "13º, 1ª parcela (até 30/11)": 1900, "Embalagem": 1200}},
-      {"rotulo": "semana 6 (06 a 12/12: anúncios e contas fixas)",
-       "entradas": {"Repasse Shopee": 9000, "Repasse Mercado Livre": 4000, "Venda direta": 3000},
-       "saidas": {"Anúncios": 2450, "Frete": 1500, "Contador, sistemas e energia": 2200, "Embalagem": 1200}}
+      {
+        "rotulo": "semana 1 (01 a 07/11: aluguel, salário e pró-labore)",
+        "entradas": {
+          "Repasse Shopee": 8500,
+          "Repasse Mercado Livre": 4200,
+          "Venda direta": 3000
+        },
+        "saidas": {
+          "Aluguel": 3200,
+          "Salário": 3800,
+          "Pró-labore": 6000,
+          "Embalagem": 1200
+        }
+      },
+      {
+        "rotulo": "semana 2 (08 a 14/11: anúncios e contas fixas)",
+        "entradas": {
+          "Repasse Shopee": 8800,
+          "Repasse Mercado Livre": 4300,
+          "Venda direta": 3200
+        },
+        "saidas": {
+          "Anúncios": 2450,
+          "Frete": 1500,
+          "Contador, sistemas e energia": 2200,
+          "Embalagem": 1200
+        }
+      },
+      {
+        "rotulo": "semana 3 (15 a 21/11: filamento da Black Friday e DAS)",
+        "entradas": {
+          "Repasse Shopee": 8600,
+          "Repasse Mercado Livre": 4100,
+          "Venda direta": 3000
+        },
+        "saidas": {
+          "Filamento (estoque da Black Friday)": 24000,
+          "DAS de outubro (vence 20/11)": 4200,
+          "Parcela da impressora nova": 1900
+        }
+      },
+      {
+        "rotulo": "semana 4 (22 a 28/11: Black Friday)",
+        "entradas": {
+          "Repasse Shopee": 9000,
+          "Repasse Mercado Livre": 4500,
+          "Venda direta": 3500
+        },
+        "saidas": {
+          "Anúncios da Black Friday": 3500,
+          "Frete": 1600,
+          "Embalagem": 1500
+        }
+      },
+      {
+        "rotulo": "semana 5 (29/11 a 05/12: repasse da Black Friday, 13º e salários)",
+        "entradas": {
+          "Repasse Shopee": 14500,
+          "Repasse Mercado Livre": 7000,
+          "Venda direta": 3000
+        },
+        "saidas": {
+          "Aluguel": 3200,
+          "Salário": 3800,
+          "Pró-labore": 6000,
+          "13º, 1ª parcela (até 30/11)": 1900,
+          "Embalagem": 1200
+        }
+      },
+      {
+        "rotulo": "semana 6 (06 a 12/12: anúncios e contas fixas)",
+        "entradas": {
+          "Repasse Shopee": 9000,
+          "Repasse Mercado Livre": 4000,
+          "Venda direta": 3000
+        },
+        "saidas": {
+          "Anúncios": 2450,
+          "Frete": 1500,
+          "Contador, sistemas e energia": 2200,
+          "Embalagem": 1200
+        }
+      }
     ]
   }
 }
