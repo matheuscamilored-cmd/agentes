@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.32 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_32_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.33 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_33_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_32_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_33_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -39,3 +39,5 @@ Conferência da v6.30 (09/11/2026): documento principal 1302 de 1302 linhas, bib
 Conferência da v6.31 (10/11/2026): documento principal 1306 de 1306 linhas, biblioteca 506 de 506, 0 linhas faltando. Feita a partir da v6.30 (VITRÚVIO no mapa da seção 39); a v6.22 continua no PR #38, aberto.
 
 Conferência da v6.32 (10/11/2026): documento principal 1310 de 1310 linhas, biblioteca 508 de 508, 0 linhas faltando. Feita a partir da v6.31 (HEFESTO no mapa da seção 39); a v6.22 continua no PR #38, aberto.
+
+Conferência da v6.33 (11/11/2026): documento principal 1315 de 1315 linhas, biblioteca 510 de 510, 0 linhas faltando. Feita a partir da v6.32 (MONETA e NESTOR no mapa da seção 39 e nas telas financeiras da Central de Lojas); a v6.22 continua no PR #38, aberto.
