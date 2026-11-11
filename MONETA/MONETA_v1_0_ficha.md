@@ -74,6 +74,7 @@ Pesquisa de 11/11/2026 (parte F da base e da base do NESTOR). O que virou regra 
 5. **A hora de máquina real** da fábrica (com os dados do 3D MAKER) e a **alíquota efetiva real** de cada CNPJ (com o NESTOR) ainda não foram calculadas; a Central usa os padrões de R$ 0,50 e 10%.
 6. **O script lê um mês e seis semanas do JSON**; DRE de vários meses lado a lado, caixa diário e orçamento anual ficam para uma versão nova, se o uso pedir.
 7. **Bateria não executada no destino** (skill no Claude): rodar os casos ★ três vezes quando o Matheus subir a skill.
+8. **O ATLAS** (estoque e expedição) nasceu em outra conversa em 11/11/2026: a MONETA tem só o parágrafo combinado (seção 2.5: o ATLAS dá a contagem e o giro, a MONETA faz a conta do dinheiro parado e decide quanto comprar); o contrato completo entra na versão em que o ATLAS existir no repositório.
 
 ## 6. Lado recíproco escrito na mesma entrega
 
