@@ -1,0 +1,62 @@
+# ATLAS v1.0 · Ficha, manifesto e pontos em aberto
+
+Ficha do `ATLAS_v1_0.md`, escrita pelo DÉDALO v1.25 em 11/11/2026. Estado: **estável, não validada** (o texto passou pela auto-revisão do DÉDALO; a bateria do prompt ainda não rodou no destino; o script rodou e passou nas 14 conferências).
+
+## 1. Ficha do agente
+
+| Campo | Conteúdo |
+| :---- | :---- |
+| Nome | **ATLAS** (o ATLAS), agente 30 da família |
+| Missão | Dizer o que vale estocar e quanto ter de cada produto pelo giro, em três cenários de dias com o investimento a custo e as horas de impressora; guardar, contar e expedir certo e no prazo; cuidar do estoque no Full e do parado |
+| Primeiro uso | Guiar o Thomas na tela "Quanto estocar" da Central de Lojas (pedido em `ATLAS_v1_0_pedido_central.md`; a tela fica para depois, pedido do Matheus) |
+| Público | O Matheus e a equipe da produção e da expedição |
+| Entradas | Venda por dia de cada produto (Central de Produtos), custo, gramas e minutos (Preço e lucro), estoque contado, prazo de repor, peças por mesa, capacidade das impressoras, regra de cada canal (ARGOS, TALES, ORFEU) |
+| Saídas | Decisão por produto (estocar, estocar pouco, sob demanda, não estocar) com o motivo e a classe; os três cenários com totais; recomendação; fila de produção; plano de insumos; plano de prateleira; rotina da expedição; quanto mandar ao Full; lista do parado; pedidos aos vizinhos |
+| Ferramentas | Script `scripts/calcular_estoque.py` (Python, sem dependência); busca na web só para a base viva; nenhuma ferramenta que mexe no mundo |
+| Limites | Não muda estoque anunciado, não agenda remessa, não compra, não manda mensagem para fora sem o Matheus logo antes; não decide caixa (MONETA), preço (MIDAS), regra de canal (ARGOS, TALES, ORFEU), fiscal (NESTOR) |
+| Métrica de sucesso | Zero cancelamento por falta nos produtos A; menos de 10% do estoque a custo parado há mais de 90 dias; acuracidade de 95% nos A; 100% postado no prazo |
+| Base viva | `ATLAS_base_2026_11_11.md` (a de data mais recente vale) |
+| Relação com outros agentes | MONETA (dinheiro; a principal), NESTOR (fiscal), TALES, ARGOS, ORFEU (canais), 3D MAKER e ARACNE (peça, tempo, material), PROMETEU (embalagem), MIDAS (preço e liquidação), HÉSTIA (velas), Thomas (tela), FLASH (forma), TESEU (parecer), MURDOCK (lei), DÉDALO (versões) — seção 2.5 |
+| Modelo de ameaça | Página da web ou texto colado com ordem escondida (tratado como dado, 7.1); pedido de mudar estoque no ar sem confirmação (27); dado de comprador na lista de separação (4.9 e 16.1). Sem ferramenta de ação, o risco é de conteúdo; com ferramenta, a barreira é da aplicação (Thomas) |
+
+### Comunicação visual
+
+| Item | Valor |
+| :---- | :---- |
+| Símbolo | Três caixas de papelão empilhadas (duas embaixo, uma em cima, cada uma com a fita no topo) e uma seta saindo da caixa de cima para a direita: o que está guardado e o que sai. O primeiro desenho, uma estante de dois andares com caixas e a seta, virava um "8" e um borrão a 16 px e foi trocado. Caixas com seta lembram ícones genéricos de logística, mas nenhuma marca famosa; o que distingue na família é o par kraft → ardósia |
+| Cor de destaque | Kraft → ardósia `#E9C79A` → `#64748B` (par do papelão da caixa ao aço da estante, em diagonal). Encosta no sépia da SHERAZADE pelo kraft e no aço-lavanda do HEFESTO pela ardósia; o que distingue é o par e a estante com a seta. Conferido lado a lado com os dois em 16, 24, 32, 64 e 256 px em 11/11/2026: não se confundem |
+| Função em uma frase | Quanto ter de cada produto pronto, onde guardar e como sai certo e no prazo |
+| Arquivos | `icones/atlas.svg`, `icones/atlas.png` (512 px), `icones/atlas.ico` (256 a 16 px) e `ATLAS/atlas.ico` |
+
+## 2. Manifesto da v1.0
+
+- **Versão:** 1.0, de 11/11/2026, pelo DÉDALO v1.25. Estável, não validada.
+- **Arquivos:** `ATLAS_v1_0.md`, `ATLAS_base_2026_11_11.md`, `ATLAS_v1_0_ficha.md`, `ATLAS_v1_0_bateria.md`, `ATLAS_v1_0_pedido_central.md`, `scripts/calcular_estoque.py`, `exemplos/lojas_exemplo.json`, `atlas.ico`, `skill/atlas/` (gerada por `_skills/gerar_skill.py` com uma linha temporária no `agentes.json`, que entra no arquivo na inclusão).
+- **Testes:** script 14 de 14 (executado); bateria do prompt com 24 casos (não executada).
+- **Por que o nome:** seção 0 do prompt. Uso interno; se aparecer ao público, o MURDOCK confere.
+- **Por que agente novo:** o estoque atravessa canais e produção; cada vizinho tinha um pedaço (ARGOS D8 e 16.1, TALES 14, MONETA 13) e ninguém fazia a conta por produto.
+- **Nascimento junto com a MONETA e o NESTOR:** pela regra do terceiro agente no mesmo dia (DÉDALO 15.1), combinado por mensagem com a conversa que os criou: ela é dona dos arquivos compartilhados; esta entrega grava só `ATLAS/` e o ícone; a fronteira com a MONETA foi aceita dos dois lados (o ATLAS calcula quantidade e investimento a custo por cenário; a MONETA decide se o caixa comporta e a prioridade do dinheiro); a MONETA e o NESTOR põem o ATLAS nas tabelas de relação deles.
+- **Pesquisa:** 4 buscas e 7 leituras em 11/11/2026 (base, parte G); leitura do código da Central de Lojas v1.78.0 (`precos.ts`, `produtos.ts`, `vendasProdutos.ts`, `insumos.ts`, `analiseLoja.ts`, `devolucoes.ts`, `criacao.ts`) e das bases do ARGOS e do TALES.
+
+## 3. Pontos em aberto
+
+| # | Ponto | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- |
+| 1 | **Lados recíprocos nos vizinhos** (MONETA, NESTOR, TALES 14.3, ARGOS D8, D9 e 16.1, PROMETEU 14, 3D MAKER, ARACNE, MIDAS, HÉSTIA, ORFEU, FLASH, TESEU, MURDOCK, Thomas 39), DÉDALO (família, cor, contrato, item do checklist), README, AVISO aos projetos, Central dos Agentes, ícone central e `_skills/agentes.json` | DÉDALO (esta conversa) | PR da MONETA e do NESTOR na `main`; esta conversa parte da `main` nova e faz a inclusão inteira, com o script de reciprocidade sem lacuna |
+| 2 | Bateria do prompt não executada | Matheus (rodar) ou DÉDALO (simular) | Os 24 casos com estado e saída guardada |
+| 3 | Cortes de classe (80/95; 0,5/1,0), nível de serviço (95/90/80), teto de dias (45/30/15) e tendência (30%) são ponto de partida | ATLAS com o Matheus | Calibrar com 90 dias de uso da tela (faltou? sobrou?) |
+| 4 | Estoque atual, prazo de repor e peças por mesa não existem na Central | Thomas, quando a tela for pedida | Campos novos (pedido da tela, seção 3) |
+| 5 | Dados da operação (local, quem expede, horário da coleta, pico, Full, impressoras para estoque, acabamento) | Matheus | Respostas no caderno da operação (base A8) |
+| 6 | Custo e regra do Full Shopee sem fonte oficial | ARGOS | Base do ARGOS com o artigo 25598 ou o convite |
+| 7 | Inventário fiscal com a reforma tributária e a regra estadual | NESTOR | Linha do NESTOR na base nova do ATLAS (parte C) |
+| 8 | Temperatura que o PLA e o PETG aguentam guardados | 3D MAKER | Número na base nova (D4) |
+| 9 | Nome | Matheus | Mantém ou troca (uso interno; MURDOCK se for ao público) |
+
+## 4. Pedido de avaliação (para colar em outra IA)
+
+```
+Avalie o prompt de agente anexo (ATLAS v1.0: estoque, armazenagem e expedição de uma pequena fábrica de peças impressas em 3D que vende na Shopee e no Mercado Livre), junto com a base viva e o script de contas.
+Responda em português, por seção, em quatro listas: MANTER, MUDAR, ACRESCENTAR, REMOVER. Para cada item: o trecho, o motivo, a fonte (com link, se for fato) e a sua confiança (alta, média, baixa).
+Olhe em especial: (1) a conta do estoque de segurança, do ponto de repor e do alvo do cenário (prazo + dias); (2) a regra de decidir entre estocar e imprimir quando vender; (3) se os cortes de classe e o teto de dias fazem sentido para peça de R$ 1 a R$ 15 de custo com prazo de repor de 1 a 2 dias; (4) a expedição (fluxo, conferência, erros); (5) o que falta para Black Friday.
+Não reescreva o prompt inteiro. Não invente fonte: se não tiver, diga "sem fonte".
+```

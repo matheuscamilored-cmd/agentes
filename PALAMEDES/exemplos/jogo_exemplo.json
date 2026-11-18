@@ -1,0 +1,52 @@
+{
+  "_aviso": "EXEMPLO INVENTADO para testar o script (PALAMEDES v1.0, seção 23). Nenhum preço aqui é cotação real: custo de gráfica vem de orçamento, taxa de canal vem do ARGOS, do TALES ou do ORFEU, imposto vem do NESTOR, preço final vem do MIDAS.",
+  "jogo": {
+    "nome": "Trilha das Capivaras (inventado): 2 a 4 jogadores, 30 min, 8+, 110 cartas, tabuleiro de 4 dobras, 12 peões e 1 dado",
+    "tiragens": [300, 500, 1000]
+  },
+  "componentes": [
+    {"nome": "Cartas 63x88 (110), papel de carta com acabamento", "unitario": {"300": 16.50, "500": 12.40, "1000": 8.60}},
+    {"nome": "Tabuleiro 4 dobras 400x400 mm", "unitario": {"300": 14.00, "500": 10.80, "1000": 7.90}},
+    {"nome": "Caixa tampa e fundo 200x200x50 mm", "unitario": {"300": 15.00, "500": 11.50, "1000": 8.20}},
+    {"nome": "Manual 8 páginas", "unitario": {"300": 3.20, "500": 2.40, "1000": 1.60}},
+    {"nome": "Peões impressos em 3D (12, PLA, 4 cores)", "unitario": 4.80},
+    {"nome": "Dado de 6 faces comprado", "unitario": 0.90},
+    {"nome": "Saquinhos e montagem da caixa", "unitario": 1.50}
+  ],
+  "custos_fixos": [
+    {"nome": "Ilustração e diagramação", "valor": 6000},
+    {"nome": "Prova de cor e protótipo final", "valor": 450},
+    {"nome": "Faca da caixa e do tabuleiro", "valor": 900}
+  ],
+  "frete_entrada_unitario": 1.50,
+  "royalty_pct_preco": 0,
+  "preco": {"multiplicadores": [4, 5], "preco_alvo": 179.90},
+  "imposto_pct": 6,
+  "canais": {
+    "direto": {"taxa_pct": 5, "taxa_fixa": 0, "frete_saida": 0},
+    "marketplace": {"taxa_pct": 20, "taxa_fixa": 4.50, "frete_saida": 0},
+    "lojista": {"desconto_pct": 45},
+    "distribuidor": {"desconto_pct": 60}
+  },
+  "campanha": {
+    "apoios": 320,
+    "valor_medio": 179.90,
+    "taxa_plataforma_pct": 5,
+    "taxa_pagamento_pct": 3,
+    "taxa_pagamento_fixa": 0.20,
+    "frete_por_apoio": 22.00,
+    "tiragem": 500
+  },
+  "cartas": [
+    {"nome": "Capivara Nadadora", "custo": 1, "valor": 3.0},
+    {"nome": "Garça Paciente", "custo": 1, "valor": 2.5},
+    {"nome": "Tatu Cavador", "custo": 2, "valor": 5.0},
+    {"nome": "Quati Curioso", "custo": 2, "valor": 4.5},
+    {"nome": "Tamanduá Lento", "custo": 3, "valor": 7.0},
+    {"nome": "Arara Barulhenta", "custo": 3, "valor": 10.5},
+    {"nome": "Onça Pintada", "custo": 4, "valor": 9.0},
+    {"nome": "Lobo-Guará", "custo": 4, "valor": 8.5},
+    {"nome": "Sucuri", "custo": 5, "valor": 11.0},
+    {"nome": "Jacaré de Papo Amarelo", "custo": 5, "valor": 7.0}
+  ]
+}

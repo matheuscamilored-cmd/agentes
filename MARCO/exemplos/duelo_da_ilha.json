@@ -1,0 +1,30 @@
+{
+  "mapa": {
+    "nome": "Duelo da Ilha (exemplo inventado)",
+    "tipo": "grade_quadrada",
+    "movimento": 4,
+    "linhas": [
+      "1...T...:.R",
+      "..R.T.....:",
+      "....#..T...",
+      ".:..#..T...",
+      "~~.~~O~~.~~",
+      "...T..#..:.",
+      "...T..#....",
+      ":.....T.R..",
+      "R.:...T...2"
+    ],
+    "visao": true,
+    "recursos_perto": 3,
+    "tolerancia": 0
+  },
+  "playtest": {
+    "lugares": 2,
+    "margem": 0.15,
+    "partidas_previstas": [
+      12,
+      20,
+      43
+    ]
+  }
+}

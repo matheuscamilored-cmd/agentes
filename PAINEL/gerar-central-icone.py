@@ -42,6 +42,12 @@ CORES = [
     ("#FECACA", "#DC2626", "PROMETEU"),
     ("#C7F9CC", "#EC4899", "APELES"),
     ("#FDBA8C", "#2BA3C8", "VITRÚVIO"),
+    ("#F2A065", "#7B8FBA", "HEFESTO"),
+    ("#34D399", "#EAB308", "MONETA"),
+    ("#A5F3FC", "#9D4EDD", "NESTOR"),
+    ("#E9C79A", "#64748B", "ATLAS"),
+    ("#C4B5FD", "#A3E635", "PALAMEDES"),
+    ("#F6D7A7", "#3BA3F0", "MARCO"),
 ]
 
 CX, CY = 128.0, 124.0   # centro do cubo, acima do meio da moldura
