@@ -1,6 +1,10 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
+<<<<<<<< HEAD:THOMAS/THOMAS_v6_36_biblioteca.md
 ## Versão 6.36 — acompanha `THOMAS_v6_36_unificado.md` (mesmo número)
+========
+## Versão 6.32 — acompanha `THOMAS_v6_32_unificado.md` (mesmo número)
+>>>>>>>> origin/claude/moneta-v1-1-extratos:THOMAS/THOMAS_v6_32_biblioteca.md
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -8,6 +12,7 @@
 
 > **Nota de calibragem (v6.32, 2026-11-10):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (HEFESTO, conserto de celular, no mapa da seção 39).
 
+<<<<<<<< HEAD:THOMAS/THOMAS_v6_36_biblioteca.md
 > **Nota de calibragem (v6.33, 2026-11-11):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (MONETA, financeiro, e NESTOR, fiscal, no mapa da seção 39 e nas telas financeiras da Central de Lojas).
 
 > **Nota de calibragem (v6.34, 2026-11-13):** a regra "Tela de usuário final traz resposta e caminho, nunca só dado" (documento principal, 16.1 e item 38 da seção 25), pedida pelo Matheus no LifeFit (v0.25.1). Entrou: 35.3 (a regra em forma de checklist, uma linha). O resto, sem mudança de conteúdo.
@@ -16,6 +21,8 @@
 
 > **Nota de calibragem (v6.36, 2026-11-13):** a regra "Toda parte da tela fica pronta, não só a pesada" (documento principal, seção 8, ponto 10) e a conferência 11 da auditoria de rotina ("Banco fechado para fora"), pedidas pelo Matheus na Central de Lojas depois de a 1.94.0 mostrar em produção "Dinheiro no banco (passou de 12 s)". Entrou: 35.2 (uma linha), 36.2 (um "(erro meu)"), 36.4 ("Partes guardadas com conexões de segundo plano") e 36.5 (pendências da Central de Lojas 1.95.0).
 
+========
+>>>>>>>> origin/claude/moneta-v1-1-extratos:THOMAS/THOMAS_v6_32_biblioteca.md
 > **Nota de calibragem (v6.31, 2026-11-10):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (VITRÚVIO, a casa, no mapa da seção 39).
 
 > **Nota de calibragem (v6.30, 2026-11-09):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (PROMETEU e APELES v1.1 no mapa). A v6.29 não teve biblioteca própria: valia a da v6.28.
