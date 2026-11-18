@@ -1,0 +1,32 @@
+{
+  "baralho": {
+    "nome": "Masmorra de Cartas (exemplo inventado)",
+    "cartas": 30,
+    "consultas": [
+      {
+        "nome": "achar ao menos uma poção nas 10 primeiras salas",
+        "do_tipo": 5,
+        "compradas": 10,
+        "minimo": 1
+      },
+      {
+        "nome": "achar as 2 chaves até a sala 20",
+        "do_tipo": 2,
+        "compradas": 20,
+        "minimo": 2
+      }
+    ],
+    "semeadas": [
+      {
+        "nome": "chefe misturado só na última pilha",
+        "pilhas": [
+          10,
+          10,
+          10
+        ],
+        "na_pilha": 3,
+        "ate_a_compra": 25
+      }
+    ]
+  }
+}
