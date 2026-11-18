@@ -1,0 +1,204 @@
+{
+  "mapa": {
+    "nome": "Obby da Torre, fase 1 (exemplo inventado)",
+    "tipo": "grafo",
+    "nos": {
+      "Início": {
+        "tipo": "inicio",
+        "pos": [
+          0,
+          0
+        ]
+      },
+      "Ponte": {
+        "pos": [
+          1,
+          0
+        ]
+      },
+      "Plataformas": {
+        "pos": [
+          2,
+          0
+        ]
+      },
+      "Checkpoint 1": {
+        "pos": [
+          3,
+          0
+        ]
+      },
+      "Moeda escondida": {
+        "tipo": "recurso",
+        "pos": [
+          3,
+          1
+        ]
+      },
+      "Chave": {
+        "tipo": "chave",
+        "chave": "c",
+        "pos": [
+          4,
+          1
+        ]
+      },
+      "Portão": {
+        "tipo": "porta",
+        "porta": "c",
+        "pos": [
+          5,
+          0
+        ]
+      },
+      "Torre": {
+        "pos": [
+          6,
+          0
+        ]
+      },
+      "Topo": {
+        "tipo": "objetivo",
+        "pos": [
+          7,
+          0
+        ]
+      }
+    },
+    "arestas": [
+      [
+        "Início",
+        "Ponte",
+        40
+      ],
+      [
+        "Ponte",
+        "Plataformas",
+        30
+      ],
+      [
+        "Plataformas",
+        "Checkpoint 1",
+        30
+      ],
+      [
+        "Checkpoint 1",
+        "Moeda escondida",
+        20
+      ],
+      [
+        "Checkpoint 1",
+        "Chave",
+        35
+      ],
+      [
+        "Checkpoint 1",
+        "Portão",
+        25
+      ],
+      [
+        "Portão",
+        "Torre",
+        30
+      ],
+      [
+        "Torre",
+        "Topo",
+        25
+      ]
+    ],
+    "tempo": {
+      "unidades_por_casa": 1,
+      "velocidade": 16
+    }
+  },
+  "pulo": {
+    "preset": "roblox",
+    "vaos": [
+      {
+        "nome": "Ponte, vão 1",
+        "distancia": 4
+      },
+      {
+        "nome": "Ponte, vão 2",
+        "distancia": 5
+      },
+      {
+        "nome": "Plataformas, vão 1",
+        "distancia": 6
+      },
+      {
+        "nome": "Torre, degrau 1",
+        "distancia": 5,
+        "desnivel": 2
+      },
+      {
+        "nome": "Torre, degrau 2",
+        "distancia": 6.5,
+        "desnivel": 2
+      },
+      {
+        "nome": "Torre, último salto",
+        "distancia": 7.5
+      }
+    ]
+  },
+  "ritmo": {
+    "batidas": [
+      {
+        "nome": "Chegada, com a torre à vista",
+        "intensidade": 1,
+        "nova": "pular"
+      },
+      {
+        "nome": "Ponte com vãos pequenos",
+        "intensidade": 2,
+        "usa": [
+          "pular"
+        ]
+      },
+      {
+        "nome": "Plataformas que sobem",
+        "intensidade": 3,
+        "usa": [
+          "pular"
+        ]
+      },
+      {
+        "nome": "Checkpoint 1",
+        "intensidade": 1
+      },
+      {
+        "nome": "Desvio da chave",
+        "intensidade": 2,
+        "nova": "chave"
+      },
+      {
+        "nome": "Portão",
+        "intensidade": 2,
+        "usa": [
+          "chave"
+        ]
+      },
+      {
+        "nome": "Torre: pulos para cima",
+        "intensidade": 4,
+        "usa": [
+          "pular"
+        ],
+        "virada": true
+      },
+      {
+        "nome": "Último salto",
+        "intensidade": 5,
+        "usa": [
+          "pular"
+        ]
+      },
+      {
+        "nome": "Topo, festa e saída",
+        "intensidade": 1
+      }
+    ]
+  }
+}

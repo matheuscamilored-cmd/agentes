@@ -1,0 +1,24 @@
+{
+  "trilha": {
+    "nome": "Trilha dos Bichos (exemplo inventado)",
+    "fim": 20,
+    "dado": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "exato": "nao",
+    "atalhos": {
+      "4": 9,
+      "11": 15
+    },
+    "jogadores": [
+      2,
+      3
+    ],
+    "segundos_por_turno": 20
+  }
+}
