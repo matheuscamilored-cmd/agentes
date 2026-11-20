@@ -1,0 +1,15 @@
+{
+  "nome": "Chaveiro com logo (o comum)",
+  "tipo": "brinde",
+  "uma_frase": "Placa de 3 mm com o contorno do logo e o nome da empresa em outra cor.",
+  "para_quem": {"compra": "qualquer empresa", "recebe": "qualquer pessoa"},
+  "gesto": "nenhum",
+  "momento": "nenhum: vai para a gaveta com os outros chaveiros",
+  "truques": ["troca de cor por altura (faixas; funciona na P1S com pausa)"],
+  "tamanho_aprox_mm": [45, 30, 3],
+  "notas": {"volume": 0, "truque": 1, "interacao": 1, "novidade": 0, "valor": 2, "marca": 2, "fabricacao": 3},
+  "anterioridade": [],
+  "anterioridade_obs": "é o item mais oferecido do mercado de brindes 3D (base, parte A); não precisa buscar para saber que existe igual",
+  "riscos": [],
+  "observacao": "Exemplo do que o GEPETO NÃO entrega (seção 19.1): a régua reprova peça chapada mesmo que saia fácil da mesa."
+}

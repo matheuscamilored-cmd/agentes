@@ -1,0 +1,21 @@
+{
+  "nome": "O Brasil da equipe",
+  "tipo": "brinde",
+  "uma_frase": "Cada pessoa recebe uma peça do mapa com a cidade onde trabalha em relevo e o próprio nome; na festa, as peças se encaixam e formam o mapa das rotas da empresa.",
+  "para_quem": {"compra": "RH de uma transportadora, fim de ano", "recebe": "cada pessoa da equipe"},
+  "gesto": "encaixar",
+  "momento": "na festa, a equipe monta o mapa junta para a foto; depois cada um leva a sua peça",
+  "truques": [
+    "módulo que encaixa no do outro (empilha, junta, completa)",
+    "relevo e textura para o dedo",
+    "cada unidade diferente (nome, número, data de cada pessoa)"
+  ],
+  "papel_das_cores": "uma cor por região (até 4 no AMS); a rota em relevo na cor da marca",
+  "tamanho_aprox_mm": [70, 70, 10],
+  "impressora": "A1 com AMS lite",
+  "notas": {"volume": 2, "truque": 3, "interacao": 3, "novidade": 1, "valor": 2, "marca": 3, "fabricacao": 1},
+  "anterioridade": [],
+  "anterioridade_obs": "busca não feita no exemplo: a novidade fica em 1",
+  "riscos": ["dados_pessoais"],
+  "observacao": "Exemplo da seção 19.1 do GEPETO (nível lua): 80 peças diferentes que precisam encaixar todas; a nota é alta, mas o prazo decide."
+}

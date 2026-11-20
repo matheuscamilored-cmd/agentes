@@ -1,0 +1,20 @@
+{
+  "nome": "Contêiner com segredo",
+  "tipo": "brinde",
+  "uma_frase": "Um contêiner de carga em miniatura, no chaveiro, com a porta que abre numa dobradiça impressa e mostra lá dentro o nome da pessoa.",
+  "para_quem": {"compra": "RH de uma transportadora, fim de ano", "recebe": "cada pessoa da equipe"},
+  "gesto": "abrir",
+  "momento": "a pessoa abre a porta e acha o próprio nome onde iria a carga",
+  "truques": [
+    "dobradiça impressa",
+    "cada unidade diferente (nome, número, data de cada pessoa)"
+  ],
+  "papel_das_cores": "contêiner na cor da marca; o nome dentro em contraste (A1); na P1S, uma cor com o nome em relevo",
+  "tamanho_aprox_mm": [40, 20, 20],
+  "impressora": "A1 ou P1S",
+  "notas": {"volume": 2, "truque": 2, "interacao": 2, "novidade": 1, "valor": 2, "marca": 3, "fabricacao": 2},
+  "anterioridade": [],
+  "anterioridade_obs": "busca não feita no exemplo: a novidade fica em 1",
+  "riscos": ["dados_pessoais"],
+  "observacao": "Exemplo da seção 19.1 do GEPETO (nível seguro). Notas dadas pelo GEPETO; a conta é do script."
+}

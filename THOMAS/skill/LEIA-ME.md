@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.38 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_38_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.39 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_39_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_38_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_39_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -41,3 +41,5 @@ Conferência da v6.31 (10/11/2026): documento principal 1306 de 1306 linhas, bib
 Conferência da v6.37 (18/11/2026): documento principal 1344 de 1344 linhas, biblioteca 533 de 533, 0 linhas faltando. Feita a partir da v6.36 (a maior versão em todos os ramos; a v6.32 a v6.35 seguem nos PRs abertos #53, #55 e #57). A skill pulou da v6.31 para a v6.37 porque as versões 6.32 a 6.36 não geraram skill.
 
 Conferência da v6.38 (18/11/2026): documento principal 1350 de 1350 linhas, biblioteca 535 de 535, 0 linhas faltando. Feita a partir da v6.37 (ATLAS, PALAMEDES e MARCO no mapa da seção 39), já com a v6.32 a v6.35 na mesma `main`.
+
+Conferência da v6.39 (20/11/2026): documento principal 1354 de 1354 linhas, biblioteca 537 de 537, 0 linhas faltando. Feita a partir da v6.38 (GEPETO no mapa da seção 39).

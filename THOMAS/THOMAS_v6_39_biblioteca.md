@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.38 — acompanha `THOMAS_v6_38_unificado.md` (mesmo número)
+## Versão 6.39 — acompanha `THOMAS_v6_39_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -19,6 +19,8 @@
 > **Nota de calibragem (v6.37, 2026-11-18):** aprendizados da loja online Vértice (1.2 → 1.4.0), pedidos pelo Matheus depois de o site subir (documento principal, nota da v6.37). Entrou: 35.2 (dados de exemplo marcados, que saem sem tocar no que é real), 35.5 (o dono faz o primeiro registro real sozinho), 36.1 (a loja), 36.2 (dois itens de plataforma, um de Next.js e React e dois "(erro meu)"), 36.4 (padrão "Foto pelo painel, sem SQL") e 36.5 (pendências da loja 1.4.0). A linha final do arquivo, que ainda dizia v6.30, passou a dizer o número certo. O resto, sem mudança de conteúdo.
 
 > **Nota de calibragem (v6.38, 2026-11-18):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (ATLAS, estoque e expedição, PALAMEDES, jogos de tabuleiro e de cartas, e MARCO, level design, no mapa da seção 39).
+
+> **Nota de calibragem (v6.39, 2026-11-20):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (GEPETO, conceitos de brindes, brinquedos e objetos 3D, no mapa da seção 39).
 
 > **Nota de calibragem (v6.31, 2026-11-10):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (VITRÚVIO, a casa, no mapa da seção 39).
 
