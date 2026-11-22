@@ -1,0 +1,20 @@
+{
+  "data_conferencia": "2026-11-22",
+  "fonte": "https://platform.claude.com/docs/en/about-claude/pricing (aberta em 2026-11-22, [OFICIAL])",
+  "reconferir_ate": "2027-02-20",
+  "unidade": "USD por milhão de tokens (MTok)",
+  "multiplicadores_cache": {
+    "escrita_5m": 1.25,
+    "escrita_1h": 2.0,
+    "nota": "leitura de cache: 0,1x na maioria; 0,05x no Opus 5.5 e Sonnet 5.5; 0,025x no Fable 5.1/5.2"
+  },
+  "lote_desconto": 0.5,
+  "modelos": {
+    "opus-5-5":   {"entrada": 4.0,  "leitura_cache": 0.20,  "saida": 20.0},
+    "sonnet-5-5": {"entrada": 2.0,  "leitura_cache": 0.10,  "saida": 10.0},
+    "haiku-5-5":  {"entrada": 0.10, "leitura_cache": 0.01,  "saida": 0.50, "nota": "prompt até 100 mil tokens; acima disso entrada 0,50, cache 0,05, saída 2,50"},
+    "fable-5-2":  {"entrada": 8.0,  "leitura_cache": 0.20,  "saida": 40.0},
+    "opus-5":     {"entrada": 5.0,  "leitura_cache": 0.50,  "saida": 25.0},
+    "sonnet-5":   {"entrada": 2.0,  "leitura_cache": 0.20,  "saida": 10.0}
+  }
+}
