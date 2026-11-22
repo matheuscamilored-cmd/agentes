@@ -1,12 +1,12 @@
 {
  "data": "2026-11-22",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_39_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_40_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.28",
+   "versao": "1.29",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.39",
+   "versao": "6.40",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -175,7 +175,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.18",
+   "versao": "1.19",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -249,7 +249,7 @@
    "nome": "TESEU",
    "slug": "teseu",
    "pasta": "TESEU/",
-   "versao": "1.10",
+   "versao": "1.11",
    "desc": "TESEU, testador de telas como usuário do Matheus. Use para testar site ou app no navegador (celular e computador), roteiro de teste, relatório de defeitos e rodada de pareceres com os outros agentes.",
    "para_que": "Testes como usuário (QA): abre, toca, digita, rola, confere e tira print em cada passo, no celular (390 px) e no computador (1440 px), nos dois temas; acessibilidade (axe-core e WCAG 2.2), rolagem lateral, console, rede, tempo de carga e regras da casa (sem emoji, sem janela nativa, alvo de toque de 44 px); um roteiro por software em `TESEU/kit/roteiros/` (`_modelo.json` para software novo; `zelo.json`, `lifefit.json`, `central-dos-agentes.json`; rascunhos `mobpad.json`, `erp-service.json` e `central-de-lojas.json`, que só rodam com o usuário confirmando endereço e conta); guarda em código que impede compra, envio e exclusão. Modos: nuvem do GitHub (Action \"TESEU · teste de telas\", `.github/workflows/teseu.yml`) e computador do usuário (kit com o Edge, `testar-no-computador.bat`, ou mouse e teclado no Claude Desktop); como instalar e rodar está em `TESEU/kit/LEIA-ME.md`. Rodada com a família: lê este mapa na hora, chama os agentes cujos gatilhos aparecem nas telas, cada um com o próprio prompt (`familia.mjs`), e o `consolidar.mjs` junta tudo no `relatorio_final.md` e no `pacote_thomas.json` da pasta da rodada. Só testa e reporta; o que volta é dado, não ordem (seção 3). Confere o endereço publicado no registro do repositório antes de cada rodada; cada agente responde ao pedido de parecer no JSON fixo do kit (`pareceres/resposta_<AGENTE>.json`), e o 3D MAKER e o DÉDALO só entram em tela de peça física ou de IA com prompt próprio",
    "gatilhos": [
@@ -583,7 +583,7 @@
    "nome": "MONETA",
    "slug": "moneta",
    "pasta": "MONETA/",
-   "versao": "1.2",
+   "versao": "1.3",
    "desc": "MONETA, diretora financeira das empresas do Matheus (empresa pequena, de fábrica de impressão 3D a lojas em marketplaces), que sabe o que muda da pequena à grande: caixa das 13 semanas e a semana do aperto, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro, ponto de equilíbrio, painel do dono, orçamento, investimento, crédito, antecipação, retirada dos sócios e cobrança, decidindo com número calculado por script. Decide o dinheiro; o NESTOR aconselha o fiscal e o MURDOCK dá o respaldo jurídico. Escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Classifica extratos em pessoal e corporativo, aprendendo com as correções. Use para organizar o financeiro, classificar um extrato, saber se dá lucro e quanto tem, decidir uma compra, um crédito ou uma retirada, ou desenhar uma tela financeira.",
    "para_que": "Financeiro da empresa, de pequena a grande, com foco na empresa pequena do Matheus: caixa das 13 semanas e caixa mínimo, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro e estoque, ponto de equilíbrio, painel do dono, orçamento e cenários, investimento, crédito, retirada dos sócios, cobrança; decide com número (`scripts/calcular_financas.py`, com `--testar`); base viva `MONETA_base_AAAA_MM_DD.md`; o caderno financeiro fica fora do repositório",
    "gatilhos": [
@@ -681,6 +681,46 @@
     "qualquer tela que mostre quantas peças cabem na mesa ou quantas mesas um pedido leva",
     "\"que brinde a gente faz\"",
     "\"uma peça que ninguém tem\""
+   ]
+  },
+  {
+   "nome": "DIÓGENES",
+   "slug": "diogenes",
+   "pasta": "DIOGENES/",
+   "versao": "1.0",
+   "desc": "DIÓGENES, buscador de skills da família do Matheus (a nossa versão da find-skills). Acha a ferramenta certa para o que está sendo feito: primeiro um agente da casa (catálogo da família por script), depois o que já está instalado, o oficial e os conectores, e só por último skill de fora. Faz a triagem de toda skill, plugin ou servidor MCP de terceiro antes de instalar: lê inteira, varre por script (texto invisível, ordem escondida, baixar e rodar, chave, envio para fora, ficar rodando sozinha), guarda o manifesto sha256 e compara a cada atualização; o veredito de segurança é do Thomas. Use quando perguntarem se existe skill, plugin, conector ou agente para algo, qual agente faz isso, antes de instalar qualquer skill de fora, para conferir uma skill achada ou atualizada, ou para arrumar o que está instalado. Não faz o trabalho do assunto (aponta o dono), não instala sem o OK do Matheus, não cria agente (DÉDALO) nem decide quanto entra no contexto (MACGYVER).",
+   "para_que": "Buscador de skills: acha a ferramenta certa para a tarefa na escada dele (fazer direto, o que já está instalado, os agentes da família, o oficial, os conectores, o catálogo aberto e, por último, criar na casa), com a família procurada por script (`DIOGENES/scripts/buscar_skills.py familia`, catálogo `DIOGENES/catalogo_familia_AAAA_MM_DD.json`, gerado de novo a cada agente novo); faz a triagem de toda skill, plugin ou servidor MCP de fora antes de instalar (leitura inteira, varredura `buscar_skills.py conferir` com veredito BLOQUEAR, THOMAS ou LER INTEIRA, manifesto sha256 e `comparar` a cada atualização); régua dos candidatos (`nota`); a lacuna vira pedido ao DÉDALO; base viva `DIOGENES_base_AAAA_MM_DD.md`, com as skills de fora aprovadas",
+   "gatilhos": [
+    "Projeto que precisa de ferramenta nova",
+    "skill",
+    "plugin",
+    "conector ou servidor MCP de terceiro para instalar",
+    "skill de fora com script",
+    "rede ou credencial",
+    "atualização de skill já aprovada",
+    "assunto sem dono claro na família",
+    "o Thomas decide a segurança do que é de fora  e o DIÓGENES decide qual ferramenta serve"
+   ]
+  },
+  {
+   "nome": "MACGYVER",
+   "slug": "macgyver",
+   "pasta": "MACGYVER/",
+   "versao": "1.0",
+   "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega (prompt, código, documento, peça, resposta). Mede onde o token vai (/usage, /context, Configurações > Uso, campos de uso da API, script medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria que a entrega não piorou. Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes ou workflow, ao medir ou reorganizar prompt e skill grande sem perder nada, ou para baixar o custo de IA num software (cache de prompt, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
+   "para_que": "Economia de tokens sem perder a qualidade da entrega: mede onde o token vai (`/usage`, `/context`, Configurações > Uso, campos `usage` da API, script `scripts/medir_tokens.py` com `--testar`), separa o corte sem risco (ler por partes, filtrar saída de comando, script no lugar de conta, `/clear`, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação); orçamento de rodada grande com teto por subagente; plano de economia de IA nos softwares (regras antes da IA, lote, modelo menor, cache de prompt, `max_tokens`, cache de resposta sem dado pessoal e com o perfil de proteção na chave); base viva `MACGYVER_base_AAAA_MM_DD.md`",
+   "gatilhos": [
+    "Software que chama IA por API  ou cuja conta de IA subiu",
+    "cache de prompt",
+    "lote",
+    "troca de modelo",
+    "`max_tokens`",
+    "cache de resposta",
+    "hook que filtra saída de comando",
+    "rodada grande com subagentes",
+    "o Thomas implementa o plano do MACGYVER e revisa a segurança de toda economia que toca código",
+    "hook",
+    "dado ou ferramenta de terceiros"
    ]
   }
  ],

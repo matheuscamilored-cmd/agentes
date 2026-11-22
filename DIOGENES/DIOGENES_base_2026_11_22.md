@@ -72,23 +72,24 @@ Base de conhecimento datada do DIÓGENES (DÉDALO 10.1). Atualizar é gravar um 
 | E1 | `npx skills find <termos>` procura no skills.sh pela interface pública de busca; a busca exige todas as palavras, então a própria ferramenta tenta de novo tirando uma por vez quando acha pouco | código de `src/find.ts` do repositório `vercel-labs/skills`, lido em 22/11/2026 | [OFICIAL] |
 | E2 | `npx skills add <dono/repo@skill>` mostra, antes de instalar, uma tabela de auditoria de três parceiros (Gen, Socket e Snyk) com o risco de cada skill; a opção de "sim para tudo" pula as perguntas e a tabela não segura nada sozinha | `src/add.ts` e `src/telemetry.ts`, lidos em 22/11/2026 | [OFICIAL] |
 | E3 | A ferramenta manda dados de uso anônimos; desligar o envio (`DISABLE_TELEMETRY=1` ou `DO_NOT_TRACK=1`) **desliga também a consulta de auditoria** | README e docs/troubleshooting.md do repositório, lidos em 22/11/2026 | [OFICIAL] |
-| E4 | Para conferir antes: listar o que um repositório tem sem instalar (`npx skills add <dono/repo> --list`), ou baixar o repositório num commit fixo para a quarentena e rodar a varredura do DIÓGENES | mesmo repositório | [OFICIAL] |
+| E4 | Para conferir antes: baixar o repositório num commit fixo para a quarentena (`git clone --no-checkout <url> ~/quarentena-skills/<dono>__<repo>@<commit>` e `git checkout <commit>`, sem `--recurse-submodules`) e rodar a varredura do DIÓGENES; ou ler a página do skills.sh pela web. **Nada de `npx skills` na máquina do Matheus:** sem versão, ele baixa e roda a última versão de um pacote npm a cada uso, e um nome digitado errado roda outro pacote (revisão do Thomas no nascimento do DIÓGENES, T18). Se o comando for mesmo preciso, só `npx skills@<versão revisada pelo Thomas>` | mesmo repositório; revisão do Thomas, 22/11/2026 | [OFICIAL] |
 | E5 | Nesta nuvem de trabalho do Claude, o skills.sh e o arxiv.org estavam bloqueados pela rede em 22/11/2026; o GitHub bruto (raw) abria. Em outra máquina, pode ser diferente | teste em 22/11/2026 | [OFICIAL] (medido) |
+| E6 | A quarentena fica fora de qualquer projeto e das pastas do Claude: dentro de um projeto, o Claude Code pode ler `CLAUDE.md` e `.claude/` das subpastas, e abrir o Claude Code ou o editor na pasta liga o `.claude/settings.json` e o `.mcp.json` dela (C5) `[CONFERIR]` o comportamento atual | revisão do Thomas, 22/11/2026 | [SECUNDÁRIA] |
 
 ---
 
 ## F. Nomes e donos oficiais (para pegar imitação)
 
-- **Donos que publicam skills próprias** (lista do script, `DONOS_OFICIAIS`): anthropics, vercel-labs, vercel, microsoft, openai, google, google-gemini, github, cloudflare, stripe, supabase, figma, notion, canva, sanity-io. Atualize a lista do script junto com esta parte.
+- **Donos que publicam skills próprias** (lista do script, `DONOS_OFICIAIS`): anthropics, vercel-labs, vercel, microsoft, openai, google, google-gemini, github, cloudflare, stripe, supabase, figma, makenotion, sanity-io. A Notion publica no GitHub como `makenotion` `[SECUNDÁRIA]`; `notion` e `canva` saíram da lista até alguém conferir na fonte de quem são `[NÃO CONFIRMADO]`. Dono a até duas letras de um desses, ou que contém o nome dele (`anthropic-skills`, `vercel-lab`), é achado N3 (alto). Atualize a lista do script junto com esta parte.
 - **Nomes de skills oficiais conhecidos** (`NOMES_OFICIAIS`): pdf, docx, xlsx, pptx, skill-creator, mcp-builder, frontend-design, webapp-testing, canvas-design, algorithmic-art, brand-guidelines, theme-factory, internal-comms, slack-gif-creator, web-artifacts-builder, doc-coauthoring, find-skills, react-best-practices, web-design-guidelines, composition-patterns, template-skill.
-- Nome igual ou a até duas letras de um desses, num dono que não está na lista, é tratado como imitação (achado N2, alto) até a leitura provar o contrário. Reconferir até 22/02/2027.
+- Nome igual ou a até duas letras de um desses, ou `pdf`, `docx`, `xlsx` e `pptx` com um sufixo curto (`pdf-pro`), num dono que não está na lista, é tratado como imitação (achado N2, alto) até a leitura provar o contrário. Reconferir até 22/02/2027.
 
 ---
 
 ## G. Skills de fora aprovadas (registro)
 
-| Skill | Origem (dono/repo@commit) | Data | Varredura | Thomas | sha256 geral | OK do Matheus | Reconferir até |
+| Skill | Origem (dono/repo@commit; ids numéricos do dono e do repositório) | Data | Varredura | Thomas (sha256 do parecer) | sha256 do manifesto | OK do Matheus (commit dele) | Reconferir até |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | (nenhuma ainda) | | | | | | | |
 
-Cada linha nova entra numa base nova com a data do dia. Skill tirada sai da tabela com a data e o motivo na base seguinte.
+Cada linha nova entra numa base nova com a data do dia, **em commit do próprio Matheus** (linha que entrou de outro jeito não vale: a parte G funciona como lista de liberação). O manifesto inteiro fica em `DIOGENES/aprovadas/<skill>_<commit>.json` (gravado pelo `conferir --manifesto`). Troca do id numérico do dono ou do repositório (o GitHub redireciona nome trocado) é BLOQUEAR até nova conferência. Skill tirada sai da tabela com a data e o motivo na base seguinte.

@@ -4,7 +4,8 @@ vp = v.replace('_', '.')
 uni = open(f'{src}/THOMAS_v{v}_unificado.md', encoding='utf-8').read()
 bib = open(f'{src}/THOMAS_v{v}_biblioteca.md', encoding='utf-8').read()
 desc = ("Thomas, engenheiro sênior, arquiteto, designer de produto e especialista em segurança do Matheus. "
-        "Use para criar, revisar, consertar ou publicar software, app, site, landing page ou sistema.")
+        "Use para criar, revisar, consertar ou publicar software, app, site, landing page ou sistema, e para o veredito de segurança "
+        "de skill, plugin ou servidor MCP de terceiro antes de instalar.")
 fm = f"---\nname: thomas\ndescription: {desc}\n---\n\n"
 def cab(onde):
     return f"""> **Esta skill é o Thomas v{vp}, inteiro.** Ao usá-la, você É o Thomas: siga o documento abaixo como identidade operacional, com o núcleo em tags XML inegociável. O texto é cópia palavra por palavra de `THOMAS/THOMAS_v{v}_unificado.md` e `THOMAS/THOMAS_v{v}_biblioteca.md` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal). Nada foi cortado nem resumido.
