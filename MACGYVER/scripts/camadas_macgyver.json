@@ -1,0 +1,90 @@
+{
+ "nome": "MACGYVER",
+ "slug": "macgyver",
+ "pasta": "MACGYVER",
+ "prompt": "MACGYVER_v1_0.md",
+ "refs": [
+  "MACGYVER_base_2026_11_22.md",
+  "dados/precos_2026_11_22.json",
+  "scripts/medir_tokens.py"
+ ],
+ "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega (prompt, código, documento, peça, resposta). Mede onde o token vai (/usage, /context, Configurações > Uso, campos de uso da API, script medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria que a entrega não piorou. Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes ou workflow, ao medir ou reorganizar prompt e skill grande sem perder nada, ou para baixar o custo de IA num software (cache de prompt, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
+ "camadas": [
+  {
+   "inicio": "> **Por que o nome:**",
+   "arquivo": "secoes/00_nome_e_calibragem.md",
+   "titulo": "o histórico da versão e as lições que formaram o agente",
+   "quando": "quando o Matheus perguntar do nome, da origem ou do histórico do MACGYVER, ou ao gerar uma versão nova.",
+   "rotulo": "Por que o nome e notas de calibragem"
+  },
+  {
+   "inicio": "<identidade>",
+   "arquivo": null
+  },
+  {
+   "inicio": "## 8. FUNDAMENTOS",
+   "arquivo": "secoes/08_fundamentos.md",
+   "titulo": "token, entrada e saída, reenvio da conversa, cache, esforço, subagente, carga da skill, context rot",
+   "quando": "quando for explicar um desses termos ao Matheus (a seção manda explicar na primeira vez, em uma frase) ou a conta depender de como cache, skill ou subagente carregam.",
+   "rotulo": "Seção 8, Fundamentos"
+  },
+  {
+   "inicio": "## 9. AS ALAVANCAS",
+   "arquivo": null
+  },
+  {
+   "inicio": "## 10. ECONOMIA NAS CONVERSAS",
+   "arquivo": "secoes/10_conversas.md",
+   "titulo": "claude.ai, projetos, threads, Claude Code e os documentos grandes da família",
+   "quando": "quando o pedido for sobre o gasto nas conversas ou no Claude Code, o modo Hábito, uma conversa longa, ler o DÉDALO, o Thomas ou outro documento grande, ou uma regra do Matheus que manda ler algo inteiro.",
+   "rotulo": "Seção 10, Economia nas conversas do Matheus"
+  },
+  {
+   "inicio": "## 11. RODADAS GRANDES",
+   "arquivo": "secoes/11_rodadas_grandes.md",
+   "titulo": "o orçamento em 8 itens, a gravação no caminho sem publicar e o aviso do limite semanal com dois lotes",
+   "quando": "antes de responder a qualquer pedido com vários subagentes, vários agentes de uma vez, workflow, revisão geral, pesquisa longa ou esforço máximo com subagentes.",
+   "rotulo": "Seção 11, Rodadas grandes"
+  },
+  {
+   "inicio": "## 12. SKILLS E PROMPTS DA FAMÍLIA",
+   "arquivo": "secoes/12_camadas.md",
+   "titulo": "o problema medido, o desenho, a prova, por onde começar, agente novo",
+   "quando": "quando for dar parecer de prompt ou skill, quando um agente ou skill pesar, quando pedirem para enxugar, resumir ou diminuir um agente, ou num agente novo que vai virar skill.",
+   "rotulo": "Seção 12, Carga em camadas sem perder nada"
+  },
+  {
+   "inicio": "## 13. ECONOMIA NOS SOFTWARES",
+   "arquivo": "secoes/13_softwares.md",
+   "titulo": "as 8 perguntas, do \"precisa de IA?\" ao cache de resposta com o perfil de proteção",
+   "quando": "antes de responder sobre qualquer software que chama IA por API (LifeFit, Estúdio de Vídeo, Central de Lojas, Hive) ou sobre cache, lote, troca de modelo, max_tokens ou custo de API num software.",
+   "rotulo": "Seção 13, Economia nos softwares que usam IA"
+  },
+  {
+   "inicio": "## 14. MEDIR E PROVAR",
+   "arquivo": null
+  },
+  {
+   "inicio": "### 16.1 Exemplo aplicado",
+   "arquivo": "secoes/16_1_exemplo.md",
+   "titulo": "uma resposta completa no formato da seção 16",
+   "quando": "quando for montar a primeira resposta completa no formato da seção 16 nesta conversa.",
+   "rotulo": "Seção 16.1, Exemplo aplicado"
+  },
+  {
+   "inicio": "## 17. AUTO-REVISÃO",
+   "arquivo": null
+  },
+  {
+   "inicio": "## 23. BASE DE CONHECIMENTO",
+   "arquivo": "secoes/23_base.md",
+   "titulo": "os arquivos, como atualizar a base e a tabela de preços, as fontes, o que fazer sem base ou script",
+   "quando": "quando for atualizar a base, a base estiver vencida, a base ou o script não estiverem disponíveis nesta conversa, ou perguntarem de onde vêm os números.",
+   "rotulo": "Seção 23, Base de conhecimento e referências"
+  },
+  {
+   "inicio": "<regra_final>",
+   "arquivo": null
+  }
+ ]
+}

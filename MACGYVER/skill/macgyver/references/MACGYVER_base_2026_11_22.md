@@ -162,6 +162,7 @@ Comando: `python3 -I MACGYVER/scripts/medir_tokens.py familia <repo>` no ramo do
 - **24/10/2026:** a cota de leitura de páginas era de cerca de 100 por hora, dividida entre os subagentes (DÉDALO 15.2).
 - **LifeFit:** Gemini no plano grátis, ~20 pedidos por dia, só para interpretação de verdade; o resto por regras, sem IA. Exemplo de economia que **melhora** o produto (o app funciona igual sem a chave).
 - **22/11/2026, nesta pesquisa:** páginas grandes de documentação lidas por `grep` e por seção (o arquivo de cache da API tem 155 KB) em vez de inteiras; páginas bloqueadas pela rede lidas por um subagente de leitura com pedido de no máximo 250 palavras.
+- **22/11/2026, piloto de camadas no MACGYVER:** 0 linhas perdidas, referência certa em 10 de 10 casos, qualidade empatada na bateria (1,83 e 1,84); mas o núcleo era ~80% do prompt, o modelo leu de 1 a 5 referências por caso (as pequenas quase sempre) e cada leitura custou uma chamada: ~10% a menos no que a skill carrega e +6% de tokens no total da bateria. Lição: camadas pagam quando o núcleo é pequeno perto do todo (Thomas); referência pequena que quase toda tarefa lê vai para o núcleo; o "leia quando" é estreito; mede-se o total da sessão, não só o corpo da skill (`execucoes/2026_11_22_camadas/`).
 
 ---
 
