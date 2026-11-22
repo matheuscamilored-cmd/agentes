@@ -14,8 +14,8 @@ Ficha do `MACGYVER_v1_0.md`, escrita pelo DÉDALO v1.28 em 22/11/2026. Não faz 
 | Ferramentas | Leitura de arquivo e busca dentro dele; o script `scripts/medir_tokens.py` (sem rede); busca na web para atualizar a base. Nenhuma ferramenta de escrita fora do próprio relatório; nada de mudar configuração, código ou prompt de outro agente |
 | Limites | Seção 21: não troca modelo, esforço ou configuração da conta; não edita prompts nem código; não instala nada; não manda conteúdo para fora; não apaga nada |
 | Métrica de sucesso | Tokens (ou limite do plano, ou dólar) a menos por entrega, medidos antes e depois, com a bateria da entrega sem piora |
-| Relação com outros agentes | Seção 2: DÉDALO (texto dos prompts), Thomas (código e segurança), buscador de skills, agente 34 (qual skill), MONETA (dinheiro), TESEU (testes), todos (cada um dono do domínio) |
-| Tamanho | Prompt: 482 linhas, 48.075 caracteres, ~13.736 tokens (estimativa, `medir`); base: 174 linhas, ~5.840 tokens; SKILL.md gerada: 495 linhas, ~14.308 tokens. O prompt fica abaixo das 500 linhas da referência oficial de skill, mas acima dos ~5 mil tokens: a base, a tabela e o script já ficam fora do corpo e entram só quando lidos. O próprio MACGYVER é candidato a piloto da carga em camadas (ponto 2) |
+| Relação com outros agentes | Seção 2: DÉDALO (texto dos prompts), Thomas (código e segurança), DIÓGENES, agente 34, o buscador de skills (qual skill), MONETA (dinheiro), TESEU (testes), todos (cada um dono do domínio) |
+| Tamanho | Prompt: 482 linhas, 48.256 caracteres, ~13.787 tokens (estimativa, `medir`); base: 174 linhas, ~5.840 tokens; SKILL.md gerada: 495 linhas, ~14.357 tokens. O prompt fica abaixo das 500 linhas da referência oficial de skill, mas acima dos ~5 mil tokens: a base, a tabela e o script já ficam fora do corpo e entram só quando lidos. O próprio MACGYVER é candidato a piloto da carga em camadas (ponto 2) |
 
 ### Comunicação visual
 
@@ -33,7 +33,7 @@ MacGyver é o agente da série de TV *MacGyver* (1985 a 1992; no Brasil, *Profis
 
 | Campo | Valor |
 | :---- | :---- |
-| Prompt | `MACGYVER_v1_0.md`, sha256 `6f4c5d2e45c85b24966403140b9a799a086ac8a8d17154ca893e44422a19a264` (49.154 bytes) |
+| Prompt | `MACGYVER_v1_0.md`, sha256 `da662b5f257cb4a976acd3965e58542739acda5f711c000acc9680360c4b23bc` (49.348 bytes); SKILL.md gerada, sha256 `bc030c0276eaef6e32999d1a6a398889f5db65414abf87d6fadef17aab20ddfd` |
 | Base | `MACGYVER_base_2026_11_22.md` |
 | Tabela | `dados/precos_2026_11_22.json` (reconferir até 20/02/2027) |
 | Script | `scripts/medir_tokens.py`, `python3 -I ... --testar` com 29 conferências (20 da escrita e 9 da revisão do Thomas), executadas em 22/11/2026: todas passaram |
@@ -76,26 +76,26 @@ Feita em 22/11/2026 por um subagente agindo como o Thomas v6.39, com o prompt de
 
 **O que o Thomas leu:** o prompt e a base inteiros, a tabela de preços e o script; do Thomas, as seções 1, 3, 8, 13, 14, 19, 29, 30 e a abertura e a linha dele na 39. **Testes dele:** `--testar` (20 passaram), casos hostis numa pasta temporária (base negativa, link para um `.env` fora, FIFO, `/dev/zero`, nome com ESC) e busca de segredo e de dado pessoal na pasta (nada encontrado).
 
-**O que ele não olhou:** a bateria (só a busca de segredos); esta ficha (não existia na hora); as outras seções do Thomas; o DÉDALO (11, tríade letal), o `conferir_perda.py`, o `_skills/gerar_skill.py` e o buscador de skills (agente 34). **Fora do alcance dele:** conferir os preços oficiais (sem rede); o comportamento atual dos hooks e do TTL do cache no Claude Code; a parte jurídica do cache de dado de saúde (MURDOCK).
+**O que ele não olhou:** a bateria (só a busca de segredos); esta ficha (não existia na hora); as outras seções do Thomas; o DÉDALO (11, tríade letal), o `conferir_perda.py`, o `_skills/gerar_skill.py` e o DIÓGENES (agente 34, buscador de skills). **Fora do alcance dele:** conferir os preços oficiais (sem rede); o comportamento atual dos hooks e do TTL do cache no Claude Code; a parte jurídica do cache de dado de saúde (MURDOCK).
 
 **Elogios (o que manter):** os inegociáveis 4 e 6 e a lista vermelha protegem leitura inteira, testes, revisão, confirmação e fonte; tudo que vem de fora é dado; o aviso de que a contagem pela API manda o texto ao provedor; limites de autonomia claros; provas marcadas como não executada, simulada ou executada; o script sem rede, sem subprocess e sem eval; nenhum segredo nem dado pessoal nos arquivos.
 
-**Aviso ao dono do Thomas:** o `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37". Mandado à thread do buscador, que versiona o Thomas nesta rodada (ponto 10).
+**Aviso ao dono do Thomas:** o `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37". Mandado à thread do DIÓGENES, que versiona o Thomas nesta rodada e acerta na v6.40 (ponto 10).
 
 ## 4. Pontos em aberto
 
 | # | Ponto | Situação em 22/11/2026 | Responsável | Critério de fechamento |
 | :---- | :---- | :---- | :---- | :---- |
 | 1 | Rodar a bateria (33 casos, os ★ 3 vezes) | Aberto | DÉDALO, numa conversa com a skill | Resultados gravados nesta pasta, com o estado de cada caso |
-| 2 | **Skills em camadas** (seção 12): as 33 skills passam da referência oficial; o Thomas pesa ~95 mil tokens por acionamento; o próprio MACGYVER, ~13,7 mil | Aberto, decisão do Matheus | Matheus decide; DÉDALO faz, um agente por vez (o MACGYVER pode ser o piloto, por ser o menor e o dono do assunto); MACGYVER confere | Para cada agente: conferência de perda zerada, bateria nas duas formas, tamanho do núcleo medido |
+| 2 | **Skills em camadas** (seção 12): as 33 skills passam da referência oficial; o Thomas pesa ~95 mil tokens por acionamento; o próprio MACGYVER, ~13,8 mil | Aberto, decisão do Matheus | Matheus decide; DÉDALO faz, um agente por vez (o MACGYVER pode ser o piloto, por ser o menor e o dono do assunto); MACGYVER confere | Para cada agente: conferência de perda zerada, bateria nas duas formas, tamanho do núcleo medido |
 | 3 | **Instruções do projeto Dédalo** mandam ler o DÉDALO inteiro (~56 mil tokens) antes de qualquer tarefa | Aberto, decisão do Matheus | Matheus | Ele decide entre manter, ou ler o núcleo em XML inteiro mais as seções que a tarefa usa (dizendo o que não leu) |
-| 4 | Nome do buscador de skills (agente 34) | Aberto: nasce junto, em outra thread; o prompt diz "buscador de skills (agente 34)" | Thread do buscador | Nome escrito na seção 2 numa versão seguinte, se o Matheus quiser o nome no lugar da função |
-| 5 | Lados recíprocos nos vizinhos (DÉDALO, Thomas, MONETA, TESEU, buscador) | Pedido mandado à thread dona dos arquivos compartilhados (`agentes/_combinados/macgyver-para-buscador_2026_11_22.md`) | Thread do buscador (dona) | Frases coladas nas versões novas dos vizinhos, no mesmo PR |
+| 4 | Nome do buscador de skills (agente 34) | **Fechado em 22/11/2026:** DIÓGENES; a thread dele pediu a troca antes do merge e o prompt já diz "DIÓGENES (agente 34, buscador de skills)" | Thread do DIÓGENES | Nome escrito na seção 2 numa versão seguinte, se o Matheus quiser o nome no lugar da função |
+| 5 | Lados recíprocos nos vizinhos (DÉDALO, Thomas, MONETA, TESEU, DIÓGENES) | Pacote mandado e recebido pela thread do DIÓGENES, dona dos arquivos compartilhados (`agentes/_combinados/macgyver-para-buscador_2026_11_22.md`); a frase do DIÓGENES (2.4) já está escrita | Thread do DIÓGENES (dona) | Frases coladas nas versões novas dos vizinhos, no mesmo PR |
 | 6 | Base: desconto do cache implícito do Gemini, página inteira da OpenAI, planos do claude.com | Aberto (rede bloqueada) | MACGYVER, na próxima conferência | Páginas abertas e itens com `[OFICIAL]` |
 | 7 | Razão caracteres ÷ token (3,5) do script é suposição | Aberto | MACGYVER | Calibrar com o `/context` ou a contagem da API em 3 arquivos da família, com texto sem dado pessoal |
 | 8 | Nome MACGYVER | Aberto, decisão do Matheus | Matheus | Ele mantém ou troca; para uso público, MURDOCK antes |
 | 9 | Ícone: funil parecido com o ícone genérico de "filtro" | Aberto, decisão do Matheus | Matheus | Ele aprova ou pede outro desenho |
-| 10 | O `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37" (achado da revisão) | Aviso mandado à thread do buscador, dona do Thomas nesta rodada | Thread do buscador | Rodapé certo na próxima versão do Thomas |
+| 10 | O `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37" (achado da revisão) | Aviso mandado à thread do DIÓGENES, dona do Thomas nesta rodada; ela acerta na v6.40 | Thread do DIÓGENES | Rodapé certo na próxima versão do Thomas |
 | 11 | Partes que a revisão do Thomas não cobriu: a bateria, o `conferir_perda.py` usado na carga em camadas, a parte jurídica do cache de dado de saúde | Aberto | Thomas (bateria e script, na próxima revisão); MURDOCK (cache de saúde, quando o LifeFit for usar cache de resposta) | Revisão gravada nesta pasta |
 
 ## 5. Pedido de avaliação (para colar em outra IA)
