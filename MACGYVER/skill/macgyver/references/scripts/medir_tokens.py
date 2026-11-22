@@ -12,6 +12,12 @@ Uso:
       --novos 3000 --saida 800 [--tarefas 3 --clear] [--ttl 1h|5m] [--pausas 1]
   python3 medir_tokens.py --testar
 
+Rode com "python3 -I" (modo isolado: o Python não carrega módulos da pasta
+atual nem das variáveis de ambiente) quando a pasta medida não for sua.
+O script só lê: recusa link simbólico e o que não for arquivo comum, lê no
+máximo 5 MB por arquivo (e avisa o corte), não sai da pasta do repositório em
+"familia" e tira caracteres de controle dos nomes antes de imprimir.
+
 A contagem de tokens é ESTIMATIVA (caracteres / razão). A razão padrão 3,5 é
 uma suposição para texto em português; para o número exato use a contagem de
 tokens da API (gratuita, mas manda o texto ao provedor) ou o /context do
@@ -30,7 +36,16 @@ RAZAO_PADRAO = 3.5
 LIMITE_LINHAS_SKILL = 500      # boa prática oficial para o corpo do SKILL.md
 LIMITE_TOKENS_SKILL = 5000     # "under 5k tokens" na visão geral das skills
 
+LIMITE_LEITURA = 5 * 1024 * 1024  # 5 MB por arquivo; acima disso, mede o começo e avisa
+
 RE_PROMPT = re.compile(r"^(?P<nome>.+?)_v(?P<a>\d+)_(?P<b>\d+)(?P<unif>_unificado)?\.md$")
+RE_PRECOS = re.compile(r"^precos_\d{4}_\d{2}_\d{2}\.json$")
+RE_CONTROLE = re.compile(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
+
+
+def limpo(texto):
+    """Tira caracteres de controle (inclusive os que invertem o texto) antes de imprimir."""
+    return RE_CONTROLE.sub("?", str(texto))
 
 
 def estimar_tokens(texto, razao=RAZAO_PADRAO):
@@ -39,9 +54,17 @@ def estimar_tokens(texto, razao=RAZAO_PADRAO):
     return int(round(len(texto) / razao))
 
 
-def ler(caminho):
-    with open(caminho, encoding="utf-8", errors="replace") as f:
-        return f.read()
+def ler(caminho, limite=LIMITE_LEITURA):
+    """Lê só arquivo comum (nunca link, pasta, dispositivo ou fila) e no máximo `limite` bytes."""
+    if os.path.islink(caminho) or not os.path.isfile(caminho):
+        raise ValueError(f"não é arquivo comum (ou é link): {limpo(caminho)}")
+    with open(caminho, "rb") as f:
+        dados = f.read(limite + 1)
+    if len(dados) > limite:
+        print(f"aviso: {limpo(caminho)} passa de {limite} bytes; medi só o começo",
+              file=sys.stderr)
+        dados = dados[:limite]
+    return dados.decode("utf-8", errors="replace")
 
 
 def medir_arquivo(caminho, razao=RAZAO_PADRAO):
@@ -71,13 +94,25 @@ def maior_prompt(pasta):
     return os.path.join(pasta, melhores[-1][1])
 
 
+def _dentro(caminho, raiz):
+    """True se o caminho real (links resolvidos) fica dentro da raiz real."""
+    real = os.path.realpath(caminho)
+    return real == raiz or real.startswith(raiz + os.sep)
+
+
 def medir_familia(repo, razao=RAZAO_PADRAO):
+    raiz = os.path.realpath(repo)
     linhas = []
     for pasta in sorted(glob.glob(os.path.join(repo, "*"))):
-        if not os.path.isdir(pasta) or os.path.basename(pasta).startswith((".", "_")):
+        if os.path.islink(pasta) or not os.path.isdir(pasta) or os.path.basename(pasta).startswith((".", "_")):
+            continue
+        if not _dentro(pasta, raiz):
             continue
         prompt = maior_prompt(pasta)
-        skills = sorted(glob.glob(os.path.join(pasta, "skill", "*", "SKILL.md")))
+        if prompt and (os.path.islink(prompt) or not _dentro(prompt, raiz)):
+            prompt = None
+        skills = [s for s in sorted(glob.glob(os.path.join(pasta, "skill", "*", "SKILL.md")))
+                  if not os.path.islink(s) and _dentro(s, raiz)]
         if not skills:
             continue  # só pasta de agente (com skill); TREINAMENTO, avaliacoes etc. ficam de fora
         item = {"agente": os.path.basename(pasta)}
@@ -99,12 +134,34 @@ def medir_familia(repo, razao=RAZAO_PADRAO):
     return linhas
 
 
+def _numero_ok(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 and v == v and v != float("inf")
+
+
+def validar_precos(dados):
+    """Confere a tabela: cada modelo com entrada, leitura_cache e saida numéricos >= 0."""
+    modelos = dados.get("modelos")
+    if not isinstance(modelos, dict) or not modelos:
+        raise ValueError("tabela de preços sem 'modelos'")
+    for nome, p in modelos.items():
+        for campo in ("entrada", "leitura_cache", "saida"):
+            if not isinstance(p, dict) or not _numero_ok(p.get(campo)):
+                raise ValueError(f"preço inválido em {limpo(nome)}.{campo}")
+    mult = dados.get("multiplicadores_cache")
+    if not isinstance(mult, dict):
+        raise ValueError("tabela de preços sem 'multiplicadores_cache'")
+    for campo in ("escrita_5m", "escrita_1h"):
+        if not _numero_ok(mult.get(campo)):
+            raise ValueError(f"multiplicador inválido: {campo}")
+    return dados
+
+
 def carregar_precos(pasta=PASTA_DADOS):
-    arquivos = sorted(glob.glob(os.path.join(pasta, "precos_*.json")))
+    arquivos = sorted(a for a in glob.glob(os.path.join(pasta, "precos_*.json"))
+                      if RE_PRECOS.match(os.path.basename(a)))
     if not arquivos:
         raise FileNotFoundError("nenhum dados/precos_AAAA_MM_DD.json encontrado")
-    with open(arquivos[-1], encoding="utf-8") as f:
-        dados = json.load(f)
+    dados = validar_precos(json.loads(ler(arquivos[-1])))
     dados["_arquivo"] = os.path.basename(arquivos[-1])
     return dados
 
@@ -120,14 +177,24 @@ def conta_sessao(precos, modelo, base, turnos, novos, saida, tarefas=1, clear=Fa
     pausas = quantas vezes o cache expirou no meio (o turno seguinte relê tudo)
     """
     if modelo not in precos["modelos"]:
-        raise KeyError(f"modelo desconhecido: {modelo} (conhecidos: {', '.join(precos['modelos'])})")
+        raise KeyError(f"modelo desconhecido: {limpo(modelo)} (conhecidos: {', '.join(precos['modelos'])})")
+    for nome, valor in (("base", base), ("novos", novos), ("saida", saida), ("pausas", pausas)):
+        if not isinstance(valor, int) or isinstance(valor, bool) or valor < 0:
+            raise ValueError(f"{nome} precisa ser um inteiro >= 0")
+    for nome, valor in (("turnos", turnos), ("tarefas", tarefas)):
+        if not isinstance(valor, int) or isinstance(valor, bool) or valor < 1:
+            raise ValueError(f"{nome} precisa ser um inteiro >= 1")
+    if ttl not in ("1h", "5m"):
+        raise ValueError("ttl precisa ser 1h ou 5m")
     p = precos["modelos"][modelo]
     escrita = precos["multiplicadores_cache"]["escrita_1h" if ttl == "1h" else "escrita_5m"] * p["entrada"]
     total_usd = 0.0
     tokens_entrada = 0
     pausas_restantes = pausas
+    historico = 0
     for _t in range(tarefas):
-        historico = 0 if (clear or _t == 0) else historico
+        if clear:
+            historico = 0
         for turno in range(turnos):
             prefixo = base + historico
             novo = novos
@@ -160,7 +227,7 @@ def _imprimir_familia(itens, top):
     soma_skill = sum(i.get("skill_tokens", 0) for i in itens)
     print(f"{'agente':<12} {'prompt':<34} {'prompt~tok':>10} {'skill linhas':>12} {'skill~tok':>10}")
     for i in itens[:top] if top else itens:
-        print(f"{i['agente']:<12} {i.get('prompt','-'):<34} {i.get('prompt_tokens',0):>10} "
+        print(f"{limpo(i['agente']):<12} {limpo(i.get('prompt','-')):<34} {i.get('prompt_tokens',0):>10} "
               f"{i.get('skill_linhas',0):>12} {i.get('skill_tokens',0):>10}")
     acima = [i for i in itens if i.get("alertas")]
     print(f"\n{len(itens)} agentes medidos; soma dos SKILL.md ~{soma_skill} tokens (estimativa).")
@@ -223,6 +290,66 @@ def testar():
     # conta à mão: 1 turno, sem cache, Opus 5.5: (1000+0)*4 + 100*20 = 6000 por MTok
     um = conta_sessao(precos, "opus-5-5", 1000, 1, 0, 100, cache=False)
     confere(abs(um["custo_usd"] - 0.006) < 1e-9, "conta à mão de 1 turno sem cache")
+    # segurança (revisão do Thomas, 22/11/2026)
+    for errado in ({"base": -1}, {"turnos": 0}, {"tarefas": 0}, {"saida": -5}):
+        args = dict(base=1000, turnos=1, novos=0, saida=100)
+        args.update(errado)
+        try:
+            conta_sessao(precos, "opus-5-5", args.get("base"), args.get("turnos"), args.get("novos"),
+                         args.get("saida"), tarefas=args.get("tarefas", 1))
+            confere(False, f"valor inválido deveria dar erro: {errado}")
+        except ValueError:
+            pass
+    ok += 1  # valores negativos e zero em turnos/tarefas recusados
+    with tempfile.TemporaryDirectory() as d:
+        alvo = os.path.join(d, "segredo.txt")
+        open(alvo, "w").write("x" * 10)
+        link = os.path.join(d, "link.md")
+        os.symlink(alvo, link)
+        try:
+            ler(link)
+            confere(False, "link simbólico deveria ser recusado")
+        except ValueError:
+            ok += 1
+        try:
+            ler(d)
+            confere(False, "pasta deveria ser recusada")
+        except ValueError:
+            ok += 1
+        grande = os.path.join(d, "grande.md")
+        open(grande, "w").write("y" * 2000)
+        confere(len(ler(grande, limite=1000)) == 1000, "leitura para no limite")
+        # pasta de agente que é link para fora do repositório fica de fora
+        repo = os.path.join(d, "repo")
+        fora = os.path.join(d, "fora", "INTRUSO")
+        os.makedirs(os.path.join(fora, "skill", "x"))
+        open(os.path.join(fora, "skill", "x", "SKILL.md"), "w").write("z")
+        os.makedirs(repo)
+        os.symlink(fora, os.path.join(repo, "INTRUSO"))
+        confere(medir_familia(repo) == [], "pasta-link para fora do repositório fica de fora")
+        # tabela de preços: nome fora do padrão é ignorado; campo negativo é recusado
+        dados_dir = os.path.join(d, "dados")
+        os.makedirs(dados_dir)
+        boa = {"modelos": {"m": {"entrada": 1, "leitura_cache": 0.1, "saida": 5}},
+               "multiplicadores_cache": {"escrita_5m": 1.25, "escrita_1h": 2.0}}
+        json.dump(boa, open(os.path.join(dados_dir, "precos_2026_01_01.json"), "w"))
+        json.dump({"modelos": {}}, open(os.path.join(dados_dir, "precos_zzz_malicioso.json"), "w"))
+        confere(carregar_precos(dados_dir)["_arquivo"] == "precos_2026_01_01.json",
+                "só aceita precos_AAAA_MM_DD.json")
+        ruim = json.loads(json.dumps(boa))
+        ruim["modelos"]["m"]["saida"] = -5
+        try:
+            validar_precos(ruim)
+            confere(False, "preço negativo deveria ser recusado")
+        except ValueError:
+            ok += 1
+        ruim["modelos"]["m"]["saida"] = "5"
+        try:
+            validar_precos(ruim)
+            confere(False, "preço em texto deveria ser recusado")
+        except ValueError:
+            ok += 1
+    confere(limpo("a\x1b[31mb\u202ec") == "a?[31mb?c", "tira caracteres de controle ao imprimir")
     print(f"{ok} conferências passaram")
 
 
@@ -257,7 +384,7 @@ def main():
         for arq in a.arquivos:
             r = medir_arquivo(arq, a.razao)
             total += r["tokens_estimados"]
-            print(f"{r['arquivo']}: {r['linhas']} linhas, {r['caracteres']} caracteres, ~{r['tokens_estimados']} tokens (estimativa, razão {a.razao})")
+            print(f"{limpo(r['arquivo'])}: {r['linhas']} linhas, {r['caracteres']} caracteres, ~{r['tokens_estimados']} tokens (estimativa, razão {a.razao})")
         if len(a.arquivos) > 1:
             print(f"total: ~{total} tokens (estimativa)")
     elif a.cmd == "familia":
@@ -274,4 +401,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError) as e:
+        print(f"erro: {limpo(e)}", file=sys.stderr)
+        sys.exit(2)
