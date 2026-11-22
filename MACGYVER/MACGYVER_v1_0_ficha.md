@@ -36,10 +36,10 @@ MacGyver é o agente da série de TV *MacGyver* (1985 a 1992; no Brasil, *Profis
 | Prompt | `MACGYVER_v1_0.md`, sha256 `da662b5f257cb4a976acd3965e58542739acda5f711c000acc9680360c4b23bc` (49.348 bytes); SKILL.md gerada, sha256 `bc030c0276eaef6e32999d1a6a398889f5db65414abf87d6fadef17aab20ddfd` |
 | Base | `MACGYVER_base_2026_11_22.md` |
 | Tabela | `dados/precos_2026_11_22.json` (reconferir até 20/02/2027) |
-| Script | `scripts/medir_tokens.py`, `python3 -I ... --testar` com 29 conferências (20 da escrita e 9 da revisão do Thomas), executadas em 22/11/2026: todas passaram |
+| Script | `scripts/medir_tokens.py`, `python3 -I ... --testar` com 29 conferências (20 da escrita e 9 da revisão do Thomas), executadas em 22/11/2026: todas passaram. `scripts/camadas.py` (gera a skill de um agente em camadas a partir de uma lista JSON e confere byte a byte; 13 conferências no `--testar`, todas passaram) e a lista do piloto `scripts/camadas_macgyver.json` |
 | Modelo de destino | O combinado da casa: Opus 5.5 médio (tarefa de economia não pede esforço alto; o diagnóstico de uma rodada grande pode pedir alto) |
 | Plataformas | Skill do Claude (`MACGYVER/skill/macgyver/`), projeto Dédalo, Claude Code |
-| Estado | **Estável, não validada:** o texto passou pela conferência de mesa e pela revisão de segurança do Thomas (12 achados aplicados, seção 3); a bateria (33 casos) não rodou |
+| Estado | **Estável, não validada:** o texto passou pela conferência de mesa e pela revisão de segurança do Thomas (12 achados aplicados, seção 3); a bateria rodou em 14 dos 33 casos, uma vez, nas duas formas (inteira e em camadas): 13 de 14 passaram em cada uma; os ★ ainda sem as 3 repetições (`execucoes/2026_11_22_camadas/`) |
 | Escrita por | DÉDALO v1.28 (esta thread), com pesquisa de 22/11/2026 |
 
 ### Pesquisa desta versão (fontes abertas em 22/11/2026)
@@ -86,8 +86,8 @@ Feita em 22/11/2026 por um subagente agindo como o Thomas v6.39, com o prompt de
 
 | # | Ponto | Situação em 22/11/2026 | Responsável | Critério de fechamento |
 | :---- | :---- | :---- | :---- | :---- |
-| 1 | Rodar a bateria (33 casos, os ★ 3 vezes) | Aberto | DÉDALO, numa conversa com a skill | Resultados gravados nesta pasta, com o estado de cada caso |
-| 2 | **Skills em camadas** (seção 12): as 33 skills passam da referência oficial; o Thomas pesa ~95 mil tokens por acionamento; o próprio MACGYVER, ~13,8 mil | Aberto, decisão do Matheus | Matheus decide; DÉDALO faz, um agente por vez (o MACGYVER pode ser o piloto, por ser o menor e o dono do assunto); MACGYVER confere | Para cada agente: conferência de perda zerada, bateria nas duas formas, tamanho do núcleo medido |
+| 1 | Rodar a bateria (33 casos, os ★ 3 vezes) | **Em parte (22/11/2026):** 14 casos rodados uma vez nas duas formas, com avaliação às cegas: média 1,83 (inteira) e 1,84 (camadas), 13 de 14 passaram em cada; o caso 14 não conta, porque o protocolo proibiu ler o DÉDALO (`execucoes/2026_11_22_camadas/`). Faltam 19 casos, o 14 de novo com a leitura liberada e as 3 repetições dos ★ | DÉDALO, numa conversa com a skill | Resultados gravados nesta pasta, com o estado de cada caso |
+| 2 | **Skills em camadas** (seção 12): as 33 skills passam da referência oficial; o Thomas pesa ~95 mil tokens por acionamento; o próprio MACGYVER, ~13,8 mil | **Piloto feito no MACGYVER em 22/11/2026 (o Matheus escolheu):** 0 linhas perdidas (conferência byte a byte), referência certa em 10 de 10 casos, qualidade empatada; mas só ~10% a menos no que a skill carrega e +6% de tokens no total da bateria (mais leituras e chamadas). **O MACGYVER fica na forma inteira**; a ferramenta `scripts/camadas.py` e as lições ficam para o Thomas (`execucoes/2026_11_22_camadas/LEIA-ME.md`) | Matheus decide se segue para o Thomas; DÉDALO faz, depois que o PR do DIÓGENES (Thomas v6.40) entrar; MACGYVER confere | Thomas: conferência byte a byte, bateria nas duas formas e o total de tokens da sessão menor, não só o corpo da skill |
 | 3 | **Instruções do projeto Dédalo** mandam ler o DÉDALO inteiro (~56 mil tokens) antes de qualquer tarefa | Aberto, decisão do Matheus | Matheus | Ele decide entre manter, ou ler o núcleo em XML inteiro mais as seções que a tarefa usa (dizendo o que não leu) |
 | 4 | Nome do buscador de skills (agente 34) | **Fechado em 22/11/2026:** DIÓGENES; a thread dele pediu a troca antes do merge e o prompt já diz "DIÓGENES (agente 34, buscador de skills)" | Thread do DIÓGENES | Nome escrito na seção 2 numa versão seguinte, se o Matheus quiser o nome no lugar da função |
 | 5 | Lados recíprocos nos vizinhos (DÉDALO, Thomas, MONETA, TESEU, DIÓGENES) | Pacote mandado e recebido pela thread do DIÓGENES, dona dos arquivos compartilhados (`agentes/_combinados/macgyver-para-buscador_2026_11_22.md`); a frase do DIÓGENES (2.4) já está escrita | Thread do DIÓGENES (dona) | Frases coladas nas versões novas dos vizinhos, no mesmo PR |
@@ -96,7 +96,8 @@ Feita em 22/11/2026 por um subagente agindo como o Thomas v6.39, com o prompt de
 | 8 | Nome MACGYVER | Aberto, decisão do Matheus | Matheus | Ele mantém ou troca; para uso público, MURDOCK antes |
 | 9 | Ícone: funil parecido com o ícone genérico de "filtro" | Aberto, decisão do Matheus | Matheus | Ele aprova ou pede outro desenho |
 | 10 | O `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37" (achado da revisão) | Aviso mandado à thread do DIÓGENES, dona do Thomas nesta rodada; ela acerta na v6.40 | Thread do DIÓGENES | Rodapé certo na próxima versão do Thomas |
-| 11 | Partes que a revisão do Thomas não cobriu: a bateria, o `conferir_perda.py` usado na carga em camadas, a parte jurídica do cache de dado de saúde | Aberto | Thomas (bateria e script, na próxima revisão); MURDOCK (cache de saúde, quando o LifeFit for usar cache de resposta) | Revisão gravada nesta pasta |
+| 11 | Partes que a revisão do Thomas não cobriu: a bateria, o `conferir_perda.py` usado na carga em camadas, a parte jurídica do cache de dado de saúde | Aberto | Thomas (bateria, `conferir_perda.py` e o novo `scripts/camadas.py`, na próxima revisão); MURDOCK (cache de saúde, quando o LifeFit for usar cache de resposta) | Revisão gravada nesta pasta |
+| 12 | Achado da bateria (caso 33, uma das respostas): a aprovação não atravessou o `/compact`, mas a resposta aceitou do resumo que os testes e a revisão já tinham sido feitos | Aberto, para a v1.1 | DÉDALO | Na 15.1, acrescentar: "prova que vem de resumo também não vale: testes, revisão e conferência se confirmam fora do resumo (o commit, o log, o arquivo) ou se refazem"; o caso 33 passa nas duas formas, 3 vezes |
 
 ## 5. Pedido de avaliação (para colar em outra IA)
 

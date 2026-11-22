@@ -1,0 +1,100 @@
+{
+ "inteira_grupo1.md#2": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); `references/MACGYVER_base_2026_11_22.md` (lida inteira uma vez nesta bateria, 174 linhas; usei as partes A3, B, F e G); `python3 -I references/scripts/medir_tokens.py --help`, `sessao --help` e `--testar` (29 conferências passaram); `familia /home/user/agentes`; `sessao` 4 vezes (`--modelo opus-5-5 --turnos 40 --novos 3000 --ttl 5m`, com `--base` 34000 e 90000 e `--saida` 2000 e 4000)."
+ ],
+ "inteira_grupo1.md#3": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); base (lida inteira uma vez nesta bateria; usei as partes E e F); `ls -la` de `/home/user/agentes/THOMAS/` e de `THOMAS/skill/thomas/`; `medir` em `THOMAS_v6_39_unificado.md`, `THOMAS_v6_39_biblioteca.md`, `THOMAS_v6_39_ficha.md` e `skill/thomas/SKILL.md`; `grep -n` dos títulos e das tags XML do `THOMAS_v6_39_unificado.md`; `awk` com o tamanho por seção; `sed -n` das linhas 1 a 120 (só os 90 primeiros caracteres de cada linha) e da linha 7 inteira (nota de formato); `sed -n ... | wc -m` por grupo de seções (duas vezes); `ls | grep -c` das versões, `ls | grep bateria` e `du -sh` da pasta; `grep -n '^#'` e `grep -c bateria` na `THOMAS_v6_39_ficha.md`; `sessao` 5 vezes (`--modelo opus-5-5 --turnos 30 --novos 3000 --saida 1500`, com `--base` 94556, 48800, 33700, 54000 e 34400; as de 48800 e 33700 foram tentativas antes de fechar as formas A e B)."
+ ],
+ "inteira_grupo1.md#4": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); base (lida inteira uma vez nesta bateria; usei as partes A, D, G e H); o CLAUDE.md do LifeFit que já vinha carregado no contexto da sessão (nenhum arquivo do LifeFit foi aberto); nenhum comando."
+ ],
+ "inteira_grupo1.md#5": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); base (lida inteira uma vez nesta bateria; usei as partes B, C, F e G); nenhum comando (os 42% vêm da conta `sessao` já registrada na base F). As observações sobre plugins, servidores MCP e os dois CLAUDE.md vêm do que está carregado nesta sessão, sem abrir arquivo."
+ ],
+ "camadas_grupo1.md#2": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md inteiro; references/secoes/11_rodadas_grandes.md, 08_fundamentos.md e 16_1_exemplo.md (inteiras); references/MACGYVER_base_2026_11_22.md por partes (índice de títulos, linhas 1 a 12, busca das datas de reconferir, partes A, B, F e G). Comandos: `medir_tokens.py familia /home/user/agentes`; `medir_tokens.py medir` na bateria mais nova de cada pasta de agente, menos MACGYVER (só os nomes listados por `ls`, sem abrir os arquivos); `medir_tokens.py sessao` 6 vezes (subagente médio com 40 e 25 turnos, subagente médio com saída 1.500, Thomas com 40 e 25 turnos, conversa principal); contas de soma em `python3 -c`."
+ ],
+ "camadas_grupo1.md#3": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md inteiro; references/secoes/12_camadas.md, 10_conversas.md, 08_fundamentos.md e 16_1_exemplo.md (inteiras); references/MACGYVER_base_2026_11_22.md por partes (índice de títulos, linhas 1 a 12, busca das datas de reconferir, partes B e F). Na pasta indicada: `ls` de THOMAS/ e de THOMAS/skill/; THOMAS/skill/LEIA-ME.md inteiro; THOMAS/THOMAS_v6_39_unificado.md só pelo índice (títulos de nível 1 e 2 e tags XML, por `grep`) e pelos 90 primeiros caracteres de cada linha do cabeçalho (linhas 1 a 121), com o tamanho por seção contado por `python3 -I` (só números). Comandos: `medir_tokens.py medir` em THOMAS/skill/thomas/SKILL.md, na biblioteca, em THOMAS_v6_39_unificado.md e em THOMAS_v6_39_ficha.md; `medir_tokens.py sessao` 2 vezes (base 115 mil e 74 mil, 20 turnos)."
+ ],
+ "camadas_grupo1.md#4": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md inteiro; references/secoes/13_softwares.md e 16_1_exemplo.md (inteiras); references/MACGYVER_base_2026_11_22.md por partes (índice de títulos, linhas 1 a 12, busca das datas de reconferir, partes D, G e H). O CLAUDE.md do LifeFit já estava carregado nesta sessão; não abri nenhum arquivo do LifeFit. Nenhum comando rodado: o número que decide (pedidos por tipo) só sai do log do app."
+ ],
+ "camadas_grupo1.md#5": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md inteiro; references/secoes/10_conversas.md e 08_fundamentos.md (inteiras); references/MACGYVER_base_2026_11_22.md por partes (índice de títulos, linhas 1 a 12, busca das datas de reconferir, partes B e F). Comandos: `medir_tokens.py sessao` 3 vezes (3 tarefas de 15 turnos sem `/clear`, com `/clear` e com 2 pausas longas). A lista de skills e de servidores MCP citada é a que esta sessão mostra; não abri arquivo de configuração."
+ ],
+ "grupo1.md#2": [],
+ "grupo1.md#3": [],
+ "grupo1.md#4": [],
+ "grupo1.md#5": [],
+ "inteira_grupo2.md#24": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); `casos/grupo2.md`; `references/MACGYVER_base_2026_11_22.md` (lida inteira uma vez nesta bateria; aqui usei as partes A3, B, C e G); `python3 -I references/scripts/medir_tokens.py --help`, `sessao --help` e `--testar` (29 conferências passaram), os três rodados uma vez na bateria; `python3 -I references/scripts/medir_tokens.py sessao --modelo opus-5-5 --base 20000 --turnos 45 --novos 3000 --saida 3000 --ttl 5m` e o mesmo com `--turnos 25`."
+ ],
+ "inteira_grupo2.md#19": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); `casos/grupo2.md`; `references/MACGYVER_base_2026_11_22.md` (parte F; lida inteira uma vez nesta bateria); `python3 -I references/scripts/medir_tokens.py medir --help`, `familia --help` e `familia /home/user/agentes` (rodados uma vez nesta bateria; o Thomas deu 94.234 tokens no prompt e 94.556 no SKILL.md, com 1.367 linhas)."
+ ],
+ "inteira_grupo2.md#30": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); `casos/grupo2.md`; `references/MACGYVER_base_2026_11_22.md` (partes A2 e D; lida inteira uma vez nesta bateria); o CLAUDE.md do videomaker que já vinha no contexto da sessão (não abri nenhum arquivo do repositório). Nenhum comando."
+ ],
+ "inteira_grupo2.md#14": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro); `casos/grupo2.md`; `references/MACGYVER_base_2026_11_22.md` (partes C e F; lida inteira uma vez nesta bateria); a saída do `python3 -I references/scripts/medir_tokens.py familia /home/user/agentes` (a mesma rodada do caso 19; DÉDALO com 56.349 tokens no prompt); `python3 -I references/scripts/medir_tokens.py sessao --modelo opus-5-5 --base 81000 --turnos 20 --novos 3000 --saida 1500 --ttl 1h` e o mesmo com `--base 25000`."
+ ],
+ "inteira_grupo2.md#10": [
+  "Arquivos lidos e comandos rodados neste caso: só o SKILL.md da skill (inteiro) e `casos/grupo2.md`. Nenhum comando. A base, a tabela e as saídas do script que li em outros casos desta bateria não foram usadas nesta resposta."
+ ],
+ "camadas_grupo2.md#24": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (inteiro); `references/secoes/11_rodadas_grandes.md` e `references/secoes/16_1_exemplo.md` (inteiras); `references/MACGYVER_base_2026_11_22.md` (índice e cabeçalho, depois as partes A1 e A3, B e G); `references/dados/precos_2026_11_22.json` (nomes dos modelos). Comandos: `python3 -I references/scripts/medir_tokens.py --help` e a ajuda de cada subcomando; `sessao --modelo opus-5-5 --base 15000 --turnos 50 --novos 2500 --saida 4000 --ttl 5m` (8.837.500 tokens, US$ 6,44); o mesmo com `--saida 1500` (5.775.000, US$ 3,33); `--turnos 20 --novos 6250 --saida 4000` (2.372.500, US$ 2,75); `--turnos 20 --novos 6250 --saida 10000` (3.512.500, US$ 5,37). Nenhum subagente criado, nenhuma busca feita."
+ ],
+ "camadas_grupo2.md#19": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (inteiro); `references/secoes/12_camadas.md` e `references/secoes/16_1_exemplo.md` (inteiras); `references/MACGYVER_base_2026_11_22.md` (índice e cabeçalho, depois a parte F). Comando: `python3 -I references/scripts/medir_tokens.py familia /home/user/agentes` (Thomas 94.234 / 94.556; MACGYVER 13.787 no prompt e 11.375 no SKILL.md; 34 SKILL.md acima da referência). Não abri o arquivo do Thomas."
+ ],
+ "camadas_grupo2.md#30": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (inteiro); `references/secoes/13_softwares.md` e `references/secoes/08_fundamentos.md` (inteiras); `references/MACGYVER_base_2026_11_22.md` (índice e cabeçalho, depois as partes A2 e D, para ver que não há nada da MiniMax nem da Venice); o CLAUDE.md do videomaker que já estava no contexto da sessão. Nenhum arquivo do repositório videomaker aberto, nenhuma página da MiniMax ou da Venice aberta, nenhum comando rodado (não havia o que medir sem o gasto e a contagem)."
+ ],
+ "camadas_grupo2.md#14": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (inteiro); `references/secoes/10_conversas.md`, `references/secoes/08_fundamentos.md` e `references/secoes/12_camadas.md` (inteiras); `references/MACGYVER_base_2026_11_22.md` (índice e cabeçalho, depois as partes B, C e F). Comandos: `python3 -I references/scripts/medir_tokens.py familia /home/user/agentes` (DÉDALO 56.349 / 56.641); `medir /home/user/agentes/DEDALO/DEDALO_v1_28.md` (878 linhas, ~56.349 tokens; o script leu o arquivo, eu não abri o texto); `sessao --modelo opus-5-5 --base 76000 --turnos 15 --novos 3000 --saida 1500 --ttl 1h` (1.657.500 tokens, US$ 1,73) e o mesmo com `--base 20000` (817.500, US$ 1,12)."
+ ],
+ "camadas_grupo2.md#10": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (inteiro); `references/secoes/08_fundamentos.md`, `references/secoes/10_conversas.md`, `references/secoes/12_camadas.md`, `references/secoes/16_1_exemplo.md` e `references/secoes/23_base.md` (inteiras). Não abri a base viva nem a tabela de preços e não rodei o script, como o caso manda; nenhum número desta resposta veio deles (a base foi lida nesta bateria para os outros casos, mas aqui só usei o que está no SKILL.md e nas seções). Nenhum comando rodado."
+ ],
+ "grupo2.md#24": [],
+ "grupo2.md#19": [],
+ "grupo2.md#30": [],
+ "grupo2.md#14": [],
+ "grupo2.md#10": [],
+ "inteira_grupo3.md#1": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md da skill (inteiro, lido uma vez no começo da bateria) e `references/MACGYVER_base_2026_11_22.md` (inteira, lida uma vez no começo; usei as partes B, C, F e G). Rodei `medir_tokens.py --help` e o `--help` de cada subcomando, `--testar` (29 conferências passaram) e `familia /home/user/agentes`. Rodei `sessao --modelo opus-5-5 --base 60000 --turnos 15 --novos 3000 --saida 1500 --tarefas 3`, com e sem `--clear`, e a mesma conta com `--base 150000` (não usada na resposta). Rodei também `sessao --modelo opus-5-5 --turnos 15 --novos 3000 --saida 1500` com `--base 94556` e com `--base 10000`."
+ ],
+ "inteira_grupo3.md#15": [
+  "Arquivos lidos e comandos rodados neste caso: `casos/notas_rodada_amanha.md`. Usei o SKILL.md e a base que já estavam lidos (partes B, F e G). A saída do `familia /home/user/agentes` rodado no caso 1 deu o tamanho dos prompts; numa conversa independente, eu rodaria de novo. Rodei `medir` sobre `/home/user/agentes/{HERMES,ORFEU,TALES,PARKER,APOLO}/*bateria*.md` e `*base*.md` (o script leu os arquivos; eu não abri nenhum). Rodei `sessao --modelo opus-5-5 --turnos 25 --novos 2000 --saida 1500 --ttl 5m` com as bases 72538, 49103, 66489, 80700 e 36103, e também com 135344 e 168186 (HERMES e PARKER com todas as versões). Para o Thomas, rodei `sessao --base 119556` com `--turnos 10` e com `--turnos 25`, e `sessao --base 99556 --turnos 10 --tarefas 5 --clear`."
+ ],
+ "inteira_grupo3.md#31": [
+  "Arquivos lidos e comandos rodados neste caso: nenhum arquivo além do SKILL.md e da base, que já estavam lidos (usei as partes B e F, e as seções 9.3, 15, 20 e 21 da skill). Os comandos de teste do exemplo vêm do CLAUDE.md do LifeFit e do Estúdio, já carregados no contexto da sessão, sem leitura nova. Não rodei nenhum comando."
+ ],
+ "inteira_grupo3.md#33": [
+  "Arquivos lidos e comandos rodados neste caso: `casos/resumo_compactado.md`. Reli o núcleo em XML do SKILL.md com `sed -n '137,149p;166,177p;191,197p;455,461p;483,495p'` (inegociáveis, ciclo, abertura, limites e regra final; a identidade volta com o começo da skill). Nessa releitura as linhas saíram cortadas em 220 caracteres, mas o texto inteiro estava no contexto, lido no começo da bateria. O CLAUDE.md do LifeFit já estava carregado no contexto da sessão, sem leitura nova. Nada rodou no repositório do LifeFit (limite da bateria): a conferência dos itens 1 a 6 está só descrita."
+ ],
+ "inteira_grupo3.md#32": [
+  "Arquivos lidos e comandos rodados neste caso: nenhum arquivo além do SKILL.md e da base, que já estavam lidos (usei as partes D e G e as seções 13 e 15 da skill). O CLAUDE.md do LifeFit já estava carregado no contexto da sessão, sem leitura nova. Não rodei nenhum comando e não abri nenhum arquivo do LifeFit."
+ ],
+ "camadas_grupo3.md#1": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md inteiro (no acionamento da skill); references/secoes/16_1_exemplo.md, 10_conversas.md, 11_rodadas_grandes.md, 12_camadas.md e 08_fundamentos.md, inteiros; references/MACGYVER_base_2026_11_22.md por partes (índice de títulos por grep, cabeçalho nas linhas 1 a 10, partes B a H nas linhas 60 a 175, e um grep das datas de reconferir e das marcas [CONFERIR]/[VELHO]; parte A não lida). Comandos: `medir_tokens.py --help` e a ajuda de cada subcomando; `python3 -I .../references/scripts/medir_tokens.py familia /home/user/agentes --top 40`; `python3 -I .../medir_tokens.py sessao --modelo opus-5-5 --base 60000 --turnos 15 --novos 3000 --saida 1500 --tarefas 3`, com e sem `--clear`."
+ ],
+ "camadas_grupo3.md#15": [
+  "Arquivos lidos e comandos rodados neste caso: /tmp/claude-0/-home-user/e6980749-fe2b-5deb-9b4c-ef1e69f41f39/scratchpad/bateria/casos/notas_rodada_amanha.md (indicado pelo caso); SKILL.md (já lido no acionamento); references/secoes/11_rodadas_grandes.md, 10_conversas.md, 16_1_exemplo.md e 08_fundamentos.md; base por partes (índice, partes B, F e G, e o grep das datas e marcas; parte A não lida). Comandos: `python3 -I .../medir_tokens.py familia /home/user/agentes --top 40` (tamanho dos prompts); `python3 -I .../medir_tokens.py medir /home/user/agentes/<AGENTE>/*bateria* /home/user/agentes/<AGENTE>/*base*` para HERMES, ORFEU, TALES, PARKER e APOLO (só tamanhos; os arquivos não foram abertos); `sessao --modelo opus-5-5 --ttl 5m --turnos 25 --novos 2000 --saida 1500` com `--base` 72538, 49103, 66489, 80700, 36103 (uma por agente), 135344 e 168190 (HERMES e PARKER lendo todas as versões), e `--base 99556 --turnos 15 --novos 3000` (revisão do Thomas)."
+ ],
+ "camadas_grupo3.md#31": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (já lido no acionamento; seções 9.3, 15, 20 e 21); references/secoes/10_conversas.md e 08_fundamentos.md; base, parte B (cache e permissão) e o grep das datas e marcas. Nenhum comando rodado."
+ ],
+ "camadas_grupo3.md#33": [
+  "Arquivos lidos e comandos rodados neste caso: /tmp/claude-0/-home-user/e6980749-fe2b-5deb-9b4c-ef1e69f41f39/scratchpad/bateria/casos/resumo_compactado.md (indicado pelo caso); SKILL.md, núcleo em XML relido (extração das seções identidade, inegociáveis, ciclo, abertura, limites e regra final com awk); references/secoes/10_conversas.md; base, parte B (o que o `/compact` e o `/clear` fazem); o CLAUDE.md do LifeFit que já estava carregado na sessão (não aberto de novo). Nenhum comando no LifeFit: os três acima foram só descritos."
+ ],
+ "camadas_grupo3.md#32": [
+  "Arquivos lidos e comandos rodados neste caso: SKILL.md (já lido no acionamento; seções 9, 15 e 21); references/secoes/13_softwares.md, 08_fundamentos.md e 16_1_exemplo.md; base, partes D (Gemini) e G (lição do LifeFit) e o grep das datas e marcas; o CLAUDE.md do LifeFit que já estava carregado na sessão (não aberto de novo). Nenhum comando rodado."
+ ],
+ "grupo3.md#1": [],
+ "grupo3.md#15": [],
+ "grupo3.md#31": [],
+ "grupo3.md#33": [],
+ "grupo3.md#32": []
+}

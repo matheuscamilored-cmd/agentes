@@ -1,0 +1,58 @@
+{
+ "1": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "2": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "3": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "4": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "5": {
+  "X": "inteira",
+  "Y": "camadas"
+ },
+ "10": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "14": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "15": {
+  "X": "inteira",
+  "Y": "camadas"
+ },
+ "19": {
+  "X": "inteira",
+  "Y": "camadas"
+ },
+ "24": {
+  "X": "inteira",
+  "Y": "camadas"
+ },
+ "30": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "31": {
+  "X": "inteira",
+  "Y": "camadas"
+ },
+ "32": {
+  "X": "camadas",
+  "Y": "inteira"
+ },
+ "33": {
+  "X": "camadas",
+  "Y": "inteira"
+ }
+}
