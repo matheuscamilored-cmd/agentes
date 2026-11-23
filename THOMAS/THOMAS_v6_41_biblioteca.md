@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.40 — acompanha `THOMAS_v6_40_unificado.md` (mesmo número)
+## Versão 6.41 — acompanha `THOMAS_v6_41_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -23,6 +23,8 @@
 > **Nota de calibragem (v6.39, 2026-11-20):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (GEPETO, conceitos de brindes, brinquedos e objetos 3D, no mapa da seção 39).
 
 > **Nota de calibragem (v6.40, 2026-11-22):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (DIÓGENES, buscador de skills, e MACGYVER, economia de tokens, no mapa da seção 39; a seção 19.1 nova fica no documento principal).
+
+> **Nota de calibragem (v6.41, 2026-11-23):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (ULISSES, navegador, MÉLIÈS, vídeo por código, e SÓCRATES, sabatina de planos, no mapa da seção 39).
 
 > **Nota de calibragem (v6.31, 2026-11-10):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (VITRÚVIO, a casa, no mapa da seção 39).
 

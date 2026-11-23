@@ -51,6 +51,9 @@ CORES = [
     ("#FF8FC8", "#FBBF24", "GEPETO"),
     ("#67E8F9", "#F59E0B", "DIÓGENES"),
     ("#FFB38A", "#A855F7", "MACGYVER"),
+    ("#F3E3C3", "#4F8EF7", "ULISSES"),
+    ("#FFF3B0", "#DB2777", "MÉLIÈS"),
+    ("#C5D86D", "#6366F1", "SÓCRATES"),
 ]
 
 CX, CY = 128.0, 124.0   # centro do cubo, acima do meio da moldura

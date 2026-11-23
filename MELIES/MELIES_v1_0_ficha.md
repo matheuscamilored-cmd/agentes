@@ -1,0 +1,91 @@
+# MÉLIÈS v1.0 · Ficha, manifesto, revisão de segurança e pontos em aberto
+
+Ficha do `MELIES_v1_0.md`. Não faz parte do prompt. Escrita pelo DÉDALO v1.29 em 23/11/2026 (thread "Recriar 3 skills populares como agentes"), no mesmo pedido em que nasceram o ULISSES (36) e o SÓCRATES (38).
+
+## 1. Ficha do agente
+
+| Campo | O que é |
+| :---- | :---- |
+| Nome e artigo | MÉLIÈS, "o MÉLIÈS" (agente 37; pasta `MELIES`) |
+| Missão | Fazer em código a parte do vídeo que é texto, forma e movimento (cartela, título, preço, legenda queimada, gráfico, abertura e fim, montagem exata por cima de clipe), com a ficha da peça em números, a conferência que barra e o render que dá sempre o mesmo MP4 |
+| Público | O Matheus; a ÍRIS (pede a parte de código do comercial); os donos de canal (HERMES, ORFEU, PARKER, ARGOS, TALES) |
+| Entradas | Objetivo, canal e formato, duração, roteiro com o texto exato, marca (EDNA), material com origem |
+| Saídas | Ficha da peça, composição (`.json` ou `.html`), conferência, folha de quadros, MP4 H.264 e `relatorio.json` (quadros contados, duração, sha256, assinatura dos quadros) |
+| Ferramentas | Lista abaixo |
+| Limites | Não dirige o comercial (ÍRIS), não cria marca (EDNA), não usa pessoa real sem a MÍSTICA nem material de terceiros sem o MURDOCK, não gasta crédito de gerador de vídeo, não publica, não inventa preço, não força a conferência em silêncio |
+| Métrica de sucesso | Peça lida no celular (zero texto acima de 17 por segundo sem decisão, zero texto embaixo dos botões em anúncio), anúncio até 15 s, render repetível (mesma assinatura), ajuste que muda só o que foi pedido |
+| Relação com outros agentes | Seção 2: ÍRIS, EDNA, FLASH, MÍSTICA, MURDOCK, Thomas, MACGYVER, APELES, donos de canal, DÉDALO |
+| Tamanho | Prompt: 442 linhas, ~9.273 tokens; base: ~1.429 tokens; `renderizar.mjs`: ~8.439 tokens; `palco.js`: ~2.483 tokens (estimativas do `MACGYVER/scripts/medir_tokens.py medir`, razão 3,5) |
+
+### Ferramentas (lista completa)
+
+| Ferramenta | Efeito | Quando | Limite e autorização |
+| :---- | :---- | :---- | :---- |
+| `renderizar.mjs conferir` | Lê a composição; abre o palco sem rede e mede o texto | Antes de olhar e de renderizar | Nenhuma |
+| `renderizar.mjs quadro` / `folha` | Grava PNG | Para olhar barato | Nenhuma |
+| `renderizar.mjs renderizar` | Grava MP4 e relatório | Depois da conferência limpa e da folha olhada | `--forcar` só com o motivo dito e o OK do Matheus para o que o prompt manda |
+| `renderizar.mjs --testar` | 20 conferências com composições de teste | Depois de qualquer mudança no script ou no palco | Tem que dar "0 falha(s)" |
+| ffmpeg / ffprobe | Extrai quadros de clipe, codifica, conta quadros | Pelo script | Chamado sem shell (lista de argumentos) |
+| Estúdio de Vídeo, geradores de IA | Gera clipe e gasta crédito | Nunca pelo MÉLIÈS sozinho | ÍRIS e o Matheus |
+
+### Modelo de ameaça
+
+- **O que protege:** os arquivos e as chaves do Matheus, o nome das marcas (peça que engana ou viola direito) e quem assiste (pisca-pisca, texto ilegível).
+- **De quem:** composição HTML de terceiro com script que busca fora (rastreio, vazamento), atalho para arquivo pessoal dentro da pasta da peça (o conteúdo viraria quadro de vídeo e sairia publicado), material sem licença, voz ou rosto de pessoa real sem termo, número não confirmado.
+- **O que corta:** servidor local só da pasta (com o caminho real conferido), rota que corta tudo o mais, service worker bloqueado, sem download, relógio e sorteio presos, arquivos de fora barrados na conferência, MÍSTICA e MURDOCK antes.
+- **O que não vê:** clipe de vídeo de origem desconhecida pode explorar falha do ffmpeg ao ser lido; por isso clipe só de origem conhecida (Matheus, ÍRIS, Estúdio de Vídeo). Composição HTML de terceiro roda código no navegador local (sem rede): Thomas antes.
+
+### Comunicação visual
+
+- **Símbolo:** um quadro de película (a moldura com os furos em cima e embaixo) com uma lua crescente no meio: o cinema quadro a quadro e a *Viagem à Lua*, sem copiar o rosto famoso da lua do filme.
+- **Cor:** luz de projetor → magenta de cortina `#FFF3B0` → `#DB2777`, em diagonal (a luz em cima à esquerda, o magenta embaixo à direita), brilho `#FFF3B0`. Nenhum agente usa o par. Pelo magenta encosta no rosa-chiclete do GEPETO e no magenta do MURDOCK; pela luz, no amarelo do QUÍRON e do APOLO.
+- **Teste de tamanho:** olhado a 256, 48, 32 e 16 px (prévia pelo Pillow em 23/11/2026); a 16 px a moldura e a lua ainda se separam.
+- **Arquivos:** `icones/melies.svg`, `icones/melies.png` (512 px), `icones/melies.ico` (256 a 16 px) e `MELIES/melies.ico`.
+
+### Por que o nome
+
+Georges Méliès (1861-1938), mágico e cineasta francês, pai dos efeitos especiais: cada truque montado quadro a quadro, com cálculo. Mitologia do cinema, como a cultura pop que a casa usa desde 19/10/2026. A pasta fica sem acento (`MELIES`). Uso interno; para aparecer ao público, o MURDOCK confere antes. O Matheus pode trocar.
+
+## 2. Manifesto da v1.0
+
+| Campo | Valor |
+| :---- | :---- |
+| Prompt | `MELIES_v1_0.md`, 33.449 bytes, 442 linhas, 27 seções numeradas, sha256 `78182630d891b3f62266cf2c36c5f43df7fe5c61573b6e728089fc77031ec8ab` |
+| Base | `MELIES_base_2026_11_23.md`, 5.125 bytes, sha256 `5529afa8a0fbe207e8b302104a83252f2147c81d60ac1be9880dc872b2e27a5e` (reconferir até 23/02/2027) |
+| Script | `scripts/renderizar.mjs`, 29.700 bytes, sha256 `6c10d5a108e7bf1e201060a0d056d745733974e97d049340c0605dbd391f4808`; `scripts/lib/palco.js`, 8.724 bytes, sha256 `ff14ce9535f448ab0cdfbce24f61b5314a6ce648ec19eb64aaa86d6500e08a94`. `node MELIES/scripts/renderizar.mjs --testar`: **20 conferências, 0 falha(s)**, rodado duas vezes seguidas em 23/11/2026 depois das correções da seção 3 |
+| Exemplo | `exemplos/demonstracao/composicao.json` (8 s, 9:16, 30 fps): conferência limpa; render de 240 quadros em cerca de 15 s; MP4 e folha em `agentes/melies-video-por-codigo/exemplos/` na pasta do projeto |
+| Bateria | `MELIES_v1_0_bateria.md`, 21 casos (3 com estrela), sha256 `d97952dd9a56b63d43789c897d3b682c2f07fae58e82144795f9dcd5859db54d` |
+| Skill | `MELIES/skill/melies/` (SKILL.md com o prompt inteiro, `references/` com a base, os scripts e o exemplo), gerada por `_skills/gerar_skill.py melies` |
+| Modelo de destino | Opus 5.5 médio |
+| Plataformas | Claude Code (onde o script roda: nuvem ou computador com Node, Playwright e ffmpeg); skill do Claude no claude.ai e no aplicativo para a ficha e a composição (o render precisa de onde rodar Node) |
+| Estado | **Estável, não validada:** conferência de mesa, revisão de segurança (seção 3), script executado (20 de 20, duas vezes), exemplo renderizado; a bateria não rodou nos destinos |
+| Escrita por | DÉDALO v1.29 (esta thread), com pesquisa de 23/11/2026 |
+
+## 3. Revisão de segurança (Thomas, seção 19.1 e regras de código)
+
+| # | Achado | Gravidade | O que foi feito |
+| :-- | :---- | :---- | :---- |
+| M01 | Composição HTML roda código no navegador | Alta | Rede cortada (só o servidor local da pasta), service worker bloqueado, sem download, relógio e sorteio presos; Thomas antes para HTML de terceiro; conferência registra e barra pedido para fora |
+| M02 | Atalho (link simbólico) dentro da pasta apontando para arquivo pessoal: o conteúdo viraria quadro do vídeo | Alta | Corrigido: o caminho real tem de ficar dentro da pasta, no servidor e na conferência; conferência nova no `--testar` |
+| M03 | Caminho com `..`, absoluto ou endereço da internet | Alta | Barrado na conferência e recusado pelo servidor |
+| M04 | Relatório gravava o caminho completo do vídeo (com o nome do usuário do Windows) | Baixa | Corrigido: só o nome do arquivo |
+| M05 | Comando do ffmpeg montado em texto (injeção) | Alta (se existisse) | Não existe: `spawn` com lista de argumentos, sem shell |
+| M06 | Texto da composição fechando o `<script>` da página | Média | JSON escapado (`<` vira `<`) |
+| M07 | Render não repetível (dois renders da mesma peça com quadros diferentes) | Média | Achado pelo `--testar`: `will-change` deixava o Chromium reaproveitar a camada numa escala que dependia do tempo da máquina. Corrigido; 12 renders seguidos iguais; o relatório traz a `assinatura_quadros` |
+| M08 | Clipe de vídeo de origem desconhecida lido pelo ffmpeg | Média | Registrado: só clipe de origem conhecida (prompt, inegociável 3 e ficha) |
+| M09 | Fonte ou música sem licença | Média | MURDOCK antes (inegociável 6) |
+| M10 | Pisca-pisca que pode causar crise | Alta | Barrado acima de 3 por segundo, sem `--forcar` sem o OK |
+
+**Parecer:** aprovado para composições da casa (JSON) e para HTML escrito pela família. HTML de terceiros: Thomas lê antes.
+
+## 4. Pontos em aberto
+
+1. Rodar a bateria nos destinos e uma peça de verdade com a ÍRIS (o roteiro de um dos vídeos de anúncio em aberto).
+2. Rodar o `--testar` no computador do Matheus (Windows, Playwright do kit do TESEU, ffmpeg instalado) e conferir a fonte padrão.
+3. Tamanho mínimo da letra (3,5%) é escolha desta versão: a ÍRIS confirma.
+4. Legenda sincronizada com a narração (tempos vindos de transcrição) ficou para a v1.1.
+5. Nome e ícone: o Matheus pode trocar.
+
+## 5. Pedido de avaliação (para colar em outra IA)
+
+> Avalie o prompt de agente abaixo (MÉLIÈS, vídeo por código da família de agentes do Matheus) e o script de render. Procure: (1) regras de leitura, área segura e duração que faltam para Reels, TikTok e anúncios do Meta; (2) jeitos de o render sair diferente com a mesma composição; (3) brechas para a composição ler arquivo ou rede fora da pasta; (4) contradições com a fronteira da ÍRIS. Responda em português, com a seção e a correção sugerida.

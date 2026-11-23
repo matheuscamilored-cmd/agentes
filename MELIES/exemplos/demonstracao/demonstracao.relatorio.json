@@ -1,0 +1,21 @@
+{
+  "versao": "MÉLIÈS renderizar.mjs 1.0 (23/11/2026)",
+  "composicao": "composicao.json",
+  "sha256_composicao": "0bed763c65a13b0db2cd131cb1b4ed20bb1440744560fdb2574f588f6b7245d0",
+  "saida": "demonstracao.mp4",
+  "sha256_video": "73a6788a2256314b95e78f6b59d6acae98fc0a7b1c83c9cc70182311950f1ed5",
+  "assinatura_quadros": "798483c9ef7eae44966dd0e08f5f882fd6534c8c392ccf1809ca29cb2920418d",
+  "largura": 1080,
+  "altura": 1920,
+  "quadros": 240,
+  "quadros_esperados": 240,
+  "fps": "30/1",
+  "duracao": 8,
+  "audio": null,
+  "segundos_de_render": 14.3,
+  "conferencia": {
+    "bloqueia": [],
+    "avisos": [],
+    "forcado": false
+  }
+}

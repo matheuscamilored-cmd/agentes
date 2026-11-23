@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.40 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_40_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.41 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_41_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_40_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_41_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -45,3 +45,5 @@ Conferência da v6.38 (18/11/2026): documento principal 1350 de 1350 linhas, bib
 Conferência da v6.39 (20/11/2026): documento principal 1354 de 1354 linhas, biblioteca 537 de 537, 0 linhas faltando. Feita a partir da v6.38 (GEPETO no mapa da seção 39).
 
 Conferência da v6.40 (22/11/2026): documento principal 1373 de 1373 linhas, biblioteca 539 de 539, 0 linhas faltando. Feita a partir da v6.39 (DIÓGENES e MACGYVER no mapa da seção 39, seção 19.1 nova sobre skills, plugins e servidores MCP de terceiros).
+
+Conferência da v6.41 (23/11/2026): documento principal 1379 de 1379 linhas, biblioteca 541 de 541, 0 linhas faltando. Feita a partir da v6.40 (ULISSES, MÉLIÈS e SÓCRATES no mapa da seção 39 e na "Relação com os outros agentes").

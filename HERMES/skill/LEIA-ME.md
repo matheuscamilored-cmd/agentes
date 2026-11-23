@@ -1,10 +1,10 @@
 # HERMES como skill do Claude
 
-A pasta `hermes/` é o HERMES v1.14 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o prompt inteiro) e `references/HERMES_v1_9_base_conhecimento.md` (a base de conhecimento inteira, a que a v1.11 usa, sem mudança desde a v1.9). É cópia palavra por palavra dos arquivos da pasta `HERMES/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `hermes/` é o HERMES v1.15 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o prompt inteiro) e `references/HERMES_v1_9_base_conhecimento.md` (a base de conhecimento inteira, a que a v1.11 usa, sem mudança desde a v1.9). É cópia palavra por palavra dos arquivos da pasta `HERMES/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill, e escolha o `hermes_v1_14_skill.zip` (o zip da pasta `hermes/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill, e escolha o `hermes_v1_15_skill.zip` (o zip da pasta `hermes/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho.
 - **Claude Code:** copie a pasta `hermes/` para `~/.claude/skills/` ou `.claude/skills/` de um repositório.
 
 ## Versão nova do HERMES
@@ -29,3 +29,5 @@ Conferência da v1.12 (09/11/2026): prompt 836 de 836 linhas, base 251 de 251, 0
 Conferência da v1.13 (11/11/2026): prompt 841 de 841 linhas, base 251 de 251, 0 linhas faltando.
 
 Conferência da v1.14 (20/11/2026): prompt 846 de 846 linhas, base 251 de 251, 0 linhas faltando.
+
+Conferência da v1.15 (23/11/2026): prompt 851 de 851 linhas, base 251 de 251, 0 linhas faltando.
