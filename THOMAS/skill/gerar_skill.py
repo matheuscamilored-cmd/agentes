@@ -12,6 +12,8 @@ def cab(onde):
 >
 > **Onde está a biblioteca (seções 34, 35 e 36):** {onde} Onde o documento fala em `THOMAS_vX_Y_biblioteca.md`, é esse texto.
 >
+> **Auditoria completa (seção 13, item 9):** os arquivos da skill *security-audit* da Cloudflare (MIT, com crédito) estão em `references/auditoria/` desta skill; comece pelo `LEIA-ME.md` de lá e leia só os catálogos da pilha do projeto.
+>
 > **Versão nova:** quando o protocolo da seção 37 gerar uma versão nova, grave os arquivos em `THOMAS/` como sempre e gere também a skill nova em `THOMAS/skill/` (mesmo formato desta), para o usuário trocar a skill pela nova.
 
 ---
@@ -26,3 +28,5 @@ shutil.rmtree(d, ignore_errors=True); os.makedirs(f'{d}/references')
 open(f'{d}/SKILL.md', 'w', encoding='utf-8').write(
     fm + cab(f"no arquivo `references/THOMAS_v{v}_biblioteca.md` desta skill. Leia esse arquivo nos momentos que a seção 34.0 manda (inteiro antes da primeira entrega da conversa).") + uni)
 open(f'{d}/references/THOMAS_v{v}_biblioteca.md', 'w', encoding='utf-8').write(bib)
+if os.path.isdir(f'{src}/auditoria'):  # desde a v6.46: a auditoria completa (Cloudflare, MIT) vai junto, palavra por palavra
+    shutil.copytree(f'{src}/auditoria', f'{d}/references/auditoria')

@@ -1,12 +1,14 @@
 # MÉTODO ENXUTO DA CASA: PROBLEMA, O QUE JÁ EXISTE, O MENOR LANÇAMENTO, O CLIENTE USANDO E A MELHORIA
 
-## Versão 1.0 (26/11/2026): o ciclo construir, medir e aprender (Eric Ries, *A Startup Enxuta*) escrito na ordem do Matheus e com as ferramentas da família (Híbrido XML + Markdown)
+## Versão 1.1 (26/11/2026): o SELDON no ciclo, o procedimento Incorporar na etapa 2 (ferramenta de fora) e a bancada de testes medindo os próprios agentes (Híbrido XML + Markdown)
 
 > **Função:** dar a todo produto, MVP, serviço, canal ou agente da casa o mesmo caminho curto: entender o problema e quem paga, ver o que já existe, lançar a menor coisa que prova a parte mais arriscada, olhar o cliente usando com números que decidem e, numa data marcada, melhorar, mudar de rota ou parar. Dono do método: **DÉDALO** (desde a v1.32). Quem aplica cada parte: seção 10.
 
 > **Pedido.** O Matheus, em 26/11/2026, mandou um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"vamos aplicar isso na nossa metodologia (...) construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. E completou com a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*.
 
 > **Fontes.** Eric Ries, *The Lean Startup* (2011; no Brasil, *A Startup Enxuta*), resumido de memória e escrito com palavras da casa, sem citação longa; o livro não foi relido nesta data. Post de @kobrenegocios no Instagram (13/11/2026), lido pela página pública em 26/11/2026. Regra "produto começa pelo comprador" (25/10/2026). MVPs da casa de 24/11/2026 (cookies, velas MACAJU, gerenciador de anúncios).
+
+> **Versão 1.1 (26/11/2026).** Três acréscimos, nada tirado: o **SELDON** (agente 41, simulador de público, PR #69) entra no ciclo entre as etapas 3 e 4, para ensaiar a peça antes de gastar (pedido de arquivos compartilhados dele); a etapa 2 ganha o caminho das **ferramentas de fora**, o procedimento Incorporar do DIÓGENES v1.2 (a régua que o Matheus deu no mesmo dia: não descartar nada útil, pegar, melhorar e trazer para dentro); e o ciclo dos próprios agentes ganha a **bancada** (`_skills/avaliar.py`, DÉDALO v1.36), que mede cada versão. É a onda 1 da revisão das coisas de fora.
 
 ---
 
@@ -63,6 +65,8 @@ Liste o que o cliente usa hoje para resolver o problema (inclusive "nada", "faz 
 | **Criar algo novo** | Nada resolve, ou o que existe é caro ou complicado demais para esse público | Só depois de provar que o problema existe e que alguém paga para resolvê-lo |
 
 A pergunta de controle: *"o que o cliente vai largar para usar o nosso?"*. Se a resposta for "nada", ainda não há produto, há ideia.
+
+**Quando "o que já existe" é uma ferramenta** (skill, plugin, repositório, programa, site com método; desde a v1.1). A mesma etapa vale para as ferramentas da casa, na régua do Matheus de 26/11/2026: *"o que é útil a gente pega, melhora e traz para dentro"*. O caminho é o procedimento **Incorporar** do DIÓGENES (v1.2, seção 11.9): ler o repositório inteiro, separar o útil do risco peça por peça (descartar só quando não sobra nada útil), a licença decide a forma (MIT e Apache se copiam com crédito; AGPL e sem licença, só a ideia), a melhoria dita em uma linha (o mesmo gastando menos token e mais rápido, ou fazer o que a ferramenta não faz) e o placar da bancada no fim. Usar, melhorar ou criar continuam sendo as três saídas: instalar o original é "usar"; copiar e ajustar é "melhorar"; agente novo é "criar".
 
 ## 5. ETAPA 3: A HIPÓTESE MAIS ARRISCADA
 
@@ -171,7 +175,7 @@ Depois que a hipótese de valor passou, escolha um motor principal e meça só o
 Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e cada ciclo acrescenta uma linha no registro. O arquivo fica na pasta do assunto (por exemplo `agentes/mvp-cookies-gourmet/CICLO_cookies.md`), com nome e data.
 
 ```markdown
-## Quadro do ciclo · <produto> · <data> · Método Enxuto v1.0
+## Quadro do ciclo · <produto> · <data> · Método Enxuto v1.1
 
 **Problema (como o cliente fala):** ...
 **Quem paga e a prova de que já compra:** ... (link, preço, data da leitura)
@@ -207,6 +211,9 @@ Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e 
 | MVP de software: fatia mínima, os três eventos medidos, liga e desliga, sem dado de saúde | **Thomas** | Thomas v6.45, seção 7.1 |
 | Corte do que não testa a hipótese (régua de simplicidade) | FLASH | FLASH, régua de bolso |
 | O que não se corta: lei, consumidor, dado pessoal; nota e imposto | MURDOCK; NESTOR | Fronteiras já escritas |
+| Ensaiar a reação do público à peça do teste antes de gastar (escolher qual hipótese testar e afiar a peça), sempre terminando no teste real | **SELDON** | SELDON v1.0, seções 6, 11 e 13 |
+| O que já existe em ferramenta de fora: o que trazer, como e com que melhoria (procedimento Incorporar) | **DIÓGENES** | DIÓGENES v1.2, seção 11.9 |
+| Medir cada versão de agente: estrutura, gatilho e a bateria com e sem o agente (a bancada) | **DÉDALO** | DÉDALO v1.36, seção 15; `_skills/avaliar.py` |
 | Economia de tokens no próprio trabalho | MACGYVER | Corte vermelho nunca |
 
 ## 11. O CICLO NOS PRÓPRIOS AGENTES
@@ -217,6 +224,7 @@ A família também é produto: são 40 agentes e muitas versões, e até 26/11/2
 2. **Número que decide para agente:** entregas usadas sem refazer; correções do Matheus por entrega; casos da bateria que passaram no destino real; tokens por entrega (MACGYVER). Número de agentes, de versões ou de linhas não decide nada.
 3. **Medir antes de crescer.** Agente com três versões seguidas sem nenhum dado de uso começa a próxima rodada pelo dado (rodar a bateria no destino, ou registrar um uso real), sem travar a regra de versão nova a cada melhoria.
 4. **Agente novo é MVP.** Nasce com o menor conjunto de seções que resolve o pedido, a bateria e a data da primeira conferência de uso.
+5. **A bancada mede (desde a v1.1).** `python3 _skills/avaliar.py` confere a estrutura e o gatilho de toda a família por script (grátis, sem modelo) e, no PC do Matheus, roda os casos ★ da bateria com o agente e sem ele (`comportamento <agente>`), com a nota pela rubrica. O placar vai para a linha *Resultado* da ficha. É o "Como vamos saber" que não depende de lembrar de testar.
 
 ## 12. EXEMPLO APLICADO: O MVP DOS COOKIES (SUGESTÃO; MUDA O MVP SÓ COM O OK DO MATHEUS)
 
