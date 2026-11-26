@@ -25,7 +25,7 @@ Dono: DÉDALO (v1.35, seções 5.1 e 5.2). O processo: **DÉDALO diz quem faz �
 - **Skill só entra se estiver instalada.** Em 26/11/2026, nove agentes não aparecem nas skills da conta: ARACNE, GEPETO, PALAMEDES, MARCO, VITRÚVIO, HEFESTO, NYX, ÁRTEMIS e SELDON (os zips estão em `/mnt/project-files/agentes/skills/`). Sem a skill, o Claude diz que o dono não foi carregado e faz com as regras da casa.
 - **Instrução de projeto antigo pode mandar outra coisa.** Ela vale por cima das preferências. Nos projetos antigos, cole o modelo no topo.
 - **Fora do Claude não vale:** ChatGPT, Gemini e a IA dentro dos softwares (o Gemini do LifeFit, a Venice do Estúdio de Vídeo) não leem nada disto.
-- **Custo:** as duas linhas de abertura gastam uns 40 a 80 tokens por resposta, e a skill do agente escolhido entra no contexto quando é carregada (a do Thomas tem uns 95 mil tokens). O MACGYVER manda ler só o núcleo e as seções que a tarefa usa.
+- **Custo (medido com `MACGYVER/scripts/medir_tokens.py`):** o texto fixo custa uns 500 a 600 tokens por conversa (preferências ou CLAUDE.md) e as duas linhas de abertura uns 40 a 80 por resposta. O que pesa é carregar a skill inteira de um agente (DÉDALO uns 70 mil tokens, Thomas uns 95 mil). Por isso a escolha sai dos atalhos do próprio texto, sem abrir o DÉDALO, e a skill do dono só entra quando a tarefa é trabalho de verdade no assunto dele; pergunta rápida não carrega nada.
 
 ## Como conferir (3 minutos por porta)
 

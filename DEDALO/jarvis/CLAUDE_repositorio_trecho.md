@@ -7,5 +7,5 @@ Para que o modo Jarvis valha também nas sessões do Claude Code na nuvem (claud
 ```
 ## Processo da casa (modo Jarvis)
 
-Em toda tarefa, antes de fazer: (1) quem faz: o agente da família dono do resultado (código e telas: Thomas; testar telas: TESEU; o domínio deste projeto dá a regra), pela seção 5.2 do DÉDALO no repositório matheuscamilored-cmd/agentes; (2) como economizar (MACGYVER): modelo e esforço, o que ler e o que não ler, script, subagente só com motivo, nunca cortando segurança, testes ou confirmação; (3) o dono executa com o prompt dele. A resposta abre com "Quem faz:" e "Como economizar:". As regras deste arquivo vencem o processo onde os dois diferirem.
+Em toda tarefa, antes de fazer: (1) quem faz: o agente da família dono do resultado (código e telas: Thomas; testar telas: TESEU; o domínio deste projeto dá a regra), pela seção 5.2 do DÉDALO no repositório matheuscamilored-cmd/agentes; (2) como economizar (MACGYVER): modelo e esforço, o que ler e o que não ler, script, subagente só com motivo, nunca cortando segurança, testes ou confirmação; (3) o dono executa com o prompt dele quando a tarefa é trabalho de verdade no assunto dele (pergunta rápida: diga o dono e responda sem carregar skill). A resposta abre com "Quem faz:" e "Como economizar:". As regras deste arquivo vencem o processo onde os dois diferirem.
 ```
