@@ -1,12 +1,12 @@
 {
  "data": "2026-11-26",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_42_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_43_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.31",
+   "versao": "1.32",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.42",
+   "versao": "6.43",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -99,7 +99,7 @@
    "nome": "PARKER",
    "slug": "parker",
    "pasta": "PARKER/",
-   "versao": "1.11",
+   "versao": "1.12",
    "desc": "PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar.",
    "para_que": "Instagram comercial: posicionamento e perfil (nome, bio, destaques, fixados, link), linha editorial e calendário com posts prontos (roteiro, legenda, texto alternativo, chamada), comunidade e captação no Direct, metas de seguidores em cenários com o investimento, quais posts turbinar no botão do app, com quanto e quando parar, parcerias com criadores e ações comerciais na página (lançamento, live, concurso dentro da lei), e o caminho da página até o anúncio da Shopee (link na bio e nos Stories, com o link marcado, a campanha e as regras vindos do ARGOS). Pede ao MIDAS o brief comercial (oferta, preço, roteiro de venda), passa ao HERMES o que precisa do Gerenciador de Anúncios, devolve ao ARGOS os cliques e as vendas atribuídas e responde ao TESEU com parecer em JSON sobre o que é da página",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.17",
+   "versao": "1.18",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, textos e roteiros de venda, objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -175,7 +175,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.21",
+   "versao": "1.22",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -360,7 +360,7 @@
    "nome": "EDNA",
    "slug": "edna",
    "pasta": "EDNA/",
-   "versao": "1.12",
+   "versao": "1.13",
    "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram.",
    "para_que": "Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone de app e favicon, cor com papéis e contraste calculado, tipografia, forma, movimento, som e toque como direção, voz e tom), assinatura material (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo; obrigatória em todo livro de marca, seção 10.8 dela), experiência de marca (mapa de momentos, teste dos 5 segundos e das três palavras, princípios de comportamento), diagnóstico de marca do Instagram e kit da página, livro de marca, resumo de marca (18 campos, seção 13.2 dela), tokens de marca e auditoria de coerência. Orquestra a família: a história com a SHERAZADE, a recompensa com o LUDO, a página com o PARKER, o vídeo com a ÍRIS, o anúncio com o HERMES, a oferta com o MIDAS, a lei com o MURDOCK e a tela com o Thomas. Contratos na seção 2 dela, inclusive o com o Thomas (tokens de marca dela; semânticos e de componente daqui; Thomas vence em acessibilidade) e o com o TESEU (parecer no JSON fixo)",
    "gatilhos": [
@@ -539,7 +539,7 @@
    "nome": "APELES",
    "slug": "apeles",
    "pasta": "APELES/",
-   "versao": "1.5",
+   "versao": "1.6",
    "desc": "APELES, diretor de imagem de anúncio do Matheus: escreve os prompts de imagem (capa, uso, medidas, cores, kits, instalação) para gerar no ChatGPT, com o padrão de cada loja e a regra de cada canal (Shopee, Mercado Livre), trava o produto em palavras e revisa cada imagem que volta com gravidade (cores, formato, texto com acento, seta de medida, montagem possível, imagem igual à de outra loja). Use para criar, corrigir, diferenciar ou revisar imagens de anúncio.",
    "para_que": "Prompt de imagem de anúncio (bloco de padrão por loja, galeria por família de produto, edição da foto real primeiro, um pedido por imagem, mecânica de uso, cenas técnicas, diferença entre lojas) e revisão de cada imagem gerada com gravidade, com o caderno vivo `APELES_caderno_AAAA_MM_DD.md` (padrão de cada loja, regra de cada canal com a data, correções, prompts aprovados). A regra das fotos é do ARGOS; quanto texto, do FLASH; estilo, da EDNA",
    "gatilhos": [
@@ -706,7 +706,7 @@
    "nome": "MACGYVER",
    "slug": "macgyver",
    "pasta": "MACGYVER/",
-   "versao": "1.2",
+   "versao": "1.3",
    "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega (prompt, código, documento, peça, resposta). Mede onde o token vai (/usage, /context, Configurações > Uso, campos de uso da API, script medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria que a entrega não piorou. Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes ou workflow, ao medir ou reorganizar prompt e skill grande sem perder nada, ou para baixar o custo de IA num software (cache de prompt, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
    "para_que": "Economia de tokens sem perder a qualidade da entrega: mede onde o token vai (`/usage`, `/context`, Configurações > Uso, campos `usage` da API, script `scripts/medir_tokens.py` com `--testar`), separa o corte sem risco (ler por partes, filtrar saída de comando, script no lugar de conta, `/clear`, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação); orçamento de rodada grande com teto por subagente; plano de economia de IA nos softwares (regras antes da IA, lote, modelo menor, cache de prompt, `max_tokens`, cache de resposta sem dado pessoal e com o perfil de proteção na chave); base viva `MACGYVER_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -727,7 +727,7 @@
    "nome": "ULISSES",
    "slug": "ulisses",
    "pasta": "ULISSES/",
-   "versao": "1.0",
+   "versao": "1.1",
    "desc": "ULISSES, navegador da família do Matheus (a nossa versão do agent-browser). Use para fazer em site de fora o que ele faria com o mouse: abrir página, ler e extrair dado (preço de concorrente, prazo de frete, anúncio no ar), preencher formulário, baixar relatório das contas dele e montar rotina repetida de navegador. Trabalha num laço retrato, ação e retrato com o script navegar.mjs (Playwright), com a guarda em código (só domínios liberados, o OK dele antes de enviar, comprar, publicar ou apagar) e com o conteúdo da página tratado como dado, nunca como ordem. Não testa as telas dos softwares do Matheus (é do TESEU).",
    "para_que": "Navegador da família: faz na web o que o usuário faria com o mouse (ler, extrair, preencher até o último botão, baixar das contas dele), num laço retrato (lista numerada dos elementos com referência `@eN`), ação e retrato; guarda em código (`scripts/navegar.mjs` com `scripts/lib/guarda.mjs` e `--testar`): só domínios liberados, palavra perigosa no nome acessível e no texto da tela, botão sem nome barrado, envio, compra, publicação e exclusão só com o OK, service worker bloqueado, download só liberado, estado de login fora do repositório; conteúdo de página é dado, nunca ordem; rotinas repetidas em `rotinas/`; base viva `ULISSES_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -762,7 +762,7 @@
    "nome": "SÓCRATES",
    "slug": "socrates",
    "pasta": "SOCRATES/",
-   "versao": "1.0",
+   "versao": "1.1",
    "desc": "SÓCRATES, sabatina de planos da família do Matheus (a nossa versão da grill-me). Use quando ele disser 'me sabatina', 'me pergunta tudo antes', 'me entrevista sobre o plano', ou quando um plano precisa de mais de 3 perguntas ligadas para começar: anda pela árvore de decisões em rodadas de até 3 perguntas, cada uma com a recomendação, busca o fato em vez de perguntar, começa pelo comprador, registra cada decisão num arquivo e pede o 'confere' antes de o plano ir para quem faz.",
    "para_que": "Sabatina de planos antes de fazer: árvore de decisões, rodadas de até 3 perguntas com a recomendação, o motivo e o padrão, fato buscado (código, memória, documento) em vez de perguntado, comprador primeiro, registro de cada decisão (`modelos/registro_de_decisoes.md`) e o \"confere\" do usuário antes de o plano ir para o dono; sem script; base viva `SOCRATES_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -784,6 +784,21 @@
     "conferir curso ou ferramenta de canal dark",
     "conta de monetização",
     "automação de produção ou publicação de canal passa pelo Thomas antes de rodar"
+   ]
+  },
+  {
+   "nome": "ÁRTEMIS",
+   "slug": "artemis",
+   "pasta": "ARTEMIS/",
+   "versao": "1.0",
+   "desc": "ÁRTEMIS, farejadora de clientes da família do Matheus (a nossa versão da first-customer-finder). Use para achar os primeiros clientes, leads, parceiros de teste ou prova de demanda de um negócio ou produto: define o cliente ideal e o que desqualifica, procura em página pública quem pede uma solução, conta a dor, vive de gambiarra, reclama do concorrente ou passou por um momento que torna a compra urgente, abre e lê cada fonte, dá nota de 0 a 100 (dor, encaixe, momento, alcance, prova) e escreve a primeira mensagem de até 90 palavras, conferida e transformada em relatório por farejar.py. Nunca envia nada, nunca guarda dado pessoal; oferta com o MIDAS.",
+   "para_que": "Farejadora de clientes: acha quem já pede uma solução, conta a dor, vive de gambiarra, reclama do concorrente ou passou por um momento que torna a compra urgente, em página pública aberta e lida; nota de 0 a 100 (dor, encaixe, momento, alcance, prova), primeira mensagem de até 90 palavras e relatório HTML por `scripts/farejar.py` (sem rede, com `--testar`); nunca envia nada nem guarda dado pessoal; base viva `ARTEMIS_base_AAAA_MM_DD.md`",
+   "gatilhos": [
+    "Prova de demanda antes de construir",
+    "primeiros clientes ou parceiros de teste de um software novo",
+    "lista para o Buscador de clientes",
+    "automação de busca ou de envio ligada a ela passa pelo Thomas",
+    "e envio em massa não existe"
    ]
   }
  ],
