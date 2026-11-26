@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MACGYVER v1.0 - medir antes de cortar.
+"""MACGYVER v1.5 - medir antes de cortar.
 
 Conta o tamanho de arquivos em tokens (estimativa), mede a família de agentes
 (prompt e SKILL.md de cada um) e faz a conta de uma sessão com e sem cache,
@@ -10,6 +10,7 @@ Uso:
   python3 medir_tokens.py familia PASTA_DO_REPO [--razao 3.5] [--top 10]
   python3 medir_tokens.py sessao --modelo opus-5-5 --base 30000 --turnos 20 \
       --novos 3000 --saida 800 [--tarefas 3 --clear] [--ttl 1h|5m] [--pausas 1]
+  python3 medir_tokens.py mcp [--home PASTA] [--projeto PASTA] [--json]
   python3 medir_tokens.py --testar
 
 Rode com "python3 -I" (modo isolado: o Python não carrega módulos da pasta
@@ -22,6 +23,14 @@ A contagem de tokens é ESTIMATIVA (caracteres / razão). A razão padrão 3,5 �
 uma suposição para texto em português; para o número exato use a contagem de
 tokens da API (gratuita, mas manda o texto ao provedor) ou o /context do
 Claude Code. Diga sempre "estimativa" ao usar o número deste script.
+
+"mcp" (v1.5, 26/11/2026) lê a configuração do Claude Code no computador
+(~/.claude.json, ~/.claude/settings*.json, os plugins em ~/.claude/plugins, as
+skills em ~/.claude/skills e, no projeto, .mcp.json e .claude/settings*.json) e
+mostra o que entra em toda conversa: servidores MCP, plugins, skills e ganchos,
+com a estimativa da lista de skills e os ajustes que gastam mais. Só lê; não
+liga, desliga nem apaga nada; nunca imprime endereço, cabeçalho, variável de
+ambiente nem chave de servidor (só nome, tipo e alwaysLoad).
 """
 import argparse
 import glob
@@ -234,6 +243,220 @@ def _imprimir_familia(itens, top):
     print(f"{len(acima)} SKILL.md acima da referência oficial (500 linhas ou ~5 mil tokens).")
 
 
+# ---------------------------------------------------------------- mcp (v1.5)
+LIMITE_CLAUDE_JSON = 50 * 1024 * 1024   # o ~/.claude.json guarda histórico e cresce
+PROFUNDIDADE_PLUGINS = 7
+TETO_PADRAO_SAIDA_MCP = 25000           # MAX_MCP_OUTPUT_TOKENS padrão (docs do Claude Code)
+
+
+def _json_seguro(caminho, limite=LIMITE_LEITURA):
+    """Lê JSON de arquivo comum; devolve None se não existir ou não for JSON válido."""
+    if not os.path.exists(caminho):
+        return None
+    try:
+        dado = json.loads(ler(caminho, limite))
+    except (ValueError, json.JSONDecodeError):
+        print(f"aviso: {limpo(caminho)} não é JSON válido (ou é link); pulei", file=sys.stderr)
+        return None
+    return dado if isinstance(dado, dict) else None
+
+
+def _descricao_skill(texto):
+    """Nome + descrição do cabeçalho (o que entra em toda conversa); simples e tolerante."""
+    if not texto.startswith("---"):
+        return "", ""
+    fim = texto.find("\n---", 3)
+    cab = texto[3:fim if fim > 0 else min(len(texto), 4000)]
+    nome, desc, lendo = "", [], False
+    for linha in cab.splitlines():
+        if linha.startswith("name:"):
+            nome, lendo = linha[5:].strip().strip("\"'"), False
+        elif linha.startswith("description:"):
+            v = linha[12:].strip()
+            desc, lendo = ([] if v in (">", "|", ">-", "|-") else [v.strip("\"'")]), True
+        elif lendo and (linha.startswith(" ") or linha.startswith("\t")):
+            desc.append(linha.strip())
+        else:
+            lendo = False
+    return nome, " ".join(desc)
+
+
+def _skills_em(pasta, razao):
+    """Skills de uma pasta (skills/<nome>/SKILL.md): quantas e quanto a lista pesa."""
+    itens = []
+    if not os.path.isdir(pasta) or os.path.islink(pasta):
+        return itens
+    for nome in sorted(os.listdir(pasta)):
+        arq = os.path.join(pasta, nome, "SKILL.md")
+        if os.path.islink(os.path.join(pasta, nome)) or not os.path.isfile(arq):
+            continue
+        try:
+            n, d = _descricao_skill(ler(arq, 256 * 1024))
+        except ValueError:
+            continue
+        itens.append({"skill": limpo(n or nome),
+                      "lista_tokens": estimar_tokens((n or nome) + ": " + d, razao),
+                      "nome_tokens": estimar_tokens((n or nome) + " ", razao)})
+    return itens
+
+
+def _servidores(cfg, origem):
+    """Só nome, tipo e alwaysLoad: endereço, cabeçalho e env nunca saem daqui."""
+    out = []
+    servs = (cfg or {}).get("mcpServers") or {}
+    if isinstance(servs, dict):
+        for nome, c in sorted(servs.items()):
+            c = c if isinstance(c, dict) else {}
+            tipo = c.get("type") or ("stdio" if c.get("command") else "?")
+            out.append({"servidor": limpo(nome), "origem": origem, "tipo": limpo(tipo),
+                        "alwaysLoad": c.get("alwaysLoad") is True})
+    return out
+
+
+def _plugins(raiz, razao):
+    """Acha plugins (pasta com .claude-plugin/plugin.json) até uma profundidade, sem seguir link."""
+    achados = []
+    if not os.path.isdir(raiz):
+        return achados
+    base = raiz.rstrip(os.sep).count(os.sep)
+    for atual, pastas, _ in os.walk(raiz, followlinks=False):
+        if atual.count(os.sep) - base >= PROFUNDIDADE_PLUGINS:
+            pastas[:] = []
+            continue
+        pastas[:] = [p for p in pastas if not os.path.islink(os.path.join(atual, p))
+                     and p not in (".git", "node_modules")]
+        manifesto = os.path.join(atual, ".claude-plugin", "plugin.json")
+        if not os.path.isfile(manifesto):
+            continue
+        pastas[:] = []  # não desce dentro do plugin
+        m = _json_seguro(manifesto) or {}
+        skills = _skills_em(os.path.join(atual, "skills"), razao)
+        mcp = _json_seguro(os.path.join(atual, ".mcp.json")) or {}
+        servs = _servidores(mcp, "plugin") + _servidores(m, "plugin")
+        ganchos = os.path.isfile(os.path.join(atual, "hooks", "hooks.json")) or bool(m.get("hooks"))
+        achados.append({"plugin": limpo(m.get("name") or os.path.basename(atual)),
+                        "versao": limpo(m.get("version") or "?"),
+                        "pasta": limpo(os.path.relpath(atual, raiz)),
+                        "skills": len(skills),
+                        "lista_tokens": sum(i["lista_tokens"] for i in skills),
+                        "nome_tokens": sum(i["nome_tokens"] for i in skills),
+                        "servidores_mcp": len(servs),
+                        "ganchos": ganchos})
+    # várias versões do mesmo plugin no cache: conta só uma (a última pela pasta)
+    unicos = {}
+    for a in sorted(achados, key=lambda a: a["pasta"]):
+        unicos[a["plugin"]] = a
+    return list(unicos.values())
+
+
+def auditar_mcp(home, projeto, razao=RAZAO_PADRAO):
+    """O que entra em toda conversa do Claude Code neste computador e neste projeto."""
+    claude = os.path.join(home, ".claude")
+    cj = _json_seguro(os.path.join(home, ".claude.json"), LIMITE_CLAUDE_JSON) or {}
+    proj_abs = os.path.abspath(projeto)
+    projs = cj.get("projects") if isinstance(cj.get("projects"), dict) else {}
+    local = {}
+    for chave, valor in projs.items():
+        if os.path.normcase(os.path.abspath(chave)) == os.path.normcase(proj_abs) and isinstance(valor, dict):
+            local = valor
+    settings = [("usuario", os.path.join(claude, "settings.json")),
+                ("projeto", os.path.join(projeto, ".claude", "settings.json")),
+                ("projeto-local", os.path.join(projeto, ".claude", "settings.local.json"))]
+    env, plugins_ligados, desligados, negados = {}, {}, set(), []
+    for origem, arq in settings:
+        s = _json_seguro(arq) or {}
+        e = s.get("env") if isinstance(s.get("env"), dict) else {}
+        for k in ("ENABLE_TOOL_SEARCH", "MAX_MCP_OUTPUT_TOKENS", "CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH"):
+            if k in e:
+                env[k] = (limpo(e[k]), origem)
+        ep = s.get("enabledPlugins") if isinstance(s.get("enabledPlugins"), dict) else {}
+        for nome, lig in ep.items():
+            plugins_ligados[limpo(nome)] = bool(lig)
+        for n in s.get("disabledMcpServers") or []:
+            desligados.add(limpo(n))
+        perms = s.get("permissions") if isinstance(s.get("permissions"), dict) else {}
+        if "ToolSearch" in (perms.get("deny") or []):
+            negados.append(origem)
+    for n in local.get("disabledMcpServers") or []:
+        desligados.add(limpo(n))
+    for k in ("ENABLE_TOOL_SEARCH", "MAX_MCP_OUTPUT_TOKENS"):
+        if k in os.environ:
+            env[k] = (limpo(os.environ[k]), "ambiente")
+
+    servidores = (_servidores(cj, "usuario") + _servidores(local, "local")
+                  + _servidores(_json_seguro(os.path.join(projeto, ".mcp.json")), "projeto"))
+    for s in servidores:
+        s["desligado_no_projeto"] = s["servidor"] in desligados
+    plugins = _plugins(os.path.join(claude, "plugins"), razao)
+    for p in plugins:
+        chaves = [k for k in plugins_ligados if k.split("@")[0] == p["plugin"]]
+        p["ligado"] = any(plugins_ligados[k] for k in chaves) if chaves else None
+    skills_usuario = _skills_em(os.path.join(claude, "skills"), razao)
+    skills_projeto = _skills_em(os.path.join(projeto, ".claude", "skills"), razao)
+
+    ativos = [p for p in plugins if p["ligado"] is not False]
+    lista = (sum(p["lista_tokens"] for p in ativos) + sum(i["lista_tokens"] for i in skills_usuario)
+             + sum(i["lista_tokens"] for i in skills_projeto))
+    nomes = (sum(p["nome_tokens"] for p in ativos) + sum(i["nome_tokens"] for i in skills_usuario)
+             + sum(i["nome_tokens"] for i in skills_projeto))
+    n_skills = (sum(p["skills"] for p in ativos) + len(skills_usuario) + len(skills_projeto))
+    alertas = []
+    ts = env.get("ENABLE_TOOL_SEARCH")
+    if ts and ts[0].lower() in ("false", "0", "off"):
+        alertas.append(f"ENABLE_TOOL_SEARCH={ts[0]} ({ts[1]}): a busca de ferramentas está desligada; "
+                       "todas as definições entram em todo turno. Tirar a linha volta ao padrão (ligada).")
+    elif ts and ts[0].lower().startswith("auto"):
+        alertas.append(f"ENABLE_TOOL_SEARCH={ts[0]} ({ts[1]}): as definições entram inteiras até passar do "
+                       "limite. O padrão (sem a linha) adia sempre.")
+    if negados:
+        alertas.append("ToolSearch negado em permissions.deny (" + ", ".join(negados)
+                       + "): as ferramentas MCP entram inteiras.")
+    mo = env.get("MAX_MCP_OUTPUT_TOKENS")
+    if mo:
+        try:
+            if int(mo[0]) > TETO_PADRAO_SAIDA_MCP:
+                alertas.append(f"MAX_MCP_OUTPUT_TOKENS={mo[0]} ({mo[1]}): acima do padrão de "
+                               f"{TETO_PADRAO_SAIDA_MCP}; resultado grande entra inteiro na conversa.")
+        except ValueError:
+            alertas.append(f"MAX_MCP_OUTPUT_TOKENS={mo[0]} ({mo[1]}) não é número.")
+    for s in servidores:
+        if s["alwaysLoad"] and not s["desligado_no_projeto"]:
+            alertas.append(f"servidor '{s['servidor']}' ({s['origem']}) com alwaysLoad: as ferramentas dele "
+                           "entram em todo turno, sem a busca. Só vale para poucas usadas sempre.")
+    return {"servidores": servidores, "plugins": sorted(plugins, key=lambda p: -p["lista_tokens"]),
+            "skills_usuario": len(skills_usuario), "skills_projeto": len(skills_projeto),
+            "lista_skills_tokens": lista, "nomes_skills_tokens": nomes, "skills_ativas": n_skills,
+            "servidores_mcp_plugins": sum(p["servidores_mcp"] for p in ativos),
+            "plugins_com_ganchos": sum(1 for p in ativos if p["ganchos"]), "ajustes": {k: v[0] for k, v in env.items()},
+            "alertas": alertas}
+
+
+def _imprimir_mcp(r, top=25):
+    print(f"Lista de skills (nome + descrição): ~{r['lista_skills_tokens']} tokens (estimativa e teto: o Claude "
+          "Code encurta as descrições quando a lista passa do orçamento dele; o número real sai do /context)")
+    print(f"Só os nomes (entram sempre): ~{r['nomes_skills_tokens']} tokens, {r['skills_ativas']} skills; "
+          f"servidores MCP de plugin: {r['servidores_mcp_plugins']}; plugins com ganchos: {r['plugins_com_ganchos']}")
+    print(f"Skills suas: {r['skills_usuario']}; do projeto: {r['skills_projeto']}")
+    ativos = [p for p in r["plugins"] if p["ligado"] is not False]
+    print(f"\nPlugins ligados ou sem registro ({len(ativos)} de {len(r['plugins'])}), do mais pesado:")
+    for p in ativos[:top]:
+        print(f"  {p['plugin']} {p['versao']}: {p['skills']} skills (~{p['lista_tokens']} tokens na lista), "
+              f"{p['servidores_mcp']} servidores MCP{', ganchos' if p['ganchos'] else ''}")
+    if len(ativos) > top:
+        print(f"  ... e mais {len(ativos) - top} (use --top 0 para ver todos)")
+    print(f"\nServidores MCP fora dos plugins ({len(r['servidores'])}):")
+    for s in r["servidores"]:
+        marca = " [desligado neste projeto]" if s["desligado_no_projeto"] else ""
+        marca += " [alwaysLoad]" if s["alwaysLoad"] else ""
+        print(f"  {s['servidor']} ({s['origem']}, {s['tipo']}){marca}")
+    print("\nAjustes:", ", ".join(f"{k}={v}" for k, v in r["ajustes"].items()) or "nenhum (padrão)")
+    print("\nAlertas:" if r["alertas"] else "\nAlertas: nenhum")
+    for a in r["alertas"]:
+        print("  -", limpo(a))
+    print("\nPróximo passo: marcar em cada plugin 'fica', 'desliga neste projeto' ou 'desinstala'. "
+          "Este script não muda nada.")
+
+
 def testar():
     ok = 0
     def confere(cond, msg):
@@ -350,7 +573,93 @@ def testar():
         except ValueError:
             ok += 1
     confere(limpo("a\x1b[31mb\u202ec") == "a?[31mb?c", "tira caracteres de controle ao imprimir")
+    ok += _testar_mcp()
     print(f"{ok} conferências passaram")
+
+
+def _testar_mcp():
+    """Conferências do subcomando mcp numa pasta falsa (nada do computador real)."""
+    import tempfile
+    n = 0
+    def confere(cond, msg):
+        nonlocal n
+        if not cond:
+            print("FALHOU:", msg)
+            sys.exit(1)
+        n += 1
+    with tempfile.TemporaryDirectory() as t:
+        home, proj = os.path.join(t, "home"), os.path.join(t, "proj")
+        os.makedirs(os.path.join(home, ".claude", "skills", "minha"))
+        os.makedirs(os.path.join(proj, ".claude"))
+        def grava(caminho, texto):
+            os.makedirs(os.path.dirname(caminho), exist_ok=True)
+            with open(caminho, "w", encoding="utf-8") as f:
+                f.write(texto)
+        segredo = "sk-SEGREDO-123"
+        grava(os.path.join(home, ".claude.json"), json.dumps({
+            "mcpServers": {"github": {"type": "http", "url": "https://x/?k=" + segredo,
+                                       "headers": {"Authorization": "Bearer " + segredo}},
+                           "sempre": {"command": "node", "env": {"KEY": segredo}, "alwaysLoad": True}},
+            "projects": {proj: {"mcpServers": {"local1": {"command": "x"}},
+                                "disabledMcpServers": ["github"]}}}))
+        grava(os.path.join(home, ".claude", "settings.json"), json.dumps({
+            "env": {"ENABLE_TOOL_SEARCH": "false", "MAX_MCP_OUTPUT_TOKENS": "80000"},
+            "enabledPlugins": {"pesado@loja": True, "parado@loja": False}}))
+        grava(os.path.join(home, ".claude", "skills", "minha", "SKILL.md"),
+              "---\nname: minha\ndescription: >\n  faz uma coisa\n  muito util\n---\ncorpo grande " + "x" * 5000)
+        pl = os.path.join(home, ".claude", "plugins", "cache", "loja", "pesado", "1.0")
+        grava(os.path.join(pl, ".claude-plugin", "plugin.json"), json.dumps({"name": "pesado", "version": "1.0"}))
+        for i in range(3):
+            grava(os.path.join(pl, "skills", f"s{i}", "SKILL.md"), f"---\nname: s{i}\ndescription: {'d' * 350}\n---\n")
+        grava(os.path.join(pl, ".mcp.json"), json.dumps({"mcpServers": {"a": {"command": "y"}}}))
+        grava(os.path.join(pl, "hooks", "hooks.json"), "{}")
+        velho = os.path.join(home, ".claude", "plugins", "cache", "loja", "pesado", "0.9")
+        grava(os.path.join(velho, ".claude-plugin", "plugin.json"), json.dumps({"name": "pesado", "version": "0.9"}))
+        p2 = os.path.join(home, ".claude", "plugins", "cache", "loja", "parado", "2.0")
+        grava(os.path.join(p2, ".claude-plugin", "plugin.json"), json.dumps({"name": "parado"}))
+        grava(os.path.join(p2, "skills", "z", "SKILL.md"), "---\nname: z\ndescription: " + "q" * 700 + "\n---\n")
+        grava(os.path.join(proj, ".mcp.json"), json.dumps({"mcpServers": {"doprojeto": {"type": "stdio", "command": "z"}}}))
+        r = auditar_mcp(home, proj)
+        saida = json.dumps(r, ensure_ascii=False)
+        confere(segredo not in saida, "mcp: nenhum segredo (url, cabeçalho, env) sai no resultado")
+        confere({s["servidor"] for s in r["servidores"]} == {"github", "sempre", "local1", "doprojeto"},
+                "mcp: acha servidores do usuário, do projeto local e do .mcp.json")
+        gh = [s for s in r["servidores"] if s["servidor"] == "github"][0]
+        confere(gh["desligado_no_projeto"], "mcp: marca o servidor desligado neste projeto")
+        confere(any("alwaysLoad" in a and "sempre" in a for a in r["alertas"]), "mcp: alerta de alwaysLoad")
+        confere(any("ENABLE_TOOL_SEARCH=false" in a for a in r["alertas"]), "mcp: alerta da busca desligada")
+        confere(any("MAX_MCP_OUTPUT_TOKENS=80000" in a for a in r["alertas"]), "mcp: alerta do teto alto")
+        confere([p["plugin"] for p in r["plugins"]].count("pesado") == 1, "mcp: versões repetidas contam uma vez")
+        pes = [p for p in r["plugins"] if p["plugin"] == "pesado"][0]
+        confere(pes["skills"] == 3 and pes["servidores_mcp"] == 1 and pes["ganchos"] and pes["ligado"],
+                "mcp: conta skills, servidores e ganchos do plugin")
+        par = [p for p in r["plugins"] if p["plugin"] == "parado"][0]
+        confere(par["ligado"] is False, "mcp: plugin desligado aparece como desligado")
+        esperado = pes["lista_tokens"] + 0
+        confere(r["lista_skills_tokens"] > esperado and r["lista_skills_tokens"] < esperado + 50,
+                "mcp: a lista soma plugins ligados e skills suas, sem o plugin desligado nem o corpo")
+        nome, desc = _descricao_skill("---\nname: a\ndescription: >\n  um\n  dois\n---\n")
+        confere(r["skills_ativas"] == 4 and 0 < r["nomes_skills_tokens"] < r["lista_skills_tokens"],
+                "mcp: conta as skills ativas e o peso só dos nomes")
+        confere((nome, desc) == ("a", "um dois"), "mcp: lê descrição em várias linhas")
+        grava(os.path.join(home, ".claude", "settings.json"), json.dumps({"env": {"ENABLE_TOOL_SEARCH": "auto:5"},
+                                                                         "permissions": {"deny": ["ToolSearch"]}}))
+        r = auditar_mcp(home, proj)
+        confere(any("auto:5" in a for a in r["alertas"]) and any("ToolSearch negado" in a for a in r["alertas"]),
+                "mcp: alerta de auto:N e de ToolSearch negado")
+        if hasattr(os, "symlink"):
+            try:
+                os.symlink(os.path.join(home, ".claude.json"), os.path.join(proj, "link.json"))
+                os.remove(os.path.join(proj, ".mcp.json"))
+                os.symlink(os.path.join(home, ".claude.json"), os.path.join(proj, ".mcp.json"))
+                r = auditar_mcp(home, proj)
+                confere(all(s["origem"] != "projeto" for s in r["servidores"]), "mcp: .mcp.json que é link é pulado")
+            except OSError:
+                n += 1
+        vazio = auditar_mcp(os.path.join(t, "nada"), os.path.join(t, "nada2"))
+        confere(vazio["servidores"] == [] and vazio["plugins"] == [] and vazio["alertas"] == [],
+                "mcp: computador sem configuração não quebra")
+    return n
 
 
 def main():
@@ -378,6 +687,12 @@ def main():
     s.add_argument("--ttl", choices=["1h", "5m"], default="1h")
     s.add_argument("--pausas", type=int, default=0)
     s.add_argument("--sem-cache", action="store_true")
+    c = sub.add_parser("mcp")
+    c.add_argument("--home", default=os.path.expanduser("~"))
+    c.add_argument("--projeto", default=os.getcwd())
+    c.add_argument("--razao", type=float, default=RAZAO_PADRAO)
+    c.add_argument("--top", type=int, default=25)
+    c.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.cmd == "medir":
         total = 0
@@ -398,6 +713,12 @@ def main():
         r = conta_sessao(precos, a.modelo, a.base, a.turnos, a.novos, a.saida, a.tarefas,
                          a.clear, a.ttl, a.pausas, cache=not a.sem_cache)
         print(json.dumps(r, ensure_ascii=False))
+    elif a.cmd == "mcp":
+        r = auditar_mcp(a.home, a.projeto, a.razao)
+        if a.json:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+        else:
+            _imprimir_mcp(r, a.top if a.top > 0 else 10 ** 6)
 
 
 if __name__ == "__main__":
