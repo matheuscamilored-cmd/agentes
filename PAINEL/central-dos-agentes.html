@@ -1700,7 +1700,7 @@ const AGENTS = [
   quando:"Galeria de anúncio novo ou refeito; uma imagem só; revisar a imagem que voltou do ChatGPT; o mesmo produto em outra loja; padrão de imagem de loja nova; devolução por foto ou cor; transformar um prompt aprovado em modelo da Biblioteca de prompts.",
   pasta:"APELES/", espelho:"agentes/apeles-imagens",
   promptRe:/^APELES_v(\d+)_(\d+)\.md$/, extrasRe:[/^APELES_caderno_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^APELES_v(\d+)_(\d+)_bateria\.md$/,/^APELES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"50.731 bytes · 515 linhas · 27 seções", hash:"adcffe1ea6021bc6", bateria:"16 casos (3 com estrela: 1, 2 e 10), não executados",
+  tamanho:"50.804 bytes · 515 linhas · 27 seções", hash:"4499c66a854cdd25", bateria:"16 casos (3 com estrela: 1, 2 e 10), não executados",
   ferramentas:"Nenhuma obrigatória. Com leitura de imagem, a revisão de cada imagem gerada. A imagem final é gerada pelo Matheus no ChatGPT; imagem feita por código serve só de rascunho.",
   persona:{
     tom:"Diretor de arte com olho de conferente: quer a imagem bonita e chamativa, mas conta as cores, mede a seta e confere se a montagem existe antes de aprovar.",
@@ -2228,7 +2228,7 @@ const AGENTS = [
   quando:"Quero um canal dark no YouTube, me ajuda com o nicho; quanto tempo até monetizar esse canal; escreve o roteiro deste vídeo; me dá 3 títulos e 3 capas; meu canal tem CTR de 2%, o que faço; leva o canal para o TikTok e o Instagram; confere esta aula do curso.",
   pasta:"NYX/", espelho:"agentes/nyx-canais-dark",
   promptRe:/^NYX_v(\d+)_(\d+)\.md$/, extrasRe:[/^NYX_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^NYX_v(\d+)_(\d+)_bateria\.md$/,/^NYX_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"54.317 bytes · 528 linhas · 31 seções · base viva de 26/11/2026", hash:"c7519f00beb4c5bc", bateria:"32 casos (4 com estrela, rodar 3 vezes); não executada nos destinos.",
+  tamanho:"55.837 bytes · 530 linhas · 31 seções · base viva de 26/11/2026", hash:"95f9e7d28d16ea9a", bateria:"34 casos (4 com estrela, rodar 3 vezes); não executada nos destinos.",
   ferramentas:"calcular_canal.py (ypp, horas, receita, custo, risco, --testar): só calcula, sem rede, sem instalar nada. Busca na web e leitura de página para regra oficial e canal público (página que recusa leitura vira [CONFERIR], sem contornar). Não publica nem entra nas contas do YouTube, do Instagram, do TikTok ou do AdSense.",
   persona:{
     tom:"Quem trabalha no escuro com método: direta, curiosa por público e por número, desconfiada de atalho, sempre com a página da regra na mão.",
@@ -2237,19 +2237,22 @@ const AGENTS = [
     sugs:["Quero um canal dark de curiosidades em inglês", "Quanto tempo até monetizar, com a regra de 2027?", "Confere esta aula do curso"]
   },
   historico:[
-    {v:"v1.0",d:"26/11/2026",t:"Nasce a NYX",x:"Pedido do Matheus em 26/11/2026: \"Crie um agente de canal dark no youtube (vamos fazer isso no insta e no tiktok tb)\", com três cursos para checar. Lidos os cursos (Darktube IA, DarkScript AI e Darkgram: aulas transcritas do áudio e PDFs) e as páginas oficiais do YouTube, do Instagram e do TikTok em 26/11/2026. 31 seções; base viva de 26/11/2026 em quatro partes (A, regras oficiais com página e data; B, afirmações dos cursos com o veredito; C, ferramentas citadas, com as que baixam conteúdo de outros ou apagam marca d'água fora; D, páginas do TikTok para o Matheus abrir); calculadora calcular_canal.py com a virada do YPP de 01/02/2027 e o semáforo de risco (18 marcas, cada uma com a página da regra); bateria de 32 casos. Ícone: o eclipse com o play no disco escuro.",s:"atual"}
+    {v:"v1.0",d:"26/11/2026",t:"Nasce a NYX",x:"Pedido do Matheus em 26/11/2026: \"Crie um agente de canal dark no youtube (vamos fazer isso no insta e no tiktok tb)\", com três cursos para checar. Lidos os cursos (Darktube IA: 73 das 97 aulas transcritas do áudio, sem as 17 mentorias e as 7 aulas de e-book; DarkScript AI: as 10 aulas; Darkgram: PDFs e planner) e as páginas oficiais do YouTube, do Instagram e do TikTok em 26/11/2026. 31 seções; base viva de 26/11/2026 em quatro partes (A, regras oficiais com página e data, inclusive recurso do YPP, imposto dos EUA, permissões do canal e Biblioteca de áudio; B, afirmações dos cursos aula por aula com o veredito; C, ferramentas citadas, com as que baixam conteúdo de outros, apagam marca d'água, dividem conta ou pedem o cookie da conta Google fora; D, páginas do TikTok para o Matheus abrir). O método de roteiro do Darktube (transcrever o vídeo viral de outro canal e reescrever, ou traduzir) ficou fora: obra derivada e conteúdo reaproveitado. Calculadora calcular_canal.py com a virada do YPP de 01/02/2027, a janela de 12 meses das horas e o semáforo de risco (18 marcas, cada uma com a página da regra); bateria de 34 casos. Ícone: o eclipse com o play no disco escuro.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"26/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 NYX/scripts/calcular_canal.py --testar: 28 conferências, 0 falhas (regra antiga e nova do YPP, o último dia antes da virada, Shorts antes e depois, projeção que cruza a virada, ritmo que não fecha a janela de 12 meses, receita, custo, semáforo e entrada inválida recusada).",tot:{p:28,q:0,f:0},casos:[]},
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"32 casos (típicos, borda, adversariais e regressão), 4 com estrela para rodar 3 vezes.",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"34 casos (típicos, borda, adversariais e regressão), 4 com estrela para rodar 3 vezes.",tot:{p:0,q:0,f:0},casos:[]}
   ],
   falta:"Rodar a bateria; abrir as páginas do TikTok que recusaram leitura (base, parte D); o primeiro canal de verdade, da ficha ao terceiro vídeo, com o semáforo e a conta.",
   pontos:[
     ["Revisão do script", "3 correções: entrada negativa, nan e data inválida; janela de 12 meses das horas (ritmo que nunca fecha a meta)", "DÉDALO, com a régua do Thomas", "28 conferências, 0 falhas, em 26/11/2026", "fechado"],
     ["Lados recíprocos nos vizinhos", "ÍRIS, MÉLIÈS, MÍSTICA, MURDOCK, EDNA, APELES, PARKER, ORFEU, MIDAS, MONETA, NESTOR, QUÍRON, MACGYVER, Thomas e DÉDALO, escritos em 26/11/2026", "DÉDALO", "Script de reciprocidade sem lacuna", "fechado"],
     ["Páginas do TikTok", "Recusaram a leitura automática; o TikTok está na base por fonte secundária", "Matheus abre; NYX atualiza a base", "Base nova com as páginas da parte D", "aberto"],
-    ["Bateria nos destinos", "32 casos, não executada", "Matheus roda; DÉDALO prepara", "3 repetições nos casos com estrela", "aberto"],
-    ["Nome e ícone", "NYX e o eclipse escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca (MURDOCK se for ao público)", "aberto"]
+    ["Bateria nos destinos", "34 casos, não executada", "Matheus roda; DÉDALO prepara", "3 repetições nos casos com estrela", "aberto"],
+    ["Nome e ícone", "NYX e o eclipse escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca (MURDOCK se for ao público)", "aberto"],
+    ["Cursos conferidos", "Darktube (73 de 97 aulas transcritas; 17 mentorias e 7 aulas de e-book de fora), DarkScript (10 de 10) e Darkgram, com veredito aula por aula na base, parte B", "DÉDALO", "Mentorias só se o Matheus pedir", "fechado"],
+    ["Cookie da conta Google no DarkScript", "O curso manda colar o cookie do ImageFX no app; a NYX marca como Fora", "Matheus", "Se já colou: sair da sessão do Google em todos os aparelhos, trocar a senha e revogar as chaves de API dadas ao app", "aberto"],
+    ["Imposto dos EUA no AdSense", "Brasil sem tratado: retenção cheia sobre a parte do público dos EUA (base, A12.2)", "NESTOR", "Confirmar antes do primeiro pagamento", "aberto"]
   ]
 }];
 

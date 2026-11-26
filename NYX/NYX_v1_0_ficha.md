@@ -52,7 +52,18 @@ Nyx (Nix) é a deusa grega da noite, das primeiras a nascer do Caos, mãe do Son
 
 ## 2. Manifesto da v1.0
 
-*(preenchido no fim da entrega, com tamanhos, linhas e sha256 dos arquivos)*
+| Campo | Valor |
+| :---- | :---- |
+| Prompt | `NYX_v1_0.md`, 55.837 bytes, 530 linhas, 31 seções numeradas, sha256 `95f9e7d28d16ea9ad2b0a68904d6cca2c13c257804e898e4aab61672dfc23684` |
+| Base | `NYX_base_2026_11_26.md`, 87.417 bytes, 559 linhas, sha256 `50ede9fc35bc23f21ff47c0ba6f4017a257fe91e8870f2a5ddc1be41dd13f621` (partes A a D; reconferir até 26/02/2027, e o YPP antes de 01/02/2027) |
+| Script | `scripts/calcular_canal.py`, 26.820 bytes, sha256 `e6fea855ba1ad62ab8be844b05f18b4ecee797d84cc68687e14593f9757ca195`. `python3 NYX/scripts/calcular_canal.py --testar`: **28 conferências, 0 falha(s)** (26/11/2026) |
+| Bateria | `NYX_v1_0_bateria.md`, 34 casos (4 com estrela), sha256 `02a5a1a7074b8bac8a3a1e9d3c29a17bf6bd054cf4a5c20b8346333780f4d53e` |
+| Skill | `NYX/skill/nyx/` (3 arquivos: `SKILL.md`, `references/NYX_base_2026_11_26.md`, `references/scripts/calcular_canal.py`), gerada por `_skills/gerar_skill.py nyx` |
+| Tamanho em tokens | Prompt ~15.500 tokens; base ~24.300 tokens; juntos ~39.800 (estimativa pela razão 3,5 do `MACGYVER/scripts/medir_tokens.py medir`). A skill lê a base só quando precisa (protocolo de abertura, seção 30.1) |
+| Ícone | `icones/nyx.svg`, `icones/nyx.png` e `NYX/nyx.ico` (eclipse com o play no disco escuro) |
+| Modelo de destino | O modelo mais forte do plano, com esforço médio (roteiro com pesquisa e base longa pedem leitura cuidadosa); a conta e o semáforo rodam no script |
+| Plataformas | Skill do Claude (claude.ai e aplicativo) e Claude Code; o script roda onde houver Python 3 |
+| Estado | **Estável, não validada:** conferência de mesa, revisão do script (seção 3), `--testar` executado; a bateria não rodou nos destinos |
 
 ## 3. Revisão de segurança do script (Thomas, seção 19.1 e regras de código)
 
@@ -72,10 +83,12 @@ Nyx (Nix) é a deusa grega da noite, das primeiras a nascer do Caos, mãe do Son
 1. Rodar a bateria (`NYX_v1_0_bateria.md`) nos destinos (skill do Claude e Claude Code) e um canal de verdade do começo: ficha, 3 roteiros, semáforo e a conta.
 2. Abrir as páginas do TikTok da base, parte D (o leitor automático foi recusado) e mandar o que mudou; até lá, o TikTok fica `[CONFERIR]`.
 3. Conferir no Instagram dele o que a conta pode usar hoje (presentes, assinaturas) e se o bônus de views do Reels voltou.
-4. Partes dos cursos que ficaram sem transcrição: ver a base, parte B (cobertura). Se ele quiser, transcrever depois.
+4. Partes dos cursos que ficaram sem transcrição: as 17 mentorias gravadas e as 7 aulas de e-book do Darktube (base, B0). Se ele quiser, transcrever depois e fazer uma base nova.
 5. Faixa cedo do YPP: o script avisa "[CONFERIR: 3 envios públicos em 90 dias]"; confirmar na página quando o canal chegar perto de 500 inscritos.
 6. RPM por idioma e por nicho: nenhuma fonte oficial; usar o RPM do Studio assim que o canal tiver 30 dias de números.
 7. Nome e ícone: o Matheus pode trocar.
+8. Imposto dos EUA no AdSense: a base diz que o Brasil não tem tratado com os EUA (retenção cheia sobre a parte americana); o NESTOR confirma antes do primeiro pagamento (base, A12.2).
+9. Se o Matheus já usou o DarkScript com o cookie da conta Google (base, B12 e C32): sair da sessão do Google em todos os aparelhos e trocar a senha, e revogar as chaves de API que colou no app.
 
 ## 5. Pedido de avaliação (para colar em outra IA)
 

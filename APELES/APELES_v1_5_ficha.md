@@ -14,7 +14,9 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py APELES/APELES_v1_4.md APELES/APELES_v1_5.md`: só o cabeçalho (a linha da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`, com a NYX na lista: 0 lacunas.
 
-**Manifesto.** `APELES/APELES_v1_5.md` (50731 bytes, 515 linhas, SHA-256 `adcffe1ea6021bc6`), feita a partir de `APELES/APELES_v1_4.md` (49449 bytes, 510 linhas, SHA-256 `88acd5b634dbd3ee`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `APELES/APELES_v1_5.md` (50804 bytes, 515 linhas, SHA-256 `4499c66a854cdd25`), feita a partir de `APELES/APELES_v1_4.md` (49449 bytes, 510 linhas, SHA-256 `88acd5b634dbd3ee`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
+
+**Correção no mesmo dia.** O contrato com a NYX dizia "1280x720, até 2 MB" como regra do YouTube; a página oficial lida em 26/11/2026 (`support.google.com/youtube/answer/72431`) recomenda 3840x2160 e aceita até 50 MB. Ficou 16:9 com 1280x720 ou mais e até 2 MB pela regra da casa (imagem até 2 MB, regra do Matheus).
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança é de fronteira).
 
