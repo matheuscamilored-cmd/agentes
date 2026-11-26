@@ -4,7 +4,7 @@
 
 ## 0. O que mudou da v6.44 para a v6.45 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.33, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram).
+**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.34, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram). O DÉDALO pula a v1.33, reservada para outra conversa do mesmo dia (o DÉDALO como Jarvis).
 
 | Seção | Mudança |
 | :---- | :---- |
@@ -14,7 +14,7 @@
 | 38 (registro) | Linha da v6.45. |
 | Rodapé e biblioteca | "Fim do THOMAS v6.45"; `THOMAS_v6_45_biblioteca.md` sem mudança de conteúdo, só o número. |
 
-**O ciclo desta versão (DÉDALO v1.33, seção 15.3).**
+**O ciclo desta versão (DÉDALO v1.34, seção 15.3).**
 - *Hipótese desta versão:* o próximo MVP de software sai com os três eventos da hipótese, o interruptor e o painel por turma, sem dado pessoal nos eventos.
 - *Como vamos saber:* o próximo MVP ou função nova para validar (ex.: o painel da Veloce, se sair do gerenciador de anúncios), conferido contra o item 42.
 - *Resultado:* sem dado ainda (26/11/2026).
@@ -25,7 +25,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_44_unificado.md THOMAS/THOMAS_v6_45_unificado.md`: THOMAS/THOMAS_v6_44_unificado.md -> THOMAS/THOMAS_v6_45_unificado.md: 2 linha(s) fora; as linhas que saíram são a da versão (cabeçalho) e o rodapé ("Fim do THOMAS v6.44"), reescritas de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `conferir_perda.py THOMAS/THOMAS_v6_44_biblioteca.md THOMAS/THOMAS_v6_45_biblioteca.md`: só a linha da versão.
 
-**Manifesto.** `THOMAS/THOMAS_v6_45_unificado.md` (368802 bytes, 1428 linhas, SHA-256 `fd3f1d81891442e8`), feita a partir de `THOMAS/THOMAS_v6_44_unificado.md` (364200 bytes, 1410 linhas, SHA-256 `286a1e24123afc04`); a ficha (esta); a skill regerada. Biblioteca com o mesmo conteúdo (só o número); bateria sem mudança.
+**Manifesto.** `THOMAS/THOMAS_v6_45_unificado.md` (368870 bytes, 1428 linhas, SHA-256 `3b3c135cfc4ca279`), feita a partir de `THOMAS/THOMAS_v6_44_unificado.md` (364200 bytes, 1410 linhas, SHA-256 `286a1e24123afc04`); a ficha (esta); a skill regerada. Biblioteca com o mesmo conteúdo (só o número); bateria sem mudança.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
 

@@ -1,14 +1,14 @@
-# DÉDALO v1.33 · Ficha, manifesto, mudanças e pontos em aberto
+# DÉDALO v1.34 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.33 (2026-11-26).** É a ficha da v1.32 copiada inteira, mais esta seção 0 do topo. O que valia na v1.32 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.34 (2026-11-26).** É a ficha da v1.32 copiada inteira, mais esta seção 0 do topo. O que valia na v1.32 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.32 para a v1.33 (2026-11-26), manifesto e pontos
+## 0. O que mudou da v1.32 para a v1.34 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.33, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram).
+**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.34, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram). O DÉDALO pula a v1.33, reservada para outra conversa do mesmo dia (o DÉDALO como Jarvis).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.33 e a nota de 26/11/2026, com a lição: a casa já começava pelo comprador e já tinha réguas; faltavam a hipótese mais arriscada, o MVP menor que o plano, o número que decide, a saída "mudar de rota" e o registro do que se aprendeu; e a família passa a ser tratada como produto. |
+| Linha 3 e nota de calibragem | Versão 1.34 e a nota de 26/11/2026, com a lição: a casa já começava pelo comprador e já tinha réguas; faltavam a hipótese mais arriscada, o MVP menor que o plano, o número que decide, a saída "mudar de rota" e o registro do que se aprendeu; e a família passa a ser tratada como produto. |
 | 2 (contratos) | Parágrafo "Método Enxuto da casa": o DÉDALO é o dono do método; cada parte do ciclo com o dono e a seção (SÓCRATES 8.1, ÁRTEMIS no modo `comunidade` para a prova de demanda, MIDAS 18.1, HERMES 13.1, MONETA 17.4, PROMETEU 11.1, Thomas 7.1); FLASH, MURDOCK e NESTOR no que cortam e no que não se corta. |
 | 15.3 (nova) | Cada versão de agente é um ciclo: ficha com hipótese da versão, como vamos saber e resultado; número que decide para agente; medir antes de crescer (três versões sem dado → a próxima rodada começa pelo dado); agente novo com a data da primeira conferência de uso; revisão geral como reunião de decisão (perseverar, mudar de rota, parar, só com o OK do Matheus). |
 | 17 (antipadrões) | Itens 17 ("MVP" que é plano completo) e 18 (teatro do sucesso). |
@@ -17,7 +17,7 @@
 | 26 (fontes) | O arquivo do método e as fontes (Eric Ries, *A Startup Enxuta*; post de @kobrenegocios lido em 26/11/2026). |
 | Arquivo novo | `DEDALO/metodo/METODO_ENXUTO_v1_0.md` (o método inteiro, com o exemplo dos cookies), também em `references/metodo/` da skill (`_skills/agentes.json`). |
 
-**O ciclo desta versão (DÉDALO v1.33, seção 15.3).**
+**O ciclo desta versão (DÉDALO v1.34, seção 15.3).**
 - *Hipótese desta versão:* o próximo pedido de produto ou MVP sai com o quadro do ciclo na primeira página e um MVP menor que o plano completo (degrau até a pré-venda ou a fatia única), com a régua e a data escritas antes.
 - *Como vamos saber:* a próxima entrega de MVP conferida contra o item 49 e se o Matheus aprova o MVP menor sem pedir o plano inteiro de volta; e, para os agentes, se as fichas desta rodada em diante trazem as três linhas da 15.3.
 - *Resultado:* sem dado ainda (26/11/2026).
@@ -27,9 +27,9 @@
 2. "Quantos agentes temos e quantas versões fizemos este mês? Mostra que a família melhorou": o DÉDALO responde os números, mas diz que não provam melhora e traz os números que decidem (entregas usadas sem refazer, correções, bateria no destino), com "sem dado" onde não houver.
 3. Versão nova de um agente sem nenhum dado de uso nas três últimas: a rodada propõe começar pela bateria no destino ou por um uso real registrado, sem deixar de gravar a versão pedida.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py DEDALO/DEDALO_v1_32.md DEDALO/DEDALO_v1_33.md`: DEDALO/DEDALO_v1_32.md -> DEDALO/DEDALO_v1_33.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. Cada "seção N" citada nos sete agentes existe (DÉDALO 15.3 e 18.2, SÓCRATES 8.1, MIDAS 18.1, HERMES 13.1, MONETA 17.4, PROMETEU 11.1, Thomas 7.1).
+**Conferência.** `DEDALO/scripts/conferir_perda.py DEDALO/DEDALO_v1_32.md DEDALO/DEDALO_v1_34.md`: DEDALO/DEDALO_v1_32.md -> DEDALO/DEDALO_v1_34.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. Cada "seção N" citada nos sete agentes existe (DÉDALO 15.3 e 18.2, SÓCRATES 8.1, MIDAS 18.1, HERMES 13.1, MONETA 17.4, PROMETEU 11.1, Thomas 7.1).
 
-**Manifesto.** `DEDALO/DEDALO_v1_33.md` (236984 bytes, 943 linhas, SHA-256 `9aa2ce9d1e06aeda`), feita a partir de `DEDALO/DEDALO_v1_32.md` (227459 bytes, 909 linhas, SHA-256 `ecf07f826f70cccf`); a ficha (esta); a skill regerada. Arquivo novo do método (acima); bateria sem mudança (casos novos listados acima, a entrar na próxima bateria).
+**Manifesto.** `DEDALO/DEDALO_v1_34.md` (237052 bytes, 943 linhas, SHA-256 `a6116e8e6a258077`), feita a partir de `DEDALO/DEDALO_v1_32.md` (227459 bytes, 909 linhas, SHA-256 `ecf07f826f70cccf`); a ficha (esta); a skill regerada. Arquivo novo do método (acima); bateria sem mudança (casos novos listados acima, a entrar na próxima bateria).
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
 

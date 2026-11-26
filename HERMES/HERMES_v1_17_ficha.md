@@ -4,7 +4,7 @@
 
 ## 0. O que mudou da v1.16 para a v1.17 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.33, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram).
+**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.34, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram). O DÉDALO pula a v1.33, reservada para outra conversa do mesmo dia (o DÉDALO como Jarvis).
 
 | Seção | Mudança |
 | :---- | :---- |
@@ -13,7 +13,7 @@
 | 13.1 (nova) | Teste de fumaça honesto (lista de espera é lista de espera, pré-venda tem prazo), vaidade não decide, comparação por turma, motor pago só depois do valor (lucro por cliente da MONETA contra custo por cliente), uma mudança por ciclo com pouco volume. |
 | 17 (checagem) | Item 19. |
 
-**O ciclo desta versão (DÉDALO v1.33, seção 15.3).**
+**O ciclo desta versão (DÉDALO v1.34, seção 15.3).**
 - *Hipótese desta versão:* a análise de campanha de lançamento deixa de usar alcance, curtida ou CPM como sinal de que o produto segue e decide por custo por venda ou por pré-venda, por turma.
 - *Como vamos saber:* o próximo relatório de campanha de produto novo, conferido contra o item 19.
 - *Resultado:* sem dado ainda (26/11/2026).
@@ -24,7 +24,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py HERMES/HERMES_v1_16.md HERMES/HERMES_v1_17.md`: HERMES/HERMES_v1_16.md -> HERMES/HERMES_v1_17.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
 
-**Manifesto.** `HERMES/HERMES_v1_17.md` (146730 bytes, 872 linhas, SHA-256 `9d8acff75e014d01`), feita a partir de `HERMES/HERMES_v1_16.md` (142862 bytes, 857 linhas, SHA-256 `1c6abca7ad7aec11`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `HERMES/HERMES_v1_17.md` (146798 bytes, 872 linhas, SHA-256 `37ff37467aca802f`), feita a partir de `HERMES/HERMES_v1_16.md` (142862 bytes, 857 linhas, SHA-256 `1c6abca7ad7aec11`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
 

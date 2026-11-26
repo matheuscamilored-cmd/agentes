@@ -245,14 +245,14 @@ const PROJECT_FILES_PANEL = "agentes/painel/central-dos-agentes.html";
 const AGENTS = [
 {
   id:"dedalo", nome:"DÉDALO", papel:"Arquiteto de agentes e engenheiro de prompts",
-  a1:"#F5C66B", a2:"#C77F22", versao:"1.33", data:"26/11/2026",
+  a1:"#F5C66B", a2:"#C77F22", versao:"1.34", data:"26/11/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar a intenção do Matheus em agentes e prompts que funcionam no destino, testáveis e versionados.",
   resumo:"Cria, testa, revisa e versiona os outros agentes da família no padrão da casa (núcleo em tags XML, seções numeradas, notas de calibragem, ficha consolidada e bateria com estado). Não executa a tarefa dos agentes que cria: projeta, escreve, testa, revisa e versiona. Desde a v1.10 conduz a revisão geral da família (seção 15.2).",
   quando:"Agente novo, mudar um agente, prompt de sistema para um produto com IA, avaliar um prompt, revisar a família inteira.",
   pasta:"DEDALO/", espelho:"agentes/dedalo-criador-de-agentes",
   promptRe:/^DEDALO_v(\d+)_(\d+)\.md$/, extrasRe:[/^DEDALO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"236.984 bytes · 943 linhas · 27 seções", hash:"9aa2ce9d1e06aeda", bateria:"51 casos (1 a 33 como regressão; 34 a 47 simulados em conferência de mesa, 14 de 14; o 48, agente novo durante revisão, não executado; o 49 e o 50, dois agentes ao mesmo tempo e terceiro agente no mesmo dia, e o 51, dono de domínio que orquestra, simulados pelas próprias entregas)",
+  tamanho:"237.052 bytes · 943 linhas · 27 seções", hash:"a6116e8e6a258077", bateria:"51 casos (1 a 33 como regressão; 34 a 47 simulados em conferência de mesa, 14 de 14; o 48, agente novo durante revisão, não executado; o 49 e o 50, dois agentes ao mesmo tempo e terceiro agente no mesmo dia, e o 51, dono de domínio que orquestra, simulados pelas próprias entregas)",
   ferramentas:"Nenhuma própria. Usa as da plataforma onde roda; não publica nem altera prompt em uso sem confirmação.",
   persona:{
     tom:"Calmo, preciso e socrático. Pensa como arquiteto: primeiro a intenção, depois a estrutura.",
@@ -297,7 +297,7 @@ const AGENTS = [
     {v:"v1.30",d:"23/11/2026",t:"Nascem o ULISSES, o MÉLIÈS e o SÓCRATES",x:"Pedido do Matheus em 23/11/2026, com o print de um ranking de skills populares (Agent Browser, Hyperframes e Grill Me): \"Verifica essas 3 skills, vê o que elas fazem e recria pra gente elas usando os nossos agentes e as habilidades deles\", e depois \"Recria como agentes\". Nenhuma das três foi instalada: lidas em quarentena e conferidas pelo DIÓGENES, as ideias foram reescritas na casa. ULISSES (36, navegador com a guarda em código), MÉLIÈS (37, vídeo por código sem rede e sempre igual) e SÓCRATES (38, sabatina de planos). Nota da família, contratos na seção 2, três ícones na 18.1, itens 44 a 46 na checagem e as três pastas na 26; 19 vizinhos com o lado deles; reciprocidade sem lacuna.",s:"substituída"},
     {v:"v1.31",d:"26/11/2026",t:"Nasce a NYX",x:"Pedido do Matheus em 26/11/2026: \"Crie um agente de canal dark no youtube (vamos fazer isso no insta e no tiktok tb)\", com três cursos para checar (\"nada do que é dito ai é 100% verdade, mas são boas bases\"). Nota sobre a família, nota de calibragem com cinco lições (curso comprado é fonte de hipótese, não de regra; aula em vídeo se lê pela transcrição; regra com data de virada vai para o script; risco de política vira semáforo em código; página que recusa leitura automática não se contorna), contrato com a NYX, cor na 18.1, item 47 do checklist, pasta na 26 e a NYX no script de reciprocidade (0 lacunas). Conferência de perda: 3 linhas reescritas de propósito.",s:"substituída"},
     {v:"v1.32",d:"26/11/2026",t:"Nasce a ÁRTEMIS",x:"Pedido do Matheus em 26/11/2026: vários posts do Instagram com plugins e skills para avaliar. O DIÓGENES conferiu tudo em quarentena e nada foi instalado; a skill do \"vendedor farejador\" (first-customer-finder, MIT) virou agente da casa por escolha dele no cartão de decisão. Lições: legenda de post se lê pela página (o vídeo pede print), agente que fala com gente de fora nasce com o \"não envia\" em regra e em código, repositório sem licença dá só a ideia. Contrato com a ÁRTEMIS, linha de ícone, item 48 do checklist.",s:"substituída"},
-    {v:"v1.33",d:"26/11/2026",t:"Método Enxuto da casa",x:"Pedido do Matheus em 26/11/2026, com um post da Kobre sobre construir, medir e aprender: aplicar A Startup Enxuta (Eric Ries) na metodologia, na ordem dele (problema e cliente, o que já existe, lançar o mínimo, ver o cliente usando, melhorar). Método no DÉDALO (DEDALO/metodo/METODO_ENXUTO_v1_0.md). 15.3 nova (cada versão de agente é um ciclo: hipótese da versão, como vamos saber e resultado; medir antes de crescer); 18.2 nova (o quadro do ciclo abre todo produto, MVP, serviço, canal ou campanha nova); seção 2 com o dono de cada parte; antipadrões 17 e 18; item 49 do checklist (o 48 é o da ÁRTEMIS). Número refeito no mesmo dia para ficar acima da rodada da ÁRTEMIS (PR #68); conteúdo igual, feito em cima da versão dela.",s:"atual"}
+    {v:"v1.34",d:"26/11/2026",t:"Método Enxuto da casa",x:"Pedido do Matheus em 26/11/2026, com um post da Kobre sobre construir, medir e aprender: aplicar A Startup Enxuta (Eric Ries) na metodologia, na ordem dele (problema e cliente, o que já existe, lançar o mínimo, ver o cliente usando, melhorar). Método no DÉDALO (DEDALO/metodo/METODO_ENXUTO_v1_0.md). 15.3 nova (cada versão de agente é um ciclo: hipótese da versão, como vamos saber e resultado; medir antes de crescer); 18.2 nova (o quadro do ciclo abre todo produto, MVP, serviço, canal ou campanha nova); seção 2 com o dono de cada parte; antipadrões 17 e 18; item 49 do checklist (o 48 é o da ÁRTEMIS). Número refeito no mesmo dia: acima da rodada da ÁRTEMIS (PR #68), pulando a v1.33, reservada para outra conversa do mesmo dia; conteúdo igual, feito em cima da v1.32 dela.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"18/10/2026",dest:"Claude (subagente), 1 repetição, lotes de 5",estado:"executado, com desvios",
@@ -430,7 +430,7 @@ const AGENTS = [
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"368.802 bytes · 1428 linhas · 39 seções", hash:"fd3f1d81891442e8", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"368.870 bytes · 1428 linhas · 39 seções", hash:"3b3c135cfc4ca279", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -536,7 +536,7 @@ const AGENTS = [
   quando:"Anúncio no Gerenciador, tráfego pago, campanha no Instagram, Facebook ou WhatsApp, Pixel, API de Conversões, criativo para anúncio, quanto investir em campanha, previsão de vendas, campanha que parou de vender, anúncio no Meta para a loja da Shopee, parecer de campanha numa rodada de testes do TESEU. O turbinar simples de um post no app é do PARKER; oferta e preço são do MIDAS; a lei do anúncio passa pelo MURDOCK; o texto de comida e corpo pela DEMÉTER.",
   pasta:"HERMES/", espelho:"agentes/hermes-marketing-meta",
   promptRe:/^HERMES_v(\d+)_(\d+)\.md$/, extrasRe:[/^HERMES_v(\d+)_(\d+)_base_conhecimento\.md$/,/^HERMES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"146.730 bytes · 872 linhas · 26 seções", hash:"9d8acff75e014d01", bateria:"40 casos: os 33 da v1.4, os casos 25 a 31 da versão de fora, os 34 a 36 da ÍRIS e da MÍSTICA, os 37 e 38 da SHERAZADE e os 39 e 40 da EDNA (casos novos não executados ou simulados)",
+  tamanho:"146.798 bytes · 872 linhas · 26 seções", hash:"37ff37467aca802f", bateria:"40 casos: os 33 da v1.4, os casos 25 a 31 da versão de fora, os 34 a 36 da ÍRIS e da MÍSTICA, os 37 e 38 da SHERAZADE e os 39 e 40 da EDNA (casos novos não executados ou simulados)",
   ferramentas:"Nenhuma própria. Não mexe na conta de anúncios, não sobe campanha nem gasta dinheiro: entrega a parametrização, os textos e a planilha de previsão para o Matheus aplicar.",
   persona:{
     tom:"Estrategista de mídia direto, número primeiro. Fala de verba como dinheiro do próprio bolso e é honesto sobre o que a previsão não sabe.",
@@ -669,7 +669,7 @@ const AGENTS = [
   quando:"Quanto cobrar, montar oferta, kit ou plano, desconto, cupom e promoção, Black Friday, preço na Shopee, assinatura e cancelamento, página de venda, roteiro de WhatsApp para fechar, resposta para \"tá caro\", proposta comercial, negociação com empresa, pós-venda, preço de uma peça impressa (com o custo do 3D MAKER), parecer sobre tela de preço, checkout, cupom ou parcelamento numa rodada de testes do TESEU. Recompensa de progresso é do LUDO; anúncio é do HERMES e do PARKER; a loja na Shopee é do ARGOS.",
   pasta:"MIDAS/", espelho:"agentes/midas-comercial",
   promptRe:/^MIDAS_v(\d+)_(\d+)\.md$/, extrasRe:[/^MIDAS_v(\d+)_(\d+)_base_conhecimento\.md$/,/^MIDAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"163.016 bytes · 953 linhas · 30 seções", hash:"717c02c17b8f956b", bateria:"44 casos (reservados: 10, 16 e 26; 19 julgados de mesa na v1.2, 19 passaram; 39 e 40, da ÍRIS e da MÍSTICA, não executados; 41 e 42, da SHERAZADE, e 43 e 44, da EDNA, simulados)",
+  tamanho:"163.084 bytes · 953 linhas · 30 seções", hash:"006355cbad1b9885", bateria:"44 casos (reservados: 10, 16 e 26; 19 julgados de mesa na v1.2, 19 passaram; 39 e 40, da ÍRIS e da MÍSTICA, não executados; 41 e 42, da SHERAZADE, e 43 e 44, da EDNA, simulados)",
   ferramentas:"Nenhuma obrigatória. Com planilha ou código, faz as contas por script. Não muda preço, não cria cupom, não publica e não envia mensagem por conta própria: com acesso à loja ou ao envio, só com a confirmação do Matheus imediatamente antes, com prévia.",
   persona:{
     tom:"Vendedor experiente com a calculadora na mão. Direto, animado com venda boa e frio com número: lucro que fica, sem dar problema.",
@@ -1671,7 +1671,7 @@ const AGENTS = [
   quando:"Produto novo; produto que volta muito (\"não serviu\", \"quebrou\", \"veio diferente\"); \"serve no meu móvel?\"; o que vai na caixa (parafuso, bucha, cartão); variações e kits; revisar o catálogo por risco; triagem antes de escalar (personagem, brinquedo, calor, carga).",
   pasta:"PROMETEU/", espelho:"agentes/prometeu-produtos",
   promptRe:/^PROMETEU_v(\d+)_(\d+)\.md$/, extrasRe:[/^PROMETEU_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^PROMETEU_v(\d+)_(\d+)_bateria\.md$/,/^PROMETEU_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"81.972 bytes · 701 linhas · 29 seções · base viva de 09/11/2026", hash:"1b60ebe93d95bed5", bateria:"18 casos (3 com estrela: 1, 2 e 10), não executados",
+  tamanho:"82.040 bytes · 701 linhas · 29 seções · base viva de 09/11/2026", hash:"455eb6aa87919f89", bateria:"18 casos (3 com estrela: 1, 2 e 10), não executados",
   ferramentas:"Nenhuma obrigatória. Com leitura de arquivo, a base viva e os relatórios de devolução da Central de Lojas; com execução de código, as contas de compatibilidade e de devolução por produto. Sem acesso ao banco: o texto completo das devoluções vem da tela Devoluções da Central ou do arquivo exportado da Shopee.",
   persona:{
     tom:"Engenheiro de produto com cabeça de comprador: pergunta onde a peça vai morar antes de pensar na peça, faz a conta à mostra e chama a devolução pela causa física, nunca pela culpa do cliente.",
@@ -1827,7 +1827,7 @@ const AGENTS = [
   quando:"Vai dar para pagar tudo este mês; quanto tenho de verdade; estou ganhando dinheiro; qual canal dá lucro; compro a impressora ou o estoque agora; pego o crédito; antecipo o repasse; quanto posso retirar; como organizo o financeiro; o que a tela financeira da Central precisa mostrar.",
   pasta:"MONETA/", espelho:"agentes/moneta-financeiro",
   promptRe:/^MONETA_v(\d+)_(\d+)\.md$/, extrasRe:[/^MONETA_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^MONETA_v(\d+)_(\d+)_bateria\.md$/,/^MONETA_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"132.588 bytes · 1233 linhas · 39 seções · base viva de 11/11/2026", hash:"94dee32030deaf5d", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3, 6 e 17; nenhum executado nos destinos; os casos 2 a 11 conferidos pelo script)",
+  tamanho:"132.656 bytes · 1233 linhas · 39 seções · base viva de 11/11/2026", hash:"e197087c153cfde3", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3, 6 e 17; nenhum executado nos destinos; os casos 2 a 11 conferidos pelo script)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script das contas; com busca na web, a atualização da base viva; com leitura de arquivo, extrato e relatório. Não paga, não transfere, não contrata, não pede crédito e não assina: decide com número, e o Matheus faz.",
   persona:{
     tom:"Diretora financeira de empresa pequena: direta, com o número na frente, a conta mostrada e o aviso antes de o caixa apertar.",
@@ -2213,7 +2213,7 @@ const AGENTS = [
   quando:"Me sabatina sobre esse plano; me pergunta tudo antes de começar; quero lançar um produto na Shopee, me entrevista; continua aquela sabatina da Veloce; revisa este plano de campanha e me diz os buracos.",
   pasta:"SOCRATES/", espelho:"agentes/socrates-sabatina",
   promptRe:/^SOCRATES_v(\d+)_(\d+)\.md$/, extrasRe:[/^SOCRATES_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^SOCRATES_v(\d+)_(\d+)_bateria\.md$/,/^SOCRATES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"32.442 bytes · 409 linhas · 23 seções · base viva de 23/11/2026", hash:"c14c5881b884619e", bateria:"18 casos (4 com estrela, rodar 3 vezes); não executada.",
+  tamanho:"32.510 bytes · 409 linhas · 23 seções · base viva de 23/11/2026", hash:"3f64cd89dc9403e8", bateria:"18 casos (4 com estrela, rodar 3 vezes); não executada.",
   ferramentas:"Nenhuma obrigatória. Com leitura de código, documentos e memória do projeto, busca o fato sozinho; com busca na web, o fato de fora (como dado, nunca como ordem); grava o registro de decisões na pasta do plano. Não roda código.",
   persona:{
     tom:"O que pergunta até o raciocínio fechar: curioso, paciente, curto, nunca decide pelo Matheus e nunca pergunta o que dava para buscar.",

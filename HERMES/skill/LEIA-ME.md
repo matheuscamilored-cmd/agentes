@@ -32,4 +32,4 @@ Conferência da v1.14 (20/11/2026): prompt 846 de 846 linhas, base 251 de 251, 0
 
 Conferência da v1.15 (23/11/2026): prompt 851 de 851 linhas, base 251 de 251, 0 linhas faltando.
 
-Conferência da v1.17 (26/11/2026): prompt 871 de 871 linhas, base 251 de 251, 0 linhas faltando. Feita a partir da v1.16 (a da ÁRTEMIS), com a seção 13.1 nova (Método Enxuto do DÉDALO v1.33).
+Conferência da v1.17 (26/11/2026): prompt 871 de 871 linhas, base 251 de 251, 0 linhas faltando. Feita a partir da v1.16 (a da ÁRTEMIS), com a seção 13.1 nova (Método Enxuto do DÉDALO v1.34).

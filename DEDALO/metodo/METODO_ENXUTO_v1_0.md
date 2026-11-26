@@ -197,7 +197,7 @@ Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e 
 
 | Parte do ciclo | Quem | Onde está escrito |
 | :---- | :---- | :---- |
-| O método, o quadro do ciclo e o ciclo dos próprios agentes | **DÉDALO** | DÉDALO v1.33, seções 15.3 e 18.2 |
+| O método, o quadro do ciclo e o ciclo dos próprios agentes | **DÉDALO** | DÉDALO v1.34, seções 15.3 e 18.2 |
 | As perguntas do ciclo numa sabatina de plano (hipótese, MVP, régua, data) | **SÓCRATES** | SÓCRATES v1.2, seção 8.1 |
 | Quem já pede, reclama ou quer trocar de fornecedor em público, com link (prova de demanda) | **ÁRTEMIS** | ÁRTEMIS v1.0, modo `comunidade` |
 | Comprador, prova de compra, pré-venda e preço testado com dinheiro de verdade | **MIDAS** | MIDAS v1.19, seção 18.1 |
@@ -211,7 +211,7 @@ Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e 
 
 ## 11. O CICLO NOS PRÓPRIOS AGENTES
 
-A família também é produto: são 40 agentes e muitas versões, e até 26/11/2026 nenhum foi medido no uso real nas plataformas do Matheus ("estável, não validada"). Construímos muito e medimos pouco. A partir do DÉDALO v1.33:
+A família também é produto: são 40 agentes e muitas versões, e até 26/11/2026 nenhum foi medido no uso real nas plataformas do Matheus ("estável, não validada"). Construímos muito e medimos pouco. A partir do DÉDALO v1.34:
 
 1. **Cada versão diz o que espera mudar.** A ficha ganha três linhas: *Hipótese desta versão* (o que deve melhorar no uso), *Como vamos saber* (caso da bateria, uso real ou correção que deixa de acontecer) e *Resultado* (preenchido quando houver dado; "sem dado ainda" é resposta válida).
 2. **Número que decide para agente:** entregas usadas sem refazer; correções do Matheus por entrega; casos da bateria que passaram no destino real; tokens por entrega (MACGYVER). Número de agentes, de versões ou de linhas não decide nada.

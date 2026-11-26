@@ -4,7 +4,7 @@
 
 ## 0. O que mudou da v1.18 para a v1.19 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.33, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram).
+**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.34, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram). O DÉDALO pula a v1.33, reservada para outra conversa do mesmo dia (o DÉDALO como Jarvis).
 
 | Seção | Mudança |
 | :---- | :---- |
@@ -13,7 +13,7 @@
 | 18.1 (nova) | Venda como medida: prova de compra antes do produto; pré-venda como MVP (prazo, arrependimento, nota); preço testado com dinheiro de verdade; números do comercial por turma; mensagem ao comprador no dia seguinte; as três saídas na data da decisão. |
 | 22 (checagem) | Item 21. |
 
-**O ciclo desta versão (DÉDALO v1.33, seção 15.3).**
+**O ciclo desta versão (DÉDALO v1.34, seção 15.3).**
 - *Hipótese desta versão:* os MVPs comerciais abertos (cookies, velas e gerenciador de anúncios) passam a medir venda de quem não é da família e recompra por turma, em vez de total acumulado.
 - *Como vamos saber:* o registro do ciclo 1 do primeiro desses MVPs que rodar, com os números por turma e a mensagem do dia seguinte.
 - *Resultado:* sem dado ainda (26/11/2026).
@@ -24,7 +24,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py MIDAS/MIDAS_v1_18.md MIDAS/MIDAS_v1_19.md`: MIDAS/MIDAS_v1_18.md -> MIDAS/MIDAS_v1_19.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
 
-**Manifesto.** `MIDAS/MIDAS_v1_19.md` (163016 bytes, 953 linhas, SHA-256 `717c02c17b8f956b`), feita a partir de `MIDAS/MIDAS_v1_18.md` (158977 bytes, 937 linhas, SHA-256 `185ff2c6fc850e74`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `MIDAS/MIDAS_v1_19.md` (163084 bytes, 953 linhas, SHA-256 `006355cbad1b9885`), feita a partir de `MIDAS/MIDAS_v1_18.md` (158977 bytes, 937 linhas, SHA-256 `185ff2c6fc850e74`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
 

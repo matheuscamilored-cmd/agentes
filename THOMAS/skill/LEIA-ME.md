@@ -52,4 +52,4 @@ Conferência da v6.42 (26/11/2026): documento principal 1383 de 1383 linhas, bib
 
 Conferência da v6.44 (26/11/2026): documento principal 1394 de 1394 linhas, biblioteca 545 de 545, 0 linhas faltando. Feita a partir da v6.42 (ÁRTEMIS no mapa da seção 39 e a seção 16.6).
 
-Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, biblioteca 549 de 549, 0 linhas faltando. Feita a partir da v6.44 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.33).
+Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, biblioteca 549 de 549, 0 linhas faltando. Feita a partir da v6.44 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.34).

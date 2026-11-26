@@ -1,5 +1,5 @@
 [
- {"pasta":"DEDALO","slug":"dedalo","nome":"DÉDALO","prompt":"DEDALO_v1_33.md","refs":["DEDALO_v1_16_limites_plataformas.md","metodo/METODO_ENXUTO_v1_0.md"],
+ {"pasta":"DEDALO","slug":"dedalo","nome":"DÉDALO","prompt":"DEDALO_v1_34.md","refs":["DEDALO_v1_16_limites_plataformas.md","metodo/METODO_ENXUTO_v1_0.md"],
   "desc":"DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes."},
  {"pasta":"LUDO","slug":"ludo","nome":"LUDO","prompt":"LUDO_v1_11.md","refs":["LUDO_v1_7_base_conhecimento.md","LIFEFIT_v0_19_0_conferencia.md","LIFEFIT_v0_22_0_conferencia.md"],
   "desc":"LUDO, especialista em gamificação, motivação e recompensa (som, imagem, vibração) do Matheus. Use para pontos, níveis, metas, sequência de dias, festa de conclusão, engajamento e retenção com ética."},
