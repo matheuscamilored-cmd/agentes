@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.46 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_46_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.47 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_47_biblioteca.md` (a biblioteca inteira) e, desde a v6.47, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_46_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_47_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -55,3 +55,5 @@ Conferência da v6.44 (26/11/2026): documento principal 1394 de 1394 linhas, bib
 Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, biblioteca 549 de 549, 0 linhas faltando. Feita a partir da v6.44 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.34).
 
 Conferência da v6.46 (26/11/2026): documento principal 1475 de 1475 linhas, biblioteca 552 de 552, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.45 (onda 1 da revisão das coisas de fora e o pedido do SELDON). O `gerar_skill.py` passou a copiar a pasta `auditoria/` para a skill.
+
+Conferência da v6.47 (26/11/2026): documento principal 1479 de 1479 linhas, biblioteca 553 de 553, 0 linhas faltando. Feita a partir da v6.46 (ARIADNE no mapa da seção 39, na relação com os agentes e na seção 17).

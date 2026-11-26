@@ -1,0 +1,19 @@
+[
+ {
+  "onde": "site",
+  "nome": "Consultório Exemplo",
+  "endereco": "Rua Exemplo, nº 100",
+  "telefone": "(43) 99999-0000"
+ },
+ {
+  "onde": "google",
+  "nome": "Consultório Exemplo",
+  "endereco": "R. Exemplo 100",
+  "telefone": "+55 43 99999-0000"
+ },
+ {
+  "onde": "instagram",
+  "nome": "Consultório Exemplo",
+  "telefone": "(43) 98888-1111"
+ }
+]
