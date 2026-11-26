@@ -30,7 +30,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py MELIES/MELIES_v1_1.md MELIES/MELIES_v1_2.md`: 14 linhas fora, todas trocadas de propósito pelas versões novas da tabela acima (cabeçalho, nota de formato, seção 1, o "não entra" da 2.1, os contratos da MÍSTICA, do MURDOCK, do Thomas, do MACGYVER e da NYX, o título da 16, as ameaças, o pronto, os limites e os arquivos). O resto da v1.1 está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
 
-**Manifesto.** `MELIES/MELIES_v1_2.md` (46682 bytes, 517 linhas, SHA-256 `392f657ecfafa1d2`), feita a partir de `MELIES/MELIES_v1_1.md` (34393 bytes, 447 linhas, SHA-256 `2b49d68d72018168`); a ficha (esta); `scripts/cortar.py` e a licença do PeakCut; a skill regerada (`_skills/gerar_skill.py melies`). Base e bateria sem mudança.
+**Manifesto.** `MELIES/MELIES_v1_2.md` (46938 bytes, 517 linhas, SHA-256 `82e96aed2e6b735e`), feita a partir de `MELIES/MELIES_v1_1.md` (34393 bytes, 447 linhas, SHA-256 `2b49d68d72018168`); a ficha (esta); `scripts/cortar.py` e a licença do PeakCut; a skill regerada (`_skills/gerar_skill.py melies`). Base e bateria sem mudança.
 
 **Estado.** Estável, não validada: a bateria da v1.0 não rodou de novo; o `cortar.py` ainda não cortou um vídeo de verdade do Matheus nem rodou no PC dele; a transcrição pelo faster-whisper não foi testada (não está instalado, e não se instala sem o DIÓGENES e o Thomas).
 
@@ -39,7 +39,7 @@
 - *Como vamos saber:* no primeiro vídeo longo de verdade (live ou aula de 30 a 60 min): (1) quantos cortes o Matheus aprova sem mexer no início, no fim ou no gancho (meta: metade ou mais); (2) os tokens do `momentos --janelas 8` contra a transcrição inteira (`MACGYVER/scripts/medir_tokens.py`); (3) quanto tempo o `transcrever` leva no PC dele. Na primeira dublagem: quantos trechos passaram de 1,15x.
 - *Resultado:* sem dado ainda (26/11/2026).
 
-**Pontos novos em aberto.** (1) faster-whisper (pacote do PyPI, licença MIT, baixa o modelo na primeira vez, **de memória**): triagem do DIÓGENES e veredito do Thomas antes de instalar no PC; até lá, `--de-legenda`. (2) A opção de faixa de áudio em outra língua no YouTube Studio: conferir no canal do Matheus. (3) A NYX ainda não diz, do lado dela, que pode pedir cortes e dublagem ao MÉLIÈS: entra na NYX v1.3 (esteira dark, item 8 da onda 3). (4) O Kokoro não tem emoção nem tom: dublagem de vídeo emocionado pode soar plana; ouvir antes de publicar.
+**Pontos novos em aberto.** (1) faster-whisper (pacote do PyPI, licença MIT, baixa o modelo na primeira vez, **de memória**): triagem do DIÓGENES e veredito do Thomas antes de instalar no PC; até lá, `--de-legenda`. (2) A opção de faixa de áudio em outra língua no YouTube Studio: conferir no canal do Matheus. (3) A NYX ainda não diz, do lado dela, que pode pedir cortes e dublagem ao MÉLIÈS: entra na NYX v1.3 (esteira dark, item 8 da onda 3). (4) O Kokoro não tem emoção nem tom: dublagem de vídeo emocionado pode soar plana; ouvir antes de publicar. (5) A Voz da casa do Estúdio (1.8.0) tem só as vozes em português (Dora, Alex e Santa): dublar para o inglês ou o espanhol pede as vozes dessas línguas no Estúdio (o Kokoro tem), numa versão nova do Estúdio com o OK do Matheus.
 
 ---
 
