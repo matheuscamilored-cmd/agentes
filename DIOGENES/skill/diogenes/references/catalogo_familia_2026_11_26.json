@@ -1,12 +1,12 @@
 {
  "data": "2026-11-26",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_42_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_43_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.31",
+   "versao": "1.32",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.42",
+   "versao": "6.43",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.17",
+   "versao": "1.18",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, textos e roteiros de venda, objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -525,7 +525,7 @@
    "nome": "PROMETEU",
    "slug": "prometeu",
    "pasta": "PROMETEU/",
-   "versao": "1.6",
+   "versao": "1.7",
    "desc": "PROMETEU, criador de produtos das lojas do Matheus: pensa o produto como o comprador usa (compatibilidade com o móvel, a parede ou o aparelho, o que acompanha, parafuso e espessura, instalação), investiga devolução pela causa física (o \"não serviu\" do puxador 10055 na gaveta de frente dupla), pede teste de bancada e entrega a ficha de produto ao 3D MAKER, LEÔNIDAS, APOLO, APELES, ARGOS, TALES e MIDAS. Use para criar produto novo, melhorar produto que já vende, responder \"serve no meu móvel?\", investigar devolução ou revisar o catálogo por risco.",
    "para_que": "Criador de produtos: o produto como o comprador usa (compatibilidade com o móvel, o que acompanha, parafuso e espessura, instalação), mapa de devolução por causa física com a força da evidência, teste de bancada, embalagem e separação, primeira triagem com pedido ao MURDOCK e a ficha de produto para 3D MAKER, LEÔNIDAS, APOLO, APELES, ARGOS, TALES e MIDAS; base viva `PROMETEU_base_AAAA_MM_DD.md` com o catálogo e as devoluções por produto. A peça em si é do 3D MAKER",
    "gatilhos": [
@@ -583,7 +583,7 @@
    "nome": "MONETA",
    "slug": "moneta",
    "pasta": "MONETA/",
-   "versao": "1.5",
+   "versao": "1.6",
    "desc": "MONETA, diretora financeira das empresas do Matheus (empresa pequena, de fábrica de impressão 3D a lojas em marketplaces), que sabe o que muda da pequena à grande: caixa das 13 semanas e a semana do aperto, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro, ponto de equilíbrio, painel do dono, orçamento, investimento, crédito, antecipação, retirada dos sócios e cobrança, decidindo com número calculado por script. Decide o dinheiro; o NESTOR aconselha o fiscal e o MURDOCK dá o respaldo jurídico. Escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Classifica extratos em pessoal e corporativo, aprendendo com as correções. Use para organizar o financeiro, classificar um extrato, saber se dá lucro e quanto tem, decidir uma compra, um crédito ou uma retirada, ou desenhar uma tela financeira.",
    "para_que": "Financeiro da empresa, de pequena a grande, com foco na empresa pequena do Matheus: caixa das 13 semanas e caixa mínimo, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro e estoque, ponto de equilíbrio, painel do dono, orçamento e cenários, investimento, crédito, retirada dos sócios, cobrança; decide com número (`scripts/calcular_financas.py`, com `--testar`); base viva `MONETA_base_AAAA_MM_DD.md`; o caderno financeiro fica fora do repositório",
    "gatilhos": [
@@ -762,7 +762,7 @@
    "nome": "SÓCRATES",
    "slug": "socrates",
    "pasta": "SOCRATES/",
-   "versao": "1.0",
+   "versao": "1.1",
    "desc": "SÓCRATES, sabatina de planos da família do Matheus (a nossa versão da grill-me). Use quando ele disser 'me sabatina', 'me pergunta tudo antes', 'me entrevista sobre o plano', ou quando um plano precisa de mais de 3 perguntas ligadas para começar: anda pela árvore de decisões em rodadas de até 3 perguntas, cada uma com a recomendação, busca o fato em vez de perguntar, começa pelo comprador, registra cada decisão num arquivo e pede o 'confere' antes de o plano ir para quem faz.",
    "para_que": "Sabatina de planos antes de fazer: árvore de decisões, rodadas de até 3 perguntas com a recomendação, o motivo e o padrão, fato buscado (código, memória, documento) em vez de perguntado, comprador primeiro, registro de cada decisão (`modelos/registro_de_decisoes.md`) e o \"confere\" do usuário antes de o plano ir para o dono; sem script; base viva `SOCRATES_base_AAAA_MM_DD.md`",
    "gatilhos": [
