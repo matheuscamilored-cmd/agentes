@@ -1,6 +1,6 @@
-# ULISSES · Base viva de 23/11/2026
+# ULISSES · Base viva de 26/11/2026
 
-Base do `ULISSES_v1_0.md`. Fatos que mudam: os navegadores de cada lugar onde o Matheus trabalha, a ferramenta de fora que inspirou o agente e por que ela não foi instalada, as portas que já se sabe fechadas e as referências de segurança. Cada item tem a força (**executado**, **lido na fonte**, **de memória**) e a data. **Reconferir até 23/02/2027**; item vencido se usa marcado como vencido.
+Base do `ULISSES_v1_3.md` (a de 23/11/2026 inteira, mais a parte F, do modo mesa, e a linha da `mesa.mjs` na parte E). Fatos que mudam: os navegadores de cada lugar onde o Matheus trabalha, a ferramenta de fora que inspirou o agente e por que ela não foi instalada, as portas que já se sabe fechadas e as referências de segurança. Cada item tem a força (**executado**, **lido na fonte**, **de memória**) e a data. **Reconferir até 23/02/2027** (parte F: até 26/02/2027); item vencido se usa marcado como vencido.
 
 ## A. Os navegadores de cada lugar
 
@@ -49,3 +49,19 @@ Base do `ULISSES_v1_0.md`. Fatos que mudam: os navegadores de cada lugar onde o 
 | Playwright | 1.63.0 (nuvem); 1.56.1 (kit do TESEU) | Parte A |
 | Node | o da nuvem e o do kit do TESEU | |
 | `navegar.mjs` | 1.0 (23/11/2026), 25 conferências no `--testar` | `ULISSES/scripts/` |
+| `mesa.mjs` | 1.0 (26/11/2026), 40 conferências no `--testar` (com um agent-desktop falso) | `ULISSES/scripts/` |
+| agent-desktop | 1.3.1 lida pelo Thomas (commit `ce2ddf0`, 23/11/2026); a instalada no PC do Matheus **a confirmar** (`mesa.mjs estado`) | Parte F |
+
+## F. A mesa: programas do computador (desde a v1.3)
+
+| # | Item | Valor | Força e data |
+| :-- | :---- | :---- | :---- |
+| F1 | O motor | *agent-desktop*, da Vercel Labs (`vercel-labs/agent-desktop`, Apache-2.0). Lê a árvore de acessibilidade de um programa (UI Automation no Windows) e age por referência (`@s8f3k2p9:e3`). Sem modelo de IA dentro, sem rede (só `127.0.0.1`), sem telemetria, sem atualização automática | **Lido na fonte** (commit `ce2ddf0`, versão 1.3.1) em 26/11/2026 |
+| F2 | Como chegou | O Matheus instalou direto no PC, antes da triagem do DIÓGENES e da leitura do Thomas (revisão das coisas de fora, item 9). As duas foram feitas depois, em 26/11/2026 | **Lido** na revisão |
+| F3 | Veredito do DIÓGENES | Skills oficiais `agent-desktop` (4 altos, manifesto `2aa7441fec1d5338…`) e `agent-desktop-windows` (2 altos, manifesto `48a35b9dcd540244…`): **THOMAS**; os altos são falsos positivos (`~/` é a pasta de estado do programa; "silently" descreve falha). Não instalar as skills: o ULISSES é a casa | **Executado** em 26/11/2026 |
+| F4 | Veredito do Thomas | Pode ficar instalado com 6 ajustes e só o ULISSES usa, pela `mesa.mjs`: `THOMAS/auditorias/agent-desktop/LEITURA_AGENT_DESKTOP_2026_11_26.md` | **Lido** em 26/11/2026 |
+| F5 | O que é diferente no Windows | `type`, `right-click`, `double-click`, `focus` e `press` precisam de `--headed` (teclado e mouse de verdade; `press` cai na janela da frente). Escrever sem o teclado físico é `set-value` (a `mesa.mjs` usa por padrão). Janela minimizada não responde: `restore` antes. Programa em Chromium ou Electron demora a mostrar a árvore: retrato de novo com mais tempo | **Lido** na skill do Windows, 26/11/2026 |
+| F6 | Botões gêmeos | No Windows uma referência só age quando o elemento é único na janela; botões iguais em cada linha ("Excluir") voltam `AMBIGUOUS_TARGET` e nada acontece. A saída honesta é a ação por outro caminho (filtrar a lista até sobrar uma linha), nunca o clique por coordenada | **Lido**, 26/11/2026 |
+| F7 | Tentar de novo | Só quando o resultado diz `retry: safe` (nada foi entregue). Qualquer outro: ler o estado de novo (retrato) e decidir; repetir pode clicar ou enviar duas vezes | **Lido**, 26/11/2026 |
+| F8 | Ajustes no PC (o Matheus faz) | (1) `agent-desktop version` e mandar a versão; (2) conferir o arquivo (`gh attestation verify` ou o SHA-256 do `checksums.txt`); (3) negar a chamada direta no Claude Code (`Bash(agent-desktop:*)`); (4) sem servidor MCP; (5) sem a skill `jev-desktop` nem as oficiais; (6) apagar `.agent-desktop\sessions` e `.ulisses\mesa` depois de pedido com dado de cliente | **A confirmar** com o Matheus |
+| F9 | Ainda não visto | Nenhum programa de verdade foi lido ou tocado pela mesa; o formato da saída do `find` (`achar`) foi escrito pela documentação, sem rodar | **A conferir** no primeiro uso |

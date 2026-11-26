@@ -1,0 +1,15 @@
+{
+  "nome": "exemplo-bloco-de-notas",
+  "objetivo": "Ler o que está aberto no Bloco de Notas e escrever uma linha no campo do texto, sem salvar",
+  "programas": ["notepad"],
+  "seguranca": {
+    "teclado_fisico": false,
+    "palavras_liberadas": [],
+    "teclas_liberadas": [],
+    "sem_nome_ok": false,
+    "fechar_programa": false,
+    "dados_pessoais_ok": false,
+    "ok_do_matheus": null
+  },
+  "limites": { "acoes": 10 }
+}
