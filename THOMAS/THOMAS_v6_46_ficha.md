@@ -29,9 +29,9 @@
 **Ciclo desta versão (DÉDALO 15.3).**
 - *Hipótese desta versão:* a primeira auditoria completa (a do Estúdio de Vídeo) sai com mapa, lista de cobertura validada por script, achados com a fronteira e a prova, e o que ficou de fora dito no topo, em vez de uma lista de achados sem cobertura; e o código novo passa a marcar cada atalho (`atalho:`).
 - *Como vamos saber:* na rodada 1 do Estúdio, os dois validadores (`validate-coverage-ledger.cjs` e `validate-findings.cjs`) saem com 0; no próximo código entregue, `git grep -n "atalho:"` acha os atalhos com o limite e o quando trocar.
-- *Resultado:* sem dado ainda (26/11/2026). Os validadores e os testes deles nunca rodaram (primeiro uso no PC, `THOMAS/auditoria/LEIA-ME.md`).
+- *Resultado:* em parte (26/11/2026). A rodada 1 do Estúdio saiu com mapa, 20 unidades na lista de cobertura e o que ficou de fora no topo (`THOMAS/auditorias/estudio-de-video/rodada-1/`). O `findings.json` passou no esquema e a lista bate com os achados, conferidos em Python; os validadores em Node ainda não rodaram (primeiro uso no PC). O segundo olhar mudou o resultado: achou 2 problemas que eu não tinha visto (um deles o único alto) e baixou um de alto para médio. Lição: quando o achado nasce de "a pessoa grava o que o servidor deveria gravar", testar cada campo que ela grava, um por um.
 
-**Pontos novos em aberto.** (1) Rodar `node --test` dos validadores no PC. (2) Primeira auditoria completa com os arquivos: o Estúdio de Vídeo (onda 1 da revisão). (3) Casos novos na bateria do Thomas para a escada, o livro de atalhos e o segundo olhar.
+**Pontos novos em aberto.** (1) Rodar `node --test` dos validadores no PC. (2) Rodar os validadores em Node na rodada 1 do Estúdio (feita em 26/11; conserto no videomaker esperando o OK do dono). (3) Casos novos na bateria do Thomas para a escada, o livro de atalhos e o segundo olhar.
 
 ---
 

@@ -1,0 +1,447 @@
+[
+ {
+  "verdict": "confirmed",
+  "fingerprint": "estudio-video:limite-do-dia-nao-enviado",
+  "title": "Membro passa do limite do dia de vídeos e imagens mudando a própria linha para nao_enviado",
+  "description": "O limite do dia é contado quando a linha nasce, sem as linhas nao_enviado. Enquanto o servidor espera a MiniMax ou a Venice, a linha fica enviando e sem tarefa, e a pessoa pode mudá-la para nao_enviado direto no Supabase com o próprio token. A vaga volta, ela pede de novo, e o servidor depois grava queued (vídeo) ou pronta (imagem) por cima. Resultado: pedidos pagos sem limite, na conta do estúdio.",
+  "root_cause": "O servidor grava com o token da pessoa, então a pessoa tem os mesmos direitos de UPDATE em status, tarefa e url. O gatilho de mudança só barra ir para nao_enviado depois que existe tarefa (vídeo) ou fora de enviando (imagem), e não barra sair de nao_enviado.",
+  "intended_behavior": "Só o servidor decide se um pedido foi enviado. nao_enviado é final, e a pessoa não muda status, tarefa nem url da própria linha.",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "api/video.js",
+    "line": 308,
+    "scope": "fetch (acao=criar)",
+    "description": "POST /api/video?acao=criar"
+   },
+   {
+    "kind": "propagation",
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 103,
+    "scope": "estudio_videos_antes_de_criar",
+    "description": "conta só as linhas do dia que não são nao_enviado"
+   },
+   {
+    "kind": "propagation",
+    "file": "api/video.js",
+    "line": 125,
+    "scope": "criarNaVenice",
+    "description": "a linha fica enviando enquanto a Venice responde (a MiniMax em criarNaMinimax, linha 158; a imagem em api/imagem.js, linha 90, leva 40 a 49 s)"
+   },
+   {
+    "kind": "propagation",
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 243,
+    "scope": "grant update",
+    "description": "authenticated pode mudar status, tarefa e url da própria linha"
+   },
+   {
+    "kind": "sink",
+    "file": "api/video.js",
+    "line": 136,
+    "scope": "criarNaVenice",
+    "description": "o servidor grava {tarefa, status: queued} por cima de nao_enviado (MiniMax na linha 169, imagem pronta em api/imagem.js, linha 108)"
+   }
+  ],
+  "evidence": [
+   {
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 134,
+    "description": "só barra ir para nao_enviado quando já há tarefa; sair de nao_enviado é livre"
+   },
+   {
+    "file": "supabase/4-venice-e-imagens.sql",
+    "line": 114,
+    "description": "na imagem, enviando pode ir para nao_enviado, e nada barra voltar"
+   },
+   {
+    "file": "api/imagem.js",
+    "line": 108,
+    "description": "mudarLinha(..., { status: 'pronta', arquivo }) grava por cima sem conferir o status de antes"
+   }
+  ],
+  "conditions": [
+   {
+    "kind": "authentication_level",
+    "description": "Conta liberada em estudio_membros com limite do dia maior que zero (não \"só ver\")."
+   },
+   {
+    "kind": "system_configuration",
+    "description": "A chave pública do Supabase e a URL do projeto, para falar com o PostgREST direto."
+   },
+   {
+    "kind": "timing_dependency",
+    "description": "Mudar a linha enquanto o servidor espera a IA: segundos no vídeo, 40 a 49 s na imagem."
+   }
+  ],
+  "execution": {
+   "attacker_perspective": "Membro comum do estúdio, com a própria sessão.",
+   "payloads": [
+    "PATCH /rest/v1/estudio_imagens?id=eq.<id da linha enviando> {\"status\":\"nao_enviado\"}"
+   ],
+   "instructions": [
+    "Pedir uma imagem (ou um vídeo) no estúdio.",
+    "Enquanto o botão conta os segundos, mudar a própria linha para nao_enviado pelo PostgREST.",
+    "Pedir de novo: o gatilho deixa passar, porque a primeira não conta mais.",
+    "As duas terminam prontas (ou queued) e cobradas."
+   ],
+   "observed_result": "Banco de teste local, limite 1: a linha \"um\" foi para nao_enviado, a \"dois\" passou, e as duas terminaram queued (agents/thomas/artifacts/poc_limite.log). Nada foi feito em produção."
+  },
+  "remediation": {
+   "strategy": "No banco: nao_enviado vira final (o gatilho recusa sair dele), e status, tarefa e url saem do GRANT de UPDATE de authenticated. As gravações do servidor passam para funções SECURITY DEFINER que exigem um segredo do servidor, conferido pelo sha256 contra o Vault (o mesmo jeito do LifeFit). Alternativa menor: o servidor assina (HMAC) o estado e confere antes de gravar."
+  },
+  "severity": {
+   "likelihood": {
+    "score": "medium",
+    "reason": "Pede uma conta de membro, a chamada direta ao Supabase e acertar a janela; o estúdio tem poucas pessoas, todas criadas pelo dono."
+   },
+   "impact": {
+    "score": "high",
+    "reason": "O limite do dia é a única trava de gasto por pessoa: sem ele, um membro gasta o saldo da MiniMax e da Venice até acabar."
+   },
+   "overall_severity": "high"
+  },
+  "confidence": {
+   "score": "high",
+   "reason": "Achado do segundo olhar, conferido na fonte e reproduzido no banco de teste local."
+  }
+ },
+ {
+  "verdict": "confirmed",
+  "fingerprint": "estudio-video:ssrf-link-venice",
+  "title": "Membro do estúdio faz o servidor buscar qualquer endereço e devolver a resposta (proxy aberto, SSRF com leitura)",
+  "description": "O link do vídeo da Venice fica na coluna url da linha da própria pessoa, e a pessoa pode mudar essa coluna direto no Supabase com o próprio token, em qualquer linha Venice dela (a url não fica fixa, nem depois de pronta). Ao baixar, o servidor busca esse link (qualquer https, seguindo redirecionamento) e devolve o corpo e o content-type para quem pediu.",
+  "root_cause": "O servidor confia num valor que a própria pessoa consegue gravar: o GRANT de UPDATE em url, status e tarefa existe porque o servidor grava com o token da pessoa, e arquivoDoVideo() só confere que o endereço é https.",
+  "intended_behavior": "O servidor só busca o link que a própria Venice devolveu para aquele pedido, e nunca segue redirecionamento para endereço interno.",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "api/video.js",
+    "line": 319,
+    "scope": "fetch (acao=baixar)",
+    "description": "GET /api/video?acao=baixar&id=<linha da pessoa>"
+   },
+   {
+    "kind": "propagation",
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 243,
+    "scope": "grant update",
+    "description": "authenticated pode mudar tarefa, status e url da própria linha"
+   },
+   {
+    "kind": "propagation",
+    "file": "supabase/4-venice-e-imagens.sql",
+    "line": 36,
+    "scope": "grant insert (provedor)",
+    "description": "authenticated cria linha com provedor venice"
+   },
+   {
+    "kind": "propagation",
+    "file": "api/video.js",
+    "line": 229,
+    "scope": "baixar",
+    "description": "v.url da linha vai para venice.arquivoDoVideo"
+   },
+   {
+    "kind": "sink",
+    "file": "api/_lib/venice.js",
+    "line": 253,
+    "scope": "arquivoDoVideo",
+    "description": "fetch(link, { redirect: 'follow' }) só com linkSeguro (https)"
+   },
+   {
+    "kind": "sink",
+    "file": "api/video.js",
+    "line": 219,
+    "scope": "repassarVideo",
+    "description": "o corpo e o content-type da resposta voltam para quem pediu"
+   }
+  ],
+  "evidence": [
+   {
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 243,
+    "description": "grant update (tarefa, status, url, erro, segundos_cobrados, apagado_em) on public.estudio_videos to authenticated"
+   },
+   {
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 131,
+    "description": "o gatilho de mudança só fixa a tarefa depois de gravada e barra voltar para nao_enviado; url e status ficam livres"
+   },
+   {
+    "file": "api/_lib/venice.js",
+    "line": 299,
+    "description": "linkSeguro aceita qualquer https"
+   },
+   {
+    "file": "api/_lib/venice.js",
+    "line": 253,
+    "description": "redirect: 'follow' leva de um https de fora para um http interno"
+   }
+  ],
+  "conditions": [
+   {
+    "kind": "authentication_level",
+    "description": "Conta liberada em estudio_membros (membro comum basta)."
+   },
+   {
+    "kind": "system_configuration",
+    "description": "A chave pública do Supabase (feita para ser pública) e a URL do projeto, para falar com o PostgREST direto."
+   }
+  ],
+  "execution": {
+   "attacker_perspective": "Membro comum do estúdio, com a própria sessão.",
+   "payloads": [
+    "PATCH /rest/v1/estudio_videos?id=eq.<id> {\"tarefa\":\"x\",\"status\":\"succeeded\",\"url\":\"https://site-do-atacante/redireciona\"}",
+    "https://site-do-atacante/redireciona -> 302 http://<serviço interno>/"
+   ],
+   "instructions": [
+    "Pedir um vídeo pela Venice no estúdio (cria a linha com provedor venice).",
+    "Com o token da própria sessão e a chave pública, mudar tarefa, status e url da linha pelo PostgREST.",
+    "Abrir /api/video?acao=baixar&id=<id>: o servidor busca o link, segue o redirecionamento e devolve o corpo."
+   ],
+   "observed_result": "Banco de teste local: o UPDATE passou como authenticated (agents/thomas/artifacts/poc_banco.log). Node local: arquivoDoVideo() com link https que redireciona para http em 127.0.0.1 devolveu \"SEGREDO-DO-SERVICO-INTERNO /metadados\" (poc_fetch.log). Nada foi feito em produção."
+  },
+  "remediation": {
+   "strategy": "Assinar o link: quando a Venice devolve o link, o servidor guarda junto uma assinatura HMAC (segredo só do servidor, sobre id da linha + link) e só busca link com assinatura válida. Buscar com redirect \"manual\" e seguir só para https fora de faixa interna, ou fixar os domínios da Venice. A mesma assinatura vale para a tarefa (achado 2)."
+  },
+  "severity": {
+   "likelihood": {
+    "score": "medium",
+    "reason": "Pede uma conta de membro e uma chamada direta ao Supabase; o estúdio tem poucas pessoas, todas criadas pelo dono."
+   },
+   "impact": {
+    "score": "medium",
+    "reason": "O servidor vira proxy com leitura completa para qualquer site, com o endereço da Vercel. O alcance interno é especulativo: as funções da Vercel rodam no AWS Lambda, que não tem endpoint de metadados, e não achamos serviço interno alcançável. O content-type escolhido só chega a quem pediu (XSS em si mesmo)."
+   },
+   "overall_severity": "medium"
+  },
+  "confidence": {
+   "score": "high",
+   "reason": "Caminho inteiro lido na fonte, as duas metades demonstradas localmente e o segundo olhar confirmou (com a correção do impacto)."
+  }
+ },
+ {
+  "verdict": "needs_validation",
+  "fingerprint": "estudio-video:tarefa-plantada",
+  "title": "Código de tarefa de outra pessoa plantado na própria linha",
+  "description": "A pessoa grava a tarefa da própria linha uma vez, direto no Supabase. O servidor consulta a MiniMax ou a Venice com a chave do estúdio e devolve o vídeo dessa tarefa, de quem for.",
+  "claimed_root_cause": "O servidor confia que a tarefa da linha foi ele que gravou; o índice único é só por pessoa (user_id, tarefa).",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "api/video.js",
+    "line": 319,
+    "scope": "fetch (acao=baixar)",
+    "description": "GET /api/video?acao=baixar&id=<linha da pessoa>"
+   },
+   {
+    "kind": "propagation",
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 43,
+    "scope": "estudio_videos_tarefa",
+    "description": "índice único por (user_id, tarefa): a mesma tarefa pode estar em duas contas"
+   },
+   {
+    "kind": "sink",
+    "file": "api/video.js",
+    "line": 232,
+    "scope": "baixar",
+    "description": "consultarVideo(v.tarefa) com a chave da MiniMax do estúdio e o vídeo volta para quem pediu"
+   }
+  ],
+  "evidence": [
+   {
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 131,
+    "description": "a tarefa só fica fixa depois de gravada: enquanto é nula, a pessoa escolhe"
+   },
+   {
+    "file": "api/_lib/minimax.js",
+    "line": 83,
+    "description": "consultarVideo usa só o código, com a chave do estúdio"
+   },
+   {
+    "file": "api/video.js",
+    "line": 207,
+    "description": "nomeDoArquivo põe o código inteiro da MiniMax no nome do arquivo baixado (a Venice só os 8 primeiros)"
+   },
+   {
+    "file": "api/video.js",
+    "line": 214,
+    "description": "o nome vai no content-disposition, inclusive do vídeo compartilhado"
+   },
+   {
+    "file": "supabase/1-criar-tabelas.sql",
+    "line": 134,
+    "description": "plantar a tarefa numa linha nao_enviado não gasta o limite do dia"
+   }
+  ],
+  "blockers": [
+   "Os códigos da Venice são uuid (não dá para adivinhar). Os da MiniMax são números e o código completo vaza no nome do arquivo de um vídeo compartilhado; mas quem recebe o compartilhado já pode baixar aquele vídeo, então o ganho é baixo. Falta saber se os números da MiniMax seguem sequência."
+  ],
+  "validation_plan": {
+   "local": "Olhar 10 códigos reais da MiniMax e da Venice na tabela (só os do dono) e ver se seguem sequência.",
+   "deployment": "Com duas contas de teste: plantar na conta B a tarefa de um vídeo da conta A e abrir o baixar da conta B."
+  }
+ },
+ {
+  "verdict": "confirmed",
+  "fingerprint": "estudio-video:limite-textos-cookie",
+  "title": "O limite de 40 textos por hora usa o id escrito no cookie",
+  "description": "O limite de textos pela Venice conta pelo \"u\" do cookie, que não é conferido com o token. Trocando o \"u\" a cada pedido, um membro passa do limite e gasta a conta da Venice. Há também uma corrida: a conta é lida antes de dois await e só gravada depois, então pedidos simultâneos passam juntos mesmo sem mexer no cookie.",
+  "root_cause": "sessaoDoPedido() devolve o \"u\" que veio no cookie (o cookie não é assinado) e escrever() usa esse valor como chave; a conta é lida e gravada em momentos diferentes, com espera no meio.",
+  "intended_behavior": "O limite conta pelo id da pessoa dono do token (o sub do JWT ou o id que o Supabase devolve).",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "api/dados.js",
+    "line": 324,
+    "scope": "fetch (acao=escrever)",
+    "description": "POST /api/dados?acao=escrever"
+   },
+   {
+    "kind": "propagation",
+    "file": "api/_lib/sessao.js",
+    "line": 32,
+    "scope": "decodificar",
+    "description": "u vem do cookie sem conferir"
+   },
+   {
+    "kind": "sink",
+    "file": "api/dados.js",
+    "line": 272,
+    "scope": "escrever",
+    "description": "pedidosDeTexto.get(sessao.u): a chave do limite"
+   }
+  ],
+  "evidence": [
+   {
+    "file": "api/dados.js",
+    "line": 288,
+    "description": "pedidosDeTexto.set(sessao.u, recentes)"
+   },
+   {
+    "file": "api/_lib/sessao.js",
+    "line": 43,
+    "description": "sessão ainda válida volta como veio, sem ir ao Supabase"
+   }
+  ],
+  "conditions": [
+   {
+    "kind": "authentication_level",
+    "description": "Conta de membro que pode criar (não \"só ver\")."
+   }
+  ],
+  "execution": {
+   "attacker_perspective": "Membro comum com a própria sessão.",
+   "payloads": [
+    "cookie __Host-estudio = base64url({\"a\":<token>,\"r\":<refresh>,\"e\":<futuro>,\"u\":\"qualquer-coisa-N\"})"
+   ],
+   "instructions": [
+    "Trocar o \"u\" do cookie a cada pedido de texto."
+   ],
+   "observed_result": "Teste local: dois cookies com o mesmo token e \"u\" diferentes viraram duas pessoas para sessaoDoPedido (agents/thomas/artifacts/poc_cookie.log)."
+  },
+  "remediation": {
+   "strategy": "Usar como chave o sub do token (ler o JWT) ou o id devolvido pelo membro(), e reservar a vaga (gravar a conta) antes do primeiro await. O limite em memória vale por instância: guardar a conta no banco se o gasto crescer."
+  },
+  "severity": {
+   "likelihood": {
+    "score": "low",
+    "reason": "Pede membro que mexa no próprio cookie."
+   },
+   "impact": {
+    "score": "low",
+    "reason": "Cada texto custa menos de 1 centavo de dólar; o dano é gasto, não dado."
+   },
+   "overall_severity": "low"
+  },
+  "confidence": {
+   "score": "high",
+   "reason": "Fonte e teste local batem."
+  }
+ },
+ {
+  "verdict": "confirmed",
+  "fingerprint": "estudio-video:cotacao-sem-login",
+  "title": "Cotação e lista de modelos da Venice respondem a cookie inventado",
+  "description": "A cotação (/video/quote) e a lista de modelos usam a chave da Venice do estúdio sem conferir se a pessoa é membro. O cookie não é assinado e, com a validade no futuro, volta como veio sem ir ao Supabase. Um cookie inventado mais um Origin falso (fácil fora do navegador) basta.",
+  "root_cause": "cotacao() e modelosVenice() não chamam membro(), e sessaoDoPedido() só confere o formato do cookie.",
+  "intended_behavior": "Só membro usa a chave da Venice do estúdio, como já faz o saldo.",
+  "trace": [
+   {
+    "kind": "entrypoint",
+    "file": "api/video.js",
+    "line": 311,
+    "scope": "fetch (acao=cotacao)",
+    "description": "POST /api/video?acao=cotacao (e GET acao=modelos-venice, linha 309)"
+   },
+   {
+    "kind": "propagation",
+    "file": "api/_lib/sessao.js",
+    "line": 43,
+    "scope": "sessaoDoPedido",
+    "description": "cookie com validade futura volta sem conferir o token"
+   },
+   {
+    "kind": "sink",
+    "file": "api/video.js",
+    "line": 255,
+    "scope": "cotacao",
+    "description": "chama a Venice com a chave do estúdio, sem membro()"
+   }
+  ],
+  "evidence": [
+   {
+    "file": "api/video.js",
+    "line": 248,
+    "description": "modelosVenice não confere membro"
+   },
+   {
+    "file": "api/video.js",
+    "line": 282,
+    "description": "saldo confere membro: a cotação deveria fazer o mesmo"
+   },
+   {
+    "file": "api/_lib/sessao.js",
+    "line": 30,
+    "description": "o cookie é JSON em base64url, sem assinatura"
+   }
+  ],
+  "conditions": [
+   {
+    "kind": "authentication_level",
+    "description": "Nenhuma conta: basta inventar o cookie."
+   }
+  ],
+  "execution": {
+   "attacker_perspective": "Qualquer pessoa na internet, fora do navegador.",
+   "payloads": [
+    "cookie __Host-estudio = base64url({\"a\":\"x\",\"r\":\"y\",\"e\":9999999999}) e Origin igual ao do estúdio"
+   ],
+   "instructions": [
+    "Mandar POST /api/video?acao=cotacao com o cookie inventado, repetidas vezes, variando o pedido para fugir do cache."
+   ],
+   "observed_result": "Teste local: sessaoDoPedido aceitou o cookie sem ir ao Supabase (agents/thomas/artifacts/poc_cookie.log). A chamada à Venice de verdade não foi feita."
+  },
+  "remediation": {
+   "strategy": "Chamar membro() na cotação e na lista de modelos, como no saldo. Mais para frente, assinar o cookie (HMAC) ou ler o sub do JWT."
+  },
+  "severity": {
+   "likelihood": {
+    "score": "medium",
+    "reason": "Não pede conta; só saber o caminho."
+   },
+   "impact": {
+    "score": "low",
+    "reason": "A cotação é de graça e tem cache; o risco é gastar o limite de pedidos da chave da Venice e travar o estúdio por um tempo."
+   },
+   "overall_severity": "low"
+  },
+  "confidence": {
+   "score": "high",
+   "reason": "Fonte lida pelos dois olhares; a parte do cookie reproduzida localmente."
+  }
+ }
+]

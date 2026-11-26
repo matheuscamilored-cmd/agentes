@@ -1,0 +1,2 @@
+cookie com u = id-inventado-1 -> sessao.u = id-inventado-1 (mesmo token: sessao.a = token-de-verdade-da-pessoa)
+cookie com u = id-inventado-2 -> sessao.u = id-inventado-2 (mesmo token: sessao.a = token-de-verdade-da-pessoa)

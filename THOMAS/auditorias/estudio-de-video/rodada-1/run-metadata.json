@@ -1,0 +1,18 @@
+{
+ "profile": "quick",
+ "scope_paths": [
+  "api/",
+  "regras.js",
+  "app.js",
+  "sw.js",
+  "vercel.json",
+  "package.json",
+  "supabase/"
+ ],
+ "target": "matheuscamilored-cmd/videomaker",
+ "source_ref": "047b123",
+ "date": "2026-11-26",
+ "run": 1,
+ "auditor": "Thomas v6.46",
+ "status": "complete-partial-coverage"
+}
