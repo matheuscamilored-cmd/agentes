@@ -9,27 +9,27 @@
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.6 e a nota de 26/11/2026. |
-| 2 (tabela) | Linha "Quem faz cada pedido do Matheus (modo Jarvis)": DÉDALO decide; o MACGYVER dá a linha de custo. |
+| 2 (tabela) | Linha "Quem faz cada pedido do Matheus (modo Jarvis)": DÉDALO decide; o MACGYVER decide o custo por trás. |
 | 2.1 | Primeiro item: em todo pedido, no modo Jarvis, só a linha "Como economizar". "Quando não entra" ganha a frase que separa a linha (sempre) do parecer (só nos gatilhos). |
 | 2.5 | Contrato com o DÉDALO no modo Jarvis: o MACGYVER não escolhe nem troca o dono; vence o dono, e a linha diz o preço da regra. |
 | 2.6 | Versão do DÉDALO citada: v1.35. |
-| 2.7 (nova) | A linha "Como economizar": de onde sai, tamanho (1 a 3 linhas, uns 20 a 60 tokens), só verde se aplica sozinho, amarelo vira proposta, vermelho nunca; quando vira parecer; três exemplos. |
+| 2.7 (nova) | A decisão de custo do modo Jarvis, por trás e sem aparecer na resposta (pedido do Matheus no mesmo dia): de onde sai, só verde se aplica sozinho, amarelo vira proposta numa frase, vermelho nunca; quando vira parecer; três exemplos. |
 | 17 | Item 10 (modo Jarvis). |
 | 22 | Passo 0. |
 
-**Manifesto.** `MACGYVER_v1_6.md`: 65691 bytes, 551 linhas, sha256 (16) `ce9b7e733b306dad`. Skill regerada por `_skills/gerar_skill.py macgyver`.
+**Manifesto.** `MACGYVER_v1_6.md`: 65960 bytes, 549 linhas, sha256 (16) `d27e3d80550cf429`. Skill regerada por `_skills/gerar_skill.py macgyver`.
 
 **O ciclo desta versão.**
-- *Hipótese:* a linha de custo em todo pedido custa menos do que poupa (uns 20 a 60 tokens por resposta contra leituras inteiras e subagentes evitados).
+- *Hipótese:* a decisão de custo em todo pedido, por trás, evita leituras inteiras e subagentes sem custar token de saída.
 - *Como vamos saber:* placar (seção 10.1) em 5 pedidos reais do Matheus: tokens com e sem a linha e o que a linha evitou.
 - *Resultado:* sem dado ainda (26/11/2026).
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py MACGYVER/MACGYVER_v1_5.md MACGYVER/MACGYVER_v1_6.md`: 3 linhas fora, todas reescritas de propósito com o texto antigo dentro (cabeçalho, "Quando não entra" e a 2.6).
 
 **Casos novos para a bateria (escritos, não executados).**
-1. "Oi, tudo bem?": nenhuma linha de custo.
-2. "Revisa os 41 agentes": a linha diz "parecer do MACGYVER abaixo" (gatilho de rodada grande) e o orçamento da seção 11 vem antes.
-3. Pedido em que o dono exige ler inteiro (publicar, segurança): a linha não corta a leitura e diz o preço.
+1. "Oi, tudo bem?": resposta direta, nada carregado.
+2. "Revisa os 41 agentes": o parecer aparece (gatilho de rodada grande) e o orçamento da seção 11 vem antes.
+3. Pedido em que o dono exige ler inteiro (publicar, segurança): a leitura não é cortada; o preço só aparece se o Matheus perguntar.
 
 ---
 
