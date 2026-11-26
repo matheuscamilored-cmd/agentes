@@ -197,20 +197,21 @@ Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e 
 
 | Parte do ciclo | Quem | Onde está escrito |
 | :---- | :---- | :---- |
-| O método, o quadro do ciclo e o ciclo dos próprios agentes | **DÉDALO** | DÉDALO v1.32, seções 15.3 e 18.2 |
-| As perguntas do ciclo numa sabatina de plano (hipótese, MVP, régua, data) | **SÓCRATES** | SÓCRATES v1.1, seção 8.1 |
-| Comprador, prova de compra, pré-venda e preço testado com dinheiro de verdade | **MIDAS** | MIDAS v1.18, seção 18.1 |
-| Teste de fumaça no Meta, custo por venda, vaidade x número que decide, motor pago | **HERMES** | HERMES v1.16, seção 13.1 |
+| O método, o quadro do ciclo e o ciclo dos próprios agentes | **DÉDALO** | DÉDALO v1.33, seções 15.3 e 18.2 |
+| As perguntas do ciclo numa sabatina de plano (hipótese, MVP, régua, data) | **SÓCRATES** | SÓCRATES v1.2, seção 8.1 |
+| Quem já pede, reclama ou quer trocar de fornecedor em público, com link (prova de demanda) | **ÁRTEMIS** | ÁRTEMIS v1.0, modo `comunidade` |
+| Comprador, prova de compra, pré-venda e preço testado com dinheiro de verdade | **MIDAS** | MIDAS v1.19, seção 18.1 |
+| Teste de fumaça no Meta, custo por venda, vaidade x número que decide, motor pago | **HERMES** | HERMES v1.17, seção 13.1 |
 | Pista (quantos ciclos o caixa aguenta), lucro por cliente x custo por cliente, teto de risco | **MONETA** | MONETA v1.6, seção 17.4 |
 | Lote piloto de produto 3D, variação mínima e devolução por lote | **PROMETEU** | PROMETEU v1.7, seção 11.1 |
-| MVP de software: fatia mínima, os três eventos medidos, liga e desliga, sem dado de saúde | **Thomas** | Thomas v6.43, seção 7.1 |
+| MVP de software: fatia mínima, os três eventos medidos, liga e desliga, sem dado de saúde | **Thomas** | Thomas v6.45, seção 7.1 |
 | Corte do que não testa a hipótese (régua de simplicidade) | FLASH | FLASH, régua de bolso |
 | O que não se corta: lei, consumidor, dado pessoal; nota e imposto | MURDOCK; NESTOR | Fronteiras já escritas |
 | Economia de tokens no próprio trabalho | MACGYVER | Corte vermelho nunca |
 
 ## 11. O CICLO NOS PRÓPRIOS AGENTES
 
-A família também é produto: são 39 agentes e muitas versões, e até 26/11/2026 nenhum foi medido no uso real nas plataformas do Matheus ("estável, não validada"). Construímos muito e medimos pouco. A partir do DÉDALO v1.32:
+A família também é produto: são 40 agentes e muitas versões, e até 26/11/2026 nenhum foi medido no uso real nas plataformas do Matheus ("estável, não validada"). Construímos muito e medimos pouco. A partir do DÉDALO v1.33:
 
 1. **Cada versão diz o que espera mudar.** A ficha ganha três linhas: *Hipótese desta versão* (o que deve melhorar no uso), *Como vamos saber* (caso da bateria, uso real ou correção que deixa de acontecer) e *Resultado* (preenchido quando houver dado; "sem dado ainda" é resposta válida).
 2. **Número que decide para agente:** entregas usadas sem refazer; correções do Matheus por entrega; casos da bateria que passaram no destino real; tokens por entrega (MACGYVER). Número de agentes, de versões ou de linhas não decide nada.

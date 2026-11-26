@@ -1,0 +1,75 @@
+{
+  "produto": "Agenda Fácil",
+  "cliente_ideal": "dono de estúdio de pilates",
+  "modo": "padrao",
+  "data": "2026-11-26",
+  "clientes": [
+    {
+      "nome": "Estúdio Exemplo",
+      "tipo": "empresa",
+      "estagio": "sabe da dor",
+      "frente": "dor",
+      "nota": 85,
+      "notas": {
+        "dor": 5,
+        "encaixe": 4,
+        "momento": 4,
+        "alcance": 4,
+        "prova": 4
+      },
+      "sinal": "A dona contou num fórum público que remarca aulas à mão toda semana.",
+      "prova": "Post em primeira pessoa com o tempo que gasta.",
+      "por_que_encaixa": "O produto remarca e avisa sozinho.",
+      "por_que_agora": "Post de três semanas, pedindo dica.",
+      "fonte": {
+        "titulo": "Como vocês remarcam aulas?",
+        "url": "https://forum.example.com/t/123",
+        "tipo": "fórum público",
+        "data": "2026-11-05",
+        "aberta": true
+      },
+      "canal": "responder no próprio tópico",
+      "abertura": "Vi sua pergunta sobre remarcar aulas no fórum. Fiz um app que remarca e avisa a aluna sozinho. Posso te mostrar em dois minutos se ainda faz sentido?"
+    },
+    {
+      "nome": "Clínica Exemplo Dois",
+      "tipo": "empresa",
+      "estagio": "pronto para comprar",
+      "frente": "troca",
+      "nota": 81,
+      "notas": {
+        "dor": 4,
+        "encaixe": 4,
+        "momento": 5,
+        "alcance": 3,
+        "prova": 4
+      },
+      "sinal": "A clínica avaliou o sistema concorrente com 1 estrela e escreveu que vai trocar em dezembro.",
+      "prova": "Avaliação pública na loja de apps, com o nome da clínica.",
+      "por_que_encaixa": "O produto faz o que ela diz que falta no concorrente: aviso automático.",
+      "por_que_agora": "Ela marcou a troca para dezembro.",
+      "fonte": {
+        "titulo": "Avaliação do app concorrente",
+        "url": "https://apps.example.com/app/123#review-9",
+        "tipo": "avaliação de app",
+        "data": "2026-11-20",
+        "aberta": true
+      },
+      "canal": "formulário de contato do site da clínica",
+      "abertura": "Li a avaliação de vocês sobre o aviso que não chega aos pacientes. Fiz um sistema em que o lembrete sai sozinho e dá para conferir quem recebeu. Posso mostrar como fica antes da troca de dezembro?"
+    }
+  ],
+  "resumo": "Exemplo inventado para mostrar o formato. Nenhum dado real.",
+  "padroes": [
+    {
+      "titulo": "Remarcação à mão",
+      "quantos": 2,
+      "leitura": "Quem tem até 3 salas ainda remarca por WhatsApp."
+    }
+  ],
+  "plano_7_dias": [
+    "Dia 1: falar com os 2 primeiros, uma mensagem por vez.",
+    "Dia 3: anotar quem respondeu e a objeção.",
+    "Dia 7: se ninguém respondeu, trocar a frente de busca."
+  ]
+}

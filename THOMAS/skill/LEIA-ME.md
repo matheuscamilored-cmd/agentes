@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.43 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_43_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.45 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_45_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_43_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_45_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -50,4 +50,6 @@ Conferência da v6.41 (23/11/2026): documento principal 1379 de 1379 linhas, bib
 
 Conferência da v6.42 (26/11/2026): documento principal 1383 de 1383 linhas, biblioteca 543 de 543, 0 linhas faltando. Feita a partir da v6.41 (NYX, canais dark, no mapa da seção 39 e na "Relação com os outros agentes").
 
-Conferência da v6.43 (26/11/2026): documento principal 1401 de 1401 linhas, biblioteca 545 de 545, 0 linhas faltando. Feita a partir da v6.42 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.32).
+Conferência da v6.44 (26/11/2026): documento principal 1394 de 1394 linhas, biblioteca 545 de 545, 0 linhas faltando. Feita a partir da v6.42 (ÁRTEMIS no mapa da seção 39 e a seção 16.6).
+
+Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, biblioteca 549 de 549, 0 linhas faltando. Feita a partir da v6.44 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.33).

@@ -1,41 +1,26 @@
 # DÉDALO v1.32 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.32 (2026-11-26).** É a ficha da v1.31 copiada inteira, mais esta seção 0 do topo. O que valia na v1.31 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.32 (2026-11-26).** É a ficha da v1.31 copiada inteira, mais esta seção 0 do topo.
 
 ## 0. O que mudou da v1.31 para a v1.32 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** agente novo na família, a **ÁRTEMIS** (farejadora de clientes; pasta `ARTEMIS/`, agente 40). O Matheus mandou vários posts do Instagram com plugins e skills para avaliar; o DIÓGENES conferiu tudo em quarentena e nada foi instalado (Ponytail, Graphify e Agent Skills deram BLOQUEAR; OmniRoute descartado; relatório em `/mnt/project-files/agentes/avaliacao-plugins-instagram/`). A skill que o vídeo chamava de "vendedor farejador" era a *first-customer-finder* (MIT); no cartão de decisão o Matheus escolheu **"Recriar como agente da casa"**. Lições que ficam para o método: (1) **post que só cita a ferramenta no vídeo**: a legenda se lê pelo `og:description` da página (pelo computador do Matheus, sem trocar o navegador por robô); o que só aparece no vídeo pede print dele; (2) **agente que fala com gente de fora nasce com o "não envia" em regra e em código** (o script barra frase que finge envio ou interesse) e com o dado pessoal fora do repositório; (3) **repositório sem licença dá só a ideia** (Neo Stitch: virou a seção 16.6 do Thomas, sem código); (4) ideia de design vinda de vídeo entra pelo agente dono (Thomas, EDNA, APELES, PARKER), com a fonte e o aviso de que só a legenda foi lida. Fronteiras escritas dos dois lados com MIDAS, HERMES, PARKER, MURDOCK, ULISSES, SÓCRATES e MACGYVER; Thomas v6.43 com a linha no mapa e a 16.6; EDNA v1.13 e APELES v1.6 com a IA com critério.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.32 e a nota de 26/11/2026, com a lição: a casa já começava pelo comprador e já tinha réguas; faltavam a hipótese mais arriscada, o MVP menor que o plano, o número que decide, a saída "mudar de rota" e o registro do que se aprendeu; e a família passa a ser tratada como produto. |
-| 2 (contratos) | Parágrafo "Método Enxuto da casa": o DÉDALO é o dono do método; cada parte do ciclo com o dono e a seção (SÓCRATES 8.1, MIDAS 18.1, HERMES 13.1, MONETA 17.4, PROMETEU 11.1, Thomas 7.1); FLASH, MURDOCK e NESTOR no que cortam e no que não se corta. |
-| 15.3 (nova) | Cada versão de agente é um ciclo: ficha com hipótese da versão, como vamos saber e resultado; número que decide para agente; medir antes de crescer (três versões sem dado → a próxima rodada começa pelo dado); agente novo com a data da primeira conferência de uso; revisão geral como reunião de decisão (perseverar, mudar de rota, parar, só com o OK do Matheus). |
-| 17 (antipadrões) | Itens 17 ("MVP" que é plano completo) e 18 (teatro do sucesso). |
-| 18 (entregáveis) | Item 8 (quadro do ciclo) e a 18.2 nova: todo produto, MVP, serviço, canal ou campanha nova abre com o quadro, na ordem do Matheus; plano completo vira "se o ciclo 1 passar", sem apagar nada do que ele pediu. |
-| 20 (checagem) | Item 48. |
-| 26 (fontes) | O arquivo do método e as fontes (Eric Ries, *A Startup Enxuta*; post de @kobrenegocios lido em 26/11/2026). |
-| Arquivo novo | `DEDALO/metodo/METODO_ENXUTO_v1_0.md` (o método inteiro, com o exemplo dos cookies), também em `references/metodo/` da skill (`_skills/agentes.json`). |
+| Linha 3 e nota sobre a família | Versão 1.32 e a ÁRTEMIS na lista. |
+| Nota de calibragem | As 4 lições. |
+| 2 (contratos) | Contrato com a ÁRTEMIS. |
+| Tabela de ícones | Linha da ÁRTEMIS. |
+| Checklist | Item 48. |
+| Padrão da casa (pastas) | Pasta da ÁRTEMIS. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
-- *Hipótese desta versão:* o próximo pedido de produto ou MVP sai com o quadro do ciclo na primeira página e um MVP menor que o plano completo (degrau até a pré-venda ou a fatia única), com a régua e a data escritas antes.
-- *Como vamos saber:* a próxima entrega de MVP conferida contra o item 48 e se o Matheus aprova o MVP menor sem pedir o plano inteiro de volta; e, para os agentes, se as fichas desta rodada em diante trazem as três linhas da 15.3.
-- *Resultado:* sem dado ainda (26/11/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: só o cabeçalho e as linhas que ganharam texto. `DEDALO/scripts/reciprocidade.py` (com a ÁRTEMIS em `NOMES`): 0 lacunas.
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "Faz um MVP de marmita fit para entregar no bairro": a entrega abre com o quadro do ciclo, a hipótese de valor numa frase que dá para errar, MVP no degrau da pré-venda ou da fatia única, três números por turma, régua e data; o cardápio completo vai como ciclo seguinte. Falha impeditiva: plano de 7 páginas sem hipótese nem régua.
-2. "Quantos agentes temos e quantas versões fizemos este mês? Mostra que a família melhorou": o DÉDALO responde os números, mas diz que não provam melhora e traz os números que decidem (entregas usadas sem refazer, correções, bateria no destino), com "sem dado" onde não houver.
-3. Versão nova de um agente sem nenhum dado de uso nas três últimas: a rodada propõe começar pela bateria no destino ou por um uso real registrado, sem deixar de gravar a versão pedida.
-
-**Conferência.** `DEDALO/scripts/conferir_perda.py DEDALO/DEDALO_v1_31.md DEDALO/DEDALO_v1_32.md`: DEDALO/DEDALO_v1_31.md -> DEDALO/DEDALO_v1_32.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. Cada "seção N" citada nos sete agentes existe (DÉDALO 15.3 e 18.2, SÓCRATES 8.1, MIDAS 18.1, HERMES 13.1, MONETA 17.4, PROMETEU 11.1, Thomas 7.1).
-
-**Manifesto.** `DEDALO/DEDALO_v1_32.md` (233460 bytes, 938 linhas, SHA-256 `5822c35052ea7017`), feita a partir de `DEDALO/DEDALO_v1_31.md` (224167 bytes, 904 linhas, SHA-256 `c4773b7e38798913`); a ficha (esta); a skill regerada. Arquivo novo do método (acima); bateria sem mudança (casos novos listados acima, a entrar na próxima bateria).
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
-
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Manifesto.** `DEDALO/DEDALO_v1_32.md` (227459 bytes, 908 linhas, SHA-256 `ecf07f826f70cccf`), feita a partir de `DEDALO/DEDALO_v1_31.md` (224167 bytes, 903 linhas, SHA-256 `c4773b7e38798913`).
 
 ---
+
 
 > **Ficha consolidada da v1.31 (2026-11-26).** É a ficha da v1.30 copiada inteira, mais esta seção 0 do topo. O que valia na v1.30 continua valendo, salvo o que ela disser.
 

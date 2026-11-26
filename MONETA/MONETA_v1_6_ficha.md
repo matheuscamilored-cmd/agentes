@@ -4,7 +4,7 @@
 
 ## 0. O que mudou da v1.5 para a v1.6 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.33, SÓCRATES v1.2, MIDAS v1.19, HERMES v1.17, MONETA v1.6, PROMETEU v1.7 e Thomas v6.45. **Número refeito no mesmo dia:** a rodada nasceu no PR #67 como DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16 e Thomas v6.43; a rodada da ÁRTEMIS (PR #68) saiu com os mesmos números e entra antes, então estas versões foram refeitas em cima das dela, com o mesmo conteúdo e os números seguintes (MONETA e PROMETEU não colidiram).
 
 | Seção | Mudança |
 | :---- | :---- |
@@ -13,7 +13,7 @@
 | 17.4 (nova) | Pista: custo de um ciclo, pista em ciclos (sem tocar o caixa mínimo), teto de risco e a lista do gasto que só acontece se o ciclo passar; lucro por cliente contra custo por cliente quando o motor é pago. |
 | 31 (checagem) | Item 17. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
+**O ciclo desta versão (DÉDALO v1.33, seção 15.3).**
 - *Hipótese desta versão:* todo teste de produto sai com o teto de risco e a pista em ciclos antes do primeiro gasto, e o equipamento caro fica para depois do ciclo 1.
 - *Como vamos saber:* o ciclo 1 dos cookies ou das velas: a seladora (ou o equipamento) só comprada se o ciclo passar, com o teto respeitado.
 - *Resultado:* sem dado ainda (26/11/2026).
@@ -24,11 +24,11 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py MONETA/MONETA_v1_5.md MONETA/MONETA_v1_6.md`: MONETA/MONETA_v1_5.md -> MONETA/MONETA_v1_6.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
 
-**Manifesto.** `MONETA/MONETA_v1_6.md` (132518 bytes, 1233 linhas, SHA-256 `b6b54d957beda259`), feita a partir de `MONETA/MONETA_v1_5.md` (129060 bytes, 1216 linhas, SHA-256 `b17ba9f349912551`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `MONETA/MONETA_v1_6.md` (132588 bytes, 1233 linhas, SHA-256 `94dee32030deaf5d`), feita a partir de `MONETA/MONETA_v1_5.md` (129060 bytes, 1216 linhas, SHA-256 `b17ba9f349912551`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
 
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um. A prova de demanda por sinal público vem da ÁRTEMIS (modo `comunidade`), já citada no DÉDALO e no SÓCRATES; o lado dela sobre o método fica para a próxima versão dela.
 
 ---
 

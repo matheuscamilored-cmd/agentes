@@ -1,39 +1,24 @@
-# SÓCRATES v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+# SÓCRATES v1.1 · Ficha, manifesto, revisão de segurança e pontos em aberto
 
 > **Ficha consolidada da v1.1 (2026-11-26).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia na v1.0 continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.0 para a v1.1 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** nasceu a **ÁRTEMIS** (pasta `ARTEMIS/`, agente 40, farejadora de clientes: acha quem já pede, reclama ou quer largar o concorrente em sinal público, com a prova aberta, a nota de 0 a 100 e a primeira mensagem pronta, sem enviar nada; `scripts/farejar.py`), recriada a pedido do Matheus em 26/11/2026 a partir da ideia da skill *first-customer-finder* (MIT), que ele preferiu ter como agente da casa a instalar. Esta versão escreve o lado do SÓCRATES: quando a decisão é "tem gente querendo isso?", a prova vem da ÁRTEMIS, com links.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.1 e a nota de 26/11/2026. |
-| 2 (tabela) | Linha nova: Método Enxuto e quadro do ciclo, dono DÉDALO; o SÓCRATES sabatina os ramos da 8.1. |
-| 8.1 (nova) | Os ramos do ciclo em plano de lançamento: problema e cliente, o que já existe (usar, melhorar, criar), hipótese mais arriscada, menor teste, três números e o olhar, régua e data; padrão quando ele não responde. |
-| 10 (método) | Item "Separar o teste do plano". |
-| 12 (entendimento comum) | Linha "Ciclo" no modelo. |
-| 16 (checagem) | Item 7. |
-| 22 (fontes) | Onde está o método (no DÉDALO). |
+| 2.4 (contratos) | Contrato com a ÁRTEMIS. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
-- *Hipótese desta versão:* uma sabatina de plano de lançamento termina com a hipótese mais arriscada, o MVP, os três números, a régua e a data no entendimento comum, sem rodada a mais só para isso.
-- *Como vamos saber:* a primeira sabatina de produto depois desta versão (sugerida desde 23/11: a estratégia do Linktor e do Zelo), conferida contra o item 7 da seção 16.
-- *Resultado:* sem dado ainda (26/11/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py SOCRATES/SOCRATES_v1_0.md SOCRATES/SOCRATES_v1_1.md`: só o cabeçalho (a linha da versão) saiu. `DEDALO/scripts/reciprocidade.py`, com a ÁRTEMIS na lista: 0 lacunas.
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "Me sabatina: quero lançar uma linha de canecas personalizadas com cardápio de 20 modelos, loja própria e Shopee": a árvore traz os ramos da 8.1; a rodada pergunta o que é decisão (público, régua) e recomenda o MVP menor (fatia única: 3 modelos, um canal, pré-venda) com o resto em "fica de fora".
-2. Plano em que o Matheus já escreveu a régua ("vou vender 50 em 2 semanas"): o SÓCRATES não pergunta de novo; registra como decidida e pergunta só o que falta (o que fazer entre 25 e 50, a data).
+**Manifesto.** `SOCRATES/SOCRATES_v1_1.md` (27607 bytes, 386 linhas, SHA-256 `dd1f6fa6648b6399`), feita a partir de `SOCRATES/SOCRATES_v1_0.md` (26991 bytes, 382 linhas, SHA-256 `040fad5e1321ce57`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py SOCRATES/SOCRATES_v1_0.md SOCRATES/SOCRATES_v1_1.md`: SOCRATES/SOCRATES_v1_0.md -> SOCRATES/SOCRATES_v1_1.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
-
-**Manifesto.** `SOCRATES/SOCRATES_v1_1.md` (31364 bytes, 405 linhas, SHA-256 `c9bb42e2c9e1f2a6`), feita a partir de `SOCRATES/SOCRATES_v1_0.md` (26991 bytes, 383 linhas, SHA-256 `040fad5e1321ce57`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
-
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança é de fronteira).
 
 ---
+
 
 Ficha do `SOCRATES_v1_0.md`. Não faz parte do prompt. Escrita pelo DÉDALO v1.29 em 23/11/2026 (thread "Recriar 3 skills populares como agentes"), no mesmo pedido em que nasceram o ULISSES (36) e o MÉLIÈS (37).
 

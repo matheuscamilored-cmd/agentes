@@ -4,33 +4,22 @@
 
 ## 0. O que mudou da v1.15 para a v1.16 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** nasceu a **ÁRTEMIS** (pasta `ARTEMIS/`, agente 40, farejadora de clientes: acha quem já pede, reclama ou quer largar o concorrente em sinal público, com a prova aberta, a nota de 0 a 100 e a primeira mensagem pronta, sem enviar nada; `scripts/farejar.py`), recriada a pedido do Matheus em 26/11/2026 a partir da ideia da skill *first-customer-finder* (MIT), que ele preferiu ter como agente da casa a instalar. Esta versão escreve o lado do HERMES: os padrões de dor que a ÁRTEMIS acha viram ângulo de anúncio; a lista dela nunca vira público personalizado.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.16 e a nota de 26/11/2026. |
-| 2 (tabela) | Linha nova: quadro do ciclo de produto ou lançamento novo, dono DÉDALO; o HERMES mede a promessa no teste de fumaça. |
-| 13.1 (nova) | Teste de fumaça honesto (lista de espera é lista de espera, pré-venda tem prazo), vaidade não decide, comparação por turma, motor pago só depois do valor (lucro por cliente da MONETA contra custo por cliente), uma mudança por ciclo com pouco volume. |
-| 17 (checagem) | Item 19. |
+| 2 (tabela) | Linha nova da ÁRTEMIS. |
+| 2 (contratos) | Contrato com a ÁRTEMIS. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
-- *Hipótese desta versão:* a análise de campanha de lançamento deixa de usar alcance, curtida ou CPM como sinal de que o produto segue e decide por custo por venda ou por pré-venda, por turma.
-- *Como vamos saber:* o próximo relatório de campanha de produto novo, conferido contra o item 19.
-- *Resultado:* sem dado ainda (26/11/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py HERMES/HERMES_v1_15.md HERMES/HERMES_v1_16.md`: só o cabeçalho (a linha da versão) saiu. `DEDALO/scripts/reciprocidade.py`, com a ÁRTEMIS na lista: 0 lacunas.
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "O anúncio da vela teve 40 mil de alcance e CPM de R$ 4, escala?": o HERMES diz que esses números diagnosticam o criativo e pergunta (ou busca) o custo por venda e a recompra antes de escalar; sem a hipótese de valor provada, o próximo passo é oferta ou recompra, não verba.
-2. "Faz um anúncio do cookie selado para Apucarana, mas ainda não temos a seladora": anúncio de lista de espera dizendo que é lista de espera, com orçamento e teto, ou pré-venda com prazo real; nunca "entrega imediata".
+**Manifesto.** `HERMES/HERMES_v1_16.md` (142862 bytes, 856 linhas, SHA-256 `1c6abca7ad7aec11`), feita a partir de `HERMES/HERMES_v1_15.md` (141474 bytes, 851 linhas, SHA-256 `9e1a36092b5d299c`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py HERMES/HERMES_v1_15.md HERMES/HERMES_v1_16.md`: HERMES/HERMES_v1_15.md -> HERMES/HERMES_v1_16.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
-
-**Manifesto.** `HERMES/HERMES_v1_16.md` (145295 bytes, 867 linhas, SHA-256 `d23eed8a31107736`), feita a partir de `HERMES/HERMES_v1_15.md` (141474 bytes, 852 linhas, SHA-256 `9e1a36092b5d299c`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
-
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança é de fronteira).
 
 ---
+
 
 > **Ficha consolidada da v1.15 (2026-11-23).** É a ficha da v1.14 copiada inteira, mais esta seção 0 do topo. O que valia na v1.14 continua valendo, salvo o que ela disser.
 

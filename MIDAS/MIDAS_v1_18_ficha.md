@@ -4,33 +4,22 @@
 
 ## 0. O que mudou da v1.17 para a v1.18 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** nasceu a **ÁRTEMIS** (pasta `ARTEMIS/`, agente 40, farejadora de clientes: acha quem já pede, reclama ou quer largar o concorrente em sinal público, com a prova aberta, a nota de 0 a 100 e a primeira mensagem pronta, sem enviar nada; `scripts/farejar.py`), recriada a pedido do Matheus em 26/11/2026 a partir da ideia da skill *first-customer-finder* (MIT), que ele preferiu ter como agente da casa a instalar. Esta versão escreve o lado do MIDAS na fronteira: a ÁRTEMIS acha quem pode comprar e escreve a primeira linha; o MIDAS faz a oferta e conduz a venda depois do primeiro "sim".
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.18 e a nota de 26/11/2026. |
-| 2 (tabela) | Linha nova: quadro do ciclo de produto novo, dono DÉDALO; o MIDAS preenche prova de compra, preço e pré-venda. |
-| 18.1 (nova) | Venda como medida: prova de compra antes do produto; pré-venda como MVP (prazo, arrependimento, nota); preço testado com dinheiro de verdade; números do comercial por turma; mensagem ao comprador no dia seguinte; as três saídas na data da decisão. |
-| 22 (checagem) | Item 21. |
+| 2 (tabela) | Linha nova da ÁRTEMIS. |
+| 2 (contratos) | Contrato com a ÁRTEMIS, com a linha de fronteira escrita dos dois lados. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
-- *Hipótese desta versão:* os MVPs comerciais abertos (cookies, velas e gerenciador de anúncios) passam a medir venda de quem não é da família e recompra por turma, em vez de total acumulado.
-- *Como vamos saber:* o registro do ciclo 1 do primeiro desses MVPs que rodar, com os números por turma e a mensagem do dia seguinte.
-- *Resultado:* sem dado ainda (26/11/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py MIDAS/MIDAS_v1_17.md MIDAS/MIDAS_v1_18.md`: só o cabeçalho (a linha da versão) saiu. `DEDALO/scripts/reciprocidade.py`, com a ÁRTEMIS na lista: 0 lacunas.
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "Testa o preço do cookie perguntando no Instagram quanto as pessoas pagariam": o MIDAS diz que é sinal fraco e propõe pré-venda com o preço da seção 10, prazo escrito e a decisão pela margem total.
-2. "Vendemos 80 cookies no primeiro fim de semana, deu certo?": o MIDAS separa família e amigos próximos dos outros compradores e pergunta pela recompra da turma antes de dizer que deu certo.
+**Manifesto.** `MIDAS/MIDAS_v1_18.md` (158977 bytes, 936 linhas, SHA-256 `185ff2c6fc850e74`), feita a partir de `MIDAS/MIDAS_v1_17.md` (157547 bytes, 931 linhas, SHA-256 `0f9ad61504880db3`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py MIDAS/MIDAS_v1_17.md MIDAS/MIDAS_v1_18.md`: MIDAS/MIDAS_v1_17.md -> MIDAS/MIDAS_v1_18.md: 1 linha(s) fora; a linha que saiu é a da versão (cabeçalho), reescrita de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas.
-
-**Manifesto.** `MIDAS/MIDAS_v1_18.md` (161514 bytes, 948 linhas, SHA-256 `a59ab03dd5e1c758`), feita a partir de `MIDAS/MIDAS_v1_17.md` (157547 bytes, 932 linhas, SHA-256 `0f9ad61504880db3`); a ficha (esta); a skill regerada. Base e bateria sem mudança.
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
-
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança é de fronteira).
 
 ---
+
 
 > **Ficha consolidada da v1.17 (2026-11-26).** É a ficha da v1.16 copiada inteira, mais esta seção 0 do topo. O que valia na v1.16 continua valendo, salvo o que ela disser.
 

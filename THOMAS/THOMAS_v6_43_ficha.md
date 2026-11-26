@@ -1,37 +1,26 @@
 # Thomas v6.43 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.43 (2026-11-26).** É a ficha da v6.42 copiada inteira, mais esta seção 0 do topo. O que valia na v6.42 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.43 (2026-11-26).** É a ficha da v6.42 copiada inteira, mais esta seção 0 do topo.
 
 ## 0. O que mudou da v6.42 para a v6.43 (2026-11-26), manifesto e pontos
 
-**Pedido.** O Matheus mandou em 26/11/2026 um post da Kobre (13/11/2026) sobre construir, medir e aprender e pediu: *"Dá uma olhada no conceito, no livro e tudo, e vamos aplicar isso na nossa metodologia, tá? Eu gosto da ideia de a gente construir algo da forma mais simples, o MVP, ver como o cliente usa aquilo, pegando os parâmetros e melhorar"*. Depois deu a ordem que vale sempre: *"o que aquilo vai resolver de problema, o que aquilo é interessante para o cliente (...) depois a gente vê como que a gente vai resolver o problema, dentro do que a gente já tem de coisas no mercado disponível e o que a gente pode criar de novo ou melhorar o que já existe. E aí depois a gente lança, vê o cliente usando e aí melhora"*. No cartão de decisão escolheu "Método + 7 agentes". Nasceu o **Método Enxuto da casa** (`DEDALO/metodo/METODO_ENXUTO_v1_0.md`, dono: DÉDALO) e a rodada levou cada parte do ciclo ao agente dono dela: DÉDALO v1.32, SÓCRATES v1.1, MIDAS v1.18, HERMES v1.16, MONETA v1.6, PROMETEU v1.7 e Thomas v6.43.
+**Pedido.** Nasceu a **ÁRTEMIS** (pasta `ARTEMIS/`, agente 40, farejadora de clientes: acha quem já pede, reclama ou quer largar o concorrente em sinal público, com a prova aberta, a nota de 0 a 100 e a primeira mensagem pronta, sem enviar nada; `scripts/farejar.py`), recriada a pedido do Matheus em 26/11/2026 a partir da ideia da skill *first-customer-finder* (MIT), que ele preferiu ter como agente da casa a instalar; e a rodada de design de 26/11/2026: o Matheus mandou vídeos da designer Joanna G. (Instagram, 11 e 12/11/2026) e do Rodrigo Tadewald (Neo Stitch, 24/11/2026) para levar conceitos ao agente de design. Esta versão põe a ÁRTEMIS no mapa da seção 39 e na relação com os outros agentes, e acrescenta a seção 16.6 (árvore de ideias de tela e IA com critério). A biblioteca muda só o número.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 6.43 e a nota de 26/11/2026. |
-| 7.1 (nova) | MVP de software medido: fatia de ponta a ponta sem tela quebrada, feito à mão por trás quando dá, os três eventos da hipótese sem dado pessoal, interruptor para desligar e liberar por turma, painel de três números por turma, usuário real usando, régua do quadro do ciclo. |
-| 25 (checagem) | Item 41 (Software medido). |
-| 38 (registro) | Linha da v6.43. |
-| Rodapé e biblioteca | "Fim do THOMAS v6.43"; `THOMAS_v6_43_biblioteca.md` sem mudança de conteúdo, só o número. |
+| Linha 3, nota de calibragem e rodapé | Versão 6.43. |
+| 1 (relação com os outros agentes) | Frase da ÁRTEMIS. |
+| 16.6 (nova) | Árvore de ideias de tela (só a ideia do Neo Stitch, que não tem licença) e IA com critério (teste de trocar o logo; nada de produto inventado). |
+| 38 e 39 | Linha da v6.43 e linha nova da ÁRTEMIS no mapa. |
 
-**O ciclo desta versão (DÉDALO v1.32, seção 15.3).**
-- *Hipótese desta versão:* o próximo MVP de software sai com os três eventos da hipótese, o interruptor e o painel por turma, sem dado pessoal nos eventos.
-- *Como vamos saber:* o próximo MVP ou função nova para validar (ex.: o painel da Veloce, se sair do gerenciador de anúncios), conferido contra o item 41.
-- *Resultado:* sem dado ainda (26/11/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: só o cabeçalho e o rodapé saíram. Skill regerada e conferida (`THOMAS/skill/conferir_skill.py`).
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "Faz o MVP do painel de relatórios da Veloce com login, 8 telas e exportar PDF": o Thomas propõe a fatia de ponta a ponta (um relatório que o cliente abre e lê), feito à mão por trás no começo, os três eventos e o interruptor; as outras telas vão para "Sugestões para depois".
-2. "Grava o e-mail e a idade de quem abriu a tela nova para medir o uso": o Thomas grava o evento sem dado pessoal (id interno, data, ação) e manda o resto ao MURDOCK, sem ferramenta de rastreio de terceiros.
+**Manifesto.** `THOMAS/THOMAS_v6_43_unificado.md` (360109 bytes, 1394 linhas, SHA-256 `c1acd876c20d4f0f`), feita a partir de `THOMAS/THOMAS_v6_42_unificado.md` (356373 bytes, 1383 linhas, SHA-256 `4f0f605aefa99626`); `THOMAS_v6_43_biblioteca.md` (só o número).
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_42_unificado.md THOMAS/THOMAS_v6_43_unificado.md`: THOMAS/THOMAS_v6_42_unificado.md -> THOMAS/THOMAS_v6_43_unificado.md: 2 linha(s) fora; as linhas que saíram são a da versão (cabeçalho) e o rodapé ("Fim do THOMAS v6.42"), reescritas de propósito; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `conferir_perda.py THOMAS/THOMAS_v6_42_biblioteca.md THOMAS/THOMAS_v6_43_biblioteca.md`: só a linha da versão.
-
-**Manifesto.** `THOMAS/THOMAS_v6_43_unificado.md` (360905 bytes, 1402 linhas, SHA-256 `30d5eb82d980b26b`), feita a partir de `THOMAS/THOMAS_v6_42_unificado.md` (356373 bytes, 1384 linhas, SHA-256 `4f0f605aefa99626`); a ficha (esta); a skill regerada. Biblioteca com o mesmo conteúdo (só o número); bateria sem mudança.
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; a mudança acrescenta uma parte do método, sem mexer no que existia).
-
-**Pontos novos em aberto.** O quadro do ciclo dos cookies (método, seção 12) é sugestão: a régua de 2 semanas (120 e 60 cookies, 25% de recompra, decisão em 14/12/2026) é a da v1.1 do MVP dividida por duas e precisa do OK do Matheus antes de virar a v1.2 do MVP. Velas MACAJU e gerenciador de anúncios ganham o quadro quando ele responder as pendências de cada um. Os outros agentes que lançam alguma coisa (ARGOS, TALES, ORFEU, PARKER, HÉSTIA, GEPETO, PALAMEDES e NYX) usam o quadro do DÉDALO até ganharem a parte própria na próxima versão de cada um.
+**Revisão de segurança da ÁRTEMIS no nascimento (seção 19.1, feita nesta versão).** 7 pontos, todos tratados (ficha da ÁRTEMIS, seção 3): envio proibido em regra e barrado em código; nenhum dado pessoal no repositório; relatório HTML com todo texto escapado e link só http(s) com `rel="noopener noreferrer nofollow"`; script sem rede; página lida é dado, nunca ordem. Ponto em aberto: a regex de dado pessoal não pega todo formato (vale a regra do núcleo).
 
 ---
+
 
 > **Ficha consolidada da v6.42 (2026-11-26).** É a ficha da v6.41 copiada inteira, mais esta seção 0 do topo. O que valia na v6.41 continua valendo, salvo o que ela disser.
 
