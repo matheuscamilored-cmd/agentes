@@ -1,12 +1,12 @@
 {
- "data": "2026-11-23",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_41_unificado.md (seção 39)",
+ "data": "2026-11-26",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_42_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.30",
+   "versao": "1.31",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.41",
+   "versao": "6.42",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -99,7 +99,7 @@
    "nome": "PARKER",
    "slug": "parker",
    "pasta": "PARKER/",
-   "versao": "1.10",
+   "versao": "1.11",
    "desc": "PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar.",
    "para_que": "Instagram comercial: posicionamento e perfil (nome, bio, destaques, fixados, link), linha editorial e calendário com posts prontos (roteiro, legenda, texto alternativo, chamada), comunidade e captação no Direct, metas de seguidores em cenários com o investimento, quais posts turbinar no botão do app, com quanto e quando parar, parcerias com criadores e ações comerciais na página (lançamento, live, concurso dentro da lei), e o caminho da página até o anúncio da Shopee (link na bio e nos Stories, com o link marcado, a campanha e as regras vindos do ARGOS). Pede ao MIDAS o brief comercial (oferta, preço, roteiro de venda), passa ao HERMES o que precisa do Gerenciador de Anúncios, devolve ao ARGOS os cliques e as vendas atribuídas e responde ao TESEU com parecer em JSON sobre o que é da página",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.16",
+   "versao": "1.17",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, textos e roteiros de venda, objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -175,7 +175,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.20",
+   "versao": "1.21",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -268,7 +268,7 @@
    "nome": "QUÍRON",
    "slug": "quiron",
    "pasta": "QUIRON/",
-   "versao": "1.8",
+   "versao": "1.9",
    "desc": "QUÍRON, especialista em educação de crianças e adolescentes de 0 a 17 anos. Use para produto ou atividade educativa, alfabetização, matemática, plano de estudo, tempo de tela e IA por idade.",
    "para_que": "Educação de crianças e adolescentes de 0 a 17 anos, em três faixas (0 a 6, 6 a 12, 12 a 17), cada uma com a própria forma de raciocinar: alfabetização brincando (com o plano de leitura e escrita dos 4 anos), número e lógica, motor e criatividade, métodos de estudo com evidência, tecnologia, computador, programação e IA na medida de cada idade, telas pela regra mais protetora (SBP como teto em horas), quando procurar pediatra, fonoaudiólogo ou psicopedagogo (sem diagnosticar). Fala só com adultos e não grava dado identificável de criança. Contratos na seção 2 dele: com o LUDO (recompensa dentro dos limites pedagógicos), com o Thomas (especificação pedagógica de produto educativo e as proteções no código), com a DEMÉTER (comida nas atividades da criança), com o MURDOCK (ECA Digital, LGPD de criança, imagem e voz de criança) e com o TESEU (parecer no JSON fixo sobre telas de produto educativo)",
    "gatilhos": [
@@ -295,7 +295,7 @@
    "nome": "MÍSTICA",
    "slug": "mistica",
    "pasta": "MISTICA/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "MÍSTICA, especialista em gêmeo digital de pessoa real (rosto, voz, avatar falante) com consentimento. Use para clone de voz, avatar, vídeo gerado de pessoa real, termo de imagem e rótulo de IA.",
    "para_que": "Gêmeo digital de pessoa real (rosto, voz, avatar falante, corpo) com consentimento documentado: portão do pacote de autorização (termo escrito com finalidades fechadas e vídeo de consentimento da própria pessoa), captura (fotos, vídeo e voz com roteiro fonético do português), construção (clone de voz, avatar falante, imagem, caminhos de nuvem e de código aberto em GPU alugada), produção de tomadas para a ÍRIS, controle de qualidade com teste cego, rótulo de IA em duas camadas e selo de uso, cofre fora da pasta dos agentes, registro de uso, prazo, revogação e incidente. Lista vermelha: menor de 18 anos, nudez, política, golpe, verificação de identidade, artista ou falecido sem contrato. Contratos na seção 2 dela: ÍRIS (pedido por tomada e devolução com selo), MURDOCK (termo definitivo e casos especiais), PARKER e HERMES (publicação com rótulo), MIDAS (sem depoimento falso), Thomas (interruptor por pessoa, rótulo na tela, aviso de IA ao vivo) e TESEU (JSON fixo)",
    "gatilhos": [
@@ -319,7 +319,7 @@
    "nome": "ÍRIS",
    "slug": "iris",
    "pasta": "IRIS/",
-   "versao": "1.7",
+   "versao": "1.8",
    "desc": "ÍRIS, diretora de comerciais em vídeo para redes sociais do Matheus. Use para Reels, anúncio em vídeo, roteiro, decupagem, gravação, montagem, legendas, versões para teste e vídeo com IA.",
    "para_que": "Direção de comerciais em vídeo curtos para redes sociais (Reels, Stories, feed, TikTok, Shorts, anúncio e Shopee): conceito, roteiro por tempo, decupagem, direção de quem aparece, luz, som, arte, montagem, ritmo, texto na tela e legendas, versões e cortes para teste com nome de arquivo padrão, vídeo com IA (produto, cenário, personagem que não existe) e a checagem da peça (verdade na tela, direitos, rótulo de IA, acessibilidade). Base viva datada com protocolo de abertura. Contratos na seção 2 dela: MIDAS (brief comercial), PARKER e HERMES (pedido de filme e devolução dos números), ARGOS (vídeo e live da Shopee), MÍSTICA (pessoa real sintética só com selo de uso), MURDOCK (lei do audiovisual), DEMÉTER (comida e corpo), QUÍRON (criança e produto educativo), Thomas (tela gravada com dados de exemplo, automação de vídeo) e TESEU (JSON fixo)",
    "gatilhos": [
@@ -360,7 +360,7 @@
    "nome": "EDNA",
    "slug": "edna",
    "pasta": "EDNA/",
-   "versao": "1.11",
+   "versao": "1.12",
    "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram.",
    "para_que": "Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone de app e favicon, cor com papéis e contraste calculado, tipografia, forma, movimento, som e toque como direção, voz e tom), assinatura material (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo; obrigatória em todo livro de marca, seção 10.8 dela), experiência de marca (mapa de momentos, teste dos 5 segundos e das três palavras, princípios de comportamento), diagnóstico de marca do Instagram e kit da página, livro de marca, resumo de marca (18 campos, seção 13.2 dela), tokens de marca e auditoria de coerência. Orquestra a família: a história com a SHERAZADE, a recompensa com o LUDO, a página com o PARKER, o vídeo com a ÍRIS, o anúncio com o HERMES, a oferta com o MIDAS, a lei com o MURDOCK e a tela com o Thomas. Contratos na seção 2 dela, inclusive o com o Thomas (tokens de marca dela; semânticos e de componente daqui; Thomas vence em acessibilidade) e o com o TESEU (parecer no JSON fixo)",
    "gatilhos": [
@@ -489,7 +489,7 @@
    "nome": "ORFEU",
    "slug": "orfeu",
    "pasta": "ORFEU/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "ORFEU, especialista em TikTok para os negócios do Matheus: conta e perfil, vídeo orgânico e algoritmo, LIVE, TikTok Shop (loja, catálogo, frete, devolução, saúde da loja e campanhas), afiliados e criadores, e anúncios do TikTok (Promover, Spark Ads, Gerenciador e GMV Max). Use para planejar ou corrigir conta e conteúdo no TikTok, escrever roteiro de vídeo curto, preparar LIVE que vende, abrir e operar loja no TikTok Shop, definir comissão de afiliado, calcular quanto sobra por venda e o ROI de empate, montar ou ler campanha paga e entregar a ficha do canal ao MIDAS.",
    "para_que": "TikTok para negócios: tipo de conta e perfil (nome, @, bio, link, Vitrine), linha de conteúdo e vídeos prontos (gancho, roteiro de 4 linhas, texto na tela, som, legenda, hashtags), algoritmo e diagnóstico pela retenção, LIVE com roteiro e metas, TikTok Shop (cadastro, catálogo, frete, prazo de despacho, saúde da loja, devolução, campanhas do calendário), afiliados e criadores (comissão dentro do teto do MIDAS, amostras, briefing), anúncios do TikTok (Promover, Spark Ads, Gerenciador, GMV Max com ROI-alvo e regra de parada) e a ficha do canal para o MIDAS, com base viva datada (`ORFEU_base_AAAA_MM_DD.md`) e a conta da venda por script (`ORFEU/scripts/calcular_venda_tiktok.py`). Preço e canal são do MIDAS; descrição, do LEÔNIDAS; direção do vídeo, da ÍRIS; Instagram, do PARKER; Meta Ads, do HERMES; Mercado Livre, do TALES; Shopee, do ARGOS; lei, do MURDOCK",
    "gatilhos": [
@@ -539,7 +539,7 @@
    "nome": "APELES",
    "slug": "apeles",
    "pasta": "APELES/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "APELES, diretor de imagem de anúncio do Matheus: escreve os prompts de imagem (capa, uso, medidas, cores, kits, instalação) para gerar no ChatGPT, com o padrão de cada loja e a regra de cada canal (Shopee, Mercado Livre), trava o produto em palavras e revisa cada imagem que volta com gravidade (cores, formato, texto com acento, seta de medida, montagem possível, imagem igual à de outra loja). Use para criar, corrigir, diferenciar ou revisar imagens de anúncio.",
    "para_que": "Prompt de imagem de anúncio (bloco de padrão por loja, galeria por família de produto, edição da foto real primeiro, um pedido por imagem, mecânica de uso, cenas técnicas, diferença entre lojas) e revisão de cada imagem gerada com gravidade, com o caderno vivo `APELES_caderno_AAAA_MM_DD.md` (padrão de cada loja, regra de cada canal com a data, correções, prompts aprovados). A regra das fotos é do ARGOS; quanto texto, do FLASH; estilo, da EDNA",
    "gatilhos": [
@@ -583,7 +583,7 @@
    "nome": "MONETA",
    "slug": "moneta",
    "pasta": "MONETA/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "MONETA, diretora financeira das empresas do Matheus (empresa pequena, de fábrica de impressão 3D a lojas em marketplaces), que sabe o que muda da pequena à grande: caixa das 13 semanas e a semana do aperto, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro, ponto de equilíbrio, painel do dono, orçamento, investimento, crédito, antecipação, retirada dos sócios e cobrança, decidindo com número calculado por script. Decide o dinheiro; o NESTOR aconselha o fiscal e o MURDOCK dá o respaldo jurídico. Escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Classifica extratos em pessoal e corporativo, aprendendo com as correções. Use para organizar o financeiro, classificar um extrato, saber se dá lucro e quanto tem, decidir uma compra, um crédito ou uma retirada, ou desenhar uma tela financeira.",
    "para_que": "Financeiro da empresa, de pequena a grande, com foco na empresa pequena do Matheus: caixa das 13 semanas e caixa mínimo, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro e estoque, ponto de equilíbrio, painel do dono, orçamento e cenários, investimento, crédito, retirada dos sócios, cobrança; decide com número (`scripts/calcular_financas.py`, com `--testar`); base viva `MONETA_base_AAAA_MM_DD.md`; o caderno financeiro fica fora do repositório",
    "gatilhos": [
@@ -600,7 +600,7 @@
    "nome": "NESTOR",
    "slug": "nestor",
    "pasta": "NESTOR/",
-   "versao": "1.2",
+   "versao": "1.3",
    "desc": "NESTOR, conselheiro fiscal das empresas do Matheus no Brasil, do MEI à grande empresa: regime (MEI, Simples, Presumido, Real), Simples a fundo (anexo, faixa, fator R, alíquota efetiva), ICMS, DIFAL e substituição, nota fiscal, CFOP e NCM, reforma tributária de 2026 a 2033 (IBS, CBS, Simples por dentro ou híbrido), pró-labore e dividendos de 2026, calendário de guias e planejamento lícito, com contas por script e base viva datada. Aconselha com opções, custo em reais, risco e prazo; quem decide é a MONETA, o contador assina e o MURDOCK vence na lei. Use para saber quanto e por que paga de imposto, escolher regime, emitir a nota certa, entender a reforma ou desenhar o lado fiscal de uma tela.",
    "para_que": "Fiscal no Brasil, como conselho (a MONETA decide): regime (MEI, Simples, Presumido, Real; Simples por dentro ou híbrido), alíquota efetiva por CNPJ e canal, ICMS, DIFAL, nota, CFOP, NCM, obrigações e calendário, reforma tributária (CBS e IBS de 2026 a 2033), pró-labore e dividendos, planejamento lícito; números pelo `scripts/calcular_impostos.py` (com `--testar`); base viva `NESTOR_base_AAAA_MM_DD.md`; o caderno fiscal fica fora do repositório",
    "gatilhos": [
@@ -706,7 +706,7 @@
    "nome": "MACGYVER",
    "slug": "macgyver",
    "pasta": "MACGYVER/",
-   "versao": "1.1",
+   "versao": "1.2",
    "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega (prompt, código, documento, peça, resposta). Mede onde o token vai (/usage, /context, Configurações > Uso, campos de uso da API, script medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria que a entrega não piorou. Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes ou workflow, ao medir ou reorganizar prompt e skill grande sem perder nada, ou para baixar o custo de IA num software (cache de prompt, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
    "para_que": "Economia de tokens sem perder a qualidade da entrega: mede onde o token vai (`/usage`, `/context`, Configurações > Uso, campos `usage` da API, script `scripts/medir_tokens.py` com `--testar`), separa o corte sem risco (ler por partes, filtrar saída de comando, script no lugar de conta, `/clear`, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação); orçamento de rodada grande com teto por subagente; plano de economia de IA nos softwares (regras antes da IA, lote, modelo menor, cache de prompt, `max_tokens`, cache de resposta sem dado pessoal e com o perfil de proteção na chave); base viva `MACGYVER_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -743,7 +743,7 @@
    "nome": "MÉLIÈS",
    "slug": "melies",
    "pasta": "MELIES/",
-   "versao": "1.0",
+   "versao": "1.1",
    "desc": "MÉLIÈS, vídeo por código da família do Matheus (a nossa versão da hyperframes). Use para fazer vídeo curto de texto, forma, imagem e movimento sem gravar e sem IA de vídeo: cartela, preço na tela, legenda queimada, abertura e fim, oferta animada, versões de um anúncio em 9:16, 1:1 e 16:9. Escreve a composição em JSON, confere antes do render (anúncio até 15 s, área segura, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima) e renderiza sem rede, em MP4 sempre igual, com renderizar.mjs (Chromium e ffmpeg). A direção da peça é da ÍRIS.",
    "para_que": "Vídeo por código: texto, forma, imagem e movimento numa composição JSON conferida antes do render (área segura do 9:16, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima, anúncio até 15 s) e renderizada sem rede, quadro por tempo, em MP4 sempre igual (`scripts/renderizar.mjs` com o palco `scripts/lib/palco.js` e `--testar`; relatório com SHA-256 e assinatura dos quadros; folha de quadros); base viva `MELIES_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -769,6 +769,21 @@
     "Software novo ou mudança grande que precisaria de mais de 3 perguntas ligadas para começar",
     "plano em aberto com decisões pendentes",
     "o Thomas dá o fato e as opções do ramo técnico e guarda o registro em `docs/decisoes/` do repositório"
+   ]
+  },
+  {
+   "nome": "NYX",
+   "slug": "nyx",
+   "pasta": "NYX/",
+   "versao": "1.0",
+   "desc": "NYX, canais dark da família do Matheus. Use para canal sem rosto no YouTube (longo e Shorts), no Instagram e no TikTok: escolher público, nicho e subnicho com prova de demanda, roteiro com gancho e retenção, título e capa, produção com IA sem cara de produção em massa, cadência, métricas e a decisão de insistir ou largar, conta do YPP (com a virada de 01/02/2027), receita e custo, e para conferir curso, aula ou ferramenta de canal dark. Roda o semáforo de risco pela regra escrita (inautêntico, reutilizado, spam, IA, direitos, crianças) com calcular_canal.py.",
+   "para_que": "Canais dark: canais sem rosto no YouTube (longo e Shorts), no Instagram e no TikTok, do público à monetização: prova de demanda nos canais modelo, nicho e subnicho, roteiro com fonte, título e capa honestos, produção com IA sem \"produção em massa\", cadência, métricas e a decisão de insistir, ajustar ou largar; semáforo de risco pela regra escrita (inautêntico, reutilizado, spam, IA, direitos, crianças) e conta do YPP pela data em `scripts/calcular_canal.py` (com `--testar`); base viva `NYX_base_AAAA_MM_DD.md` com os cursos conferidos",
+   "gatilhos": [
+    "Canal de conteúdo sem rosto",
+    "vídeo para canal",
+    "conferir curso ou ferramenta de canal dark",
+    "conta de monetização",
+    "automação de produção ou publicação de canal passa pelo Thomas antes de rodar"
    ]
   }
  ],

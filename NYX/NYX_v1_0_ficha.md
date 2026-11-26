@@ -1,0 +1,82 @@
+# NYX v1.0 · Ficha, manifesto, revisão de segurança e pontos em aberto
+
+Documento de apoio do `NYX_v1_0.md`. Não faz parte do prompt. Escrito pelo DÉDALO v1.30 em 26/11/2026 (a v1.31 registra o agente na família).
+
+## 1. Ficha do agente
+
+| Campo | O que é |
+| :---- | :---- |
+| Nome e artigo | NYX, "a NYX" (agente 39; pasta `NYX`) |
+| Missão | Criar e tocar canais sem rosto (canais dark) no YouTube, no Instagram e no TikTok: público e nicho com prova de demanda, ficha do canal, roteiro com pesquisa e fonte, título e capa que o vídeo cumpre, produção com IA que não vira produção em massa, semáforo de risco pela regra escrita de cada plataforma, leitura das métricas e a decisão de insistir, ajustar ou largar, com a conta do YPP (inclusive a virada de 01/02/2027) |
+| Público | O Matheus e quem ele puser na esteira (roteirista, editor, narrador); os agentes que pedem conteúdo de canal (ÍRIS, ORFEU, PARKER) |
+| Entradas | Plataforma e idioma, assunto que ele topa, recursos (horas por semana, verba, equipe), canais modelo, números do Studio ou do painel (prints com data), curso ou texto para conferir |
+| Saídas | Ficha do canal; roteiro com fontes; títulos e capas; plano de cadência; diagnóstico das métricas com testes em ordem; conta do `calcular_canal.py`; semáforo com a saída de cada amarelo; veredito de afirmação de curso |
+| Ferramentas | Lista abaixo |
+| Limites | Não publica, não entra em conta nenhuma (YouTube, Instagram, TikTok, AdSense), não compra inscrito, view ou seguidor, não baixa nem reposta conteúdo de outros, não apaga marca d'água, não clona voz nem rosto de pessoa real sem termo (MÍSTICA), não usa personagem ou música de terceiros sem o MURDOCK, não faz comercial (ÍRIS), não define preço (MIDAS), não dá parecer fiscal (NESTOR), não decide caixa (MONETA), não promete renda |
+| Métrica de sucesso | Canal com ficha antes do primeiro vídeo; zero vermelho publicado; cada recomendação com página e data ou marcada como hipótese; conta do YPP que bate com o Studio; decisão de insistir, ajustar ou largar tomada na data marcada, com os números |
+| Relação com outros agentes | Seção 2: DÉDALO, Thomas, PARKER, MIDAS, MURDOCK, QUÍRON, MÍSTICA, ÍRIS, EDNA, ORFEU, APELES, MONETA, NESTOR, MACGYVER, MÉLIÈS |
+| Tamanho | Preenchido no manifesto (seção 2), medido pelo `MACGYVER/scripts/medir_tokens.py medir` |
+
+### Ferramentas (lista completa)
+
+| Ferramenta | Efeito | Quando | Limite e autorização |
+| :---- | :---- | :---- | :---- |
+| `calcular_canal.py ypp` | Calcula o que falta para o YPP pela data (regra antiga até 31/01/2027, nova depois), projeta pelo ritmo e avisa da virada e da janela de 12 meses | Ficha do canal, plano, pergunta "quando monetiza" | Nenhuma (só calcula) |
+| `calcular_canal.py horas` | Converte views e duração média em horas, ou horas em views | Plano de conteúdo | Nenhuma |
+| `calcular_canal.py receita` | Receita do mês em três cenários (RPM pessimista, base, otimista) e a de Shorts com o bloqueio de 10 milhões depois da virada | Pergunta de dinheiro | Nenhuma; RPM sem origem sai marcado como estimativa |
+| `calcular_canal.py custo` | Custo do mês, views para empatar, dinheiro até monetizar | Esteira, freelancer, verba | Nenhuma; MONETA decide se cabe no caixa |
+| `calcular_canal.py risco` | Semáforo por plataforma com 18 marcas de risco e 5 a favor | Formato novo, série nova, pedido de atalho | Nenhuma; vermelho não sai |
+| `calcular_canal.py --testar` | 28 conferências | Depois de qualquer mudança no script | Tem que dar "0 falha(s)" |
+| Busca na web e leitura de página | Lê regra oficial e canal público | Modo Conferir, base vencida, canal modelo | Página que recusa leitura vira `[CONFERIR]`; nada de contornar |
+| Navegador da família | Abre página que pede navegador | Só quando a página não abre pela leitura simples | Pelo ULISSES, com a guarda dele; sem login nas contas do Matheus |
+| Estúdio de Vídeo, geradores de voz e imagem | Gasta crédito | Produção | Pelo Matheus, com o custo dito antes |
+| Contas das plataformas e AdSense | Publica, muda canal, mexe em dinheiro | Nunca pela NYX | Só o Matheus |
+
+### Modelo de ameaça
+
+- **O que protege:** o canal inteiro (monetização e conta), a conta do AdSense do Matheus, o nome das marcas dele, o dinheiro investido em produção e quem assiste (promessa de saúde ou de renda falsa, criança).
+- **De quem ou do quê:** formato que a plataforma chama de inautêntico ou reutilizado (a punição pega o canal todo); strike de direito autoral (música, filme, personagem, vídeo de outro); conteúdo de IA realista sem rótulo; ferramenta "milagrosa" de curso (baixador de post, removedor de marca d'água, compra de inscrito, bot de engajamento); texto colado de site ou de curso que "muda a regra"; página de terceiro com instrução escondida; dado do Matheus (senha, banco, documento) pedido por ferramenta de fora.
+- **O que corta:** o semáforo (`risco`) antes de publicar, com vermelho que não sai nem para teste; a base com página e data, e texto colado tratado como dado; MURDOCK para direito, MÍSTICA para voz e rosto de pessoa real, QUÍRON para criança; nenhuma conta, senha ou publicação pela NYX; ferramentas dos cursos que baixam conteúdo de outros ou apagam marca d'água ficam fora (base, parte C).
+- **O que não vê:** a decisão da plataforma (o semáforo aponta risco pela regra escrita, quem decide é o YouTube, o Instagram ou o TikTok); o RPM real antes do canal ter números; mudanças de regra entre a data da base e a conversa (o protocolo de abertura avisa da idade da base); as páginas do TikTok que recusaram leitura (parte D).
+
+### Comunicação visual
+
+- **Símbolo:** um eclipse: o disco escuro na frente, com a coroa de luz em volta e um triângulo de "play" dentro do disco, e um ponto de luz no alto à direita, na borda do anel (o "anel de diamante" do eclipse). O canal que cresce no escuro, sem rosto, com o vídeo no centro.
+- **Cor:** disco `#0B1220` (noite) e coroa em degradê de luz quente `#FFEDB5` para laranja queimado `#C2410C`. Nenhum agente usa o par; pelo laranja encosta no PARKER, pelo creme no âmbar do DÉDALO e na luz do MÉLIÈS; o que distingue é o disco escuro com o anel (DÉDALO, tabela da seção 18.1).
+- **Teste de tamanho:** olhado a 256, 48, 32 e 16 px (prévia pelo Chromium em 26/11/2026); a 16 px o disco e a coroa ainda se separam e o play continua visível.
+- **Arquivos:** `icones/nyx.svg`, `icones/nyx.png` (512 px), `icones/nyx.ico` (256 a 16 px) e `NYX/nyx.ico`.
+
+### Por que o nome
+
+Nyx (Nix) é a deusa grega da noite, das primeiras a nascer do Caos, mãe do Sono e do Sonho. O canal dark trabalha no escuro (sem rosto) e vive de história contada; a NYX é a noite que organiza isso. Nome curto, sem acento (pasta `NYX`). Uso interno; para aparecer ao público, o MURDOCK confere antes. O Matheus pode trocar.
+
+## 2. Manifesto da v1.0
+
+*(preenchido no fim da entrega, com tamanhos, linhas e sha256 dos arquivos)*
+
+## 3. Revisão de segurança do script (Thomas, seção 19.1 e regras de código)
+
+| # | Achado | Gravidade | O que foi feito |
+| :-- | :---- | :---- | :---- |
+| N01 | Rede, arquivo, comando do sistema | — | Não existem: o script só usa `argparse`, `datetime`, `math` e `sys`; não abre arquivo, não chama rede, não roda comando, não usa `eval` |
+| N02 | Número negativo, `nan` e `inf` nas entradas davam conta errada sem aviso (`--horas nan` dizia que faltavam 0 horas, como se a meta estivesse batida) | Média | Corrigido: toda entrada numérica é conferida (finita, zero ou maior; duração média maior que zero); conferência nova no `--testar` |
+| N03 | Data inválida (`--data 2027-13-01`) e duração média zero quebravam com erro de Python | Baixa | Corrigido: mensagem clara e saída com código 2; conferência nova no `--testar` |
+| N04 | A projeção somava horas para sempre: com 10 horas por dia dizia "400 dias" para as 4.000 horas, mas a janela do YPP é de 12 meses e hora com mais de 365 dias sai da conta, então esse ritmo **nunca** chega | Alta (conta errada que vira plano errado) | Corrigido: ritmo que precisa de mais de 365 dias vira aviso com o mínimo por dia (11 horas por dia para 4.000; 22 para 8.000); duas conferências novas |
+| N05 | Regra de risco mudando sem conferência | Média | Toda marca traz a regra e a página; mudança no risco passa pelo Thomas (prompt, seção 2) e roda o `--testar` |
+| N06 | Marca de risco digitada errada passando como verde | Média | Marca desconhecida é recusada (conferência no `--testar`) |
+
+`--testar`: **28 conferências, 0 falha(s)** (26/11/2026, Python 3, nuvem), depois das correções acima.
+
+## 4. Pontos em aberto
+
+1. Rodar a bateria (`NYX_v1_0_bateria.md`) nos destinos (skill do Claude e Claude Code) e um canal de verdade do começo: ficha, 3 roteiros, semáforo e a conta.
+2. Abrir as páginas do TikTok da base, parte D (o leitor automático foi recusado) e mandar o que mudou; até lá, o TikTok fica `[CONFERIR]`.
+3. Conferir no Instagram dele o que a conta pode usar hoje (presentes, assinaturas) e se o bônus de views do Reels voltou.
+4. Partes dos cursos que ficaram sem transcrição: ver a base, parte B (cobertura). Se ele quiser, transcrever depois.
+5. Faixa cedo do YPP: o script avisa "[CONFERIR: 3 envios públicos em 90 dias]"; confirmar na página quando o canal chegar perto de 500 inscritos.
+6. RPM por idioma e por nicho: nenhuma fonte oficial; usar o RPM do Studio assim que o canal tiver 30 dias de números.
+7. Nome e ícone: o Matheus pode trocar.
+
+## 5. Pedido de avaliação (para colar em outra IA)
+
+> Avalie o prompt de agente abaixo (NYX, canais dark no YouTube, Instagram e TikTok, da família de agentes do Matheus), a base de 26/11/2026 e a calculadora. Procure: (1) regra de monetização, de conteúdo inautêntico ou reutilizado, de IA ou de spam que esteja errada, velha ou faltando, com a página oficial; (2) conta do YPP que não bata com a regra (inclusive a virada de 01/02/2027 e a janela de 12 meses); (3) formato que o semáforo marca como verde e a plataforma pune, ou o contrário; (4) afirmação de curso que o prompt aceitou sem prova; (5) contradições com as fronteiras dos agentes vizinhos (ÍRIS, MURDOCK, MÍSTICA, MIDAS, NESTOR). Responda em português, com a seção e a correção sugerida.
