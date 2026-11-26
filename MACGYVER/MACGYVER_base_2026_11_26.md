@@ -1,4 +1,6 @@
-# MACGYVER — BASE VIVA DE 22/11/2026
+# MACGYVER — BASE VIVA DE 26/11/2026
+
+> **Esta base (26/11/2026)** é a de 22/11/2026 copiada inteira, mais a parte I (MCP e conectores), pedida pelo Matheus no MACGYVER v1.5. Na parte B, a linha "MCP" continua valendo e a parte I a detalha. Preços sem mudança: a tabela continua `dados/precos_2026_11_22.json`.
 
 > Base de conhecimento datada do MACGYVER v1.0 (seção 10.1 do DÉDALO). O prompt guarda o método; os números que mudam ficam aqui. Cada atualização é um arquivo **novo** (`MACGYVER_base_AAAA_MM_DD.md`), partindo desta inteira; esta nunca é sobrescrita. Item vencido sai `[VELHO]`; item contradito vira "SUBSTITUÍDO em [data] por [item]".
 >
@@ -173,3 +175,40 @@ Comando: `python3 -I MACGYVER/scripts/medir_tokens.py familia <repo>` no ramo do
 - https://code.claude.com/docs/en/model-config.md (escolha de modelo e esforço no Claude Code; não aberta).
 - https://claude.com/pricing (planos da assinatura; não aberta).
 - https://arxiv.org/abs/2307.03172 (Lost in the Middle; bloqueada em 22/11/2026).
+
+---
+
+## I. MCP e conectores (26/11/2026)
+
+Fontes abertas e lidas em 26/11/2026 `[OFICIAL]`, salvo onde diz outra coisa:
+- Anthropic, "Code execution with MCP: building more efficient agents" (04/11/2025): https://www.anthropic.com/engineering/code-execution-with-mcp
+- Anthropic, "Introducing advanced tool use on the Claude Developer Platform" (24/11/2025): https://www.anthropic.com/engineering/advanced-tool-use
+- Anthropic, "Writing effective tools for agents": https://www.anthropic.com/engineering/writing-tools-for-agents
+- Claude Code, MCP: https://code.claude.com/docs/en/mcp (lida por `grep`, 178 KB); Agent SDK, tool search: https://code.claude.com/docs/en/agent-sdk/tool-search
+- Cloudflare, "Code Mode: give agents an entire API in 1,000 tokens": https://blog.cloudflare.com/code-mode-mcp/ `[SECUNDÁRIA]` (a rede bloqueou a página; vale o título e o resumo da busca)
+- Atlassian Labs, *mcp-compressor* (anúncio no blog da Atlassian e PyPI 0.40.2, lido em 26/11/2026) `[SECUNDÁRIA]`; o repositório no GitHub não abriu daqui e a licença não foi conferida.
+
+**I1. Os dois ralos.** Definições de ferramenta no contexto e resultado intermediário passando pelo modelo. Exemplo da Anthropic: uma transcrição de reunião de 2 horas passando do Drive para o Salesforce custa uns 50 mil tokens a mais; com o código chamando as ferramentas, um caso caiu de 150 mil para 2 mil tokens (98,7%).
+
+**I2. Busca de ferramentas (tool search).** Na API: `defer_loading: true` por ferramenta ou por servidor inteiro (`mcp_toolset` com `default_config`), com exceções carregadas sempre; busca por regex ou BM25. Números do artigo: ~85% menos tokens nas definições; ~8,7 mil tokens com a busca contra ~77 mil sem ela, com mais de 50 ferramentas MCP (só 5 servidores comuns, 58 ferramentas, já somam ~55 mil; a Anthropic viu 134 mil antes de otimizar); acerto de 49% para 74% (Opus 4) e de 79,5% para 88,1% (Opus 4.5) nas avaliações de MCP. Não quebra o cache: o que é adiado fica fora do começo do pedido.
+
+**I3. Busca de ferramentas no Claude Code.** Ligada por padrão (sem `ENABLE_TOOL_SEARCH`). `auto` e `auto:N` deixam as definições entrarem inteiras até passarem de 10% (ou N%) da janela; `false` desliga. Negar `ToolSearch` em `permissions.deny` também faz as ferramentas MCP entrarem inteiras. `alwaysLoad: true` no servidor (ou `_meta["anthropic/alwaysLoad"]` na ferramenta) carrega sempre: "para um número pequeno de ferramentas que o Claude precisa em todo turno". Com a busca, o servidor que termina de conectar no meio do trabalho aparece na mesma rodada, e a falha de conexão de um servidor é contada ao modelo.
+
+**I4. Tamanho do que entra.** Descrição de ferramenta carregada sempre e instruções do servidor: cortadas em 4.096 caracteres; descrição achada pela busca: 16.384 (`CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` muda os dois). A busca lê o começo da descrição: as palavras de busca vão no início. Resultado: aviso acima de 10 mil tokens; teto `MAX_MCP_OUTPUT_TOKENS` padrão 25 mil (acima disso vira arquivo na pasta `tool-results` com o caminho na conversa); texto acima de 50 mil caracteres também vira arquivo; erro acima de ~11 mil caracteres fica com os 5 mil primeiros e os 5 mil últimos; resposta acima de 16 MiB falha. Servidor pode subir o teto de uma ferramenta com `_meta["anthropic/maxResultSizeChars"]`.
+
+**I5. Desligar sem apagar.** `/mcp` liga e desliga; `disabledMcpServers` (lista de servidores do usuário, de plugin e conectores do claude.ai desligados por projeto) e `enabledMcpServers` (para os que nascem desligados); `disabledMcpjsonServers` recusa servidor do `.mcp.json` do projeto.
+
+**I6. Chamada de ferramenta por programa (Programmatic Tool Calling).** Na API: a ferramenta marcada com `allowed_callers` é chamada de dentro da ferramenta de execução de código; o resultado vai para o script, não para o modelo. Artigo: 37% menos tokens em pesquisa complexa e melhora de acerto em avaliações de busca. Vale mais com dado grande, muitas chamadas em cadeia e chamadas em paralelo; documentar o formato do retorno.
+
+**I7. Exemplos de uso (`input_examples`).** Acerto de 72% para 90% em parâmetros complexos; somam tokens na definição, então só onde há erro de parâmetro.
+
+**I8. Resposta da ferramenta.** Parâmetro `response_format` com "concise" e "detailed": no exemplo do Slack, 72 contra 206 tokens (~1/3). Paginação, recorte, filtro e truncamento com padrões razoáveis; quando truncar, dizer ao modelo como pedir o resto. O Claude Code limita a 25 mil tokens por padrão.
+
+**I9. Code Mode (Cloudflare).** Duas ferramentas (`search` e `execute`) dão ao modelo a API inteira da Cloudflare em ~1.000 tokens, escrevendo código contra uma interface tipada `[SECUNDÁRIA]`.
+
+**I10. mcp-compressor (Atlassian Labs).** Proxy entre o cliente e os servidores: níveis de compressão da lista de ferramentas, formato TOON no resultado, modos que expõem o servidor como linha de comando e geração de cliente em shell, Python e TypeScript; o anúncio fala em "até 97%" `[SECUNDÁRIA]`. **Não instalado** (seção 15, item 12 do MACGYVER v1.5): fica no meio de todos os conectores. Ideias trazidas, reescritas: níveis de detalhe na lista, resultado compacto, servidor virando linha de comando.
+
+**I11. Medição da casa (26/11/2026)** `[CASA]`. `python3 -I MACGYVER/scripts/medir_tokens.py mcp` no ambiente da nuvem do Claude Code desta conversa (os plugins vêm sincronizados da conta do Matheus): 85 plugins, 732 skills, 238 servidores MCP de plugin, 8 plugins com ganchos. Lista de skills: ~3,6 mil tokens só nos nomes (entram sempre) e ~102 mil se todas as descrições entrassem (teto; o Claude Code corta as descrições quando a lista passa de 1% da janela, parte B). A maioria dos plugins é de áreas que a casa não usa (consultoria financeira, CRMs americanos, bancos de dados, Unity). No mesmo ambiente, a lista de ferramentas adiadas trazia 242 só do ElevenLabs e mais de 130 servidores de plugin que falharam ao conectar a cada sessão. O número exato da conversa sai do `/context` e do `/usage` no PC dele.
+
+**I12. Lição da casa (26/11/2026)** `[CASA]`. Nesta pesquisa, as páginas oficiais (até 270 KB) foram baixadas com `curl` e lidas por `grep` e um extrator de 10 linhas: só os trechos com números entraram na conversa. É o Code Mode sem montar nada.
+

@@ -2091,7 +2091,7 @@ const AGENTS = [
 },
 {
   id:"macgyver", nome:"MACGYVER", fem:false, papel:"Economia de tokens sem perder a qualidade da entrega",
-  a1:"#FFB38A", a2:"#A855F7", versao:"1.4", data:"26/11/2026",
+  a1:"#FFB38A", a2:"#A855F7", versao:"1.5", data:"26/11/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer a família de agentes, as conversas do Matheus e os softwares dele gastarem o mínimo de tokens que entrega o mesmo resultado: medir onde o token vai, cortar o que é desperdício puro, provar a troca antes de fazer e nunca cortar segurança, testes, leitura antes de publicar, fonte ou confirmação.",
   resumo:"Mede antes de cortar (/usage, /context, Configurações > Uso, campos de uso da API e o script medir_tokens.py, que mede arquivos, a família inteira e faz a conta de uma sessão com e sem cache e com e sem /clear). Classifica cada corte em verde (ler por partes, filtrar saída, script no lugar de conta, /clear, resposta do tamanho do pedido), amarelo (modelo ou esforço menor, subagente, carga em camadas de skill, lote: só com a bateria provando) e vermelho (segurança, testes, leitura antes de publicar, fonte, confirmação, enxugar agente com perda). Faz o orçamento de rodadas grandes com teto por subagente e ponto de parada, o parecer de camadas para o DÉDALO e o plano de economia de IA nos softwares para o Thomas.",
@@ -2111,7 +2111,8 @@ const AGENTS = [
     {v:"v1.1",d:"23/11/2026",t:"Fronteira com o ULISSES, o MÉLIÈS e o SÓCRATES",x:"Lados recíprocos de 23/11/2026 (nasceram o ULISSES, navegador; o MÉLIÈS, vídeo por código; e o SÓCRATES, sabatina de planos). Contratos com o ULISSES, o MÉLIÈS e o SÓCRATES. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
     {v:"v1.2",d:"26/11/2026",t:"Fronteira com a NYX",x:"Lados recíprocos de 26/11/2026 (nasceu a NYX, canais dark no YouTube, no Instagram e no TikTok). Linha nova na seção 2: custo em tokens de roteiros, pesquisas e transcrições de canal dark: o MACGYVER propõe, a NYX aplica. Contrato com a NYX. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
     {v:"v1.3",d:"26/11/2026",t:"Fronteira com a ÁRTEMIS",x:"Lados recíprocos de 26/11/2026: a busca em 5 frentes da ÁRTEMIS segue a régua do MACGYVER (ler só até o sinal, 2 linhas guardadas, parar quando a lista enche)."},
-    {v:"v1.4",d:"26/11/2026",t:"Modo enxuto, placar e passagem de conversa",x:"Seção 10.1 nova: modo enxuto (ideia do Ponytail: isto precisa existir?), placar de economia medido antes e depois, e o documento de passagem de conversa (ideia da handoff de mattpocock/skills). Só as ideias; nada instalado.",s:"atual"}
+    {v:"v1.4",d:"26/11/2026",t:"Modo enxuto, placar e passagem de conversa",x:"Seção 10.1 nova: modo enxuto (ideia do Ponytail: isto precisa existir?), placar de economia medido antes e depois, e o documento de passagem de conversa (ideia da handoff de mattpocock/skills). Só as ideias; nada instalado.",s:"atual"},
+    {v:"v1.5",d:"26/11/2026",t:"MCP e conectores enxutos",x:"Seção 10.2 nova: só fica ligado o que a conversa usa (o script medir_tokens.py mcp lista plugins, servidores, skills e ganchos), ferramentas adiadas numa busca só, conector devolvendo só o que precisa, dado grande por script, linha de comando quando dá o mesmo poder; Code Mode e chamada por programa nos softwares, com o Thomas; proxy de MCP de terceiros não entra. Base de 26/11/2026, parte I."}
   ],
   testes:[
     {t:"Scripts",d:"22/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 -I MACGYVER/scripts/medir_tokens.py --testar: 29 conferências (20 da escrita e 9 da revisão do Thomas); python3 -I MACGYVER/scripts/camadas.py --testar: 13. Todas passaram.",tot:{p:42,q:0,f:0},casos:[]},
