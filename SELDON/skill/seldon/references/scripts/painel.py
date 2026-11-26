@@ -3,6 +3,7 @@
 uso:
   python3 painel.py montar <publico.json> [--n 24] [--semente 7]   > painel.json
   python3 painel.py contar <reacoes.json>                           > contagem (texto)
+  python3 painel.py semear <lista_da_artemis.json>                  > publico.json (rascunho com a semente real)
   python3 painel.py --testar
 
 publico.json (o que o Matheus ou o dono do assunto sabe do público, com a fonte de cada traço):
@@ -15,6 +16,11 @@ O script reparte as N personas pelas cotas de cada eixo (maior resto, sem sortei
 cruza os eixos com semente fixa (o mesmo público e a mesma semente dão o mesmo painel) e IMPÕE o temperamento:
 pelo menos 30% céticas, 10% do contra e 30% indiferentes (a maioria real rola a tela sem parar).
 A IA escreve depois a vida de cada persona em cima desse esqueleto; o esqueleto não é dela.
+
+semear: a lista conferida da ÁRTEMIS (clientes com sinal público e fonte) vira o rascunho do publico.json. Os eixos
+estágio, frente e tipo saem da proporção real da lista; cada cliente vira um "sinal" (C01, C02...) com o texto do
+sinal e a fonte, e o montar dá um sinal a cada persona. Nome, abertura e contato do cliente NÃO entram (persona
+nunca é gente de verdade). Idade, renda e região não estão na lista: o rascunho avisa em "faltam".
 
 reacoes.json: lista de {"id": "P01", "rodada": 1..5, "parou": bool, "entendeu": bool,
   "intencao": 0..4 (0 nem a pau, 2 talvez, 4 compraria hoje), "objecao": "texto curto ou vazio",
@@ -50,14 +56,44 @@ def montar(publico, n=24, semente=7):
         colunas[eixo] = valores
     temp = [t for t, q in sorted(cotas(dict(TEMPERAMENTOS), n).items()) for _ in range(q)]
     rnd.shuffle(temp)
+    sinais = [x["id"] for x in publico.get("sinais", []) if x.get("id")]
+    ordem_sinais = rnd.sample(sinais, len(sinais)) if sinais else []
     painel = []
     for i in range(n):
         p = {"id": f"P{i + 1:02d}", "temperamento": temp[i]}
         for eixo, vals in colunas.items():
             p[eixo] = vals[i]
+        if ordem_sinais:  # a persona nasce em cima de um sinal real (semente da ÁRTEMIS)
+            p["sinal"] = ordem_sinais[i % len(ordem_sinais)]
         painel.append(p)
     return {"publico": publico.get("nome", "?"), "fonte": publico.get("fonte", "SEM FONTE: avisar"),
             "semente": semente, "n": n, "personas": painel}
+
+
+def semear(lista):
+    """Lista conferida da ÁRTEMIS -> rascunho do publico.json, só com o que a lista prova."""
+    clientes = [c for c in lista.get("clientes", []) if isinstance(c, dict)]
+    if not clientes:
+        raise ValueError("a lista da ÁRTEMIS não tem clientes")
+    eixos = {}
+    for campo, nome in (("estagio", "estágio"), ("frente", "frente"), ("tipo", "tipo")):
+        conta = Counter(str(c.get(campo) or "não disse") for c in clientes)
+        if len(conta) > 1:
+            eixos[nome] = {k: round(v / len(clientes), 3) for k, v in sorted(conta.items())}
+    sinais = []
+    for i, c in enumerate(clientes):
+        fonte = c.get("fonte") if isinstance(c.get("fonte"), dict) else {}
+        sinais.append({"id": f"C{i + 1:02d}", "sinal": str(c.get("sinal", ""))[:400], "estagio": c.get("estagio"),
+                       "frente": c.get("frente"), "fonte": fonte.get("url", ""), "aberta": fonte.get("aberta") is True,
+                       "data": fonte.get("data", "")})
+    abertas = sum(1 for x in sinais if x["aberta"])
+    return {
+        "nome": f"{lista.get('cliente_ideal', 'público')} (lista da ÁRTEMIS de {lista.get('data', '?')})",
+        "fonte": f"ÁRTEMIS, {len(sinais)} clientes com sinal público, {abertas} com fonte aberta; produto: {lista.get('produto', '?')}",
+        "eixos": eixos,
+        "sinais": sinais,
+        "faltam": "idade, renda e região não vêm da lista: acrescente com a fonte ou marque [SUPOSTO] no relatório",
+    }
 
 
 def contar(reacoes):
@@ -132,6 +168,23 @@ def _testar():
     ab = contar([dict(r, versao="A") for r in rs[:6]] + [dict(r, versao="B", intencao=1) for r in rs[:6]])
     conf(set(ab) == {"A", "B"} and ab["B"]["intencao_media"] == 1, "comparar A e B")
     conf(any("PEQUENO" in x for x in ab["A"]["alertas"]), "alerta de painel pequeno")
+    lista = {"produto": "X", "cliente_ideal": "dono de estúdio", "data": "2026-11-26", "clientes": [
+        {"nome": "Estúdio Verdadeiro", "abertura": "Oi!", "tipo": "empresa", "estagio": "sabe da dor", "frente": "dor",
+         "sinal": "remarca aulas à mão", "fonte": {"url": "https://f/1", "aberta": True, "data": "2026-11-05"}},
+        {"nome": "Clínica Real", "tipo": "empresa", "estagio": "pronto para comprar", "frente": "troca",
+         "sinal": "nota 1 para o concorrente", "fonte": {"url": "https://f/2", "aberta": False}}]}
+    sem = semear(lista)
+    conf(sem["eixos"]["estágio"] == {"pronto para comprar": 0.5, "sabe da dor": 0.5} and "tipo" not in sem["eixos"],
+         "semear: eixos da proporção real (o que não varia fica de fora)")
+    texto = json.dumps(sem, ensure_ascii=False)
+    conf("Estúdio Verdadeiro" not in texto and "Oi!" not in texto, "semear: sem nome nem abertura do cliente")
+    conf([x["id"] for x in sem["sinais"]] == ["C01", "C02"] and "1 com fonte aberta" in sem["fonte"], "semear: sinais e fonte")
+    pn = montar(sem, 6, 7)
+    conf(all(p.get("sinal") in ("C01", "C02") for p in pn["personas"]), "montar: cada persona nasce em cima de um sinal")
+    try:
+        semear({"clientes": []}); conf(False, "lista vazia recusada")
+    except ValueError:
+        ok += 1
     print(f"painel.py: {ok} conferências, todas passaram")
 
 
@@ -143,6 +196,8 @@ if __name__ == "__main__":
         n = int(a[a.index("--n") + 1]) if "--n" in a else 24
         s = int(a[a.index("--semente") + 1]) if "--semente" in a else 7
         print(json.dumps(montar(json.load(open(a[1], encoding="utf-8")), n, s), ensure_ascii=False, indent=1))
+    elif a[:1] == ["semear"] and len(a) >= 2:
+        print(json.dumps(semear(json.load(open(a[1], encoding="utf-8"))), ensure_ascii=False, indent=1))
     elif a[:1] == ["contar"] and len(a) >= 2:
         print(json.dumps(contar(json.load(open(a[1], encoding="utf-8"))), ensure_ascii=False, indent=1))
     else:
