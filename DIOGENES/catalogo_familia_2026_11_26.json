@@ -6,7 +6,7 @@
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.34",
+   "versao": "1.35",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -706,7 +706,7 @@
    "nome": "MACGYVER",
    "slug": "macgyver",
    "pasta": "MACGYVER/",
-   "versao": "1.4",
+   "versao": "1.6",
    "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega (prompt, código, documento, peça, resposta). Mede onde o token vai (/usage, /context, Configurações > Uso, campos de uso da API, script medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria que a entrega não piorou. Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes ou workflow, ao medir ou reorganizar prompt e skill grande sem perder nada, ou para baixar o custo de IA num software (cache de prompt, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
    "para_que": "Economia de tokens sem perder a qualidade da entrega: mede onde o token vai (`/usage`, `/context`, Configurações > Uso, campos `usage` da API, script `scripts/medir_tokens.py` com `--testar`), separa o corte sem risco (ler por partes, filtrar saída de comando, script no lugar de conta, `/clear`, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação); orçamento de rodada grande com teto por subagente; plano de economia de IA nos softwares (regras antes da IA, lote, modelo menor, cache de prompt, `max_tokens`, cache de resposta sem dado pessoal e com o perfil de proteção na chave); base viva `MACGYVER_base_AAAA_MM_DD.md`",
    "gatilhos": [
