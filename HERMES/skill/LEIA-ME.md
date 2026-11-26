@@ -1,10 +1,10 @@
 # HERMES como skill do Claude
 
-A pasta `hermes/` é o HERMES v1.19 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o prompt inteiro) e `references/HERMES_v1_9_base_conhecimento.md` (a base de conhecimento inteira, a que a v1.11 usa, sem mudança desde a v1.9). É cópia palavra por palavra dos arquivos da pasta `HERMES/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `hermes/` é o HERMES v1.20 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o prompt inteiro) e `references/HERMES_v1_9_base_conhecimento.md` (a base de conhecimento inteira, sem mudança desde a v1.9) e, desde a v1.20, `references/scripts/` (os scripts da pasta `HERMES/scripts/`, hoje o `medir.py`). É cópia palavra por palavra dos arquivos da pasta `HERMES/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill, e escolha o `hermes_v1_19_skill.zip` (o zip da pasta `hermes/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill, e escolha o `hermes_v1_20_skill.zip` (o zip da pasta `hermes/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho.
 - **Claude Code:** copie a pasta `hermes/` para `~/.claude/skills/` ou `.claude/skills/` de um repositório.
 
 ## Versão nova do HERMES
@@ -35,3 +35,5 @@ Conferência da v1.15 (23/11/2026): prompt 851 de 851 linhas, base 251 de 251, 0
 Conferência da v1.17 (26/11/2026): prompt 871 de 871 linhas, base 251 de 251, 0 linhas faltando. Feita a partir da v1.16 (a da ÁRTEMIS), com a seção 13.1 nova (Método Enxuto do DÉDALO v1.34).
 
 Conferência da v1.19 (26/11/2026): prompt 881 de 881 linhas, base 251 de 251, 0 linhas faltando. Feita a partir da v1.18 (lado do SELDON), com a fronteira da ARIADNE (SEO local e busca por IA) na seção 2.
+
+Conferência da v1.20 (26/11/2026): prompt 943 de 943 linhas, base 251 de 251, 0 linhas faltando. Desde a v1.20 o `gerar_skill.py` copia a pasta `HERMES/scripts/` para `references/scripts/` e o cabeçalho da skill diz onde ela está.
