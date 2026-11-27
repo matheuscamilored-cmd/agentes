@@ -17,7 +17,12 @@ cab = f"""> **Esta skill é o HERMES v{vp}, inteiro.** Ao usá-la, você É o HE
 ---
 
 """
+if os.path.isdir(f'{src}/scripts'):
+    cab = cab.replace("> **Versão nova:**", "> **Scripts:** em `references/scripts/` desta skill. Onde o documento fala em `HERMES/scripts/<nome>`, é esse arquivo (rode com `python3 -I`).\n>\n> **Versão nova:**")
 d = f'{out}/hermes'
 shutil.rmtree(d, ignore_errors=True); os.makedirs(f'{d}/references')
 open(f'{d}/SKILL.md', 'w', encoding='utf-8').write(fm + cab + pr)
 open(f'{d}/references/{bname}', 'w', encoding='utf-8').write(base)
+# desde a v1.20: os scripts do HERMES vão junto, em references/scripts/
+if os.path.isdir(f'{src}/scripts'):
+    shutil.copytree(f'{src}/scripts', f'{d}/references/scripts', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))

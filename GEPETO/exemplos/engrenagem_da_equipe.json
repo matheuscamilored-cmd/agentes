@@ -1,0 +1,21 @@
+{
+  "nome": "Engrenagem da equipe",
+  "tipo": "brinde",
+  "uma_frase": "Cada pessoa da equipe recebe uma engrenagem com o próprio nome; sozinha ela gira na mão, mas na mesa da reunião as engrenagens de todos encaixam e uma move as outras.",
+  "para_quem": {"compra": "RH ou dono da empresa, fim de ano, verba de equipe", "recebe": "cada pessoa da equipe"},
+  "gesto": "encaixar e girar",
+  "momento": "na primeira reunião do ano, alguém junta a sua na do colega e todas giram juntas",
+  "truques": [
+    "engrenagem, came ou catraca (movimento)",
+    "cada unidade diferente (nome, número, data de cada pessoa)"
+  ],
+  "papel_das_cores": "uma cor por área da empresa (até 4 no AMS); o nome em relevo na cor da marca",
+  "tamanho_aprox_mm": [60, 60, 12],
+  "impressora": "A1 com AMS lite (cor por área) ou P1S em uma cor com o nome em relevo",
+  "notas": {"volume": 2, "truque": 2, "interacao": 3, "novidade": 1, "valor": 2, "marca": 3, "fabricacao": 2},
+  "anterioridade": [],
+  "anterioridade_obs": "busca ainda não feita: a novidade fica em 1 (existe parecido) até buscar em 3 lugares com data",
+  "riscos": ["dados_pessoais"],
+  "passa_para": ["MURDOCK (lista de nomes é dado pessoal)", "3D MAKER (dente, folga, eixo)", "ARACNE (cor por área)", "MIDAS (preço por unidade)"],
+  "observacao": "Exemplo da seção 19.1 do GEPETO. Notas dadas pelo GEPETO; a conta é do script."
+}

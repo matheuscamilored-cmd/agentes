@@ -1,0 +1,25 @@
+{
+  "nome": "demonstracao",
+  "objetivo": "mostrar o que o MÉLIÈS faz: texto, forma e movimento por código, no 9:16, dentro da área segura",
+  "tipo": "anuncio",
+  "formato": "9:16",
+  "fps": 30,
+  "duracao": 8,
+  "fundo": { "gradiente": ["#1F2A44", "#111827"], "angulo": 180 },
+  "camadas": [
+    { "tipo": "forma", "forma": "circulo", "cor": "#DB2777", "opacidade": 0.18, "largura": 0.9, "x": 0.47, "y": 0.42, "inicio": 0, "fim": 8,
+      "entrada": { "efeito": "escala", "duracao": 1.0 }, "movimento": [ { "t": 0, "escala": 0.9 }, { "t": 8, "escala": 1.08, "curva": "linear" } ] },
+    { "tipo": "texto", "texto": "Vídeo feito por código", "inicio": 0.3, "fim": 3.6, "x": 0.47, "y": 0.34, "largura": 0.74, "tamanho": 0.052, "peso": 800, "cor": "#FFF3B0",
+      "entrada": { "efeito": "subir", "duracao": 0.5 }, "saida": { "efeito": "sumir", "duracao": 0.3 } },
+    { "tipo": "texto", "texto": "quadro a quadro, sempre igual", "inicio": 0.9, "fim": 3.6, "x": 0.47, "y": 0.45, "largura": 0.74, "tamanho": 0.036, "peso": 600, "cor": "#FFFFFF",
+      "entrada": { "efeito": "aparecer", "duracao": 0.4 }, "saida": { "efeito": "sumir", "duracao": 0.3 } },
+    { "tipo": "forma", "forma": "retangulo", "cor": "#DB2777", "largura": 0.5, "altura": 0.006, "raio": 0.003, "x": 0.47, "y": 0.52, "inicio": 1.2, "fim": 7.6,
+      "entrada": { "efeito": "deslizar-direita", "duracao": 0.6 } },
+    { "tipo": "texto", "texto": "Texto dentro da área segura", "inicio": 3.9, "fim": 7.6, "x": 0.47, "y": 0.34, "largura": 0.74, "tamanho": 0.046, "peso": 800, "cor": "#FFF3B0",
+      "entrada": { "efeito": "subir", "duracao": 0.5 } },
+    { "tipo": "texto", "texto": "e conferido antes de virar MP4", "inicio": 4.4, "fim": 7.6, "x": 0.47, "y": 0.44, "largura": 0.74, "tamanho": 0.036, "peso": 600, "cor": "#FFFFFF",
+      "entrada": { "efeito": "aparecer", "duracao": 0.4 } },
+    { "tipo": "texto", "texto": "MÉLIÈS", "inicio": 5.2, "fim": 8, "x": 0.47, "y": 0.58, "largura": 0.6, "tamanho": 0.038, "peso": 700, "cor": "#F9A8D4",
+      "entrada": { "efeito": "escala", "duracao": 0.5, "curva": "mola" } }
+  ]
+}

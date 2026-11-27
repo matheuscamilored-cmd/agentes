@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.38 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro) e `references/THOMAS_v6_38_biblioteca.md` (a biblioteca inteira). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.47 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_47_biblioteca.md` (a biblioteca inteira) e, desde a v6.47, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_38_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_47_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -41,3 +41,19 @@ Conferência da v6.31 (10/11/2026): documento principal 1306 de 1306 linhas, bib
 Conferência da v6.37 (18/11/2026): documento principal 1344 de 1344 linhas, biblioteca 533 de 533, 0 linhas faltando. Feita a partir da v6.36 (a maior versão em todos os ramos; a v6.32 a v6.35 seguem nos PRs abertos #53, #55 e #57). A skill pulou da v6.31 para a v6.37 porque as versões 6.32 a 6.36 não geraram skill.
 
 Conferência da v6.38 (18/11/2026): documento principal 1350 de 1350 linhas, biblioteca 535 de 535, 0 linhas faltando. Feita a partir da v6.37 (ATLAS, PALAMEDES e MARCO no mapa da seção 39), já com a v6.32 a v6.35 na mesma `main`.
+
+Conferência da v6.39 (20/11/2026): documento principal 1354 de 1354 linhas, biblioteca 537 de 537, 0 linhas faltando. Feita a partir da v6.38 (GEPETO no mapa da seção 39).
+
+Conferência da v6.40 (22/11/2026): documento principal 1373 de 1373 linhas, biblioteca 539 de 539, 0 linhas faltando. Feita a partir da v6.39 (DIÓGENES e MACGYVER no mapa da seção 39, seção 19.1 nova sobre skills, plugins e servidores MCP de terceiros).
+
+Conferência da v6.41 (23/11/2026): documento principal 1379 de 1379 linhas, biblioteca 541 de 541, 0 linhas faltando. Feita a partir da v6.40 (ULISSES, MÉLIÈS e SÓCRATES no mapa da seção 39 e na "Relação com os outros agentes").
+
+Conferência da v6.42 (26/11/2026): documento principal 1383 de 1383 linhas, biblioteca 543 de 543, 0 linhas faltando. Feita a partir da v6.41 (NYX, canais dark, no mapa da seção 39 e na "Relação com os outros agentes").
+
+Conferência da v6.44 (26/11/2026): documento principal 1394 de 1394 linhas, biblioteca 545 de 545, 0 linhas faltando. Feita a partir da v6.42 (ÁRTEMIS no mapa da seção 39 e a seção 16.6).
+
+Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, biblioteca 549 de 549, 0 linhas faltando. Feita a partir da v6.44 (seção 7.1 nova, MVP de software medido, Método Enxuto do DÉDALO v1.34).
+
+Conferência da v6.46 (26/11/2026): documento principal 1475 de 1475 linhas, biblioteca 552 de 552, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.45 (onda 1 da revisão das coisas de fora e o pedido do SELDON). O `gerar_skill.py` passou a copiar a pasta `auditoria/` para a skill.
+
+Conferência da v6.47 (26/11/2026): documento principal 1479 de 1479 linhas, biblioteca 553 de 553, 0 linhas faltando. Feita a partir da v6.46 (ARIADNE no mapa da seção 39, na relação com os agentes e na seção 17).

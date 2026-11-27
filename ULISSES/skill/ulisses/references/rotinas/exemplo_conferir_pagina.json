@@ -1,0 +1,13 @@
+{
+  "nome": "exemplo-conferir-pagina",
+  "objetivo": "conferir se a página da organização está no ar e guardar o retrato e o print",
+  "dominios": ["github.com"],
+  "seguranca": { "permite_escrita": false, "palavras_liberadas": [], "baixar_permitido": false, "ok_do_matheus": null },
+  "limites": { "passos": 10, "paginas": 3, "segundos": 60 },
+  "passos": [
+    { "abrir": "https://github.com/vercel-labs" },
+    { "retrato": true },
+    { "texto": "h1" },
+    { "print": "pagina" }
+  ]
+}

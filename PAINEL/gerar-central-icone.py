@@ -48,6 +48,16 @@ CORES = [
     ("#E9C79A", "#64748B", "ATLAS"),
     ("#C4B5FD", "#A3E635", "PALAMEDES"),
     ("#F6D7A7", "#3BA3F0", "MARCO"),
+    ("#FF8FC8", "#FBBF24", "GEPETO"),
+    ("#67E8F9", "#F59E0B", "DIÓGENES"),
+    ("#FFB38A", "#A855F7", "MACGYVER"),
+    ("#F3E3C3", "#4F8EF7", "ULISSES"),
+    ("#FFF3B0", "#DB2777", "MÉLIÈS"),
+    ("#C5D86D", "#6366F1", "SÓCRATES"),
+    ("#FFEDB5", "#EA580C", "NYX"),
+    ("#6EE7B7", "#F59E0B", "ÁRTEMIS"),
+    ("#F9C6D3", "#10B981", "SELDON"),
+    ("#5EEAD4", "#FBBF24", "ARIADNE"),
 ]
 
 CX, CY = 128.0, 124.0   # centro do cubo, acima do meio da moldura

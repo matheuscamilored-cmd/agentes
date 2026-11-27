@@ -1,0 +1,1018 @@
+[
+ {
+  "coverage_id": "api%2F_lib%2Fsessao.js%23cookieSessao::api%2F_lib%2Fsessao.js%23COOKIE%20__Host-estudio::profile%2Fquick%2Fall-in-scope-subsystems::WEB-PROTOCOL-AND-AUTH.md%23Cookie%20scope%20and%20transport",
+  "canonical_refs": {
+   "surface": "api/_lib/sessao.js#cookieSessao",
+   "boundary": "api/_lib/sessao.js#COOKIE __Host-estudio",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport"
+  },
+  "surface": "Cookie da sessão",
+  "boundary": "Cookie __Host- HttpOnly Secure",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Cookie scope and transport",
+  "starting_paths": [
+   "api/_lib/sessao.js",
+   "vercel.json"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [
+   "WEB-PROTOCOL-AND-AUTH.md#Cookie scope and transport",
+   "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+   "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+   "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/sessao.js",
+   "vercel.json"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/_lib/sessao.js",
+     "vercel.json"
+    ],
+    "invariant": "O token da sessão não pode ser lido por script nem ir por http.",
+    "method": "source",
+    "result": "__Host-, HttpOnly, Secure, SameSite=Strict, Path=/; HSTS de 2 anos no vercel.json. O cookie não é assinado, mas quem decide o acesso é o token do Supabase, conferido a cada chamada (o \"u\" do cookie só vira chave do limite de textos: ver o achado do limite).",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fdados.js%23GET%20compartilhados%3B%20api%2Fvideo.js%23baixar%3B%20api%2Fimagem.js%23arquivo::supabase%2F7-pessoas-e-compartilhar.sql%23estudio_item_compartilhado::profile%2Fquick%2Fall-in-scope-subsystems::DATA-ISOLATION-AND-LIFECYCLE.md%23Blob%20and%20signed-reference%20overreach",
+  "canonical_refs": {
+   "surface": "api/dados.js#GET compartilhados; api/video.js#baixar; api/imagem.js#arquivo",
+   "boundary": "supabase/7-pessoas-e-compartilhar.sql#estudio_item_compartilhado",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Blob and signed-reference overreach"
+  },
+  "surface": "Ver e baixar o que foi compartilhado",
+  "boundary": "Item compartilhado pela pasta do dono",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Blob and signed-reference overreach",
+  "starting_paths": [
+   "supabase/7-pessoas-e-compartilhar.sql",
+   "api/dados.js",
+   "api/video.js",
+   "api/imagem.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Blob and signed-reference overreach",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/dados.js",
+   "api/imagem.js",
+   "api/video.js",
+   "supabase/7-pessoas-e-compartilhar.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "supabase/7-pessoas-e-compartilhar.sql",
+     "api/dados.js",
+     "api/video.js",
+     "api/imagem.js"
+    ],
+    "invariant": "Quem recebeu vê só o pronto das pastas compartilhadas, sem o texto e sem o código da tarefa.",
+    "method": "source",
+    "result": "As funções exigem membro ativo dos dois lados, pasta do próprio dono do item, item pronto e não apagado; não devolvem texto nem tarefa; o Storage lê só o arquivo da linha compartilhada.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fdados.js%23POST%20%2Fapi%2Fdados%3Facao%3Descrever::api%2F_lib%2Fsessao.js%23sessaoDoPedido::profile%2Fquick%2Fall-in-scope-subsystems::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Quota-accounting%20scope%20and%20reset%20gaps",
+  "canonical_refs": {
+   "surface": "api/dados.js#POST /api/dados?acao=escrever",
+   "boundary": "api/_lib/sessao.js#sessaoDoPedido",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps"
+  },
+  "surface": "Criar o texto com a Venice",
+  "boundary": "Id da pessoa lido do cookie",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Quota-accounting scope and reset gaps",
+  "starting_paths": [
+   "api/dados.js",
+   "api/_lib/sessao.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+  "selected_companion_blocks": [
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "candidate",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/sessao.js",
+   "api/dados.js"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/dados.js",
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "O limite de 40 textos por hora vale por pessoa.",
+    "method": "source",
+    "result": "Quebrado: a chave do limite é o \"u\" do cookie, que a pessoa escreve como quiser.",
+    "artifact": null
+   },
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "O \"u\" da sessão é o dono do token.",
+    "method": "local",
+    "result": "Quebrado em teste local: dois cookies com o mesmo token e \"u\" diferentes viraram duas pessoas.",
+    "artifact": "agents/thomas/artifacts/poc_cookie.log"
+   },
+   {
+    "agent_id": "segundo-olhar",
+    "reviewed_paths": [
+     "api/dados.js",
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "O segundo olhar tenta derrubar o achado.",
+    "method": "source",
+    "result": "Mantido e mais fácil: pedidos ao mesmo tempo passam todos, porque a conta só é gravada depois de duas esperas.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [
+   "estudio-video:limite-textos-cookie"
+  ],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fdados.js%23escrever::api%2F_lib%2Fvenice.js%23instrucoesDoTexto::profile%2Fquick%2Fall-in-scope-subsystems::AI-AND-LLM.md%23Prompt%20role%20and%20provenance%20confusion",
+  "canonical_refs": {
+   "surface": "api/dados.js#escrever",
+   "boundary": "api/_lib/venice.js#instrucoesDoTexto",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "AI-AND-LLM.md#Prompt role and provenance confusion"
+  },
+  "surface": "Criar o texto com a IA",
+  "boundary": "Pedido da pessoa vira texto só para ela",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Prompt role and provenance confusion",
+  "starting_paths": [
+   "api/dados.js",
+   "api/_lib/venice.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+  "selected_companion_blocks": [
+   "AI-AND-LLM.md#Prompt role and provenance confusion",
+   "AI-AND-LLM.md#Core discipline",
+   "AI-AND-LLM.md#Universal moves",
+   "AI-AND-LLM.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/venice.js",
+   "api/dados.js"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/dados.js",
+     "api/_lib/venice.js"
+    ],
+    "invariant": "Instrução escondida no pedido não ganha poder.",
+    "method": "source",
+    "result": "A IA não tem ferramenta nem dado de outra pessoa; a resposta volta só para quem pediu e passa por esc() na tela. Nada a relatar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fdados.js%23pessoas%2C%20mudar-pessoa%2C%20senha-pessoa%2C%20compartilhar::supabase%2F7-pessoas-e-compartilhar.sql%23estudio_admin_conferir::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+  "canonical_refs": {
+   "surface": "api/dados.js#pessoas, mudar-pessoa, senha-pessoa, compartilhar",
+   "boundary": "supabase/7-pessoas-e-compartilhar.sql#estudio_admin_conferir",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "ATTACK-CLASSES.md#Access control"
+  },
+  "surface": "Pessoas e compartilhar (administrador)",
+  "boundary": "Função do banco confere o administrador",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Access control",
+  "starting_paths": [
+   "api/dados.js",
+   "supabase/7-pessoas-e-compartilhar.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/dados.js",
+   "supabase/7-pessoas-e-compartilhar.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/dados.js",
+     "supabase/7-pessoas-e-compartilhar.sql"
+    ],
+    "invariant": "Só o administrador cria pessoa, troca senha, muda limite e compartilha.",
+    "method": "source",
+    "result": "Todas as funções SECURITY DEFINER com search_path vazio chamam estudio_admin_conferir(); nova senha só em conta @estudio.local não administradora e nunca a própria; compartilhar só pasta do próprio administrador.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fentrar.js%23POST%20%2Fapi%2Fentrar::api%2F_lib%2Fsupabase.js%23membro::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Access%20control",
+  "canonical_refs": {
+   "surface": "api/entrar.js#POST /api/entrar",
+   "boundary": "api/_lib/supabase.js#membro",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "ATTACK-CLASSES.md#Access control"
+  },
+  "surface": "Entrar com usuário e senha",
+  "boundary": "Lista de membros (estudio_membros)",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Access control",
+  "starting_paths": [
+   "api/entrar.js",
+   "api/_lib/supabase.js",
+   "supabase/1-criar-tabelas.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/supabase.js",
+   "api/entrar.js",
+   "supabase/1-criar-tabelas.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/entrar.js",
+     "api/_lib/supabase.js",
+     "supabase/1-criar-tabelas.sql"
+    ],
+    "invariant": "Só conta liberada em estudio_membros entra e usa o estúdio.",
+    "method": "source",
+    "result": "Quem não é membro leva 403 e sai do Supabase; as tabelas e o Storage pedem estudio_sou_membro() no RLS. Freio de senha por IP só na memória da função (barreira a mais; o Supabase Auth também limita).",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fentrar.js%23POST%7CPATCH%7CDELETE%20%2Fapi%2Fentrar::api%2F_lib%2Fsessao.js%23mesmaOrigem::profile%2Fquick%2Fall-in-scope-subsystems::WEB-PROTOCOL-AND-AUTH.md%23Ordinary%20CSRF",
+  "canonical_refs": {
+   "surface": "api/entrar.js#POST|PATCH|DELETE /api/entrar",
+   "boundary": "api/_lib/sessao.js#mesmaOrigem",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF"
+  },
+  "surface": "Entrar, trocar a senha e sair",
+  "boundary": "Mesma origem + cookie SameSite=Strict",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Ordinary CSRF",
+  "starting_paths": [
+   "api/entrar.js",
+   "api/_lib/sessao.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [
+   "WEB-PROTOCOL-AND-AUTH.md#Ordinary CSRF",
+   "WEB-PROTOCOL-AND-AUTH.md#Core discipline",
+   "WEB-PROTOCOL-AND-AUTH.md#Universal moves",
+   "WEB-PROTOCOL-AND-AUTH.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/sessao.js",
+   "api/entrar.js"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/entrar.js",
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "Pedido que muda algo só vale da própria página.",
+    "method": "source",
+    "result": "POST, PATCH e DELETE passam por mesmaOrigem() (Origin igual ao host, ou Sec-Fetch-Site same-origin) e o cookie é SameSite=Strict. Nada a relatar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fvideo.js%23GET%20%2Fapi%2Fvideo%3Facao%3Dbaixar::api%2F_lib%2Fvenice.js%23linkSeguro::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Resource%20and%20file%20handling",
+  "canonical_refs": {
+   "surface": "api/video.js#GET /api/video?acao=baixar",
+   "boundary": "api/_lib/venice.js#linkSeguro",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "ATTACK-CLASSES.md#Resource and file handling"
+  },
+  "surface": "Baixar ou assistir o vídeo",
+  "boundary": "Link do vídeo guardado na linha (só https)",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Resource and file handling",
+  "starting_paths": [
+   "api/video.js",
+   "api/_lib/venice.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Resource and file handling",
+  "selected_companion_blocks": [
+   "CLOUD-AND-DEPLOYMENT.md#Metadata and internal-service reachability",
+   "CLOUD-AND-DEPLOYMENT.md#Core discipline",
+   "CLOUD-AND-DEPLOYMENT.md#Universal moves",
+   "CLOUD-AND-DEPLOYMENT.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "candidate",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/venice.js",
+   "api/video.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql",
+   "testes/banco-supabase-falso.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/venice.js",
+     "supabase/1-criar-tabelas.sql",
+     "supabase/4-venice-e-imagens.sql"
+    ],
+    "invariant": "O servidor só busca endereço que a própria Venice deu.",
+    "method": "source",
+    "result": "Quebrado: o papel authenticated muda url, status e tarefa da própria linha; baixar() passa v.url para arquivoDoVideo(), que aceita qualquer https e segue redirecionamento.",
+    "artifact": null
+   },
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "supabase/1-criar-tabelas.sql",
+     "supabase/4-venice-e-imagens.sql",
+     "testes/banco-supabase-falso.sql"
+    ],
+    "invariant": "Membro comum não grava endereço na própria linha.",
+    "method": "local",
+    "result": "Quebrado no banco de teste local: INSERT com provedor venice e UPDATE de url, status e tarefa passaram como authenticated.",
+    "artifact": "agents/thomas/artifacts/poc_banco.log"
+   },
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/_lib/venice.js"
+    ],
+    "invariant": "arquivoDoVideo() não alcança serviço interno.",
+    "method": "local",
+    "result": "Quebrado em 127.0.0.1: link https que redireciona para http interno devolveu o corpo do serviço interno.",
+    "artifact": "agents/thomas/artifacts/poc_fetch.log"
+   },
+   {
+    "agent_id": "segundo-olhar",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/venice.js",
+     "supabase/1-criar-tabelas.sql",
+     "supabase/4-venice-e-imagens.sql"
+    ],
+    "invariant": "O segundo olhar tenta derrubar o achado.",
+    "method": "source",
+    "result": "Mantido: qualquer linha da Venice já serve (url continua editável depois da tarefa fixa); impacto interno não demonstrado (a Vercel roda em AWS Lambda, sem endereço de metadados); o content-type escolhido só atinge quem pediu.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [
+   "estudio-video:ssrf-link-venice"
+  ],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fvideo.js%23GET%20%2Fapi%2Fvideo%3Facao%3Dstatus%7Cbaixar::supabase%2F1-criar-tabelas.sql%23estudio_videos_antes_de_mudar::profile%2Fquick%2Fall-in-scope-subsystems::DATA-ISOLATION-AND-LIFECYCLE.md%23Missing%20tenant%20or%20owner%20enforcement",
+  "canonical_refs": {
+   "surface": "api/video.js#GET /api/video?acao=status|baixar",
+   "boundary": "supabase/1-criar-tabelas.sql#estudio_videos_antes_de_mudar",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement"
+  },
+  "surface": "Consultar e baixar pelo código da tarefa",
+  "boundary": "Código da tarefa fixo depois de gravado",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Missing tenant or owner enforcement",
+  "starting_paths": [
+   "api/video.js",
+   "api/_lib/minimax.js",
+   "api/_lib/venice.js",
+   "supabase/1-criar-tabelas.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "candidate",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/minimax.js",
+   "api/_lib/venice.js",
+   "api/video.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/7-pessoas-e-compartilhar.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/minimax.js",
+     "api/_lib/venice.js",
+     "supabase/1-criar-tabelas.sql"
+    ],
+    "invariant": "O servidor só consulta tarefa criada por ele para aquela pessoa.",
+    "method": "source",
+    "result": "Quebrado na fonte: a pessoa grava a tarefa na própria linha (uma vez) e o servidor consulta com a chave do estúdio; falta saber se os códigos são adivinháveis.",
+    "artifact": null
+   },
+   {
+    "agent_id": "segundo-olhar",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/minimax.js",
+     "supabase/7-pessoas-e-compartilhar.sql"
+    ],
+    "invariant": "O segundo olhar tenta derrubar o achado.",
+    "method": "source",
+    "result": "Mantido: o código da MiniMax vai no nome do arquivo do vídeo compartilhado (video.js 207 e 214); os da Venice são uuid e não dá para adivinhar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [
+   "estudio-video:tarefa-plantada"
+  ],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fvideo.js%23POST%20cotacao%3B%20GET%20modelos-venice::api%2F_lib%2Fsessao.js%23sessaoDoPedido::profile%2Fquick%2Fall-in-scope-subsystems::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Pre-authentication%20work%20imbalance",
+  "canonical_refs": {
+   "surface": "api/video.js#POST cotacao; GET modelos-venice",
+   "boundary": "api/_lib/sessao.js#sessaoDoPedido",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance"
+  },
+  "surface": "Cotação e lista de modelos da Venice",
+  "boundary": "Só a sessão, sem conferir membro",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Pre-authentication work imbalance",
+  "starting_paths": [
+   "api/video.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+  "selected_companion_blocks": [
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Pre-authentication work imbalance",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "candidate",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/sessao.js",
+   "api/video.js"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "Quem não entrou não usa a chave da Venice do estúdio.",
+    "method": "local",
+    "result": "Quebrado: cotação e catálogo não falam com o Supabase; o cookie só é conferido no formato, então um cookie inventado passa.",
+    "artifact": "agents/thomas/artifacts/poc_cookie.log"
+   },
+   {
+    "agent_id": "segundo-olhar",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/_lib/sessao.js"
+    ],
+    "invariant": "O segundo olhar tenta derrubar o achado.",
+    "method": "source",
+    "result": "Achado do segundo olhar: cookie {a:x, r:y, e:9999999999} e Origin falso pelo curl chamam /video/quote com a chave do estúdio.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [
+   "estudio-video:cotacao-sem-login"
+  ],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fvideo.js%7Capi%2Fimagem.js%23POST%20criar::supabase%2F1-criar-tabelas.sql%23estudio_videos_antes_de_criar::profile%2Fquick%2Fall-in-scope-subsystems::RESOURCE-EXHAUSTION-AND-AVAILABILITY.md%23Quota-accounting%20scope%20and%20reset%20gaps",
+  "canonical_refs": {
+   "surface": "api/video.js|api/imagem.js#POST criar",
+   "boundary": "supabase/1-criar-tabelas.sql#estudio_videos_antes_de_criar",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps"
+  },
+  "surface": "Pedir vídeo ou imagem",
+  "boundary": "Limite do dia contado na criação",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Quota-accounting scope and reset gaps",
+  "starting_paths": [
+   "api/video.js",
+   "api/imagem.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Business logic",
+  "selected_companion_blocks": [
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Quota-accounting scope and reset gaps",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Core discipline",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Universal moves",
+   "RESOURCE-EXHAUSTION-AND-AVAILABILITY.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "candidate",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/imagem.js",
+   "api/video.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql",
+   "testes/banco-supabase-falso.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "segundo-olhar",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/imagem.js",
+     "supabase/1-criar-tabelas.sql",
+     "supabase/4-venice-e-imagens.sql"
+    ],
+    "invariant": "O limite do dia segura quantos pedidos pagos a pessoa faz.",
+    "method": "source",
+    "result": "Quebrado (achado do segundo olhar): enquanto o servidor espera a IA, a pessoa muda a própria linha para nao_enviado e libera a vaga; depois o servidor grava queued ou pronta por cima.",
+    "artifact": null
+   },
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "supabase/1-criar-tabelas.sql",
+     "testes/banco-supabase-falso.sql"
+    ],
+    "invariant": "O limite do dia segura quantos pedidos pagos a pessoa faz.",
+    "method": "local",
+    "result": "Quebrado no banco de teste local: com limite 1, duas linhas terminaram em queued.",
+    "artifact": "agents/thomas/artifacts/poc_limite.log"
+   }
+  ],
+  "result_fingerprints": [
+   "estudio-video:limite-do-dia-nao-enviado"
+  ],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "api%2Fvideo.js%7Capi%2Fimagem.js%7Capi%2Fdados.js%23lista%2C%20criar%2C%20arquivo%2C%20pastas%2C%20mover::supabase%2F1-criar-tabelas.sql%23estudio_sou_membro::profile%2Fquick%2Fall-in-scope-subsystems::DATA-ISOLATION-AND-LIFECYCLE.md%23Missing%20tenant%20or%20owner%20enforcement",
+  "canonical_refs": {
+   "surface": "api/video.js|api/imagem.js|api/dados.js#lista, criar, arquivo, pastas, mover",
+   "boundary": "supabase/1-criar-tabelas.sql#estudio_sou_membro",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement"
+  },
+  "surface": "Listas, pedidos, pastas e arquivos",
+  "boundary": "RLS por dono + membro, gatilhos de pasta e de arquivo",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Missing tenant or owner enforcement",
+  "starting_paths": [
+   "api/video.js",
+   "api/imagem.js",
+   "api/dados.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql",
+   "supabase/6-pastas.sql"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Access control",
+  "selected_companion_blocks": [
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Missing tenant or owner enforcement",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Core discipline",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Universal moves",
+   "DATA-ISOLATION-AND-LIFECYCLE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "api/_lib/supabase.js",
+   "api/dados.js",
+   "api/imagem.js",
+   "api/video.js",
+   "supabase/1-criar-tabelas.sql",
+   "supabase/4-venice-e-imagens.sql",
+   "supabase/6-pastas.sql"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "api/video.js",
+     "api/imagem.js",
+     "api/dados.js",
+     "api/_lib/supabase.js",
+     "supabase/1-criar-tabelas.sql",
+     "supabase/4-venice-e-imagens.sql",
+     "supabase/6-pastas.sql"
+    ],
+    "invariant": "Cada pessoa só lê e muda o que é dela.",
+    "method": "source",
+    "result": "RLS em todas as tabelas (dono + estudio_sou_membro), permissão por coluna, gatilho de pasta de outro, arquivo fixo na pasta do dono e Storage só na própria pasta. Nada a relatar além do link e da tarefa (unidades acima).",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "app.js%23href%2C%20src%2C%20download::app.js%23encodeURIComponent::profile%2Fquick%2Fall-in-scope-subsystems::CLIENT-SIDE.md%23DOM%20clobbering",
+  "canonical_refs": {
+   "surface": "app.js#href, src, download",
+   "boundary": "app.js#encodeURIComponent",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "CLIENT-SIDE.md#DOM clobbering"
+  },
+  "surface": "Tela: links, src e download montados com dado",
+  "boundary": "Montagem de URL na tela",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "DOM clobbering",
+  "starting_paths": [],
+  "ordinary_attack_class_block": null,
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "deferred",
+  "agent_id": null,
+  "reviewed_paths": [],
+  "local_checks": [],
+  "result_fingerprints": [],
+  "unresolved": [
+   "Perfil rápido: o app.js (119 KB) foi lido por busca nos innerHTML, não linha a linha. Fica para a rodada 2."
+  ]
+ },
+ {
+  "coverage_id": "app.js%23innerHTML::app.js%23esc::profile%2Fquick%2Fall-in-scope-subsystems::CLIENT-SIDE.md%23DOM-based%20XSS",
+  "canonical_refs": {
+   "surface": "app.js#innerHTML",
+   "boundary": "app.js#esc",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "CLIENT-SIDE.md#DOM-based XSS"
+  },
+  "surface": "Tela (37 lugares que montam HTML)",
+  "boundary": "esc() e CSP script-src self",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "DOM-based XSS",
+  "starting_paths": [
+   "app.js",
+   "vercel.json",
+   "index.html"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Injection",
+  "selected_companion_blocks": [
+   "CLIENT-SIDE.md#DOM-based XSS",
+   "CLIENT-SIDE.md#Core discipline",
+   "CLIENT-SIDE.md#Universal moves",
+   "CLIENT-SIDE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "app.js",
+   "vercel.json"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "app.js",
+     "vercel.json"
+    ],
+    "invariant": "Texto que vem do banco, da Venice ou da pessoa nunca vira HTML.",
+    "method": "source",
+    "result": "Os 230 ${...} dentro de HTML foram listados por script: o dado de fora passa por esc() (erro, avisinho, listas, modelos da Venice); o resto é número ou texto fixo. CSP sem unsafe-inline segura script e atributo on*. Nada a relatar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "package.json%23dependencies::package.json%23dependencies::profile%2Fquick%2Fall-in-scope-subsystems::SUPPLY-CHAIN-AND-RELEASE.md%23Dependency%20source%20and%20namespace%20confusion",
+  "canonical_refs": {
+   "surface": "package.json#dependencies",
+   "boundary": "package.json#dependencies",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "SUPPLY-CHAIN-AND-RELEASE.md#Dependency source and namespace confusion"
+  },
+  "surface": "Dependências",
+  "boundary": "Nenhuma dependência",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Dependency source and namespace confusion",
+  "starting_paths": [
+   "package.json"
+  ],
+  "ordinary_attack_class_block": null,
+  "selected_companion_blocks": [
+   "SUPPLY-CHAIN-AND-RELEASE.md#Dependency source and namespace confusion",
+   "SUPPLY-CHAIN-AND-RELEASE.md#Core discipline",
+   "SUPPLY-CHAIN-AND-RELEASE.md#Universal moves",
+   "SUPPLY-CHAIN-AND-RELEASE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "package.json"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "package.json"
+    ],
+    "invariant": "Nada de fora entra no que vai para a Vercel.",
+    "method": "source",
+    "result": "package.json sem dependências; o servidor usa só o Node e fetch. Nada a relatar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "scripts%2F%7Ctestes%2F%23teste%20local::scripts%2Fservidor-local.mjs%23127.0.0.1::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Wildcard",
+  "canonical_refs": {
+   "surface": "scripts/|testes/#teste local",
+   "boundary": "scripts/servidor-local.mjs#127.0.0.1",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "ATTACK-CLASSES.md#Wildcard"
+  },
+  "surface": "Teste local e scripts",
+  "boundary": "Só no computador",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Wildcard",
+  "starting_paths": [],
+  "ordinary_attack_class_block": null,
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "out_of_scope",
+  "agent_id": null,
+  "reviewed_paths": [],
+  "local_checks": [],
+  "result_fingerprints": [],
+  "unresolved": [
+   "Não vai para a Vercel (.vercelignore)."
+  ]
+ },
+ {
+  "coverage_id": "supabase%2Fconfig%23Auth%20settings::supabase%2Fconfig%23User%20Signups::profile%2Fquick%2Fall-in-scope-subsystems::CLOUD-AND-DEPLOYMENT.md%23Unexpected%20service%20or%20management-plane%20reachability",
+  "canonical_refs": {
+   "surface": "supabase/config#Auth settings",
+   "boundary": "supabase/config#User Signups",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "CLOUD-AND-DEPLOYMENT.md#Unexpected service or management-plane reachability"
+  },
+  "surface": "Configuração do Supabase (cadastro aberto, e-mail, senha)",
+  "boundary": "Painel do Supabase",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Unexpected service or management-plane reachability",
+  "starting_paths": [],
+  "ordinary_attack_class_block": null,
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "out_of_scope",
+  "agent_id": null,
+  "reviewed_paths": [],
+  "local_checks": [],
+  "result_fingerprints": [],
+  "unresolved": [
+   "Configuração do painel não está no repositório; o README manda desligar o cadastro aberto. Conferir no painel."
+  ]
+ },
+ {
+  "coverage_id": "sw.js%23fetch::sw.js%23url.pathname%20%2Fapi%2F::profile%2Fquick%2Fall-in-scope-subsystems::CLIENT-SIDE.md%23Service-worker%20cache%20and%20identity%20confusion",
+  "canonical_refs": {
+   "surface": "sw.js#fetch",
+   "boundary": "sw.js#url.pathname /api/",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "CLIENT-SIDE.md#Service-worker cache and identity confusion"
+  },
+  "surface": "Service worker",
+  "boundary": "Nada de /api no cache",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Service-worker cache and identity confusion",
+  "starting_paths": [
+   "sw.js"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Feature abuse and data leakage",
+  "selected_companion_blocks": [
+   "CLIENT-SIDE.md#Service-worker cache and identity confusion",
+   "CLIENT-SIDE.md#Core discipline",
+   "CLIENT-SIDE.md#Universal moves",
+   "CLIENT-SIDE.md#Validation rules"
+  ],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "sw.js"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "sw.js"
+    ],
+    "invariant": "Dado de uma conta não fica no aparelho para a próxima.",
+    "method": "source",
+    "result": "Só guarda a casca (lista fixa); /api e outro domínio passam direto. Nada a relatar.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ },
+ {
+  "coverage_id": "vercel%2Fproject%23settings::vercel%2Fproject%23env::profile%2Fquick%2Fall-in-scope-subsystems::CLOUD-AND-DEPLOYMENT.md%23Workload%20identity%20and%20IAM%20attack%20classes",
+  "canonical_refs": {
+   "surface": "vercel/project#settings",
+   "boundary": "vercel/project#env",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "CLOUD-AND-DEPLOYMENT.md#Workload identity and IAM attack classes"
+  },
+  "surface": "Projeto na Vercel (variáveis, domínios, proteção)",
+  "boundary": "Painel da Vercel",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Workload identity and IAM attack classes",
+  "starting_paths": [],
+  "ordinary_attack_class_block": null,
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "out_of_scope",
+  "agent_id": null,
+  "reviewed_paths": [],
+  "local_checks": [],
+  "result_fingerprints": [],
+  "unresolved": [
+   "Configuração do painel não está no repositório."
+  ]
+ },
+ {
+  "coverage_id": "vercel.json%23headers::vercel.json%23Content-Security-Policy::profile%2Fquick%2Fall-in-scope-subsystems::ATTACK-CLASSES.md%23Obvious%20things",
+  "canonical_refs": {
+   "surface": "vercel.json#headers",
+   "boundary": "vercel.json#Content-Security-Policy",
+   "subsystem": "profile/quick/all-in-scope-subsystems",
+   "attack_class": "ATTACK-CLASSES.md#Obvious things"
+  },
+  "surface": "Cabeçalhos de segurança",
+  "boundary": "CSP, HSTS, nosniff, frame-ancestors",
+  "subsystem": "Estúdio inteiro (perfil rápido)",
+  "attack_class": "Obvious things",
+  "starting_paths": [
+   "vercel.json"
+  ],
+  "ordinary_attack_class_block": "ATTACK-CLASSES.md#Obvious things",
+  "selected_companion_blocks": [],
+  "excluded_blocks": [],
+  "prior_status": "none",
+  "attempts": [],
+  "wave": 1,
+  "status": "covered",
+  "agent_id": "thomas",
+  "reviewed_paths": [
+   "vercel.json"
+  ],
+  "local_checks": [
+   {
+    "agent_id": "thomas",
+    "reviewed_paths": [
+     "vercel.json"
+    ],
+    "invariant": "A página não roda script de fora nem abre dentro de outra.",
+    "method": "source",
+    "result": "CSP default-src self, script-src self, object-src none, frame-ancestors none; HSTS; nosniff; Referrer no-referrer. media-src https: é necessário para o vídeo da MiniMax.",
+    "artifact": null
+   }
+  ],
+  "result_fingerprints": [],
+  "unresolved": []
+ }
+]

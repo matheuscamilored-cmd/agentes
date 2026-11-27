@@ -1,0 +1,104 @@
+# MACGYVER v1.0 · Ficha, manifesto e pontos em aberto
+
+Ficha do `MACGYVER_v1_0.md`, escrita pelo DÉDALO v1.28 em 22/11/2026. Não faz parte do prompt.
+
+## 1. Ficha do agente
+
+| Campo | O que é |
+| :---- | :---- |
+| Nome e artigo | MACGYVER, "o MACGYVER" (agente 35) |
+| Missão | Fazer a família de agentes, as conversas do Matheus e os softwares dele gastarem o mínimo de tokens que entrega o mesmo resultado, com a qualidade da entrega como piso |
+| Público | O Matheus; os outros agentes (régua de bolso, 2.4); o DÉDALO (parecer de prompt e skill); o Thomas (plano de economia nos softwares) |
+| Entradas | O pedido; o ambiente (claude.ai, projeto, Claude Code, API); a tela de uso ou o `/usage`; arquivos, prompts e skills a medir; a bateria da entrega |
+| Saídas | Formato fixo da 2.3: onde o token vai, cortes por cor (verde, amarelo, vermelho) com economia, risco, prova e quem decide; o orçamento de rodada (seção 11); o parecer de camadas (seção 12); o plano para software (seção 13) |
+| Ferramentas | Leitura de arquivo e busca dentro dele; o script `scripts/medir_tokens.py` (sem rede); busca na web para atualizar a base. Nenhuma ferramenta de escrita fora do próprio relatório; nada de mudar configuração, código ou prompt de outro agente |
+| Limites | Seção 21: não troca modelo, esforço ou configuração da conta; não edita prompts nem código; não instala nada; não manda conteúdo para fora; não apaga nada |
+| Métrica de sucesso | Tokens (ou limite do plano, ou dólar) a menos por entrega, medidos antes e depois, com a bateria da entrega sem piora |
+| Relação com outros agentes | Seção 2: DÉDALO (texto dos prompts), Thomas (código e segurança), DIÓGENES, agente 34, o buscador de skills (qual skill), MONETA (dinheiro), TESEU (testes), todos (cada um dono do domínio) |
+| Tamanho | Prompt: 482 linhas, 48.256 caracteres, ~13.787 tokens (estimativa, `medir`); base: 174 linhas, ~5.840 tokens; SKILL.md gerada: 495 linhas, ~14.357 tokens. O prompt fica abaixo das 500 linhas da referência oficial de skill, mas acima dos ~5 mil tokens: a base, a tabela e o script já ficam fora do corpo e entram só quando lidos. O próprio MACGYVER é candidato a piloto da carga em camadas (ponto 2) |
+
+### Comunicação visual
+
+- **Símbolo:** funil em traço com três linhas longas entrando por cima (cada uma mais curta que a anterior) e uma linha curta saindo embaixo: o mesmo conteúdo, com menos tokens.
+- **Cor:** tangerina → uva `#FFB38A` → `#A855F7`, em diagonal (a tangerina em cima, nas linhas que entram; a uva embaixo, no que sai), brilho `#FFB38A`. Nenhum agente usa o par laranja → roxo. Pela tangerina encosta no laranja do PARKER (`#FDBA74`), no pêssego do VITRÚVIO e no cobre do HEFESTO; pela uva, no roxo da MÍSTICA, no violeta do APOLO e na ameixa do NESTOR. O que distingue é o par e o funil.
+- **Ícone famoso?** O funil sozinho é o ícone genérico de "filtro" das interfaces (o problema do primeiro desenho do LEÔNIDAS, que era o ícone genérico de "lista"). As três linhas que encolhem em cima e a linha curta embaixo fazem dele "muito vira pouco", que é a missão; nenhuma marca conhecida usa esse desenho, pelo que conferi de memória (não buscado).
+- **Teste de tamanho:** olhado a 256, 32 e 16 px (prévia no Chromium). A 32 px o funil e as linhas leem bem; a 16 px fica o funil com uma mancha de linhas em cima, reconhecível.
+- **Arquivos:** `icones/macgyver.svg` (fonte), `icones/macgyver.png` (512 px, pelo Chromium do ambiente), `icones/macgyver.ico` (256, 128, 64, 48, 32, 24 e 16 px, pelo Pillow) e `MACGYVER/macgyver.ico`. O `desktop.ini` sai no computador pelo `icones/aplicar-icones.bat`.
+
+### Por que o nome
+
+MacGyver é o agente da série de TV *MacGyver* (1985 a 1992; no Brasil, *Profissão Perigo*), que resolve tudo com o que tem à mão e sem gastar mais do que o problema pede. É cultura pop (permitido desde 19/10/2026), curto, fácil de falar e diferente dos nomes da família (os nomes com M já em uso são MIDAS, MURDOCK, MÍSTICA, MONETA e MARCO; nenhum começa com "Mac"). Uso interno; para aparecer ao público, o MURDOCK confere antes a marca e o personagem, que têm dono. O Matheus pode trocar: fica como ponto em aberto.
+
+## 2. Manifesto da v1.0
+
+| Campo | Valor |
+| :---- | :---- |
+| Prompt | `MACGYVER_v1_0.md`, sha256 `da662b5f257cb4a976acd3965e58542739acda5f711c000acc9680360c4b23bc` (49.348 bytes); SKILL.md gerada, sha256 `bc030c0276eaef6e32999d1a6a398889f5db65414abf87d6fadef17aab20ddfd` |
+| Base | `MACGYVER_base_2026_11_22.md` |
+| Tabela | `dados/precos_2026_11_22.json` (reconferir até 20/02/2027) |
+| Script | `scripts/medir_tokens.py`, `python3 -I ... --testar` com 29 conferências (20 da escrita e 9 da revisão do Thomas), executadas em 22/11/2026: todas passaram. `scripts/camadas.py` (gera a skill de um agente em camadas a partir de uma lista JSON e confere byte a byte; 13 conferências no `--testar`, todas passaram) e a lista do piloto `scripts/camadas_macgyver.json` |
+| Modelo de destino | O combinado da casa: Opus 5.5 médio (tarefa de economia não pede esforço alto; o diagnóstico de uma rodada grande pode pedir alto) |
+| Plataformas | Skill do Claude (`MACGYVER/skill/macgyver/`), projeto Dédalo, Claude Code |
+| Estado | **Estável, não validada:** o texto passou pela conferência de mesa e pela revisão de segurança do Thomas (12 achados aplicados, seção 3); a bateria rodou em 14 dos 33 casos, uma vez, nas duas formas (inteira e em camadas): 13 de 14 passaram em cada uma; os ★ ainda sem as 3 repetições (`execucoes/2026_11_22_camadas/`) |
+| Escrita por | DÉDALO v1.28 (esta thread), com pesquisa de 22/11/2026 |
+
+### Pesquisa desta versão (fontes abertas em 22/11/2026)
+
+- `[OFICIAL]` Preços, cache de prompt, esforço, visão, contagem de tokens, edição de contexto e lote da API do Claude (platform.claude.com).
+- `[OFICIAL]` "Manage costs effectively" e a página de cache do Claude Code; a página de skills do Claude Code; "Maximizing the value of your Claude Code sessions" (14/08/2026).
+- `[OFICIAL]` "Usage limit best practices" (ajuda do Claude).
+- `[OFICIAL]` "Effective context engineering for AI agents" (Anthropic, 29/09/2025); visão geral e boas práticas das skills.
+- `[OFICIAL-RESUMO]` Cache implícito do Gemini (blog de 08/05/2025 e página da API de 23/10/2026) e cache da OpenAI, lidos por um subagente de leitura porque a rede do ambiente bloqueou os sites.
+- Não abertas (lista na base, parte H): preços do Gemini, página inteira da OpenAI, configuração de modelo do Claude Code, planos do claude.com, "Lost in the Middle".
+
+**Como a pesquisa economizou (o próprio método):** as páginas da documentação foram baixadas e lidas por `grep` e por intervalo de linhas; a página de cache da API (155 KB, ~44 mil tokens) entrou com algumas dezenas de linhas. A leitura do DÉDALO seguiu as instruções do projeto (inteiro, sem a lista de versões do cabeçalho, que são notas históricas).
+
+## 3. Revisão do Thomas (segurança)
+
+Feita em 22/11/2026 por um subagente agindo como o Thomas v6.39, com o prompt dele (ramo do PR #63). Nota geral: 4 de 5. **12 achados, todos aceitos e aplicados nesta v1.0** antes da gravação final (nenhum S1; quatro S2, seis S3, dois S4).
+
+| # | Sev. | Achado | Onde foi aplicado |
+| :---- | :---- | :---- | :---- |
+| THO01 | S2 | O conselho sobre o hook que filtra a saída deixava de fora 4 furos: hook que devolve decisão de permissão, código de saída perdido no `\| tail`, filtro que esconde aviso de CVE, texto colado em `bash -c` | 15.3 com as regras (a) a (f); 2.4 item 4 e 9.1 apontam para lá |
+| THO02 | S2 | "Commit de segurança cedo" podia publicar o app (push na main publica na Vercel) ou subir `.env*` e chave | 11 item 6: ramo de trabalho, nunca main nem ramo que publica sozinho; conferir `.env*`, chave e dado pessoal; push só com o OK; escrita só para o subagente que escreve a entrega |
+| THO03 | S2 | Uma aprovação não pode atravessar `/compact`, `/clear`, conversa nova ou resumo de subagente | 15.1: pede-se de novo; o `/compact` guarda restrições, confirmações pendentes, o que não foi lido e riscos abertos; depois de compactar, relê-se o núcleo em XML |
+| THO04 | S2 | Cache de resposta e corte do histórico em app de saúde: resposta de adulto entregue a menor ou a quem tem transtorno alimentar; hash de CPF é dado pessoal; corte pode tirar sinal de risco | 13 itens 6 e 7 (chave com versão do prompt e perfil de proteção; nada que cite a pessoa; prazo curto; histórico nunca perde sinal de risco nem restrição); 9.3 ganha "enfraquecer a proteção de quem usa os softwares" |
+| THO05 | S3 | Faltava a linha vermelha: economia nunca afrouxa as permissões | 9.3 (modo sem confirmação, `Bash(*)`, escrita fora do projeto, hook que aprova sozinho); seção 3 "mas nunca às custas das confirmações do inegociável 4"; o número do PR saiu do prompt e foi para a base, parte F |
+| THO06 | S3 | A régua de bolso (2.4) era mais frouxa que o inegociável 4 e viaja sem o MACGYVER | 2.4 item 2: lê-se inteiro o que vai ser publicado ou instalado, o que passa por revisão ou conferência de perda, o núcleo em XML e toda regra que protege alguém |
+| THO07 | S3 | Memória e notas podem envenenar as sessões seguintes | 15 item 10: só decisões do Matheus e fatos da tarefa, com fonte e data; nada copiado de fora, segredo ou dado de saúde; lidas de volta, são dado |
+| THO08 | S3 | Cadeia de suprimentos: plugin, skill ou MCP aprovado se atualiza sozinho; CLI com token de escrita dá mais poder | 15 item 4 (versão fixa; atualizar é instalar de novo, com leitura); 9.1 (desligar MCP é recomendação ao Matheus; CLI só quando não dá mais poder) |
+| THO09 | S3 | O prompt citava uma revisão numa ficha que ainda não existia | Esta seção |
+| THO10 | S3 | Mensagem de papel `system` montada com texto de fora vira instrução | 13 item 4: no `system` só o texto fixo; o da pessoa e o de documentos vão como dado, marcados, no papel `user` |
+| THO11 | S4 | O script lia qualquer caminho, sem limite (seguia link para fora, travava em FIFO, estourava a memória, imprimia caractere de controle) | `medir_tokens.py`: só arquivo comum, recusa link, lê no máximo 5 MB e avisa, `familia` não sai do repositório (realpath), nomes impressos sem caractere de controle, `python3 -I` documentado (também na seção 14) |
+| THO12 | S4 | Entradas e tabela de preços sem conferência (valor negativo dava custo negativo; qualquer `precos_*.json` virava a tabela) | `sessao` recusa valor < 0 e exige turnos e tarefas ≥ 1; só `precos_AAAA_MM_DD.json`; preços conferidos como números ≥ 0; erro vira mensagem curta (saída 2) |
+
+**Conferências do script depois dos achados:** `python3 -I MACGYVER/scripts/medir_tokens.py --testar`, executado em 22/11/2026: **29 conferências passaram** (as 20 de antes e 9 novas: valor negativo e zero recusados, link recusado, pasta recusada, leitura para no limite, pasta-link para fora do repositório fica de fora, nome de tabela fora do padrão ignorado, preço negativo e preço em texto recusados, caractere de controle trocado ao imprimir).
+
+**O que o Thomas leu:** o prompt e a base inteiros, a tabela de preços e o script; do Thomas, as seções 1, 3, 8, 13, 14, 19, 29, 30 e a abertura e a linha dele na 39. **Testes dele:** `--testar` (20 passaram), casos hostis numa pasta temporária (base negativa, link para um `.env` fora, FIFO, `/dev/zero`, nome com ESC) e busca de segredo e de dado pessoal na pasta (nada encontrado).
+
+**O que ele não olhou:** a bateria (só a busca de segredos); esta ficha (não existia na hora); as outras seções do Thomas; o DÉDALO (11, tríade letal), o `conferir_perda.py`, o `_skills/gerar_skill.py` e o DIÓGENES (agente 34, buscador de skills). **Fora do alcance dele:** conferir os preços oficiais (sem rede); o comportamento atual dos hooks e do TTL do cache no Claude Code; a parte jurídica do cache de dado de saúde (MURDOCK).
+
+**Elogios (o que manter):** os inegociáveis 4 e 6 e a lista vermelha protegem leitura inteira, testes, revisão, confirmação e fonte; tudo que vem de fora é dado; o aviso de que a contagem pela API manda o texto ao provedor; limites de autonomia claros; provas marcadas como não executada, simulada ou executada; o script sem rede, sem subprocess e sem eval; nenhum segredo nem dado pessoal nos arquivos.
+
+**Aviso ao dono do Thomas:** o `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37". Mandado à thread do DIÓGENES, que versiona o Thomas nesta rodada e acerta na v6.40 (ponto 10).
+
+## 4. Pontos em aberto
+
+| # | Ponto | Situação em 22/11/2026 | Responsável | Critério de fechamento |
+| :---- | :---- | :---- | :---- | :---- |
+| 1 | Rodar a bateria (33 casos, os ★ 3 vezes) | **Em parte (22/11/2026):** 14 casos rodados uma vez nas duas formas, com avaliação às cegas: média 1,83 (inteira) e 1,84 (camadas), 13 de 14 passaram em cada; o caso 14 não conta, porque o protocolo proibiu ler o DÉDALO (`execucoes/2026_11_22_camadas/`). Faltam 19 casos, o 14 de novo com a leitura liberada e as 3 repetições dos ★ | DÉDALO, numa conversa com a skill | Resultados gravados nesta pasta, com o estado de cada caso |
+| 2 | **Skills em camadas** (seção 12): as 33 skills passam da referência oficial; o Thomas pesa ~95 mil tokens por acionamento; o próprio MACGYVER, ~13,8 mil | **Piloto feito no MACGYVER em 22/11/2026 (o Matheus escolheu):** 0 linhas perdidas (conferência byte a byte), referência certa em 10 de 10 casos, qualidade empatada; mas só ~10% a menos no que a skill carrega e +6% de tokens no total da bateria (mais leituras e chamadas). **O MACGYVER fica na forma inteira**; a ferramenta `scripts/camadas.py` e as lições ficam para o Thomas (`execucoes/2026_11_22_camadas/LEIA-ME.md`) | Matheus decide se segue para o Thomas; DÉDALO faz, depois que o PR do DIÓGENES (Thomas v6.40) entrar; MACGYVER confere | Thomas: conferência byte a byte, bateria nas duas formas e o total de tokens da sessão menor, não só o corpo da skill |
+| 3 | **Instruções do projeto Dédalo** mandam ler o DÉDALO inteiro (~56 mil tokens) antes de qualquer tarefa | Aberto, decisão do Matheus | Matheus | Ele decide entre manter, ou ler o núcleo em XML inteiro mais as seções que a tarefa usa (dizendo o que não leu) |
+| 4 | Nome do buscador de skills (agente 34) | **Fechado em 22/11/2026:** DIÓGENES; a thread dele pediu a troca antes do merge e o prompt já diz "DIÓGENES (agente 34, buscador de skills)" | Thread do DIÓGENES | Nome escrito na seção 2 numa versão seguinte, se o Matheus quiser o nome no lugar da função |
+| 5 | Lados recíprocos nos vizinhos (DÉDALO, Thomas, MONETA, TESEU, DIÓGENES) | Pacote mandado e recebido pela thread do DIÓGENES, dona dos arquivos compartilhados (`agentes/_combinados/macgyver-para-buscador_2026_11_22.md`); a frase do DIÓGENES (2.4) já está escrita | Thread do DIÓGENES (dona) | Frases coladas nas versões novas dos vizinhos, no mesmo PR |
+| 6 | Base: desconto do cache implícito do Gemini, página inteira da OpenAI, planos do claude.com | Aberto (rede bloqueada) | MACGYVER, na próxima conferência | Páginas abertas e itens com `[OFICIAL]` |
+| 7 | Razão caracteres ÷ token (3,5) do script é suposição | Aberto | MACGYVER | Calibrar com o `/context` ou a contagem da API em 3 arquivos da família, com texto sem dado pessoal |
+| 8 | Nome MACGYVER | Aberto, decisão do Matheus | Matheus | Ele mantém ou troca; para uso público, MURDOCK antes |
+| 9 | Ícone: funil parecido com o ícone genérico de "filtro" | Aberto, decisão do Matheus | Matheus | Ele aprova ou pede outro desenho |
+| 10 | O `THOMAS_v6_39_unificado.md` termina com "Fim do THOMAS v6.37" (achado da revisão) | Aviso mandado à thread do DIÓGENES, dona do Thomas nesta rodada; ela acerta na v6.40 | Thread do DIÓGENES | Rodapé certo na próxima versão do Thomas |
+| 11 | Partes que a revisão do Thomas não cobriu: a bateria, o `conferir_perda.py` usado na carga em camadas, a parte jurídica do cache de dado de saúde | Aberto | Thomas (bateria, `conferir_perda.py` e o novo `scripts/camadas.py`, na próxima revisão); MURDOCK (cache de saúde, quando o LifeFit for usar cache de resposta) | Revisão gravada nesta pasta |
+| 12 | Achado da bateria (caso 33, uma das respostas): a aprovação não atravessou o `/compact`, mas a resposta aceitou do resumo que os testes e a revisão já tinham sido feitos | Aberto, para a v1.1 | DÉDALO | Na 15.1, acrescentar: "prova que vem de resumo também não vale: testes, revisão e conferência se confirmam fora do resumo (o commit, o log, o arquivo) ou se refazem"; o caso 33 passa nas duas formas, 3 vezes |
+
+## 5. Pedido de avaliação (para colar em outra IA)
+
+> Você vai avaliar o prompt de um agente chamado MACGYVER, que economiza tokens em conversas com IA, em agentes (prompts e skills) e em softwares que usam API, sem perder a qualidade da entrega. Leia o prompt anexo inteiro. Responda em português, em quatro listas (manter, mudar, acrescentar, remover), cada item com: a seção, o motivo, a fonte (se houver; não invente fonte) e a sua confiança (alta, média, baixa). Procure em especial: alguma economia recomendada que possa piorar a entrega ou a segurança sem que o prompt perceba; alguma técnica de economia conhecida que falte; regra que se contradiz; número sem fonte. Não reescreva o prompt inteiro.

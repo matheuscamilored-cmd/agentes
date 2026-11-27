@@ -1,0 +1,22 @@
+{
+  "nome": "Tatu-bola do Cerrado",
+  "tipo": "brinquedo",
+  "uma_frase": "Tatu-bola articulado que sai pronto da mesa e se fecha numa bola perfeita; aberto, mostra por dentro as cores do Cerrado que ninguém vê com ele fechado.",
+  "para_quem": {"compra": "adulto que coleciona bichos do Brasil ou presenteia", "recebe": "o mesmo adulto (colecionável de estante) ou criança, se tiver o caminho do Inmetro"},
+  "gesto": "fechar e abrir",
+  "momento": "a pessoa fecha a bola, rola na mesa e abre de novo para mostrar a alguém",
+  "truques": [
+    "articulação impressa pronta (sai da mesa mexendo)",
+    "dobra e vira outra coisa (transforma)",
+    "cor com função no AMS (a cor conta alguma coisa)"
+  ],
+  "papel_das_cores": "casca em tom de terra por fora; por dentro, as cores do Cerrado (flor do ipê, folha, céu) que só aparecem aberto",
+  "tamanho_aprox_mm": [90, 45, 40],
+  "impressora": "A1 com AMS lite (3 cores)",
+  "notas": {"volume": 3, "truque": 3, "interacao": 3, "novidade": 1, "valor": 2, "marca": 1, "fabricacao": 2},
+  "anterioridade": [],
+  "anterioridade_obs": "bicho articulado que vira bola existe nos sites de modelos; a novidade está nas cores escondidas e no bicho do Brasil, e só sobe com busca em 3 lugares com data",
+  "riscos": ["crianca", "peca_pequena"],
+  "passa_para": ["MURDOCK (é brinquedo ou colecionável de estante? Inmetro)", "3D MAKER (folga das juntas)", "ARACNE (3 cores)", "PROMETEU (se for para a loja)"],
+  "observacao": "Exemplo da seção 19.1 do GEPETO. Forte na régua, mas parado na triagem do MURDOCK até a resposta."
+}

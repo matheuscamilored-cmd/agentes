@@ -1,0 +1,92 @@
+{
+  "ramo": "psicólogo",
+  "cidade": "Cidade Exemplo",
+  "empresas": [
+    {
+      "nome": "Líder Um",
+      "nota": 4.9,
+      "avaliacoes": 300,
+      "avaliacoes_90d": 30,
+      "site": {
+        "status": "ok",
+        "celular": true,
+        "telefone_topo": "sim"
+      }
+    },
+    {
+      "nome": "Líder Dois",
+      "nota": 4.8,
+      "avaliacoes": 250,
+      "avaliacoes_90d": 24,
+      "site": {
+        "status": "ok",
+        "celular": true,
+        "telefone_topo": "sim"
+      }
+    },
+    {
+      "nome": "Líder Três",
+      "nota": 4.8,
+      "avaliacoes": 200,
+      "avaliacoes_90d": 21,
+      "site": {
+        "status": "ok",
+        "celular": true,
+        "telefone_topo": "sim"
+      }
+    },
+    {
+      "nome": "Consultório Exemplo",
+      "nota": 4.7,
+      "avaliacoes": 120,
+      "avaliacoes_90d": 5,
+      "anuncio_promessa": "atendimento em 24 horas",
+      "site": {
+        "status": "ok",
+        "celular": true,
+        "telefone_topo": "nao",
+        "promessa_ausente": true
+      },
+      "sem_resposta_ult10": 7,
+      "ia_citada": false,
+      "pode_pagar": [
+        "anuncio_rodando",
+        "cinco_anos",
+        "contratando",
+        "equipe_visivel"
+      ],
+      "evidencia": {
+        "url": "https://consultorio.example.com",
+        "data": "2026-11-26",
+        "o_que_olhar": "a primeira tela no celular"
+      }
+    },
+    {
+      "nome": "Sem Site Exemplo",
+      "nota": 4.9,
+      "avaliacoes": 15,
+      "sem_avaliacao_60d": true,
+      "site": {
+        "status": "sem"
+      },
+      "evidencia": {
+        "url": "https://www.openstreetmap.org/node/1",
+        "data": "2026-11-26",
+        "o_que_olhar": "ficha sem site"
+      }
+    },
+    {
+      "nome": "Serviço Ruim Exemplo",
+      "nota": 3.9,
+      "avaliacoes": 80,
+      "reclamacao_do_servico": true,
+      "site": {
+        "status": "ok"
+      }
+    },
+    {
+      "nome": "Franquia Exemplo",
+      "franquia": true
+    }
+  ]
+}

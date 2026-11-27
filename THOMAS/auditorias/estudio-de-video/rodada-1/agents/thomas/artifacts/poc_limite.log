@@ -1,0 +1,19 @@
+INSERT 0 1
+INSERT 0 1
+                                 set_config                                 
+----------------------------------------------------------------------------
+ {"sub" : "00000000-0000-0000-0000-0000000000d1", "role" : "authenticated"}
+(1 row)
+SET
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+ texto | tarefa  | status 
+-------+---------+--------
+ dois  | tarefa2 | queued
+ um    | tarefa1 | queued
+(2 rows)
+RESET
