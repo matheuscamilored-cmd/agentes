@@ -1,0 +1,56 @@
+Criação e Edição de Anúncios
+Termos de Serviço - Devolução Fácil Shopee
+23-03-2026
+O Programa Devolução Fácil da Shopee (“Programa”) é um programa na Shopee no qual Vendedores Elegíveis (definidos abaixo), aprovados pela Shopee (“Vendedor Participante”) , podem usufruir de determinados direitos e privilégios descritos nestes Termos de Serviço do Devolução Fácil Shopee (“Termos de Serviço do Programa”) quando Compradores realizarem pedidos na Shopee Brasil.
+O Programa é estruturado e oferecido como um serviço prestado pela Shopee diretamente aos vendedores e não constitui um produto de seguro, contrato de subscrição (underwriting) , garantia financeira ou atividade regulada de seguro.
+Ao aderir ao Programa , ser automaticamente inscrito no Programa e/ou continuar participando do Programa após a notificação de inscrição, o Vendedor será considerado como tendo concordado expressamente com estes Termos de Serviço do Programa .
+Estes Termos de Serviço do Programa complementam os [Termos de Serviço da Shopee] (“Termos de Serviço da Shopee”) , a [Política de Privacidade] , a [Política de Reembolso e Devolução (“Política de RR”)] e outras Políticas da Shopee . Quaisquer termos iniciados com letra maiúscula utilizados neste documento terão os significados atribuídos nos Termos de Serviço da Shopee e/ou nas Políticas aplicáveis da Shopee.
+Todos os termos e condições aqui descritos estão sujeitos a alterações a critério da Shopee. Quaisquer alterações materiais na Taxa do Programa ou nos critérios essenciais de elegibilidade serão aplicadas prospectivamente e serão notificadas previamente por meio da Central do Vendedor ou de outros canais oficiais de comunicação.
+1. INSCRIÇÃO
+1.1 Vendedores Elegíveis podem enviar uma solicitação para serem inscritos no Programa por meio da Central do Vendedor .
+A Shopee poderá, a seu critério, inscrever automaticamente Vendedores Elegíveis no Programa , sujeito ao direito do Vendedor de optar por sair a qualquer momento por meio da Central do Vendedor (exceto se o status do Vendedor não o qualifica como Vendedor Elegível ). A Shopee também poderá oferecer um período promocional de teste gratuito para vendedores recém-inscritos.
+Ao manter uma conta de Vendedor ativa e continuar operando na Plataforma após a notificação de inscrição no Programa , o Vendedor concorda expressamente com tal inscrição e com as Taxas do Programa aplicáveis, ressalvado o direito de optar por sair.
+1.2 Após a inscrição bem-sucedida (seja por solicitação ou inscrição automática), o Vendedor Participante permanecerá inscrito até:
+a) o Vendedor optar por sair; ou
+b) a Shopee suspender ou remover o Vendedor de acordo com as condições deste Programa .
+1.3 Para evitar dúvidas, a Shopee terá, a todo momento, discricionariedade exclusiva e absoluta para determinar se aprova a participação de qualquer Vendedor (inclusive a continuidade da participação de um Vendedor Participante já existente) no Programa , incluindo o direito de revogar qualquer aprovação após sua concessão inicial. A Shopee não terá qualquer obrigação de fornecer ao Vendedor os motivos de sua decisão.
+2. ELEGIBILIDADE
+2.1 A elegibilidade será determinada pela Shopee a seu critério. A elegibilidade poderá estar sujeita a critérios adicionais operacionais e baseados em desempenho, incluindo taxas de devolução atribuíveis ao vendedor, limites mínimos de atividade, indicadores de risco de fraude e outras métricas operacionais objetivas, conforme determinado e comunicado pela Shopee periodicamente.
+2.2 O Programa aplica-se apenas a pedidos enviados por meio de logísticas suportadas pela Shopee.
+2.3 Avaliação Automatizada de Elegibilidade e Tratamento de Dados
+O Programa pode envolver tratamento automatizado de dados com base em métricas de desempenho do Vendedor , incluindo taxas de devolução, histórico de disputas, sinais de fraude e dados de transações.
+Tal tratamento será realizado em conformidade com a Política de Privacidade da Shopee e com a legislação aplicável de proteção de dados, incluindo a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018) .
+O Vendedor reconhece e concorda que sistemas automatizados poderão ser utilizados para determinar elegibilidade, suspensão, remoção ou requalificação no âmbito do Programa , com base em critérios operacionais predefinidos.
+Nada do disposto neste instrumento limita o direito do Vendedor de entrar em contato com a Shopee por meio dos canais oficiais de suporte para buscar esclarecimentos sobre seu status de elegibilidade.
+3. FUNCIONALIDADES DO PROGRAMA
+3.1 Reconhecimento do Processo de Devolução e Reembolso
+Os Compradores podem solicitar devoluções e/ou reembolsos de acordo com os Termos de Serviço da Shopee e a Política de RR.
+Nos termos da Política de RR , o Vendedor poderá ser obrigado a arcar com:
+Custos de Envio de Devolução (“RSF”) : correspondem ao custo necessário para transportar o item do Comprador ao Vendedor (ou ao armazém relevante);
+Custos de Envio Inicial (“FSF”) : correspondem ao custo necessário para transportar o item do Vendedor ao Comprador .
+3.2 Economia de Custos de Devolução para o Vendedor
+No âmbito do Programa , a Shopee gerenciará as solicitações de RR e o processo de devolução de pedidos elegíveis, arcando com esses custos. O Vendedor Participante não será obrigado a arcar com RSF e FSF de responsabilidade do vendedor decorrentes de solicitações de RR aprovadas relativas a pedidos elegíveis (“Economia de Custos de Devolução”) , sujeito a estes Termos de Serviço do Programa .
+A Economia de Custos de Devolução aplica-se apenas a solicitações de RR decorrentes de códigos específicos de motivo atribuíveis ao vendedor, conforme determinados e divulgados pela Shopee periodicamente.
+“Pedido Elegível” significa um pedido que cumulativamente:
+I. tenha sido criado enquanto o Vendedor estava inscrito no Programa ;
+II. tenha sido enviado por meio de logística suportada pela Shopee; e
+III. esteja sujeito a uma solicitação de RR realizada dentro de noventa (90) dias corridos a partir da data de criação do pedido e relacionada a códigos específicos de motivo de RR, conforme determinados pela Shopee periodicamente.
+A Economia de Custos de Devolução poderá ser aplicada mesmo que o Vendedor não esteja mais inscrito no momento do processamento da solicitação de RR, desde que o pedido tenha sido criado durante o período de inscrição.
+O valor máximo da Economia de Custos de Devolução será limitado a [500 reais] por Pedido Elegível (RSF e FSF combinados), salvo disposição em contrário.
+A Economia aplica-se apenas a RSF e FSF de responsabilidade do vendedor e não se estende a quaisquer outras taxas de envio, subsídios, incentivos ou compensações.
+A Shopee poderá suspender ou reverter a Economia de Custos de Devolução em casos de fraude, abuso, violação de políticas, risco operacional ou outros fundamentos objetivamente justificáveis.
+A Shopee poderá conceder benefícios adicionais operacionais ou relacionados à conta no âmbito do Programa . Tais benefícios são discricionários, não garantidos e poderão ser modificados ou retirados a qualquer momento.
+3.3 Gestão Administrativa
+No âmbito do Programa , a Shopee gerenciará o extrato da conta do Vendedor Participante e refletirá automaticamente a Economia de Custos de Envio para Pedidos Elegíveis (quando aplicável) no respectivo extrato. O Vendedor Participante não é obrigado a realizar envios manuais à Shopee para fins de obtenção da Economia de Custos de Devolução relativa a qualquer solicitação de RR decorrente de Pedido Elegível .
+3.4 Ausência de Garantia de Resultado Econômico
+A participação no Programa não garante qualquer nível mínimo de Economia de Custos de Devolução , redução de taxas de devolução, melhoria nos indicadores de desempenho do vendedor, resultados de disputas, rentabilidade ou qualquer outro benefício econômico.
+O impacto financeiro da participação pode variar em função do desempenho operacional, taxas de devolução, comportamento dos compradores, custos logísticos e outros fatores fora do controle da Shopee.
+A Shopee não presta qualquer declaração ou garantia de que a participação no Programa resultará em economia de custos ou melhoria de resultados financeiros. O Vendedor participa por sua própria discricionariedade comercial e risco.
+4. TAXA DO PROGRAMA
+4.1 A Shopee cobrará uma taxa de serviço por Pedido Elegível (“Taxa do Programa”) . A Taxa do Programa será fixa por Pedido Elegível.
+4.2 A Taxa do Programa corresponde a uma diferenciação nas taxas da plataforma, com acréscimo de R$ 0,49 (quarenta e nove centavos) por Pedido Confirmado , salvo disposição em contrário.
+4.3 A Taxa do Programa poderá ser cobrada por meio de dedução dos valores de venda (“Purchase Monies”) ou por meio de deduções mensais agregadas.
+A Taxa do Programa aplica-se a todos os Pedidos Elegíveis criados enquanto o Vendedor estava inscrito, mesmo que o Vendedor posteriormente opte por sair ou a solicitação de Devolução seja processada após o término da inscrição.
+5. DESCONTINUAÇÃO PELA SHOPEE
+A Shopee poderá suspender ou encerrar a participação no Programa a seu critério, com base em violação, fraude, risco operacional, considerações regulatórias ou descumprimento dos critérios de elegibilidade.
+A suspensão ou encerramento não afetará os direitos da Shopee relativos a Pedidos Elegíveis criados antes da rescisão.
