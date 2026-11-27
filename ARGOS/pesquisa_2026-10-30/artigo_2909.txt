@@ -1,0 +1,84 @@
+Criação e Edição de Anúncios
+Utilizando a Carteira do Vendedor
+23-07-2025
+Neste artigo, você encontra:
+1 - Carteira do Vendedor no aplicativo da Shopee
+2 - Carteira do Vendedor no site da Shopee
+3 - Como exportar o extrato da minha conta?
+4 - Como exportar o relatório de pedidos da minha loja?
+5 - O que é Valor a Ser Ajustado?
+6 - O que é Saldo Ativo?
+A Carteira do Vendedor permite que você faça saques e veja seu histórico de transações, e pode ser usada através do aplicativo ou do site da Shopee.
+1 - Carteira do Vendedor no aplicativo da Shopee
+Visualize seu saldo da carteira ;
+Realize saques ;
+Acompanhe suas transações ;
+Veja seu faturamento de pedidos .
+Visualizando transações do aplicativo da Shopee
+Clicando em Transações , você pode visualizar a lista de pagamentos que entraram e saíram da carteira.
+Você pode utilizar os filtros para categorizar as transações que deseja visualizar:
+Entrada/Saída de dinheiro (a esquerda): Selecione Entrada ou Saída de dinheiro para visualizar as transações específicas de cada um desses tipos;
+Período de tempo (a direita): Selecione uma das opções oferecidas para especificar e visualizar as transações de um período de tempo específico.
+2 - Carteira do Vendedor no site da Shopee
+Na Central do Vendedor , no site da Shopee, você pode usar mais filtros para especificar suas transações.
+Existem duas seções principais na página de Saldo da Carteira , na Central do Vendedor . Você pode efetuar as seguintes ações em cada uma das seções:
+1. Visão geral do Saldo da Carteira
+Essa seção te dá uma visão rápida do seu saldo disponível para saque. Nela, é possível ver:
+Visualizar seu saldo;
+Realizar saques;
+Adicionar contas bancárias para saque.
+2. Transações recentes
+Visualizar as transações.
+Na seção Transações recentes , v ocê pode visualizar seus ganhos em vendas mais recentes e detalhes das transações nestas sete abas:
+Todos: Confira seu histórico de transação, ou filtre o histórico de transação por intervalo de dados para monitorar seus recebimentos entre os períodos;
+Renda dos Pedidos: Veja sua renda total ganha em pedidos finalizados. Isto pode ajudar a monitorar as rendas em suas vendas;
+Saques: Visualize todos os saques da Carteira do Vendedor para sua conta bancária;
+Reembolsos de Pedidos: Confira as quantias em solicitação de reembolso para pagamentos de pedidos em sua loja através da Carteira do Vendedor;
+Ajuste: Visualize os ajustes na carteira feitos pela Shopee para pedidos concluídos. Por exemplo, você pode ver ajustes como pedidos de reembolso (parciais ou totais) e compensações pode itens pedidos ou avariados;
+Pagamento na Carteira: Veja as transações de pagamentos anteriores feitas em sua Carteira do Vendedor;
+Recarga Automática de Crédito para Anúncios: Veja as transações anteriores para suas recargas de crédito para atividades de anúncio.
+Você também pode exportar reportes de Transações Recentes , dentro de um período de tempo selecionado.
+﻿﻿﻿﻿﻿﻿﻿
+Como configurar o saque automático
+Você pode configurar o saque automático para transferir o saldo disponível da sua Carteira do Vendedor para a conta bancária cadastrada.
+Pelo aplicativo do Vendedor Shopee:
+Acesse Finanças e toque no ícone de engrenagem para abrir as configurações.
+Ative a opção Saque automático.
+Escolha a frequência de transferência disponível.
+Pela Central do Vendedor:
+Acesse Loja > Configurações da loja > Pagamento .
+Ative a opção Saque automático.
+Selecione a frequência desejada.
+Verifique se os dados da sua conta bancária estão atualizados para receber as transferências.
+3 - Como exportar o extrato da minha conta?
+Agora você pode exportar o extrato da sua conta em PDF diretamente pela Central do Vendedor . Com esse documento, é possível visualizar todas as transações financeiras de entrada e saída relacionadas à sua conta na Shopee, seja em período específico ou no histórico completo.
+O extrato pode ser utilizado para fins de comprovação de renda e controle financeiro da sua conta. Para exportá-lo, acesse:
+1. Na seção Finanças , vá até Saldo da Carteira ;
+2. Depois acesse o campo de Transações Recentes ;
+3. Se quiser, você poderá utilizar o filtro disponível de data;
+4. Quando estiver tudo pronto, clique em Exportar ;
+5. Uma nova tela abrirá com o arquivo recém-exportado;
+6. Escolha o formato do arquivo que preferir (PDF ou Excel);
+📍 Importante! Caso haja um volume considerável de entradas e saídas de valores, o extrato em PDF poderá ser gerado em mais de um arquivo.
+7. Clique em Exportar e aguarde o download do arquivo.
+Caso tenha alguma dificuldade para acessar o documento ou dúvidas, entre em contato com a nossa Central de Atendimento .
+4 - Como exportar o relatório de pedidos da minha loja?
+Para exportar o relatório de pedidos da sua loja na Central do Vendedor , siga o passo a passo:
+1. Na seção Finanças , vá até Minha Renda ;
+2. Depois acesse o campo Detalhes da Renda ;
+3. Se quiser, você poderá utilizar o filtro disponível de data ou filtrar um pedido específico;
+4. Quando estiver tudo pronto, clique em Exportar ;
+5. Uma nova tela abrirá com o arquivo recém-exportado;
+6. Clique em Baixar e aguarde o download do arquivo de Excel.
+5 - O que é Valor a Ser Ajustado?
+Valor a ser ajustado refere-se ao montante pendente quando não há fundos suficientes no Saldo da Carteira .
+Esses ajustes podem ocorrer por diversos motivos, tais como:
+Divergência no valor do frete;
+Solicitações de reembolso;
+Taxas de logística reversa;
+Ajustes fiscais (DIFAL);
+Entre outros.
+O detalhamento dos valores pode ser verificado na aba Ajuste dentro do campo Meu Saldo na Central do Vendedor e/ou nos detalhes do pedido.
+6 - O que é Saldo Ativo?
+Saldo Ativo é o valor total disponível para saque. Parte do seu saldo foi bloqueado por ordem judicial e ficará indisponível até posterior decisão. Saiba mais aqui .
+Última atualização: 27 de outubro de 2026.

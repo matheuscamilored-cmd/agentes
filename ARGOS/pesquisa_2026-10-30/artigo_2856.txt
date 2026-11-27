@@ -1,0 +1,53 @@
+Criação e Edição de Anúncios
+Conheça o processo de pagamentos da Shopee
+24-04-2026
+Após a conclusão de um pedido e a confirmação da entrega, o pagamento é processado e liberado automaticamente na Carteira do Vendedor. A partir desse momento, você poderá sacar o valor para sua conta bancária, seja de forma automática ou manual.
+O processo funciona da seguinte forma:
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿
+O que é a Garantia Shopee e como ocorre a confirmação de recebimento do produto
+A Garantia Shopee é uma proteção oferecida aos compradores para assegurar que os produtos sejam recebidos conforme o prazo e as condições anunciadas. Durante esse período, a Shopee retém o pagamento até que o comprador confirme o recebimento do pedido.
+O tempo de retenção pode variar, dependendo da confirmação de recebimento, e geralmente vai de 24 horas a 7 dias após a entrega.
+Para mais detalhes, consulte: Em quanto tempo o pagamento é liberado após a conclusão de um pedido?
+Boas práticas para garantir a satisfação dos compradores:
+Descreva seus produtos com precisão
+Envie seus pedidos no prazo
+Embale corretamente e revise o conteúdo para evitar itens faltantes ou trocados.
+💡 Dica Tire todas as suas dúvidas sobre o processo de embalagem dos pedidos no artigo Como embalar seus pedidos?
+Como é calculado o período da Garantia Shopee?
+O período da Garantia Shopee é calculado com base em três etapas:
+Prazo de envio do vendedor
+Tempo estimado de entrega ao comprador
+7 dias adicionais após a entrega, que é o prazo para o comprador confirmar o recebimento manualmente.
+📍 Importante: Se o comprador não confirmar o recebimento manualmente, a Shopee faz a confirmação automática após 7 dias da entrega. Somente após essa confirmação (manual ou automática), o pagamento é liberado para o vendedor.
+Horário da disponibilização de pagamentos
+Os valores das vendas são disponibilizados apenas em dias úteis, das 9h às 18h. Esse horário refere-se somente ao horário de entrada dos valores, sem alterar o processo de saque, que continua ocorrendo normalmente.
+Como o processamento ocorre apenas em dias úteis, das 9h às 18h, se o pedido for concluído fora desse horário, à noite, nos finais de semana ou em feriados, o valor poderá permanecer como “Pendente” até o próximo ciclo de processamento.
+Dessa forma, embora o prazo padrão seja de 7 dias, o pagamento pode levar até 10 dias corridos para ser concluído, dependendo da data e do horário em que o pedido foi concluído.
+Pedidos entregues e validados fora do horário comercial, em finais de semana ou feriados terão os valores liberados no próximo dia útil.
+Onde acompanhar:
+Enquanto o pagamento não for liberado, o pedido ficará em: Central do Vendedor > Minha Renda > Aba “Pendente” com status “Pagamento iniciado” . Após o processamento, o valor passa para a aba “Completos”.
+Como configurar o saque automático
+Você pode configurar o saque automático para transferir o saldo disponível da sua Carteira do Vendedor para a conta bancária cadastrada.
+Pelo aplicativo do Vendedor Shopee:
+Acesse Finanças e toque no ícone de engrenagem para abrir as configurações.
+Ative a opção Saque automático.
+Escolha a frequência de transferência disponível.
+Pela Central do Vendedor:
+Acesse Loja > Configurações da loja > Pagamento .
+Ative a opção Saque automático.
+Selecione a frequência desejada.
+Verifique se os dados da sua conta bancária estão atualizados para receber as transferências.
+Quais são os limites de saque?
+Confira abaixo os limites de saque diário definidos para cada tipo de conta na Shopee:
+Limites de saque para vendedores CPF:
+Limites de saque para vendedores CNPJ:
+Limites de saque para vendedores MEI:
+⚠️Atenção! No momento, o saque via Pix está disponível apenas para vendedores selecionados. Não é possível fazer qualquer tipo de solicitação para começar a utilizá-lo. Caso ele venha a ficar disponível para a sua loja, comunicaremos pelos nossos canais oficiais.
+Atente-se às especificações a seguir e veja em qual a sua loja se enquadra:
+Vendedores CPF e MEI com conta verificada (todos os documentos validados) podem enviar dinheiro para qualquer conta;
+Vendedores CPF e MEI com conta parcialmente verificada (apenas parte dos documentos validada) e CNPJ podem sacar somente para outra conta da mesma titularidade;
+Vendedores com documentos em status “Processando” ou “Pendente” serão considerados como conta parcialmente verificada;
+O saque automático permanece sendo processado via Santander, e você poderá ativar esta opção via web;
+A funcionalidade do Pix via web ainda não está disponível, ela será liberada quando estivermos com a operação completa no app.
+💡Dica Para agilizar o recebimento do pagamento, i ncentive o comprador a confirmar o recebimento do produto clicando no botão "Pedido Recebido" no app, conforme o indicado:
+Última atualização: 27 de outubro de 2026.

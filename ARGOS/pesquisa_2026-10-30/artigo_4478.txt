@@ -1,0 +1,167 @@
+Como funciona a cobran├ºa adicional de frete? | Centro de Educa├º├úo do Vendedor Shopee BR
+Centro de Educa├º├úo do Vendedor
+Fa├ºa login para ver seu hist├│rico e mais!
+Pol├¡ticas da Shopee
+L1 µèÿÕÅáicon Created with Sketch.
+Avisos
+Todos
+Fique por dentro!
+Articles in English
+Account Performance
+Product Listings
+Seller's Guidelines and Rules
+Conhe├ºa a Central de Marketing
+An├║ncios em Lives
+Afiliados do Vendedor
+Central de Marketing
+Campanhas Oficiais
+Clube da Marca
+Combo
+Cupons
+Google Ads
+Leve Mais por Menos
+Moedas do Vendedor
+Oferta Rel├ómpago da Loja
+Principais Escolhas
+Pr├¬mio de Avalia├º├úo
+Pr├¬mio da Loja
+Pr├¬mio de Seguidor
+Promo├º├Áes de Desconto
+Shopee Ads
+Shopee Live & Video
+Tr├ífego Fora da Plataforma
+Transmiss├úo por Chat
+Conta
+Configura├º├Áes da Conta
+Desempenho da Loja
+Avalia├º├Áes da Loja
+Chat e Atendimento ao Cliente
+Come├ºando a Vender na Shopee
+Desempenho da Conta
+Informa├º├Áes Gerenciais
+Melhore o Desempenho da Loja
+Parcerias Shopee
+Pontos de Penalidade
+Vendedores Indicados
+Log├¡stica e Opera├º├Áes da Loja
+Atualiza├º├Áes
+Documenta├º├úo do vendedor
+Integradoras, ERPs e APIs
+Estoque de Produtos
+Gest├úo de Pedidos
+Etiqueta e Docs para Envio
+Envio de Pedidos
+Full Shopee
+Shopee Turbo
+Vendas Internacionais (SIP)
+Devolu├º├úo, Reembolso e Disputa
+Pagamentos
+Educa├º├úo Financeira
+Empr├®stimos
+Funcionalidades do Comprador
+Processos de Pagamentos
+Shopee Acelera
+Pol├¡ticas e Regras do Vendedor
+Comiss├úo e Frete
+Fraudes
+Impostos e Regulamenta├º├Áes
+Pol├¡ticas da Shopee
+Recursos para a Loja
+Assistente de Vendas
+Central do Vendedor
+Decora├º├úo da Loja
+Meu Invent├írio
+Miss├Áes do Vendedor
+Modo F├®rias
+Otimizando seus An├║ncios
+Subconta
+Tabela de Medidas
+Suporte ao Vendedor
+Atendimento ao Vendedor
+õ©¡µûçþ▓¥ÚÇëµûçþ½á (Artigos em mandarim)
+ÚçìÞªüÚÇÜþƒÑ (Avisos)
+Õ«×þÄ░ÚöÇÕö«µ£ÇÕñºÕîû (Maximizando vendas)
+Õ║ùÚô║Þ┐ÉÞÉÑ (Opera├º├Áes da loja)
+Õ╣┐Õæèµö┐þ¡û (Pol├¡ticas de an├║ncios)
+An├║ncios de Produtos
+A├º├Áes em Massa de An├║ncios
+An├║ncios Sob encomenda
+Dicas de Melhoria de An├║ncios
+Cria├º├úo e Edi├º├úo de An├║ncios
+Como funciona a cobran├ºa adicional de frete?
+31-10-2025
+A cobran├ºa adicional ocorre quando o peso e o volume dos produtos cadastrados nos sites da Shopee s├úo menores do que as medidas aferidas no sistema dos nossos canais integrados de log├¡stica. Isso acontece muitas vezes devido a cadastros de produtos sem levar em conta as medidas da embalagem.
+Para saber mais sobre o calculo do frete e os limites de peso e dimens├Áes para os parceiros log├¡sticos da Shopee, acesse o artigo Quais s├úo os pesos e dimens├Áes permitidos para o envio de pacotes?
+ÔÜá´©Å Aten├º├úo! A cobran├ºa pode ser feita em at├® 3 meses (90 dias) ap├│s a data da entrega do pedido, ent├úo n├úo necessariamente um desconto corresponde a diferen├ºas de frete do m├¬s vigente. A contesta├º├úo do desconto s├│ ser├í poss├¡vel em at├® 12 meses ap├│s a data em que o pedido foi entregue.
+Principais causas de diverg├¬ncia de valor do frete
+1 ÔÇô Peso e dimens├úo do produto errado
+O parceiro log├¡stico cobra a taxa de envio com base no peso e nas dimens├Áes. Pesos e dimens├Áes aferidos pelo parceiro podem gerar cobran├ºa adicional caso as medidas excedam as informa├º├Áes cadastradas no site da Shopee, resultando em uma taxa de envio mais alta.
+Exemplo I: Peso
+Item: Eletr├┤nico
+Peso do item cadastrado no site: 19,5 Kg;
+Expectativa de peso para c├ílculo do parceiro log├¡stico: (10 Kg ÔÇô 20Kg);
+Peso real do pedido aferido pelo parceiro: 20,5 Kg.
+Dessa forma, o peso do pedido superou a faixa utilizada pelo parceiro log├¡stico para c├ílculo do frete, possivelmente porque o peso da embalagem n├úo estava incluso no cadastrado no site da Shopee.
+Exemplo II: Dimens├Áes
+Item: Eletr├┤nico
+Peso do item cadastrado no site: 5 kg;
+Dimens├Áes cadastradas no site: 70cm x 70cm x 70cm;
+Expectativa de peso para c├ílculo do parceiro log├¡stico: (0kg - 5kg);
+Peso real da embalagem cubada aferido pelo parceiro: (90+90+90) = 270.
+Nesse caso, o peso cubado do pedido, que leva em conta as dimens├Áes, superou a faixa utilizada pelo parceiro log├¡stico para c├ílculo do frete, possivelmente porque as dimens├Áes cadastradas no site da Shopee n├úo inclu├¡am a embalagem
+2 ÔÇô Falha operacional ou erro humano
+O parceiro log├¡stico cobra por engano a taxa de envio errada onde deveria cobrar significativamente mais baixo.
+Exemplo: o objeto pesa 4kg, mas, por algum problema, cobram o peso de 6kg.
+Depois de confirmado com o parceiro log├¡stico, atualizaremos a nova taxa de envio e o seu dinheiro ser├í liberado. Esse processo pode levar de 3 a 5 dias ├║teis.
+Como ├® o processo de cobran├ºa da taxa adicional de frete?
+´╗┐´╗┐´╗┐´╗┐ A Shopee realiza an├ílises semanais em contato com as transportadoras parceiras para identificar os pedidos que apresentaram diverg├¬ncia no peso ou dimens├úo entre informa├º├Áes cadastradas na Shopee e aferidas pelos parceiros.
+Os pedidos que apresentarem diverg├¬ncia de peso no procedimento de medida das transportadoras ser├úo disponibilizados na aba Ajustes dentro do campo Meu Saldo na Central do Vendedor .
+Para identificar quais pedidos tiveram esta taxa de cobran├ºa adicional, siga o passo a passo abaixo:
+Acesse a Central do Vendedor ;
+V├í em Finan├ºas e acesse Saldo da Carteira ;
+Clique na aba Ajuste no seletor de transa├º├Áes;
+Clique em uma das transa├º├Áes para ver mais detalhes;
+├ë poss├¡vel verificar o c├│digo do pedido, qual foi a diverg├¬ncia de peso em kg e o valor do ajuste cobrado.
+­ƒÆí Dica Com o n├║mero dos pedidos em m├úos, acesse Meus Pedidos para verificar quais produtos est├úo inseridos e conferir as medidas e peso cadastrados para tais an├║ncios
+Se tiver alguma d├║vida, tenha em m├úos o n├║mero do pedido e entre em contato com nosso suporte clicando aqui .
+Esse artigo foi ├║til?
+Yes_ic Created with Sketch.
+Sim
+No_ic Created with Sketch.
+N├úo
+þ┐╗ÚíÁ_ic Created with Sketch.
+Anterior Pr├│ximo þ┐╗ÚíÁ_ic Created with Sketch.
+#
+Comiss├úo e Frete
+#
+Pagamentos
+#
+Pesos e medidas
+#
+Envio de Pedidos
+Ver tamb├®m
+Conhe├ºa o processo de pagamentos da Shopee
+Quais s├úo os pesos e dimens├Áes permitidos para o envio de pacotes?
+O que ├® o Tempo Estimado de Entrega (TEE)?
+Conte├║do
+O que ├® essa taxa e quando ela ├® cobrada?
+Principais causas de diverg├¬ncia de valor do frete
+Como ├® o processo de cobran├ºa da taxa adicional de frete?
+Entre na sua Conta
+Obtenha o melhor conte├║do premium fazendo o login
+Entre na sua conta da Shopee
+SOBRE A SHOPEE
+Shopee Central do Vendedor
+mais servi├ºos
+Plataforma Aberta
+SIGA A SHOPEE
+Facebook
+Instagram
+Tiktok
+FEEDBACK
+Feedback
+ATENDIMENTO AO CLIENTE
+Email
+Voc├¬ receber├í uma resposta em 1-2 dias
+BAIXE O APP DA SHOPEE
+Copyright @ Shopee 2026
