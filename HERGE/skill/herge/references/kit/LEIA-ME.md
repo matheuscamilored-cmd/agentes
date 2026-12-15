@@ -1,0 +1,101 @@
+# HERGÉ · kit de vídeo flat (passo a passo)
+
+Kit da casa, escrito para as rodadas do HERGÉ v1.0 (15/12/2026). Nada de fora instalado; as fontes Fredoka e
+Nunito vêm com a licença OFL (`fontes/LICENCA-fontes.txt`). Cada script tem `--testar`.
+
+## O que precisa
+
+- Node 22 e Playwright com Chromium (na nuvem do Claude Code já vêm), ffmpeg.
+- Python 3 com numpy e Pillow.
+- Voz-guia: `apt-get install espeak-ng mbrola mbrola-br1 mbrola-br3 mbrola-br4` (uma vez).
+
+## Conferir o kit
+
+```
+python3 HERGE/kit/conferir.py --testar
+python3 HERGE/kit/som.py --testar
+python3 HERGE/kit/voz.py --testar
+node HERGE/kit/filmar.mjs --testar
+```
+
+## Um episódio, do zero ao MP4 (rode dentro da pasta do episódio)
+
+```
+K=<caminho>/HERGE/kit
+# 0. comece dos modelos (ou de uma rodada parecida em HERGE/rodadas/)
+cp <caminho>/HERGE/modelos/{biblia_modelo.json,personagem_modelo.json,roteiro_modelo.txt,montar_modelo.py} .
+mv biblia_modelo.json biblia.json; mv personagem_modelo.json nina.json; mv roteiro_modelo.txt roteiro.txt
+
+# 1. roteiro conferido antes da voz
+python3 $K/conferir.py roteiro roteiro.txt --formato explicador
+
+# 2. voz-guia (145 palavras por minuto): voz_guia.wav, falas.json, visemas.json
+python3 $K/voz.py guia roteiro.txt
+
+# 3. episódio (o montar.py usa o tempo das palavras) e a folha de modelo do elenco
+python3 montar_modelo.py
+node $K/filmar.mjs modelo episodio.json nina --saida modelo_nina.png     # fundo claro, rótulo coberto
+
+# 4. animatic: 12 quadros numa imagem e as cores usadas contra a bíblia
+node $K/filmar.mjs folha episodio.json --n 12 --saida folha.jpg
+node $K/filmar.mjs cores episodio.json
+
+# 5. som: eventos do vídeo, trilha da série, mixagem a -14 LUFS
+node $K/filmar.mjs eventos episodio.json --saida eventos.json
+python3 $K/som.py trilha --clima curioso --duracao <segundos> --saida trilha.wav
+python3 $K/som.py mixar --eventos eventos.json --voz voz_guia.wav --trilha trilha.wav --duracao <segundos> --saida mix.wav
+
+# 6. filmar e conferir tudo (grava conferencia.md e conferencia.json)
+node $K/filmar.mjs filmar episodio.json --audio mix.wav --saida episodio.mp4
+python3 $K/conferir.py tudo .
+```
+
+## Voz final (só com o OK do Matheus e o custo exato)
+
+```
+python3 $K/voz.py boca voz_final.wav roteiro.txt      # novo falas.json e visemas.json a partir da voz de verdade
+python3 montar_modelo.py                              # o episódio se ajusta ao tempo da voz
+# repita os passos 5 e 6 com --voz voz_final.wav
+```
+
+## Render pelo MÉLIÈS (quando o vídeo entra num fluxo dele)
+
+```
+node $K/filmar.mjs exportar episodio.json --saida composicao.html
+node <caminho>/MELIES/scripts/renderizar.mjs conferir composicao.html
+node <caminho>/MELIES/scripts/renderizar.mjs renderizar composicao.html --audio mix.wav --saida video.mp4
+```
+
+O quadro do MÉLIÈS sai igual ao do `filmar.mjs` (0 pixels diferentes, medido em 15/12/2026).
+
+## O formato do episódio (`episodio.json`)
+
+- `biblia`, `personagens` (nome → arquivo do molde), `falas`, `visemas`: arquivos da pasta (nada de fora dela).
+- `cenas`: `{nome: {fundo, camadas: [{prof, hud?, itens}]}}`. `prof` < 1 anda menos com a câmera (paralaxe);
+  `hud: true` não anda.
+- `planos`: `[{inicio, fim, cena, camera: [{t, zoom, x, y, giro, curva}], tremores: [[t, dur, força]], entrada:
+  {tipo: corte|chicote|iris|mergulho|empurrar, dur, cor}, respirar, camadas}]`. **Toda chave de câmera repete x e
+  y**: uma chave sem `x` segura o valor da chave seguinte (no modelo, isso deslocou o quadro 0 e quebrou o laço).
+- Itens: `ret`, `circ`, `elipse`, `poli`, `arco`, `linha`, `caminho`, `texto`, `grupo`, `prefab`, `personagem`.
+  Comuns a todos: `x`, `y`, `escala`, `giro`, `cor` (nome da paleta), `traco`, `de`, `ate`, `mov` (chaves),
+  `entrada` ({t, efeito: pop|escala|subir|cair|deslizar-esquerda|deslizar-direita|desenhar|carimbo}), `saida`
+  ({t, dur, efeito: encolher|sumir|subir}), `som` (nome do efeito ou `nenhum`), `flutuar`, `girar`, `pulsar`,
+  `tremer`, `espelhar`.
+- Personagem: `quem`, `vista` (-1 a 1), `poses` ([{t, pose, som}]), `expr` ([{t, e}]), `olhar` ([{t, x, y}]),
+  `fala` e `mastigar` ([[de, ate]]: a boca segue os visemas só dentro de `fala`), `andar`, `pulos`, `sustos`,
+  `cabecaMov`.
+- Prefab `camadas` cresce para cima a partir da base: `n`, `passo`, `largura`, `perfil`, `cores`, `altura` ou
+  `alturaMov` (0 a 1), `abrir` ou `abrirMov` (afasta as fatias).
+
+## Garantias do código
+
+- O quadro é desenhado pelo tempo t: o mesmo episódio dá o mesmo vídeo.
+- A página do motor não acessa a rede (todo pedido é cortado) e recusa arquivo fora da pasta do episódio.
+- Cor fora da paleta sai em magenta e entra nos avisos (`filmar.mjs cores`).
+- O som sai a -14 LUFS com pico até -1 dBTP, no máximo 3 efeitos ao mesmo tempo, trilha que abaixa na voz.
+- O `conferir.py` reprova o que as rodadas mostraram que derruba o vídeo (seção 8.11 do prompt).
+
+## Mudou o kit?
+
+Rode o `--testar` de cada script que mudou e mande ao Thomas quando mexer na segurança (rede, pasta do episódio).
+Versão nova do kit vai com a versão nova do HERGÉ (nota de calibragem e ficha).

@@ -1,0 +1,11 @@
+{ "nome": "Duda", "molde": {
+  "pele": "pele",
+  "cabeca": { "forma": "circulo", "largura": 170, "altura": 160 },
+  "cabelo": { "estilo": "topete", "cor": "cabelo" },
+  "olhos": { "distancia": 0.36, "tamanho": 10, "altura": 0.02 },
+  "nariz": "ponto",
+  "corpo": { "forma": "feijao", "largura": 130, "altura": 135, "cor": "roupa", "detalhe": "gola", "corDetalhe": "papel" },
+  "pernas": { "comprimento": 95, "largura": 30, "cor": "calca" },
+  "bracos": { "comprimento": 125, "largura": 26, "cor": "roupa" },
+  "sapato": "tinta"
+}}

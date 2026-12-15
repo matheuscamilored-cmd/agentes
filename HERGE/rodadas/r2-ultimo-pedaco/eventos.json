@@ -1,0 +1,94 @@
+{
+ "duracao": 15.17,
+ "eventos": [
+  {
+   "t": 2.714,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 3.739,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 4.685,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 5.175,
+   "som": "risco",
+   "origem": "linha"
+  },
+  {
+   "t": 5.425,
+   "som": "pop",
+   "origem": "pizza"
+  },
+  {
+   "t": 6.2299999999999995,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 6.769,
+   "som": "impacto"
+  },
+  {
+   "t": 7.493,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 7.840999999999999,
+   "som": "risco"
+  },
+  {
+   "t": 8.040999999999999,
+   "som": "pop",
+   "origem": "pizza"
+  },
+  {
+   "t": 8.711,
+   "som": "risco"
+  },
+  {
+   "t": 8.911,
+   "som": "pop2",
+   "origem": "pizza"
+  },
+  {
+   "t": 8.911,
+   "som": "pop2",
+   "origem": "pizza"
+  },
+  {
+   "t": 10.087,
+   "som": "plim",
+   "origem": "circ"
+  },
+  {
+   "t": 11.258,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 12.262,
+   "som": "pulo"
+  },
+  {
+   "t": 12.302,
+   "som": "iris"
+  },
+  {
+   "t": 12.562,
+   "som": "tique",
+   "origem": "relogio"
+  },
+  {
+   "t": 13.859,
+   "som": "iris"
+  }
+ ]
+}

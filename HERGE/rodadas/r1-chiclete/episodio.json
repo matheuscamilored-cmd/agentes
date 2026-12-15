@@ -1,0 +1,1841 @@
+{
+ "nome": "R1 · Se você engolir um chiclete",
+ "formato": "9:16",
+ "fps": 30,
+ "duracao": 29.0,
+ "biblia": "biblia.json",
+ "personagens": {
+  "duda": "duda.json",
+  "bia": "bia.json",
+  "teo": "teo.json",
+  "lia": "lia.json"
+ },
+ "falas": "falas.json",
+ "visemas": "visemas.json",
+ "cenas": {
+  "quarto": {
+   "fundo": "fundo",
+   "camadas": [
+    {
+     "prof": 0.35,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "janela",
+       "x": -300,
+       "y": -430,
+       "escala": 1.3
+      },
+      {
+       "tipo": "prefab",
+       "nome": "planta",
+       "x": 360,
+       "y": 300,
+       "escala": 1.4
+      }
+     ]
+    },
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 900,
+       "l": 3000,
+       "a": 600,
+       "cor": "madeira",
+       "traco": false
+      }
+     ]
+    }
+   ]
+  },
+  "rua": {
+   "fundo": "ceu",
+   "camadas": [
+    {
+     "prof": 0.3,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "nuvem",
+       "x": -280,
+       "y": -620,
+       "escala": 1.4,
+       "flutuar": 12
+      },
+      {
+       "tipo": "prefab",
+       "nome": "nuvem",
+       "x": 320,
+       "y": -480,
+       "escala": 1.1,
+       "flutuar": 10,
+       "fase": 2
+      },
+      {
+       "tipo": "prefab",
+       "nome": "sol",
+       "x": 330,
+       "y": -760,
+       "escala": 1.1
+      }
+     ]
+    },
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 680,
+       "l": 3000,
+       "a": 700,
+       "cor": "folha",
+       "traco": false
+      }
+     ]
+    }
+   ]
+  },
+  "dentro": {
+   "fundo": "interior",
+   "camadas": [
+    {
+     "prof": 0.4,
+     "itens": [
+      {
+       "tipo": "circ",
+       "x": -380,
+       "y": -700,
+       "r": 60,
+       "cor": "interior.luz",
+       "traco": false,
+       "flutuar": 14,
+       "fase": 0
+      },
+      {
+       "tipo": "circ",
+       "x": 360,
+       "y": -520,
+       "r": 40,
+       "cor": "interior.luz",
+       "traco": false,
+       "flutuar": 14,
+       "fase": 1
+      },
+      {
+       "tipo": "circ",
+       "x": -300,
+       "y": 620,
+       "r": 50,
+       "cor": "interior.luz",
+       "traco": false,
+       "flutuar": 14,
+       "fase": 2
+      },
+      {
+       "tipo": "circ",
+       "x": 390,
+       "y": 700,
+       "r": 70,
+       "cor": "interior.luz",
+       "traco": false,
+       "flutuar": 14,
+       "fase": 3
+      },
+      {
+       "tipo": "circ",
+       "x": 0,
+       "y": -820,
+       "r": 30,
+       "cor": "interior.luz",
+       "traco": false,
+       "flutuar": 14,
+       "fase": 4
+      }
+     ]
+    }
+   ]
+  },
+  "parede": {
+   "fundo": "parede",
+   "camadas": [
+    {
+     "prof": 0.5,
+     "itens": [
+      {
+       "tipo": "elipse",
+       "x": -360,
+       "y": -600,
+       "rx": 90,
+       "ry": 50,
+       "cor": "parede.sombra",
+       "traco": false
+      },
+      {
+       "tipo": "elipse",
+       "x": 300,
+       "y": -300,
+       "rx": 90,
+       "ry": 50,
+       "cor": "parede.sombra",
+       "traco": false
+      },
+      {
+       "tipo": "elipse",
+       "x": -200,
+       "y": 500,
+       "rx": 90,
+       "ry": 50,
+       "cor": "parede.sombra",
+       "traco": false
+      },
+      {
+       "tipo": "elipse",
+       "x": 380,
+       "y": 760,
+       "rx": 90,
+       "ry": 50,
+       "cor": "parede.sombra",
+       "traco": false
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 0,
+       "rx": 90,
+       "ry": 50,
+       "cor": "parede.sombra",
+       "traco": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "planos": [
+  {
+   "inicio": 0,
+   "fim": 3.9930000000000003,
+   "cena": "quarto",
+   "camera": [
+    {
+     "t": 0,
+     "zoom": 1.08,
+     "y": -40
+    },
+    {
+     "t": 3.9930000000000003,
+     "zoom": 1.16,
+     "y": -10
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": 0,
+       "y": 600,
+       "escala": 2.7,
+       "vista": 0.15,
+       "mastigar": [
+        [
+         0.6,
+         0.43400000000000005
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "feliz"
+        },
+        {
+         "t": 0.784,
+         "e": "surpreso"
+        },
+        {
+         "t": 3.031,
+         "e": "medo"
+        }
+       ],
+       "poses": [
+        {
+         "t": 0,
+         "pose": "de_pe"
+        },
+        {
+         "t": 0.784,
+         "pose": "mao_na_barriga",
+         "som": "glup"
+        }
+       ],
+       "sustos": [
+        0.784
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0
+        },
+        {
+         "t": 3.031,
+         "x": 0,
+         "y": 4
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "chiclete",
+       "x": 0,
+       "y": -40,
+       "escala": 1,
+       "ate": 0.714,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "mov": [
+        {
+         "t": 0,
+         "escala": 0.45,
+         "y": -55
+        },
+        {
+         "t": 0.48400000000000004,
+         "escala": 1.5,
+         "y": -5,
+         "curva": "sai"
+        },
+        {
+         "t": 0.684,
+         "escala": 0.05,
+         "y": -55,
+         "curva": "entra"
+        }
+       ],
+       "som": "nenhum"
+      },
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": -40,
+       "escala": 0.45,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        }
+       ],
+       "de": 0.734,
+       "ate": 1.334,
+       "mov": [
+        {
+         "t": 0.734,
+         "y": -40
+        },
+        {
+         "t": 1.334,
+         "y": 160,
+         "curva": "entra"
+        }
+       ],
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "calendario",
+       "x": 290,
+       "y": -520,
+       "escala": 1.35,
+       "entrada": {
+        "t": 2.0860000000000003,
+        "efeito": "pop"
+       },
+       "texto": "7 ANOS",
+       "tamanho": 50,
+       "giro": 8
+      },
+      {
+       "tipo": "prefab",
+       "nome": "interrogacao",
+       "x": -340,
+       "y": -560,
+       "escala": 1.0,
+       "entrada": {
+        "t": 3.031,
+        "efeito": "pop"
+       },
+       "cor": "apoio1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 3.9930000000000003,
+   "fim": 5.656,
+   "cena": "rua",
+   "camera": [
+    {
+     "t": 3.9930000000000003,
+     "zoom": 1.0
+    },
+    {
+     "t": 5.656,
+     "zoom": 1.06
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": -330,
+       "y": 330,
+       "escala": 1.55,
+       "vista": 0.4,
+       "fala": [
+        [
+         4.073,
+         5.196
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "convencido"
+        }
+       ],
+       "poses": [
+        {
+         "t": 4.113,
+         "pose": "maos_na_cintura"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "balao",
+       "x": -290,
+       "y": -590,
+       "escala": 0.78,
+       "entrada": {
+        "t": 4.113,
+        "efeito": "pop"
+       },
+       "texto": "7 anos!",
+       "tamanho": 64,
+       "l": 320,
+       "a": 150
+      },
+      {
+       "tipo": "personagem",
+       "quem": "teo",
+       "x": 0,
+       "y": 330,
+       "escala": 1.55,
+       "vista": 0,
+       "fala": [
+        [
+         4.073,
+         5.196
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "convencido"
+        }
+       ],
+       "poses": [
+        {
+         "t": 4.413,
+         "pose": "apontar_cima"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "balao",
+       "x": 40,
+       "y": -700,
+       "escala": 0.78,
+       "entrada": {
+        "t": 4.413,
+        "efeito": "pop"
+       },
+       "texto": "7 anos!",
+       "tamanho": 64,
+       "l": 320,
+       "a": 150
+      },
+      {
+       "tipo": "personagem",
+       "quem": "lia",
+       "x": 330,
+       "y": 330,
+       "escala": 1.55,
+       "vista": -0.4,
+       "fala": [
+        [
+         4.073,
+         5.196
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "convencido"
+        }
+       ],
+       "poses": [
+        {
+         "t": 4.713,
+         "pose": "encolher"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "balao",
+       "x": 370,
+       "y": -590,
+       "escala": 0.78,
+       "entrada": {
+        "t": 4.713,
+        "efeito": "pop"
+       },
+       "texto": "7 anos!",
+       "tamanho": 64,
+       "l": 320,
+       "a": 150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 5.656,
+   "fim": 7.811,
+   "cena": "quarto",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 5.656,
+     "zoom": 1.08,
+     "y": -40
+    },
+    {
+     "t": 6.702,
+     "zoom": 1.15,
+     "y": 0
+    },
+    {
+     "t": 7.811,
+     "zoom": 3.6,
+     "y": 140,
+     "curva": "entra"
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": 0,
+       "y": 600,
+       "escala": 2.7,
+       "vista": 0.15,
+       "expr": [
+        {
+         "t": 0,
+         "e": "convencido"
+        }
+       ],
+       "poses": [
+        {
+         "t": 5.97,
+         "pose": "acenar"
+        },
+        {
+         "t": 6.802,
+         "pose": "mao_na_barriga"
+        }
+       ],
+       "vistaMov": [
+        {
+         "t": 5.656,
+         "v": 0.15
+        },
+        {
+         "t": 5.97,
+         "v": 0.35
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 7.811,
+   "fim": 12.899000000000001,
+   "cena": "dentro",
+   "entrada": {
+    "tipo": "mergulho",
+    "cor": "interior",
+    "dur": 0.5,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "camera": [
+    {
+     "t": 7.811,
+     "zoom": 1.0
+    },
+    {
+     "t": 12.899000000000001,
+     "zoom": 1.08
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "estomago",
+       "x": -40,
+       "y": -110,
+       "escala": 2.6,
+       "mov": [
+        {
+         "t": 10.507,
+         "escala": 2.6
+        },
+        {
+         "t": 10.707,
+         "escala": 2.35,
+         "curva": "sai"
+        },
+        {
+         "t": 11.007,
+         "escala": 2.6,
+         "curva": "mola"
+        },
+        {
+         "t": 11.209999999999999,
+         "escala": 2.5
+        },
+        {
+         "t": 11.51,
+         "escala": 2.6,
+         "curva": "mola"
+        }
+       ]
+      },
+      {
+       "tipo": "grupo",
+       "x": 70,
+       "y": 20,
+       "escala": 1.15,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "mov": [
+        {
+         "t": 11.11,
+         "x": 70,
+         "y": 20
+        },
+        {
+         "t": 11.36,
+         "x": -50,
+         "y": -60,
+         "curva": "sai"
+        },
+        {
+         "t": 11.61,
+         "x": 180,
+         "y": 60
+        },
+        {
+         "t": 11.86,
+         "x": 70,
+         "y": 20
+        }
+       ],
+       "de": 7.811
+      },
+      {
+       "tipo": "texto",
+       "texto": "ESTÔMAGO",
+       "x": 0,
+       "y": -640,
+       "tamanho": 124,
+       "cor": "papel",
+       "entrada": {
+        "t": 8.455,
+        "efeito": "pop"
+       }
+      },
+      {
+       "tipo": "prefab",
+       "nome": "seta",
+       "x": -330,
+       "y": 180,
+       "escala": 0.8,
+       "entrada": {
+        "t": 9.445,
+        "efeito": "pop"
+       },
+       "giro": -30
+      },
+      {
+       "tipo": "texto",
+       "texto": "MÚSCULO",
+       "x": -280,
+       "y": 330,
+       "tamanho": 84,
+       "cor": "apoio1",
+       "entrada": {
+        "t": 9.495000000000001,
+        "efeito": "pop"
+       }
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": -80,
+       "y": -150,
+       "escala": 0.85,
+       "entrada": {
+        "t": 11.733,
+        "efeito": "cair"
+       },
+       "ate": 12.849,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "queda"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": 70,
+       "y": -150,
+       "escala": 0.85,
+       "entrada": {
+        "t": 11.853,
+        "efeito": "cair"
+       },
+       "ate": 12.849,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": 220,
+       "y": -150,
+       "escala": 0.85,
+       "entrada": {
+        "t": 11.973,
+        "efeito": "cair"
+       },
+       "ate": 12.849,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "nenhum"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 12.899000000000001,
+   "fim": 16.752,
+   "cena": "parede",
+   "camera": [
+    {
+     "t": 12.899000000000001,
+     "zoom": 1.0
+    },
+    {
+     "t": 16.752,
+     "zoom": 1.1
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": -80,
+       "escala": 3.2,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "mov": [
+        {
+         "t": 15.32,
+         "x": 0,
+         "giro": 0
+        },
+        {
+         "t": 15.891,
+         "x": -40,
+         "giro": -6
+        },
+        {
+         "t": 16.491,
+         "x": 60,
+         "giro": 10,
+         "curva": "sai"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": -220,
+       "y": -300,
+       "escala": 0.9,
+       "entrada": {
+        "t": 13.149000000000001,
+        "efeito": "cair"
+       },
+       "ate": 13.649000000000001,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "queda"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": 0,
+       "y": -300,
+       "escala": 0.9,
+       "entrada": {
+        "t": 13.499,
+        "efeito": "cair"
+       },
+       "ate": 13.999,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": 220,
+       "y": -300,
+       "escala": 0.9,
+       "entrada": {
+        "t": 13.849,
+        "efeito": "cair"
+       },
+       "ate": 14.349,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       },
+       "cor": "apoio1",
+       "som": "nenhum"
+      },
+      {
+       "tipo": "texto",
+       "texto": "NÃO DERRETE",
+       "x": 0,
+       "y": -560,
+       "tamanho": 130,
+       "cor": "apoio1",
+       "entrada": {
+        "t": 13.546,
+        "efeito": "carimbo"
+       },
+       "ate": 15.27,
+       "saida": {
+        "efeito": "encolher",
+        "dur": 0.2
+       }
+      },
+      {
+       "tipo": "texto",
+       "texto": "NÃO GRUDA",
+       "x": 0,
+       "y": -560,
+       "tamanho": 130,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 15.991,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 16.752,
+   "fim": 19.584999999999997,
+   "cena": "dentro",
+   "camera": [
+    {
+     "t": 16.752,
+     "zoom": 1.05
+    },
+    {
+     "t": 19.584999999999997,
+     "zoom": 1.0
+    }
+   ],
+   "tremores": [
+    [
+     18.748,
+     0.4,
+     24
+    ]
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "estomago",
+       "x": -40,
+       "y": -110,
+       "escala": 2.6,
+       "mov": [
+        {
+         "t": 18.648,
+         "escala": 2.6
+        },
+        {
+         "t": 18.848000000000003,
+         "escala": 2.2,
+         "curva": "sai"
+        },
+        {
+         "t": 19.348000000000003,
+         "escala": 2.6,
+         "curva": "mola"
+        }
+       ]
+      },
+      {
+       "tipo": "grupo",
+       "x": 70,
+       "y": 20,
+       "escala": 1.15,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "mov": [
+        {
+         "t": 18.748,
+         "x": 70,
+         "y": 20,
+         "escala": 1.15
+        },
+        {
+         "t": 19.198,
+         "x": 520,
+         "y": 760,
+         "escala": 0.6,
+         "curva": "entra"
+        }
+       ],
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "seta",
+       "x": 330,
+       "y": 40,
+       "escala": 0.9,
+       "entrada": {
+        "t": 18.225,
+        "efeito": "pop"
+       },
+       "giro": 50
+      },
+      {
+       "tipo": "texto",
+       "texto": "EMPURRA!",
+       "x": 0,
+       "y": -640,
+       "tamanho": 140,
+       "cor": "apoio1",
+       "entrada": {
+        "t": 18.748,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 19.584999999999997,
+   "fim": 23.187,
+   "cena": "dentro",
+   "entrada": {
+    "tipo": "chicote",
+    "dur": 0.35,
+    "direcao": 1
+   },
+   "respirar": false,
+   "camera": [
+    {
+     "t": 19.584999999999997,
+     "x": -320.0,
+     "y": -420.0,
+     "zoom": 1.9
+    },
+    {
+     "t": 19.935,
+     "x": -320.0,
+     "y": -420.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 20.458516483516483,
+     "x": 320.0,
+     "y": -420.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 20.589395604395605,
+     "x": 320.0,
+     "y": -260.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 21.112912087912086,
+     "x": -320.0,
+     "y": -260.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 21.243791208791208,
+     "x": -320.0,
+     "y": -100.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 21.767307692307693,
+     "x": 320.0,
+     "y": -100.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 21.898186813186815,
+     "x": 320.0,
+     "y": 60.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 22.317,
+     "x": -192.0,
+     "y": 60.0,
+     "zoom": 1.9,
+     "curva": "linear"
+    },
+    {
+     "t": 21.622999999999998,
+     "x": 0,
+     "y": 60,
+     "zoom": 1.0,
+     "curva": "suave"
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": -180,
+       "escala": 1.6,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "tubo",
+         "comprimento": 1820,
+         "largura": 70,
+         "progressoMov": [
+          {
+           "t": 19.935,
+           "v": 0,
+           "curva": "linear"
+          },
+          {
+           "t": 22.317,
+           "v": 1,
+           "curva": "linear"
+          }
+         ]
+        },
+        {
+         "tipo": "grupo",
+         "x": 0,
+         "y": 0,
+         "escala": 0.32,
+         "itens": [
+          {
+           "tipo": "prefab",
+           "nome": "chiclete"
+          },
+          {
+           "tipo": "circ",
+           "x": -18,
+           "y": -2,
+           "r": 7,
+           "cor": "tinta",
+           "traco": false
+          },
+          {
+           "tipo": "circ",
+           "x": 18,
+           "y": -2,
+           "r": 7,
+           "cor": "tinta",
+           "traco": false
+          }
+         ],
+         "mov": [
+          {
+           "t": 19.935,
+           "x": -200,
+           "y": -150,
+           "curva": "linear"
+          },
+          {
+           "t": 20.458516483516483,
+           "x": 200,
+           "y": -150,
+           "curva": "linear"
+          },
+          {
+           "t": 20.589395604395605,
+           "x": 200,
+           "y": -50,
+           "curva": "linear"
+          },
+          {
+           "t": 21.112912087912086,
+           "x": -200,
+           "y": -50,
+           "curva": "linear"
+          },
+          {
+           "t": 21.243791208791208,
+           "x": -200,
+           "y": 50,
+           "curva": "linear"
+          },
+          {
+           "t": 21.767307692307693,
+           "x": 200,
+           "y": 50,
+           "curva": "linear"
+          },
+          {
+           "t": 21.898186813186815,
+           "x": 200,
+           "y": 150,
+           "curva": "linear"
+          },
+          {
+           "t": 22.317,
+           "x": -120,
+           "y": 150,
+           "curva": "linear"
+          },
+          {
+           "t": 22.667,
+           "x": -380,
+           "y": 150,
+           "curva": "sai"
+          }
+         ],
+         "som": "nenhum"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "calendario",
+       "x": 0,
+       "y": 560,
+       "escala": 1.5,
+       "entrada": {
+        "t": 21.673,
+        "efeito": "pop"
+       },
+       "texto": "2 DIAS",
+       "tamanho": 56,
+       "corTopo": "apoio2",
+       "som": "ding"
+      }
+     ]
+    },
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "texto",
+       "texto": "INTESTINO",
+       "x": 0,
+       "y": -650,
+       "tamanho": 124,
+       "cor": "papel",
+       "entrada": {
+        "t": 20.321,
+        "efeito": "pop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 23.187,
+   "fim": 25.729,
+   "cena": "quarto",
+   "entrada": {
+    "tipo": "iris",
+    "cor": "tinta",
+    "dur": 0.45
+   },
+   "camera": [
+    {
+     "t": 23.187,
+     "zoom": 1.08,
+     "y": -40
+    },
+    {
+     "t": 25.729,
+     "zoom": 1.14,
+     "y": -20
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": 0,
+       "y": 600,
+       "escala": 2.7,
+       "vista": 0.15,
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        },
+        {
+         "t": 24.59,
+         "e": "muito_feliz"
+        }
+       ],
+       "poses": [
+        {
+         "t": 23.187,
+         "pose": "pensar"
+        },
+        {
+         "t": 24.59,
+         "pose": "comemorar"
+        }
+       ],
+       "pulos": [
+        24.69
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "calendario",
+       "x": 290,
+       "y": -520,
+       "escala": 1.35,
+       "texto": "7 ANOS",
+       "tamanho": 50,
+       "giro": 8
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         180,
+         -630
+        ],
+        [
+         400,
+         -410
+        ]
+       ],
+       "largura": 22,
+       "cor": "destaque",
+       "comprimento": 320,
+       "entrada": {
+        "t": 23.787,
+        "efeito": "desenhar",
+        "dur": 0.25
+       }
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         400,
+         -630
+        ],
+        [
+         180,
+         -410
+        ]
+       ],
+       "largura": 22,
+       "cor": "destaque",
+       "comprimento": 320,
+       "entrada": {
+        "t": 24.037,
+        "efeito": "desenhar",
+        "dur": 0.25
+       },
+       "som": "risco"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "calendario",
+       "x": -330,
+       "y": -380,
+       "escala": 1.35,
+       "entrada": {
+        "t": 24.59,
+        "efeito": "pop"
+       },
+       "texto": "2 DIAS",
+       "tamanho": 56,
+       "corTopo": "apoio2",
+       "giro": -8,
+       "som": "acerto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 25.729,
+   "fim": 29.0,
+   "cena": "quarto",
+   "camera": [
+    {
+     "t": 25.729,
+     "zoom": 1.08,
+     "y": -40
+    },
+    {
+     "t": 29.0,
+     "zoom": 1.2,
+     "y": -20
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": 0,
+       "y": 600,
+       "escala": 2.7,
+       "vista": 0.15,
+       "expr": [
+        {
+         "t": 0,
+         "e": "feliz"
+        },
+        {
+         "t": 27.138,
+         "e": "surpreso"
+        },
+        {
+         "t": 27.502,
+         "e": "medo"
+        }
+       ],
+       "poses": [
+        {
+         "t": 25.729,
+         "pose": "de_pe"
+        },
+        {
+         "t": 27.138,
+         "pose": "susto"
+        }
+       ],
+       "sustos": [
+        27.502
+       ],
+       "tremer": [
+        [
+         27.802,
+         29.0
+        ]
+       ]
+      },
+      {
+       "tipo": "grupo",
+       "x": -400,
+       "y": -500,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.088,
+        "efeito": "pop"
+       },
+       "som": "pop2",
+       "girar": -20
+      },
+      {
+       "tipo": "grupo",
+       "x": -150,
+       "y": -700,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.178,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 20
+      },
+      {
+       "tipo": "grupo",
+       "x": 150,
+       "y": -700,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.268,
+        "efeito": "pop"
+       },
+       "som": "pop2",
+       "girar": -20
+      },
+      {
+       "tipo": "grupo",
+       "x": 400,
+       "y": -500,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.358,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 20
+      },
+      {
+       "tipo": "grupo",
+       "x": -460,
+       "y": -170,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.448,
+        "efeito": "pop"
+       },
+       "som": "pop2",
+       "girar": -20
+      },
+      {
+       "tipo": "grupo",
+       "x": 460,
+       "y": -170,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.538,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 20
+      },
+      {
+       "tipo": "grupo",
+       "x": -430,
+       "y": 180,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.628,
+        "efeito": "pop"
+       },
+       "som": "pop2",
+       "girar": -20
+      },
+      {
+       "tipo": "grupo",
+       "x": 430,
+       "y": 180,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.718,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 20
+      },
+      {
+       "tipo": "grupo",
+       "x": -260,
+       "y": 520,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.808,
+        "efeito": "pop"
+       },
+       "som": "pop2",
+       "girar": -20
+      },
+      {
+       "tipo": "grupo",
+       "x": 260,
+       "y": 520,
+       "escala": 0.55,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "chiclete"
+        },
+        {
+         "tipo": "circ",
+         "x": -18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 18,
+         "y": -2,
+         "r": 7,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 27.898,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 20
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sons": [
+  {
+   "t": 18.798000000000002,
+   "som": "zum"
+  },
+  {
+   "t": 22.417,
+   "som": "plim"
+  }
+ ]
+}

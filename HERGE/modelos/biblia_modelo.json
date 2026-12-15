@@ -1,0 +1,32 @@
+{
+ "_nota": "Bíblia visual de uma série (HERGÉ v1.0, seção 8.2). Copie para a pasta da série como biblia.json e troque nome, paleta e legenda. Cada cor tem um papel fixo na história: escreva o papel em _papeis. O motor só aceita cor pelo nome; sombra e luz saem por regra (nome.sombra, nome.luz, encadeáveis). Campos que começam com _ são notas e o motor ignora.",
+ "nome": "Série modelo",
+ "versao": "0.1",
+ "_papeis": {
+  "fundo": "o mundo de fora (claro: a legenda lê por cima)",
+  "grade": "textura do fundo (papel quadriculado), sempre mais clara que qualquer objeto",
+  "papel": "branco: letra da legenda, olhos, brilho",
+  "tinta": "contorno, letra, pupila (uma só em toda a série)",
+  "pele": "pele clara", "pele2": "pele escura", "cabelo": "cabelo",
+  "roupa": "roupa da protagonista", "calca": "calça e sapatos",
+  "destaque": "a coisa do episódio (o assunto)",
+  "apoio1": "o que ajuda (a máquina, a água, o certo)",
+  "apoio2": "a palavra falada na legenda; brilho de acerto",
+  "quente": "calor, perigo, erro (nunca usar para outra coisa)",
+  "noite": "tela, dentro do corpo, cartela",
+  "madeira": "móveis (a mesa da frente, onde a legenda passa por cima)"
+ },
+ "paleta": {
+  "fundo": "#F4EFE6", "grade": "#E3D9C8", "papel": "#FFFFFF", "tinta": "#1D2433",
+  "pele": "#F1C27D", "pele2": "#8D5524", "cabelo": "#2B1D14",
+  "roupa": "#3A86FF", "calca": "#1D2433", "destaque": "#FF6B35",
+  "apoio1": "#2EC4B6", "apoio2": "#FFBF1F", "quente": "#FF3B30", "noite": "#1D2433", "madeira": "#C9A27A"
+ },
+ "traco": { "largura": 7, "cor": "tinta", "fixo": true },
+ "sombreado": { "ligado": true, "deslocamento": 0.08 },
+ "luz": [-1, -1],
+ "sombra": { "mistura": 0.2, "texto": true, "cor": "tinta", "dx": 0, "dy": 8 },
+ "cantos": 0.2,
+ "legenda": { "fonte": "Fredoka", "peso": 700, "tamanho": 92, "y": 0.62, "cor": "papel", "destaque": "apoio2", "contorno": "tinta", "contornoLargura": 18, "palavrasPorVez": 3 },
+ "camera": { "respirar": 0.012 }
+}

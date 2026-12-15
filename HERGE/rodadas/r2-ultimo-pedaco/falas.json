@@ -1,0 +1,286 @@
+{
+ "falas": [
+  {
+   "t": 0.15,
+   "fim": 2.534,
+   "texto": "Sobrou um pedaço de pizza, e vocês são dois.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Sobrou",
+     "t": 0.15,
+     "fim": 0.51
+    },
+    {
+     "texto": "um",
+     "t": 0.51,
+     "fim": 0.544
+    },
+    {
+     "texto": "pedaço",
+     "t": 0.544,
+     "fim": 0.869
+    },
+    {
+     "texto": "de",
+     "t": 0.869,
+     "fim": 0.956
+    },
+    {
+     "texto": "pizza,",
+     "t": 0.956,
+     "fim": 1.284
+    },
+    {
+     "texto": "e",
+     "t": 1.458,
+     "fim": 1.496
+    },
+    {
+     "texto": "vocês",
+     "t": 1.496,
+     "fim": 1.786
+    },
+    {
+     "texto": "são",
+     "t": 1.786,
+     "fim": 1.91
+    },
+    {
+     "texto": "dois.",
+     "t": 1.91,
+     "fim": 2.185
+    }
+   ]
+  },
+  {
+   "t": 2.834,
+   "fim": 3.559,
+   "texto": "Eu vi primeiro!",
+   "quem": "duda",
+   "palavras": [
+    {
+     "texto": "Eu",
+     "t": 2.834,
+     "fim": 2.87
+    },
+    {
+     "texto": "vi",
+     "t": 2.87,
+     "fim": 2.954
+    },
+    {
+     "texto": "primeiro!",
+     "t": 2.954,
+     "fim": 3.276
+    }
+   ]
+  },
+  {
+   "t": 3.859,
+   "fim": 4.505,
+   "texto": "Mas eu paguei.",
+   "quem": "bia",
+   "palavras": [
+    {
+     "texto": "Mas",
+     "t": 3.859,
+     "fim": 3.98
+    },
+    {
+     "texto": "eu",
+     "t": 3.98,
+     "fim": 4.013
+    },
+    {
+     "texto": "paguei.",
+     "t": 4.013,
+     "fim": 4.256
+    }
+   ]
+  },
+  {
+   "t": 4.805,
+   "fim": 6.05,
+   "texto": "Então vocês dividem no meio.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Então",
+     "t": 4.805,
+     "fim": 4.955
+    },
+    {
+     "texto": "vocês",
+     "t": 4.955,
+     "fim": 5.211
+    },
+    {
+     "texto": "dividem",
+     "t": 5.211,
+     "fim": 5.493
+    },
+    {
+     "texto": "no",
+     "t": 5.493,
+     "fim": 5.575
+    },
+    {
+     "texto": "meio.",
+     "t": 5.575,
+     "fim": 5.742
+    }
+   ]
+  },
+  {
+   "t": 6.35,
+   "fim": 7.313,
+   "texto": "O seu ficou maior!",
+   "quem": "duda",
+   "palavras": [
+    {
+     "texto": "O",
+     "t": 6.35,
+     "fim": 6.373
+    },
+    {
+     "texto": "seu",
+     "t": 6.373,
+     "fim": 6.489
+    },
+    {
+     "texto": "ficou",
+     "t": 6.489,
+     "fim": 6.769
+    },
+    {
+     "texto": "maior!",
+     "t": 6.769,
+     "fim": 7.002
+    }
+   ]
+  },
+  {
+   "t": 7.613,
+   "fim": 8.585,
+   "texto": "Então dividem de novo.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Então",
+     "t": 7.613,
+     "fim": 7.754
+    },
+    {
+     "texto": "dividem",
+     "t": 7.754,
+     "fim": 8.019
+    },
+    {
+     "texto": "de",
+     "t": 8.019,
+     "fim": 8.091
+    },
+    {
+     "texto": "novo.",
+     "t": 8.091,
+     "fim": 8.297
+    }
+   ]
+  },
+  {
+   "t": 8.885,
+   "fim": 9.325,
+   "texto": "E de novo.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "E",
+     "t": 8.885,
+     "fim": 8.908
+    },
+    {
+     "texto": "de",
+     "t": 8.908,
+     "fim": 8.961
+    },
+    {
+     "texto": "novo.",
+     "t": 8.961,
+     "fim": 9.113
+    }
+   ]
+  },
+  {
+   "t": 9.625,
+   "fim": 10.808,
+   "texto": "Até sobrar uma migalha.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Até",
+     "t": 9.625,
+     "fim": 9.751
+    },
+    {
+     "texto": "sobrar",
+     "t": 9.751,
+     "fim": 10.074
+    },
+    {
+     "texto": "uma",
+     "t": 10.074,
+     "fim": 10.187
+    },
+    {
+     "texto": "migalha.",
+     "t": 10.187,
+     "fim": 10.504
+    }
+   ]
+  },
+  {
+   "t": 11.508,
+   "fim": 12.162,
+   "texto": "Pede outra?",
+   "quem": "bia",
+   "palavras": [
+    {
+     "texto": "Pede",
+     "t": 11.508,
+     "fim": 11.705
+    },
+    {
+     "texto": "outra?",
+     "t": 11.705,
+     "fim": 11.919
+    }
+   ]
+  },
+  {
+   "t": 12.462,
+   "fim": 13.569,
+   "texto": "Vinte minutos depois...",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Vinte",
+     "t": 12.462,
+     "fim": 12.655
+    },
+    {
+     "texto": "minutos",
+     "t": 12.655,
+     "fim": 12.99
+    },
+    {
+     "texto": "depois...",
+     "t": 12.99,
+     "fim": 13.33
+    }
+   ]
+  }
+ ],
+ "duracao": 14.169,
+ "fonte": "voz-guia br4"
+}

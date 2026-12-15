@@ -1,0 +1,12 @@
+{ "_nota": "Molde de personagem (HERGÉ v1.0, seção 8.3). As cores são nomes da paleta da bíblia: o personagem troca de roupa quando a série troca de paleta, sem redesenhar. Cabeça: circulo | quadrado. Cabelo: topete | franja | longo | coque. Nariz: ponto | curva. Corpo: feijao | trapezio; detalhe: gola | listra. Confira a folha de modelo (filmar.mjs modelo) em fundo claro, com o rótulo coberto.",
+  "nome": "Nina", "molde": {
+  "pele": "pele2",
+  "cabeca": { "forma": "circulo", "largura": 165, "altura": 158 },
+  "cabelo": { "estilo": "coque", "cor": "cabelo" },
+  "olhos": { "distancia": 0.36, "tamanho": 10, "altura": 0.02 },
+  "nariz": "ponto",
+  "corpo": { "forma": "trapezio", "largura": 132, "altura": 135, "cor": "apoio1", "detalhe": "gola", "corDetalhe": "papel" },
+  "pernas": { "comprimento": 95, "largura": 30, "cor": "calca" },
+  "bracos": { "comprimento": 125, "largura": 26, "cor": "apoio1" },
+  "sapato": "tinta"
+}}

@@ -1,0 +1,190 @@
+{
+ "duracao": 29,
+ "eventos": [
+  {
+   "t": 0.784,
+   "som": "susto"
+  },
+  {
+   "t": 0.784,
+   "som": "glup"
+  },
+  {
+   "t": 2.186,
+   "som": "pop",
+   "origem": "calendario"
+  },
+  {
+   "t": 3.031,
+   "som": "pop",
+   "origem": "interrogacao"
+  },
+  {
+   "t": 3.9930000000000003,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 4.113,
+   "som": "pop",
+   "origem": "balao"
+  },
+  {
+   "t": 4.413,
+   "som": "pop",
+   "origem": "balao"
+  },
+  {
+   "t": 4.713,
+   "som": "pop",
+   "origem": "balao"
+  },
+  {
+   "t": 5.656,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 7.736,
+   "som": "mergulho"
+  },
+  {
+   "t": 8.455,
+   "som": "pop",
+   "origem": "texto"
+  },
+  {
+   "t": 9.445,
+   "som": "pop",
+   "origem": "seta"
+  },
+  {
+   "t": 9.495000000000001,
+   "som": "pop",
+   "origem": "texto"
+  },
+  {
+   "t": 11.733,
+   "som": "queda",
+   "origem": "gota"
+  },
+  {
+   "t": 12.899000000000001,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 13.149000000000001,
+   "som": "queda",
+   "origem": "gota"
+  },
+  {
+   "t": 13.546,
+   "som": "carimbo",
+   "origem": "texto"
+  },
+  {
+   "t": 15.991,
+   "som": "carimbo",
+   "origem": "texto"
+  },
+  {
+   "t": 16.752,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 18.225,
+   "som": "pop",
+   "origem": "seta"
+  },
+  {
+   "t": 18.748,
+   "som": "impacto"
+  },
+  {
+   "t": 18.748,
+   "som": "carimbo",
+   "origem": "texto"
+  },
+  {
+   "t": 18.798000000000002,
+   "som": "zum"
+  },
+  {
+   "t": 19.5325,
+   "som": "chicote"
+  },
+  {
+   "t": 20.321,
+   "som": "pop",
+   "origem": "texto"
+  },
+  {
+   "t": 21.673,
+   "som": "ding",
+   "origem": "calendario"
+  },
+  {
+   "t": 22.417,
+   "som": "plim"
+  },
+  {
+   "t": 23.119500000000002,
+   "som": "iris"
+  },
+  {
+   "t": 23.787,
+   "som": "risco",
+   "origem": "linha"
+  },
+  {
+   "t": 24.037,
+   "som": "risco",
+   "origem": "linha"
+  },
+  {
+   "t": 24.59,
+   "som": "acerto",
+   "origem": "calendario"
+  },
+  {
+   "t": 24.69,
+   "som": "pulo"
+  },
+  {
+   "t": 25.729,
+   "som": "corte",
+   "vol": 0.5
+  },
+  {
+   "t": 27.088,
+   "som": "pop2",
+   "origem": "grupo"
+  },
+  {
+   "t": 27.268,
+   "som": "pop2",
+   "origem": "grupo"
+  },
+  {
+   "t": 27.448,
+   "som": "pop2",
+   "origem": "grupo"
+  },
+  {
+   "t": 27.502,
+   "som": "susto"
+  },
+  {
+   "t": 27.628,
+   "som": "pop2",
+   "origem": "grupo"
+  },
+  {
+   "t": 27.808,
+   "som": "pop2",
+   "origem": "grupo"
+  }
+ ]
+}
