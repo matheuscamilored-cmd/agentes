@@ -105,7 +105,8 @@ Versão nova do kit vai com a versão nova do HERGÉ (nota de calibragem e ficha
 ## Versão do Instagram para ganhar seguidores (HERGÉ v1.4, `seguir.py`, seção 8.17)
 
 O vídeo pronto ganha, ao lado, uma versão com o selo PARTE 1 no 1º quadro e a fala de seguir antes da última fala
-(o laço do fim continua). A fala de seguir é voz final: só com o OK do Matheus e o custo exato.
+(o laço do fim continua). A fala de seguir entra primeiro com a voz grátis (8.7); a paga só com o vídeo aprovado, o OK
+do Matheus e o custo exato (8.13).
 
 ```
 python3 $K/seguir.py inserir --base PASTA --cta fala.mp3 --palavras palavras.json --texto "Me segue: na parte dois, ..." --saida PASTA_IG
