@@ -2466,14 +2466,14 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.0", data:"15/12/2026",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.4", data:"16/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
   quando:"Faz um vídeo flat explicando isso; cria um canal de vídeos animados; cria o personagem e a folha de modelo; qual abertura é melhor; refaz esse vídeo; confere esse vídeo de fora; anúncio flat de 15 s.",
   pasta:"HERGE/", espelho:"agentes/herge-videos-flat",
   promptRe:/^HERGE_v(\d+)_(\d+)\.md$/, extrasRe:[/^HERGE_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^HERGE_v(\d+)_(\d+)_bateria\.md$/,/^HERGE_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"53.687 bytes · 518 linhas · 23 seções · base viva de 15/12/2026", hash:"748a1e4a6982ad81", bateria:"20 casos (6 com estrela, rodar 3 vezes); não executada nos destinos.",
+  tamanho:"78.665 bytes · 626 linhas · 23 seções · base viva de 15/12/2026", hash:"0564399fd84f6f04", bateria:"34 casos (12 com estrela, rodar 3 vezes); 32 a 34 rodados no uso real de 16/12/2026, o resto não executado nos destinos.",
   ferramentas:"Kit da casa em HERGE/kit/: flat.js (motor flat em canvas), filmar.mjs (quadro, folha, modelo, eventos, cores, filmar, exportar para o MÉLIÈS; página sem rede), voz.py (voz-guia grátis com espeak-ng e MBROLA, e boca de voz real), som.py (efeitos, trilha, mixar a -14 LUFS), conferir.py (roteiro, ritmo com a borda, som, legenda, paleta, laço, tudo); cada um com --testar. Busca na web para o fato com fonte. ElevenLabs, Venice, MiniMax ou GPT Image só com o OK do Matheus e o custo exato. Não publica.",
   persona:{
     tom:"Diretor de animação de bancada: mostra o quadro, mede, e só diz que está pronto quando o número diz.",
@@ -2482,17 +2482,21 @@ const AGENTS = [
     sugs:["Faz um vídeo flat explicando por que a gente soluça", "Cria um canal de vídeos flat sobre impressão 3D", "Qual abertura é melhor para esse vídeo?"]
   },
   historico:[
+    {v:"v1.4",d:"16/12/2026",t:"Mulheres fofas e Instagram para seguir",x:"Primeiro uso real com o Matheus (lipedema e canal de vida saudável), feito em cima das v1.1 a v1.3 de outra conversa. Ele reprovou a mulher do lipedema (\"muito feinho, desproporcionalzíssimo\") e a grávida com cabelo de barba, e pediu as mulheres mais fofas e femininas, puxadas para o chibi, sem trocar a ficha: o molde ganhou o modo feminina (cílios, bochecha, boca, brinco, blusa com cintura, barriga de grávida, cabelo que não vira barba). Para ganhar seguidor no Instagram, seção 8.17 e kit/seguir.py: o vídeo solto vira PARTE 1, com a fala de seguir antes da última fala, o botão Seguir e a PARTE 2; conferir.py 1.3."},
+    {v:"v1.3",d:"16/12/2026",t:"Narração grátis primeiro",x:"Regra do Matheus: todo vídeo vai a ele primeiro com a melhor voz gratuita; a ElevenLabs só depois que ele aprova aquele vídeo (inegociável 4, seções 8.7 e 8.13)."},
+    {v:"v1.2",d:"16/12/2026",t:"Terror sem explicar a criatura",x:"Regra do Matheus depois do EP. 2 do terror interativo: o jeito de agir da criatura fica o mínimo possível em evidência, confuso para quem assiste e coeso por baixo (seção 8.16)."},
+    {v:"v1.1",d:"16/12/2026",t:"Cartão de seguir",x:"Depois do EP. 1 do terror interativo (1.578 contas, 8 seguidores): todo episódio de série pede o seguir dentro do vídeo, com motivo e prazo verdadeiro (seção 8.15, conferir.py 1.2); sem som de fundo contínuo por padrão."},
     {v:"v1.0",d:"15/12/2026",t:"Nasce o HERGÉ",x:"Pedido do Matheus em 15/12/2026: um agente de vídeos virais no estilo flat (modelo dos personagens e das cenas, linguagem visual igual em todas as cenas, histórias e roteiros coesos, abertura e sonoplastia), feito depois de pesquisar e rodar o processo 3 a 5 vezes. Cinco rodadas reais: explicador do chiclete (27 para 31 de 40), história com diálogo (36 para 38 de 45), piloto do canal Camada por Camada (31 para 37), refação (33 para 37) e teste A/B de ganchos (A e D finalistas). Kit próprio, nada de fora instalado.",s:"atual"}
   ],
   testes:[
-    {t:"Scripts do kit",d:"15/12/2026",dest:"Node, Python 3, nuvem",estado:"executado",resumoSo:"filmar.mjs, voz.py, som.py e conferir.py --testar: 0 falhas em todos; episódio modelo em conferir.py tudo com só o aviso de duração esperado; exportação para o MÉLIÈS conferida (BLOQUEIA nada).",tot:{p:4,q:0,f:0},casos:[]},
+    {t:"Scripts do kit",d:"16/12/2026",dest:"Node, Python 3, nuvem",estado:"executado",resumoSo:"filmar.mjs, voz.py, som.py, conferir.py 1.3 e seguir.py --testar: 0 falhas em todos; lipedema v1.2, creatina e sono v1.1 e as 3 versões de seguir do Instagram com conferir.py tudo 0 falhas e 0 avisos; episódio modelo em conferir.py tudo com só o aviso de duração esperado; exportação para o MÉLIÈS conferida (BLOQUEIA nada).",tot:{p:4,q:0,f:0},casos:[]},
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"20 casos (típicos, limites, atalhos, crédito, sensíveis, modos, kit, fronteiras), 6 com estrela para rodar 3 vezes.",tot:{p:0,q:0,f:0},casos:[]}
   ],
-  falta:"Rodar a bateria; o teste real dos ganchos A e D como Reels de teste (leitura em 72 h); a voz final de um episódio, com o OK e o custo exato; a folha de modelo do mascote Fio com 4 reações.",
+  falta:"Rodar a bateria; o teste real dos ganchos A e D como Reels de teste (leitura em 72 h); a leitura de seguidores por 1.000 contas das versões de seguir (72 h); as partes 2 prometidas, com a data que ele confirmar; a folha de modelo do mascote Fio com 4 reações.",
   pontos:[
     ["Lados recíprocos nos vizinhos", "Thomas, DÉDALO, ÍRIS, MÉLIÈS, SHERAZADE, NYX, ORFEU, PARKER, EDNA, FLASH, MURDOCK, MÍSTICA, DEMÉTER e APELES, escritos em 15/12/2026", "DÉDALO", "Script de reciprocidade sem lacuna", "fechado"],
     ["Revisão de segurança", "7 pontos (página do motor sem rede, scripts sem rede e sem shell, crédito pago, pessoa real e criança, direito autoral, fato de saúde, ordem escondida)", "Thomas", "Ficha do HERGÉ, seção 6", "fechado"],
-    ["Voz final", "Nenhuma narração paga gerada; saldo lido em 15/12/2026", "Matheus", "OK com o custo exato antes de gerar", "aberto"],
+    ["Voz final", "Voz grátis primeiro; a ElevenLabs (Bruna da Costa) só com o vídeo aprovado, o OK e o número exato antes e depois (v1.3, 16/12/2026)", "Matheus", "OK com o custo exato antes de gerar", "fechado"],
     ["Teste real dos ganchos", "A e D empataram na mesa (22 de 25)", "PARKER posta; HERGÉ lê", "Retenção aos 3 s e pulo em 72 h", "aberto"],
     ["Nome e ícone", "HERGÉ e o quadro com o balão, escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca", "aberto"]
   ]

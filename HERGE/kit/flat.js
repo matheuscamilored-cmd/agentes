@@ -449,10 +449,25 @@
     const formaCorpo = s.corpo.forma || 'feijao';
     const cl = corpoL * (1 - Math.abs(vista) * 0.15);
     if (formaCorpo === 'trapezio') preencher({ tipo: 'poli', pontos: [[-cl * 0.38, quadril - corpoA], [cl * 0.38, quadril - corpoA], [cl * 0.5, quadril + 10], [-cl * 0.5, quadril + 10]] }, s.corpo.cor);
+    else if (formaCorpo === 'cintura') { // blusa com cintura (molde feminina): ombro redondo, cintura fina, quadril mais largo
+      const y0 = quadril - corpoA, y1 = quadril + 10, A = corpoA + 10, c = cl;
+      const d = `M ${-0.3 * c} ${y0} L ${0.3 * c} ${y0} Q ${0.47 * c} ${y0} ${0.45 * c} ${y0 + 0.2 * A} C ${0.42 * c} ${y0 + 0.42 * A} ${0.33 * c} ${y0 + 0.52 * A} ${0.35 * c} ${y0 + 0.64 * A} `
+        + `C ${0.38 * c} ${y0 + 0.8 * A} ${0.5 * c} ${y1 - 0.1 * A} ${0.53 * c} ${y1} L ${-0.53 * c} ${y1} C ${-0.5 * c} ${y1 - 0.1 * A} ${-0.38 * c} ${y0 + 0.8 * A} ${-0.35 * c} ${y0 + 0.64 * A} `
+        + `C ${-0.33 * c} ${y0 + 0.52 * A} ${-0.42 * c} ${y0 + 0.42 * A} ${-0.45 * c} ${y0 + 0.2 * A} Q ${-0.47 * c} ${y0} ${-0.3 * c} ${y0} Z`;
+      preencher({ tipo: 'caminho', d, tam: c }, s.corpo.cor);
+    }
     else if (formaCorpo === 'retangulo') preencher({ tipo: 'ret', x: 0, y: quadril - corpoA / 2 + 5, l: cl, a: corpoA + 10, raio: cl * 0.3 }, s.corpo.cor);
     else preencher({ tipo: 'ret', x: 0, y: quadril - corpoA / 2 + 5, l: cl, a: corpoA + 10, raio: cl * 0.48 }, s.corpo.cor);
     if (s.corpo.detalhe === 'listra') { ctx.save(); caminhoRet(0, quadril - corpoA / 2 + 5, cl, corpoA + 10, cl * 0.48); ctx.clip(); ctx.fillStyle = cor(s.corpo.corDetalhe || 'papel'); ctx.fillRect(-cl, quadril - corpoA * 0.55, cl * 2, corpoA * 0.14); ctx.restore(); }
     if (s.corpo.detalhe === 'gola') { preencher({ tipo: 'poli', pontos: [[-cl * 0.2, quadril - corpoA - 2], [cl * 0.2, quadril - corpoA - 2], [0, quadril - corpoA * 0.78]], traco: false }, s.corpo.corDetalhe || 'papel', { sombreado: false }); }
+    // barriga de grávida (molde: corpo.barriga, 0 a 1.3): redonda na frente, para o lado em que ela olha no perfil
+    if (s.corpo.barriga) {
+      const b = s.corpo.barriga, av = Math.abs(vista);
+      const bxB = perfil ? sx * cl * 0.3 : vista * cl * 0.22, byB = quadril - corpoA * 0.3;
+      preencher({ tipo: 'elipse', x: bxB, y: byB, rx: cl * (perfil ? 0.36 : 0.43 + 0.05 * av) * b, ry: corpoA * 0.42 * b }, s.corpo.cor);
+      ctx.save(); ctx.strokeStyle = cor(s.corpo.cor + '.luz'); ctx.lineWidth = Math.max(4, cl * 0.03); ctx.lineCap = 'round'; ctx.beginPath();
+      ctx.arc(bxB, byB, cl * 0.3 * b, Math.PI * 1.15, Math.PI * 1.45); ctx.stroke(); ctx.restore();
+    }
     // cabeça
     const cy = quadril - corpoA - Hc * 0.42 + (s.cabeca.pescoco || 0);
     ctx.save(); ctx.translate(0, cy); ctx.rotate((pose.inc * 0.6 + chaves(o.cabecaMov, t, 'giro', 0)) * Math.PI / 180);
@@ -498,8 +513,15 @@
     const costas = !!o.costas;
     // cabelo de trás
     const cab = s.cabelo || {};
-    if (cab.estilo === 'longo' || cab.estilo === 'coque') {
-      if (cab.estilo === 'longo') preencher({ tipo: 'ret', x: -vista * L * 0.08, y: Hc * 0.12, l: L * 1.08, a: Hc * 1.05, raio: L * 0.45 }, cab.cor, { sombreado: false });
+    const chanel = cab.estilo === 'franja' && (s.feminina || cab.comprimento); // franja de mulher ganha cabelo até o queixo
+    if (cab.estilo === 'longo' || cab.estilo === 'coque' || chanel) {
+      if (cab.estilo === 'longo' || chanel) { // mechas dos lados até o ombro; no meio, nada embaixo do queixo (antes virava barba)
+        const dx = -vista * L * 0.1, cmp = cab.comprimento || (chanel ? 0.4 : 0.66);
+        const d = `M ${-0.57 * L} ${0.12 * Hc} C ${-0.64 * L} ${-0.45 * Hc} ${-0.32 * L} ${-0.64 * Hc} 0 ${-0.64 * Hc} C ${0.32 * L} ${-0.64 * Hc} ${0.64 * L} ${-0.45 * Hc} ${0.57 * L} ${0.12 * Hc} `
+          + `C ${0.6 * L} ${0.4 * Hc} ${0.64 * L} ${cmp * Hc} ${0.58 * L} ${(cmp + 0.06) * Hc} Q ${0.45 * L} ${(cmp + 0.12) * Hc} ${0.33 * L} ${cmp * Hc} L ${0.3 * L} ${0.2 * Hc} `
+          + `L ${-0.3 * L} ${0.2 * Hc} L ${-0.33 * L} ${cmp * Hc} Q ${-0.45 * L} ${(cmp + 0.12) * Hc} ${-0.58 * L} ${(cmp + 0.06) * Hc} C ${-0.64 * L} ${cmp * Hc} ${-0.6 * L} ${0.4 * Hc} ${-0.57 * L} ${0.12 * Hc} Z`;
+        preencher({ tipo: 'caminho', d, x: dx, tam: L }, cab.cor, { sombreado: false });
+      }
       if (cab.estilo === 'coque') preencher({ tipo: 'circ', x: -vista * L * 0.25, y: -Hc * 0.58, r: L * 0.24 }, cab.cor);
     }
     // orelhas
@@ -507,6 +529,7 @@
       if (!perfil) { [-1, 1].forEach((lado) => { if (Math.abs(vista) > 0.4 && lado === sx) return; preencher({ tipo: 'circ', x: lado * L * 0.5 - vista * L * 0.12, y: Hc * 0.05, r: L * 0.1 }, s.pele, { sombreado: false }); }); }
       else preencher({ tipo: 'circ', x: -sx * L * 0.05, y: Hc * 0.05, r: L * 0.1 }, s.pele, { sombreado: false });
     }
+    const brinco = s.brincos && !costas ? (lado) => preencher({ tipo: 'circ', x: lado * L * 0.5 - vista * L * 0.12, y: Hc * 0.17, r: L * 0.045 }, s.brincos, { sombreado: false }) : null;
     // crânio
     if (C.forma === 'quadrado') preencher({ tipo: 'ret', x: 0, y: 0, l: L, a: Hc, raio: L * 0.3 }, s.pele);
     else preencher({ tipo: 'elipse', x: 0, y: 0, rx: L / 2, ry: Hc / 2 }, s.pele);
@@ -546,6 +569,15 @@
       else if (estado === 'arregalado') { ctx.fillStyle = cor('papel'); ctx.beginPath(); ctx.arc(ox, olhoY, r * 1.9, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = cor(s.olhos.cor || 'tinta'); ctx.beginPath(); ctx.arc(ex, ey, r * 0.9, 0, 7); ctx.fill(); }
       else if (estado === 'olhar_cima') { ctx.beginPath(); ctx.ellipse(ox + r * 0.4, olhoY - r * 0.6, r, r * 1.25, 0, 0, 7); ctx.fill(); }
       else { ctx.beginPath(); ctx.ellipse(ex, ey, r, r * 1.25, 0, 0, 7); ctx.fill(); }
+      // cílios (molde feminina): dois risquinhos no canto de fora, de cima
+      if (s.feminina && estado !== 'fechado') {
+        const lado = perfil ? sx : (ox < fx ? -1 : 1);
+        const topo = estado === 'feliz' ? olhoY - r * 0.45 : (estado === 'arregalado' ? olhoY - r * 1.7 : (estado === 'semicerrado' ? ey - r * 0.1 : ey - r * 1.05));
+        const borda = estado === 'arregalado' ? r * 1.5 : r * 0.85;
+        ctx.save(); ctx.lineWidth = Math.max(4, r * 0.38); ctx.strokeStyle = cor(s.olhos.cor || 'tinta');
+        [[0.0, 0.55], [0.5, 0.25]].forEach(([dy, ang]) => { const x0 = ox + lado * borda, y0 = topo + dy * r; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + lado * r * 0.75, y0 - r * ang * 1.2); ctx.stroke(); });
+        ctx.restore(); ctx.fillStyle = cor(s.olhos.cor || 'tinta');
+      }
       // brilho no olho (flat): um ponto claro
       if ((estado === 'aberto' || estado === 'arregalado') && s.olhos.brilho !== false) { ctx.fillStyle = cor('papel'); ctx.beginPath(); ctx.arc(ex - r * 0.35, ey - r * 0.45, r * 0.32, 0, 7); ctx.fill(); ctx.fillStyle = cor(s.olhos.cor || 'tinta'); }
     });
@@ -555,8 +587,11 @@
       olhosX.forEach((ox, i) => {
         const lado = perfil ? 1 : (i === 0 ? -1 : 1);
         const sobe = E.sob[0], ang = -E.sob[1] * Math.PI / 180 * lado; // positivo = ponta de dentro desce (bravo); negativo = sobe (triste)
-        const by = olhoY - r * 2.4 + sobe * 0.6;
-        ctx.save(); ctx.translate(ox, by); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(-r * 1.2, 0); ctx.lineTo(r * 1.2, 0); ctx.stroke(); ctx.restore();
+        const by = olhoY - r * (s.feminina ? 2.75 : 2.4) + sobe * 0.6; // na feminina fica mais alta: olhar mais aberto e doce
+        ctx.save(); ctx.translate(ox, by); ctx.rotate(ang); ctx.beginPath();
+        if (s.feminina) { ctx.lineWidth = Math.max(4, r * 0.34); ctx.moveTo(-lado * r * 1.0, r * 0.12); ctx.quadraticCurveTo(lado * r * 0.35, -r * 0.6, lado * r * 1.15, r * 0.22); } // fina e arqueada
+        else { ctx.moveTo(-r * 1.2, 0); ctx.lineTo(r * 1.2, 0); }
+        ctx.stroke(); ctx.restore();
       });
     }
     // nariz
@@ -564,6 +599,7 @@
     if (s.nariz === 'curva' || perfil) { ctx.strokeStyle = cor(s.pele + '.sombra'); ctx.lineWidth = 6; ctx.beginPath(); const nx = perfil ? sx * L * 0.47 : fx + sx * L * 0.03; ctx.moveTo(nx - sx * 4, olhoY + Hc * 0.08); ctx.quadraticCurveTo(nx + sx * L * 0.07, olhoY + Hc * 0.16, nx - sx * 6, olhoY + Hc * 0.2); ctx.stroke(); }
     // bochecha corada
     if (E.corado || s.bochechas) { ctx.fillStyle = cor(s.bochechas || 'destaque.luz'); [-1, 1].forEach((l) => { if (perfil && l !== sx) return; ctx.beginPath(); ctx.ellipse(fx + l * dist * 0.85, olhoY + Hc * 0.18, L * 0.08, L * 0.045, 0, 0, 7); ctx.fill(); }); }
+    if (brinco) { if (perfil) brinco(-sx * 0.1); else [-1, 1].forEach((l) => { if (!(Math.abs(vista) > 0.4 && l === sx)) brinco(l); }); }
     // boca
     const bx = perfil ? sx * L * 0.3 : fx, by = olhoY + Hc * 0.28;
     const vis = visemaEm(o, t);
@@ -573,7 +609,7 @@
   function desenharBoca(tipo, x, y, w, s) {
     const tinta = cor('tinta'), lingua = cor('destaque.luz'), dentes = cor('papel');
     ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    const lw = Math.max(5, w * 0.16); ctx.lineWidth = lw; ctx.strokeStyle = tinta; ctx.fillStyle = tinta;
+    const lw = Math.max(5, w * 0.16); ctx.lineWidth = lw; ctx.strokeStyle = s && s.labios ? cor(s.labios) : tinta; ctx.fillStyle = tinta;
     const boca = (rx, ry, comLingua) => { ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 7); ctx.fill(); if (comLingua && ry > w * 0.25) { ctx.save(); ctx.clip(); ctx.fillStyle = lingua; ctx.beginPath(); ctx.ellipse(0, ry * 0.75, rx * 0.7, ry * 0.5, 0, 0, 7); ctx.fill(); ctx.restore(); } };
     switch (tipo) {
       case 'linha': case 'v:X': ctx.beginPath(); ctx.moveTo(-w * 0.6, 0); ctx.quadraticCurveTo(0, w * 0.15, w * 0.6, 0); ctx.stroke(); break;
