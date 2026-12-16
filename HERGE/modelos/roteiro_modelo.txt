@@ -1,0 +1,9 @@
+# Episódio modelo · série modelo (HERGÉ v1.0, seção 8.5)
+# Uma fala por linha. [pausa 0.6] em linha sozinha dá silêncio. Comentário começa com #.
+# Diálogo: tire o "# " da linha de vozes abaixo e escreva "Nina: texto" na fala.
+# # vozes: narrador=br3, nina=br4
+# fonte: peça de impressora 3D comum, camada de 0,2 mm (base do HERGÉ, seção 6)
+# final: laço
+Se você olhar de perto uma peça impressa, vai ver listras.
+Parece defeito, mas cada listra é uma camada.
+Então o bico desenhou uma por uma. Da próxima vez, lembra:

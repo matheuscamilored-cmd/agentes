@@ -1,0 +1,59 @@
+{
+ "nome": "Por Dentro (série de teste do HERGÉ)",
+ "versao": "1.0",
+ "paleta": {
+  "fundo": "#FFE9C9",
+  "papel": "#FFFFFF",
+  "tinta": "#23233A",
+  "pele": "#F4B98F",
+  "pele2": "#A8643F",
+  "cabelo": "#3B2A2A",
+  "roupa": "#2F7DE1",
+  "calca": "#2B3A67",
+  "destaque": "#FF5A5F",
+  "apoio1": "#FFC43D",
+  "apoio2": "#3CC6A0",
+  "rosa": "#FF8FAB",
+  "ceu": "#9ED8FF",
+  "folha": "#5BBE6E",
+  "madeira": "#C98B5A",
+  "noite": "#2E2A5C",
+  "interior": "#6B2A4A",
+  "parede": "#E86A8E"
+ },
+ "traco": {
+  "largura": 7,
+  "cor": "tinta",
+  "fixo": true
+ },
+ "sombreado": {
+  "ligado": true,
+  "deslocamento": 0.1
+ },
+ "luz": [
+  -1,
+  -1
+ ],
+ "sombra": {
+  "mistura": 0.22,
+  "texto": true,
+  "cor": "tinta",
+  "dx": 0,
+  "dy": 10
+ },
+ "cantos": 0.22,
+ "legenda": {
+  "fonte": "Fredoka",
+  "peso": 700,
+  "tamanho": 96,
+  "y": 0.6,
+  "cor": "papel",
+  "destaque": "apoio1",
+  "contorno": "tinta",
+  "contornoLargura": 18,
+  "palavrasPorVez": 3
+ },
+ "camera": {
+  "respirar": 0.012
+ }
+}

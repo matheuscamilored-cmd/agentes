@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.47 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_47_biblioteca.md` (a biblioteca inteira) e, desde a v6.47, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.48 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_48_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_47_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_48_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -57,3 +57,5 @@ Conferência da v6.45 (26/11/2026): documento principal 1427 de 1427 linhas, bib
 Conferência da v6.46 (26/11/2026): documento principal 1475 de 1475 linhas, biblioteca 552 de 552, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.45 (onda 1 da revisão das coisas de fora e o pedido do SELDON). O `gerar_skill.py` passou a copiar a pasta `auditoria/` para a skill.
 
 Conferência da v6.47 (26/11/2026): documento principal 1479 de 1479 linhas, biblioteca 553 de 553, 0 linhas faltando. Feita a partir da v6.46 (ARIADNE no mapa da seção 39, na relação com os agentes e na seção 17).
+
+Conferência da v6.48 (15/12/2026): documento principal 1483 de 1483 linhas, biblioteca 555 de 555, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.47 (HERGÉ, vídeo flat, no mapa da seção 39 e na relação com os agentes).

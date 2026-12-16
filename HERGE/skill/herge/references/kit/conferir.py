@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+"""HERGÉ · conferir.py — confere roteiro, ritmo, som, legenda, paleta e laço de um vídeo flat.
+
+  python3 HERGE/kit/conferir.py roteiro roteiro.txt [--falas falas.json] [--formato explicador|historia|anuncio]
+      Gancho (1ª fala), "você" nos 3 primeiros segundos, aberturas proibidas, fala por segundo,
+      frase comprida, conectores "mas/então" contra "e depois", laço de texto e duração.
+  python3 HERGE/kit/conferir.py ritmo video.mp4
+      Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
+  python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
+      LUFS integrado, pico verdadeiro e efeitos por segundo.
+  python3 HERGE/kit/conferir.py legenda episodio.json
+      Área segura do 9:16, palavras por vez, tamanho da letra e contraste do contorno.
+  python3 HERGE/kit/conferir.py paleta imagem.png biblia.json
+      Quanto da imagem cai nas cores da bíblia (rota com IA) e se há degradê.
+  python3 HERGE/kit/conferir.py laco video.mp4
+      Quanto o último quadro parece com o primeiro (vídeo que recomeça sem emenda).
+  python3 HERGE/kit/conferir.py tudo pasta_do_episodio [--formato ...]
+      Roda o que achar na pasta (roteiro.txt, falas.json, episodio.json, video.mp4, mix.wav) e grava
+      conferencia.json e conferencia.md.
+  python3 HERGE/kit/conferir.py --testar
+
+Cada item sai como ok, aviso (olhar) ou falha (corrigir antes de publicar). Os limites estão em LIMITES,
+com a fonte na base do HERGÉ; mudou a regra, muda aqui e na base, com data.
+"""
+import json, math, os, re, subprocess, sys, tempfile
+
+import numpy as np
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from voz import ler_roteiro, silabas  # noqa: E402
+
+VERSAO = "HERGÉ conferir.py 1.1 (15/12/2026)"
+
+LIMITES = {
+    "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
+    "voce_ate_s": 3.0,              # "você" nos 3 primeiros segundos (9 de 13 explicadores virais)
+    "fala_por_s": (2.4, 3.8),       # palavras por segundo, só no tempo de fala (com as pausas: ~150 a 200 por minuto)
+    "frase_max": 14,                # palavras por frase (aviso acima; falha acima de 20)
+    "frase_falha": 20,
+    "silabas_por_s": 6.0,           # estimativa sem falas.json
+    "duracao": {"explicador": (20, 60), "historia": (15, 60), "anuncio": (6, 15)},
+    "primeiro_mov_s": 0.5,          # movimento já no 1º segundo (43 de 46 vídeos)
+    "batida_max_s": 2.5,            # mais que isso sem nada novo na tela = queda
+    "batida_min_s": 0.6,            # mediana abaixo disso = pisca-pisca (rodada 1: 0,83 s num explicador que lê bem)
+    "parado_max_s": 1.0,            # tela parada de verdade
+    "lufs": (-15.0, -13.0),
+    "pico_dbtp": -1.0,
+    "efeitos_por_s": (0.2, 1.6),
+    "legenda_y": (0.14, 0.65),      # centro da legenda: fora do topo e da faixa de botões e texto da plataforma
+    "legenda_palavras": 3,
+    "legenda_px": 64,               # em 1080 de largura
+    "contraste": 4.5,
+    "paleta_ok": 0.85,              # fração dos pixels lisos dentro da paleta
+    "laco_ok": 0.92,
+    "borda_s": 1.0,                 # pedaço cortado parado na borda de baixo por mais que isso = saída que não saiu (rodada 5)
+}
+
+PROIBIDAS = [r"^ol[áa]\b", r"^oi\b", r"^oi,? gente", r"^fala,? galera", r"^e a[ií],? (galera|pessoal)", r"neste v[ií]deo",
+             r"^hoje (eu )?(vamos|vou)", r"^bem[- ]vindos?", r"^no v[ií]deo de hoje", r"^antes de come[çc]ar"]
+BATIDAS = [r"^voc[êe] sabia\b", r"^(e )?se eu te dissesse"]
+CONECTOR_BOM = r"\b(mas|só que|porém|então|por isso|aí que|daí|até que|de repente)\b"
+CONECTOR_RUIM = r"\b(e depois|e então|e aí depois|e em seguida|aí depois)\b"
+PALAVRAS_VAZIAS = set("a o as os um uma uns umas de do da dos das em no na nos nas e é que se por para pra com sem ao à "
+                      "eu tu ele ela nós vós eles elas você vocês seu sua seus suas meu minha isso isto esse essa este esta "
+                      "não sim mais muito já só tem ter foi ser vai vou".split())
+
+
+def palavras(t):
+    return re.findall(r"[\wÀ-ÿ'-]+", re.sub(r"\[[^\]]*\]", " ", t.lower()))
+
+
+def item(nome, estado, valor=None, dica=None):
+    d = {"item": nome, "estado": estado}
+    if valor is not None:
+        d["valor"] = valor
+    if dica:
+        d["dica"] = dica
+    return d
+
+
+# ---------------- roteiro ----------------
+def final_declarado(arq):
+    """Comentário "# final: laço | gancho | cta" no roteiro diz como o vídeo termina (escolha consciente)."""
+    for ln in open(arq, encoding="utf-8"):
+        m = re.match(r"^#\s*final\s*:\s*(\w+)", ln.strip().lower())
+        if m:
+            return {"laco": "laço", "laço": "laço", "gancho": "gancho", "cta": "cta"}.get(m.group(1), m.group(1))
+    return None
+
+
+def conferir_roteiro(arq, falas_json=None, formato="explicador"):
+    falas = [f for f in ler_roteiro(arq) if "texto" in f]
+    if not falas:
+        return [item("roteiro com falas", "falha", dica="nenhuma fala no arquivo")]
+    textos = [re.sub(r"\[[^\]]*\]", "", f["texto"]).strip() for f in falas]
+    out = []
+    g = textos[0]
+    gp = palavras(g)
+    out.append(item("gancho curto (1ª fala até %d palavras)" % LIMITES["gancho_palavras"],
+                    "ok" if len(gp) <= LIMITES["gancho_palavras"] else ("aviso" if len(gp) <= 16 else "falha"), len(gp),
+                    None if len(gp) <= LIMITES["gancho_palavras"] else "corte a 1ª fala: o resto vai para a 2ª"))
+    gl = g.lower()
+    if any(re.search(p, gl) for p in PROIBIDAS):
+        out.append(item("abertura sem cumprimento nem \"neste vídeo\"", "falha", g[:60], "comece pela pergunta ou pela cena"))
+    elif any(re.search(p, gl) for p in BATIDAS):
+        out.append(item("abertura sem fórmula batida", "aviso", g[:60], "\"Você sabia\" é a abertura mais gasta: troque por \"Se você...\" ou pela cena"))
+    else:
+        out.append(item("abertura sem cumprimento nem \"neste vídeo\"", "ok"))
+    numero = bool(re.search(r"\d", g)) or bool(re.search(r"\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|cem|mil|milhões?)\b", gl))
+    conflito = bool(re.search(r"\b(mas|só que|sobrou|último|última|contra|nunca|ninguém|todo mundo|proibid|errad|perig)", gl))
+    curiosidade = bool(re.search(r"\b(se|quando|por que|porque|como)\b", gl)) or "?" in g or numero or conflito
+    out.append(item("gancho abre uma pergunta ou um conflito (se/quando, ?, número, disputa)", "ok" if curiosidade else "aviso", g[:60],
+                    None if curiosidade else "o gancho precisa deixar uma pergunta (ou uma briga) na cabeça de quem vê"))
+    # tempo: das falas.json (voz) ou estimado pelas sílabas
+    tempos = None
+    if falas_json and os.path.exists(falas_json):
+        fj = json.load(open(falas_json, encoding="utf-8"))
+        tempos = fj
+    if tempos:
+        pal_t = [(p["texto"].lower(), p["t"]) for f in tempos["falas"] for p in f.get("palavras", [])]
+        t_voce = next((t for p, t in pal_t if re.sub(r"[^\wà-ÿ]", "", p) in ("você", "vocês", "voce", "te", "seu", "sua")), None)
+        dur_fala = sum(f["fim"] - f["t"] for f in tempos["falas"])
+        duracao = tempos.get("duracao") or tempos["falas"][-1]["fim"]
+    else:
+        t = 0.0; t_voce = None
+        for tx in textos:
+            for p in palavras(tx):
+                if t_voce is None and p in ("você", "vocês", "voce", "te", "seu", "sua"):
+                    t_voce = t
+                t += silabas(p) / LIMITES["silabas_por_s"]
+            t += 0.25
+        dur_fala = t; duracao = t
+    out.append(item("\"você\" (ou te/seu) nos %d primeiros segundos" % LIMITES["voce_ate_s"],
+                    "ok" if t_voce is not None and t_voce <= LIMITES["voce_ate_s"] else "aviso",
+                    None if t_voce is None else round(t_voce, 2), None if t_voce is not None and t_voce <= LIMITES["voce_ate_s"] else "traga quem vê para dentro: \"você\" logo no começo"))
+    n_pal = sum(len(palavras(t)) for t in textos)
+    pps = n_pal / max(0.1, dur_fala)
+    lo, hi = LIMITES["fala_por_s"]
+    out.append(item("fala por segundo (%.1f a %.1f palavras)" % (lo, hi), "ok" if lo <= pps <= hi else "aviso", round(pps, 2),
+                    None if lo <= pps <= hi else ("devagar: corte palavras ou acelere a voz" if pps < lo else "rápido demais: ninguém acompanha")))
+    frases = [f for f in re.split(r"(?<=[.!?…])\s+", " ".join(textos)) if f.strip()]
+    longas = [(len(palavras(f)), f) for f in frases if len(palavras(f)) > LIMITES["frase_max"]]
+    pior = max([n for n, _ in longas], default=0)
+    out.append(item("frases até %d palavras" % LIMITES["frase_max"], "ok" if not longas else ("falha" if pior > LIMITES["frase_falha"] else "aviso"),
+                    pior or None, None if not longas else "quebre: \"" + longas[0][1][:50] + "...\""))
+    tudo = " ".join(textos).lower()
+    bons = len(re.findall(CONECTOR_BOM, tudo)); ruins = len(re.findall(CONECTOR_RUIM, tudo))
+    out.append(item("causa e virada (\"mas/então\" mais que \"e depois\")", "ok" if bons >= max(1, ruins) else "aviso", {"mas_entao": bons, "e_depois": ruins},
+                    None if bons >= max(1, ruins) else "troque \"e depois\" por \"mas\" ou \"então\": cada fala tem que causar a seguinte"))
+    c1 = set(palavras(textos[0])) - PALAVRAS_VAZIAS; cn = set(palavras(textos[-1])) - PALAVRAS_VAZIAS
+    laco = bool(c1 & cn) or textos[-1].rstrip().endswith(("...", "…", ",", ":")) or bool(re.search(r"\b(começo|de novo|outra vez|volta)\b", textos[-1].lower()))
+    fd = final_declarado(arq)
+    out.append(item("final declarado no roteiro (# final: laço, gancho ou cta)", "ok" if fd else "aviso", fd,
+                    None if fd else "escolha como termina: laço (recomeça sem emenda), gancho (parte 2) ou cta"))
+    out.append(item("laço: a última fala puxa a primeira", "ok" if laco or fd in ("gancho", "cta") else "aviso", sorted(c1 & cn)[:4] or None,
+                    None if laco or fd in ("gancho", "cta") else "feche voltando ao gancho (mesma palavra ou frase que emenda na primeira)"))
+    lo, hi = LIMITES["duracao"].get(formato, (15, 60))
+    out.append(item("duração do formato %s (%d a %d s)" % (formato, lo, hi), "ok" if lo <= duracao <= hi else ("falha" if formato == "anuncio" and duracao > hi else "aviso"),
+                    round(duracao, 1)))
+    cta = re.search(r"\b(se inscrev|inscreva|curta|deixa (o|seu) like|ative o sininho|link na bio)", tudo)
+    out.append(item("sem pedido de inscrição no meio", "ok" if not cta or re.search(r"\b(se inscrev|inscreva|curta|like|sininho|link na bio)", textos[-1].lower()) else "aviso",
+                    None, None if not cta else "pedido só no fim e curto, ou nenhum"))
+    return out
+
+
+# ---------------- vídeo: ritmo e laço ----------------
+def quadros(video, w=96, h=170, fps=30):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={fps},scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit("não consegui ler o vídeo: " + r.stderr.decode()[:300])
+    return np.frombuffer(r.stdout, np.uint8).reshape(-1, h, w)
+
+
+def medir_ritmo(q, fps=30, faixa_legenda=(0.52, 0.70)):
+    """Mudança = fração dos pixels que mudaram mais de 16 níveis contra 0,2 s antes."""
+    n = len(q); lag = max(1, int(0.2 * fps))
+    d = np.zeros(n); d1 = np.zeros(n)
+    qi = q.astype(np.int16)
+    if faixa_legenda:  # a legenda muda a cada bloco de palavras: não conta como batida visual
+        h = q.shape[1]; a, b = int(h * faixa_legenda[0]), int(h * faixa_legenda[1])
+        qi = np.concatenate([qi[:, :a], qi[:, b:]], axis=1)
+    for i in range(1, n):
+        d1[i] = np.mean(np.abs(qi[i] - qi[i - 1]) > 6)
+        if i >= lag:
+            d[i] = np.mean(np.abs(qi[i] - qi[i - lag]) > 16)
+    primeiro = next((i / fps for i in range(1, n) if d1[i] > 0.002), None)
+    # batidas: picos de mudança acima de 3% dos pixels, com 0,4 s entre elas
+    batidas = []
+    sep = int(0.4 * fps)
+    for i in range(1, n - 1):
+        if d[i] >= 0.03 and d[i] >= d[i - 1] and d[i] >= d[i + 1]:
+            if batidas and i - batidas[-1] < sep:
+                if d[i] > d[batidas[-1]]:
+                    batidas[-1] = i
+                continue
+            batidas.append(i)
+    tb = [b / fps for b in batidas]
+    pontos = [0.0] + tb + [n / fps]
+    vaos = [round(b - a, 2) for a, b in zip(pontos, pontos[1:])]
+    parado = 0; maior_parado = 0
+    for i in range(1, n):
+        parado = parado + 1 if d1[i] <= 0.0005 else 0
+        maior_parado = max(maior_parado, parado)
+    return {"quadros": n, "duracao": round(n / fps, 2), "primeiro_mov": primeiro, "batidas": [round(t, 2) for t in tb], "vaos": vaos,
+            "maior_vao": max(vaos) if vaos else None, "vao_mediano": float(np.median(vaos)) if vaos else None,
+            "maior_parado": round(maior_parado / fps, 2), "mudanca_media": round(float(np.mean(d)), 4)}
+
+
+def medir_borda(q, fps=30):
+    """Pedaço de objeto parado e cortado na borda de baixo (o punho que "saiu" mas ficou no quadro, rodada 5).
+    Marca o quadro quando o conteúdo que encosta na última linha ocupa 3% a 40% da largura e não sobe mais que
+    12% da altura (um chão inteiro ou um busto não contam); vale o trecho de pelo menos borda_s quase sem mexer."""
+    n, h, w = q.shape
+    a = int(h * 0.75)
+    marca = []
+    for i in range(n):
+        faixa = q[i, a:].astype(np.int16)
+        moda = np.bincount(faixa.ravel().astype(np.uint8)).argmax()
+        nb = np.abs(faixa - moda) > 30
+        ult = nb[-1]
+        larg = float(ult.mean())
+        alt = 0.0
+        cols = np.where(ult)[0]
+        if len(cols):
+            alt = max((int(np.argmin(nb[::-1, c])) if not nb[::-1, c].all() else nb.shape[0]) for c in cols) / h
+        marca.append(0.03 <= larg <= 0.4 and alt < 0.12)
+    trechos, ini = [], None
+    for i, m in enumerate(marca + [False]):
+        if m and ini is None:
+            ini = i
+        if not m and ini is not None:
+            if i - ini >= int(LIMITES["borda_s"] * fps):
+                blk = q[ini:i, a:].astype(np.int16)
+                mexe = float(np.mean(np.abs(blk[1:] - blk[:-1]) > 6))
+                if mexe < 0.025:  # o tubo do intestino passando (0,039) é cena; o punho estacionado (0,013) é erro
+                    trechos.append((round(ini / fps, 1), round((i - ini) / fps, 1)))
+            ini = None
+    return trechos
+
+
+def conferir_ritmo(video):
+    q = quadros(video)
+    r = medir_ritmo(q)
+    r["borda"] = medir_borda(q)
+    out = []
+    pm = r["primeiro_mov"]
+    out.append(item("movimento antes de %.1f s" % LIMITES["primeiro_mov_s"], "ok" if pm is not None and pm <= LIMITES["primeiro_mov_s"] else "falha",
+                    None if pm is None else round(pm, 2), None if pm is not None and pm <= LIMITES["primeiro_mov_s"] else "o 1º quadro já precisa mexer"))
+    mv = r["maior_vao"]
+    longos = [(round(sum(r["vaos"][:i]), 1), v) for i, v in enumerate(r["vaos"]) if v > LIMITES["batida_max_s"]]
+    out.append(item("algo novo na tela a cada %.1f s no máximo" % LIMITES["batida_max_s"], "ok" if not longos else ("aviso" if len(longos) <= 1 and mv <= 3.5 else "falha"),
+                    mv, None if not longos else "trechos sem batida em " + ", ".join(f"{a}s ({v}s)" for a, v in longos[:4])))
+    vm = r["vao_mediano"]
+    out.append(item("batidas não frenéticas (mediana >= %.1f s)" % LIMITES["batida_min_s"], "ok" if vm is None or vm >= LIMITES["batida_min_s"] else "aviso", vm,
+                    None if vm is None or vm >= LIMITES["batida_min_s"] else "mudança demais: o olho cansa e a história some"))
+    out.append(item("tela nunca parada mais de %.1f s" % LIMITES["parado_max_s"], "ok" if r["maior_parado"] <= LIMITES["parado_max_s"] else "falha", r["maior_parado"],
+                    None if r["maior_parado"] <= LIMITES["parado_max_s"] else "ponha respiração da câmera, piscar ou um objeto flutuando"))
+    b = r["borda"]
+    out.append(item("nada cortado e parado na borda de baixo", "ok" if not b else "aviso", None if not b else b,
+                    None if not b else "saída que não saiu em " + ", ".join(f"{t}s ({d}s)" for t, d in b[:4]) + ": leve a peça inteira para fora do quadro"))
+    return out, r
+
+
+def conferir_laco(video, final=None):
+    q = quadros(video)
+    a = q[0].astype(np.int16); b = q[-1].astype(np.int16)
+    sim = 1 - float(np.mean(np.abs(a - b))) / 255 * 4  # 25% de diferença média = 0
+    sim = max(0.0, round(sim, 3))
+    if final in ("gancho", "cta"):
+        return [item("laço visual (final declarado: %s, não precisa emendar)" % final, "ok", sim)]
+    return [item("laço visual (último quadro parecido com o 1º)", "ok" if sim >= LIMITES["laco_ok"] else "aviso", sim,
+                 None if sim >= LIMITES["laco_ok"] else "feche o vídeo no mesmo enquadramento do começo para recomeçar sem emenda")]
+
+
+# ---------------- som ----------------
+def conferir_som(mix, eventos=None, duracao=None):
+    from som import medir
+    m = medir(mix)
+    out = []
+    lo, hi = LIMITES["lufs"]
+    out.append(item("volume em -14 LUFS", "ok" if m["lufs"] is not None and lo <= m["lufs"] <= hi else "falha", m["lufs"]))
+    out.append(item("pico verdadeiro até -1 dBTP", "ok" if m["pico_dbtp"] is not None and m["pico_dbtp"] <= LIMITES["pico_dbtp"] + 0.1 else "falha", m["pico_dbtp"]))
+    if eventos and os.path.exists(eventos):
+        ev = json.load(open(eventos, encoding="utf-8"))
+        ev = ev.get("eventos", ev) if isinstance(ev, dict) else ev
+        if duracao is None:
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mix], capture_output=True, text=True)
+            duracao = float(r.stdout.strip() or 0) or 1
+        eps = len(ev) / duracao
+        lo, hi = LIMITES["efeitos_por_s"]
+        out.append(item("efeitos por segundo (%.1f a %.1f)" % (lo, hi), "ok" if lo <= eps <= hi else "aviso", round(eps, 2),
+                        None if lo <= eps <= hi else ("seco: cada entrada e cada corte pedem um som" if eps < lo else "som demais: deixe só os que contam a história")))
+    return out
+
+
+# ---------------- legenda ----------------
+def lum(hexa):
+    h = hexa.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contraste(a, b):
+    la, lb = sorted([lum(a), lum(b)], reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def cor_da_biblia(biblia, nome):
+    if not nome:
+        return None
+    if nome.startswith("#"):
+        return nome
+    return (biblia.get("paleta") or {}).get(nome)
+
+
+def conferir_legenda(episodio):
+    ep = json.load(open(episodio, encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(episodio))
+    bib = ep.get("biblia")
+    biblia = json.load(open(os.path.join(base, bib), encoding="utf-8")) if isinstance(bib, str) else (bib or {})
+    lg = biblia.get("legenda") or {}
+    largura = ep.get("largura") or 1080
+    out = []
+    y = lg.get("y", 0.62)
+    lo, hi = LIMITES["legenda_y"]
+    out.append(item("legenda na área segura do 9:16 (centro entre %.0f%% e %.0f%% da altura)" % (lo * 100, hi * 100), "ok" if lo <= y <= hi else "falha", y,
+                    None if lo <= y <= hi else "embaixo a plataforma põe nome, texto e botões"))
+    ppv = lg.get("palavrasPorVez", 3)
+    out.append(item("até %d palavras por vez" % LIMITES["legenda_palavras"], "ok" if ppv <= LIMITES["legenda_palavras"] else ("aviso" if ppv <= 5 else "falha"), ppv))
+    px = lg.get("tamanho", 96) * 1080 / largura
+    out.append(item("letra de pelo menos %d px (em 1080)" % LIMITES["legenda_px"], "ok" if px >= LIMITES["legenda_px"] else "falha", round(px)))
+    texto = cor_da_biblia(biblia, lg.get("cor", "papel")) or "#FFFFFF"
+    cont = cor_da_biblia(biblia, lg.get("contorno", "tinta")) or "#000000"
+    dest = cor_da_biblia(biblia, lg.get("destaque"))
+    c1 = contraste(texto, cont)
+    out.append(item("contraste letra x contorno >= %.1f" % LIMITES["contraste"], "ok" if c1 >= LIMITES["contraste"] else "falha", round(c1, 2)))
+    if dest:
+        c2 = contraste(dest, cont)
+        out.append(item("contraste destaque x contorno >= %.1f" % LIMITES["contraste"], "ok" if c2 >= LIMITES["contraste"] else "aviso", round(c2, 2)))
+    if (lg.get("largContorno") or lg.get("contornoLargura") or 18) < 10:
+        out.append(item("contorno da legenda grosso (>= 10 px)", "aviso", lg.get("largContorno") or lg.get("contornoLargura")))
+    return out
+
+
+# ---------------- paleta (rota com IA) ----------------
+def hex_rgb(h):
+    h = h.lstrip("#")
+    return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float64)
+
+
+def rgb_lab(rgb):
+    c = rgb / 255.0
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = c @ M.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def cores_da_paleta(biblia):
+    pal = [hex_rgb(v) for v in (biblia.get("paleta") or {}).values()]
+    tinta = hex_rgb((biblia.get("paleta") or {}).get("tinta", "#000000"))
+    mist = ((biblia.get("sombra") or {}).get("mistura", 0.22))
+    extra = []
+    for c in pal:
+        extra.append(c * (1 - mist) + tinta * mist)   # sombra chapada (como o motor faz)
+        extra.append(c * 0.65 + 255 * 0.35)            # luz
+    return np.array(pal + extra)
+
+
+def conferir_paleta(imagem, biblia_arq):
+    from PIL import Image
+    biblia = json.load(open(biblia_arq, encoding="utf-8"))
+    im = Image.open(imagem).convert("RGB")
+    im.thumbnail((270, 480))
+    a = np.asarray(im).astype(np.float64)
+    g = a.mean(-1)
+    borda = np.zeros_like(g, bool)
+    gy = np.abs(np.diff(a, axis=0)).max(-1); gx = np.abs(np.diff(a, axis=1)).max(-1)
+    borda[:-1] |= gy > 10; borda[1:] |= gy > 10; borda[:, :-1] |= gx > 10; borda[:, 1:] |= gx > 10
+    lisos = a[~borda]
+    if len(lisos) == 0:
+        return [item("imagem com áreas lisas", "falha", dica="a imagem é só borda ou textura")]
+    lab = rgb_lab(lisos)
+    pl = rgb_lab(cores_da_paleta(biblia))
+    de = np.sqrt(((lab[:, None, :] - pl[None, :, :]) ** 2).sum(-1)).min(1)
+    dentro = float(np.mean(de < 12))
+    # degradê: pixel liso que, 8 px adiante (também liso), difere de 2 a 30 níveis; cor chapada difere 0
+    k = 8
+    lis = ~borda
+    par_y = lis[:-k] & lis[k:]; par_x = lis[:, :-k] & lis[:, k:]
+    dy = np.abs(a[:-k] - a[k:]).max(-1); dx = np.abs(a[:, :-k] - a[:, k:]).max(-1)
+    suave = (par_y & (dy >= 2) & (dy <= 30)).sum() + (par_x & (dx >= 2) & (dx <= 30)).sum()
+    rampa = float(suave) / max(1, int(par_y.sum() + par_x.sum()))
+    out = [item("cores dentro da paleta da bíblia (>= %d%% dos pixels lisos)" % int(LIMITES["paleta_ok"] * 100),
+                "ok" if dentro >= LIMITES["paleta_ok"] else ("aviso" if dentro >= 0.6 else "falha"), round(dentro, 3),
+                None if dentro >= LIMITES["paleta_ok"] else "repinte com a paleta (ou peça cores chapadas no prompt e corrija na edição)"),
+           item("sem degradê nem textura (rampa <= 8%)", "ok" if rampa <= 0.08 else "aviso", round(rampa, 3),
+                None if rampa <= 0.08 else "a imagem tem degradê ou textura: flat é cor chapada")]
+    return out
+
+
+# ---------------- tudo ----------------
+def resumo(itens):
+    f = sum(1 for i in itens if i["estado"] == "falha"); a = sum(1 for i in itens if i["estado"] == "aviso")
+    return {"falhas": f, "avisos": a, "ok": sum(1 for i in itens if i["estado"] == "ok")}
+
+
+def tudo(pasta, formato="explicador"):
+    P = lambda n: os.path.join(pasta, n)
+    rel = {"versao": VERSAO, "pasta": os.path.abspath(pasta), "partes": {}}
+    if os.path.exists(P("roteiro.txt")):
+        rel["partes"]["roteiro"] = conferir_roteiro(P("roteiro.txt"), P("falas.json"), formato)
+    ep = next((P(n) for n in ("episodio.json", "ep.json") if os.path.exists(P(n))), None)
+    if ep:
+        rel["partes"]["legenda"] = conferir_legenda(ep)
+    video = next((P(n) for n in sorted(os.listdir(pasta)) if n.endswith(".mp4")), None)
+    if video:
+        itens, medidas = conferir_ritmo(video)
+        rel["partes"]["ritmo"] = itens; rel["ritmo"] = medidas
+        fd = final_declarado(P("roteiro.txt")) if os.path.exists(P("roteiro.txt")) else None
+        rel["partes"]["laco"] = conferir_laco(video, fd)
+    if os.path.exists(P("mix.wav")):
+        rel["partes"]["som"] = conferir_som(P("mix.wav"), P("eventos.json") if os.path.exists(P("eventos.json")) else None)
+    todos = [i for v in rel["partes"].values() for i in v]
+    rel["resumo"] = resumo(todos)
+    json.dump(rel, open(P("conferencia.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    md = [f"# Conferência · {os.path.basename(os.path.abspath(pasta))}", "", f"{VERSAO}. Falhas: {rel['resumo']['falhas']} · avisos: {rel['resumo']['avisos']} · ok: {rel['resumo']['ok']}.", ""]
+    for parte, itens in rel["partes"].items():
+        md.append(f"## {parte}")
+        for i in itens:
+            v = "" if i.get("valor") is None else f" ({i['valor']})"
+            d = f" · {i['dica']}" if i.get("dica") else ""
+            md.append(f"- **{i['estado']}** {i['item']}{v}{d}")
+        md.append("")
+    open(P("conferencia.md"), "w", encoding="utf-8").write("\n".join(md))
+    return rel
+
+
+def imprimir(itens):
+    for i in itens:
+        v = "" if i.get("valor") is None else f"  [{i['valor']}]"
+        d = f"\n       → {i['dica']}" if i.get("dica") else ""
+        print(f"{i['estado']:<6} {i['item']}{v}{d}")
+    r = resumo(itens)
+    print(f"{r['falhas']} falha(s), {r['avisos']} aviso(s)")
+
+
+# ---------------- teste ----------------
+def testar():
+    falhas = 0
+
+    def ok(nome, cond):
+        nonlocal falhas
+        print(("ok   " if cond else "FALHA ") + nome)
+        falhas += 0 if cond else 1
+
+    with tempfile.TemporaryDirectory() as d:
+        bom = os.path.join(d, "bom.txt")
+        open(bom, "w", encoding="utf-8").write("Se você engolir um chiclete, ele fica sete anos aí dentro?\nTodo mundo já ouviu isso.\nMas o seu estômago não desiste fácil.\n"
+                                               "Ele aperta, mistura e empurra.\nO chiclete não vira comida, então segue a viagem.\nEm dois dias, ele sai.\nAgora pensa de novo no chiclete.\n")
+        ruim = os.path.join(d, "ruim.txt")
+        open(ruim, "w", encoding="utf-8").write("Olá pessoal, neste vídeo nós vamos falar sobre um assunto muito interessante que é o chiclete e o que acontece com ele.\n"
+                                                "E depois ele vai para o estômago e depois ele vai para o intestino e depois sai e então pronto e essa é a história completa do chiclete no corpo humano.\n")
+        rb = {i["item"]: i["estado"] for i in conferir_roteiro(bom)}
+        rr = {i["item"]: i["estado"] for i in conferir_roteiro(ruim)}
+        ok("roteiro bom: nenhuma falha", "falha" not in rb.values())
+        ok("roteiro bom: gancho, você e laço ok", rb.get("gancho curto (1ª fala até 12 palavras)") == "ok" and rb.get("laço: a última fala puxa a primeira") == "ok"
+           and any(k.startswith("\"você\"") and v == "ok" for k, v in rb.items()))
+        ok("roteiro ruim: cumprimento reprovado", rr.get("abertura sem cumprimento nem \"neste vídeo\"") == "falha")
+        ok("roteiro ruim: frase comprida reprovada", rr.get("frases até 14 palavras") == "falha")
+        ok("roteiro ruim: \"e depois\" avisado", rr.get("causa e virada (\"mas/então\" mais que \"e depois\")") == "aviso")
+        ok("anúncio acima de 15 s reprovado", any(i["estado"] == "falha" for i in conferir_roteiro(ruim, formato="anuncio") if i["item"].startswith("duração")))
+        # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
+        def video(nome, fn, dur=6):
+            arq = os.path.join(d, nome)
+            p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "96x170", "-r", "30", "-i", "-", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "10", arq], stdin=subprocess.PIPE)
+            for i in range(int(dur * 30)):
+                p.stdin.write(fn(i).tobytes())
+            p.stdin.close(); p.wait()
+            return arq
+
+        def parado(i):
+            return np.full((170, 96), 200, np.uint8)
+
+        def vivo(i):
+            f = np.full((170, 96), 200, np.uint8)
+            k = (i // 45) % 4
+            f[20 + k * 30: 50 + k * 30, 20:76] = 40           # bloco que troca de lugar a cada 1,5 s
+            f[150:160, (i * 2) % 86:(i * 2) % 86 + 10] = 90    # coisa andando (nunca parado)
+            return f
+        vp, vv = video("parado.mp4", parado), video("vivo.mp4", vivo)
+        ip = {i["item"]: i["estado"] for i in conferir_ritmo(vp)[0]}
+        iv, mv = conferir_ritmo(vv)
+        iv = {i["item"]: i["estado"] for i in iv}
+        ok("vídeo parado: sem movimento no começo é falha", ip.get("movimento antes de 0.5 s") == "falha")
+        ok("vídeo parado: tela parada é falha", ip.get("tela nunca parada mais de 1.0 s") == "falha")
+        ok("vídeo vivo: batidas achadas a cada ~1,5 s", 3 <= len(mv["batidas"]) <= 4 and abs(mv["vao_mediano"] - 1.5) < 0.2)
+        ok("vídeo vivo: ritmo sem falha", "falha" not in iv.values())
+        ok("laço: vídeo parado volta igual", conferir_laco(vp)[0]["estado"] == "ok")
+
+        def toco(i):  # punho que desce e estaciona cortado na borda de baixo
+            f = vivo(i)
+            f[150:160] = 200
+            y = min(165, 120 + i)
+            f[y:min(170, y + 20), 40:56] = 60
+            return f
+        vt = video("toco.mp4", toco)
+        it = {i["item"]: i["estado"] for i in conferir_ritmo(vt)[0]}
+        ok("peça parada cortada na borda de baixo avisada", it.get("nada cortado e parado na borda de baixo") == "aviso")
+        ok("vídeo vivo: borda limpa", iv.get("nada cortado e parado na borda de baixo") == "ok")
+        # legenda
+        bib = {"paleta": {"tinta": "#23233A", "papel": "#FFFFFF", "apoio1": "#FFC43D", "fundo": "#FFE9C9"}, "legenda": {"y": 0.6, "palavrasPorVez": 3, "tamanho": 96, "cor": "papel", "contorno": "tinta", "destaque": "apoio1"}}
+        json.dump(bib, open(os.path.join(d, "b.json"), "w"))
+        json.dump({"biblia": "b.json"}, open(os.path.join(d, "ep.json"), "w"))
+        ok("legenda da bíblia de teste passa", all(i["estado"] == "ok" for i in conferir_legenda(os.path.join(d, "ep.json"))))
+        bib["legenda"]["y"] = 0.85; json.dump(bib, open(os.path.join(d, "b.json"), "w"))
+        ok("legenda embaixo (85%) reprovada", any(i["estado"] == "falha" for i in conferir_legenda(os.path.join(d, "ep.json"))))
+        # paleta
+        from PIL import Image
+        a = np.zeros((480, 270, 3), np.uint8); a[:] = (255, 233, 201); a[100:300, 60:200] = (35, 35, 58)
+        Image.fromarray(a).save(os.path.join(d, "flat.png"))
+        y = np.linspace(0, 255, 480)[:, None, None]
+        Image.fromarray(np.broadcast_to(np.concatenate([y, y * 0.5 + 60, 255 - y], -1), (480, 270, 3)).astype(np.uint8)).save(os.path.join(d, "degrade.png"))
+        pf = {i["item"][:5]: i["estado"] for i in conferir_paleta(os.path.join(d, "flat.png"), os.path.join(d, "b.json"))}
+        pd = {i["item"][:5]: i["estado"] for i in conferir_paleta(os.path.join(d, "degrade.png"), os.path.join(d, "b.json"))}
+        ok("imagem chapada na paleta passa", pf.get("cores") == "ok" and pf.get("sem d") == "ok")
+        ok("degradê fora da paleta reprovado", pd.get("cores") == "falha" and pd.get("sem d") == "aviso")
+    print(f"{VERSAO}: {falhas} falha(s)")
+    return falhas
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--ajuda"):
+        print(__doc__); return
+    if a[0] == "--testar":
+        sys.exit(1 if testar() else 0)
+    opc = {}; pos = []
+    i = 0
+    while i < len(a):
+        if a[i].startswith("--"):
+            opc[a[i][2:]] = a[i + 1] if i + 1 < len(a) else ""; i += 2
+        else:
+            pos.append(a[i]); i += 1
+    cmd = pos[0]
+    if cmd == "roteiro":
+        imprimir(conferir_roteiro(pos[1], opc.get("falas"), opc.get("formato", "explicador")))
+    elif cmd == "ritmo":
+        itens, m = conferir_ritmo(pos[1]); imprimir(itens); print(json.dumps(m, ensure_ascii=False))
+    elif cmd == "som":
+        imprimir(conferir_som(pos[1], opc.get("eventos")))
+    elif cmd == "legenda":
+        imprimir(conferir_legenda(pos[1]))
+    elif cmd == "paleta":
+        imprimir(conferir_paleta(pos[1], pos[2]))
+    elif cmd == "laco":
+        imprimir(conferir_laco(pos[1]))
+    elif cmd == "tudo":
+        r = tudo(pos[1], opc.get("formato", "explicador"))
+        print(open(os.path.join(pos[1], "conferencia.md"), encoding="utf-8").read())
+        sys.exit(1 if r["resumo"]["falhas"] else 0)
+    else:
+        print(__doc__); sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

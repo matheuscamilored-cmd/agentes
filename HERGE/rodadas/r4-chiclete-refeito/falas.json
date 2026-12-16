@@ -1,0 +1,513 @@
+{
+ "falas": [
+  {
+   "t": 0.15,
+   "fim": 3.793,
+   "texto": "Se você engolir um chiclete, ele fica sete anos na sua barriga?",
+   "palavras": [
+    {
+     "texto": "Se",
+     "t": 0.15,
+     "fim": 0.278
+    },
+    {
+     "texto": "você",
+     "t": 0.278,
+     "fim": 0.534
+    },
+    {
+     "texto": "engolir",
+     "t": 0.534,
+     "fim": 0.888
+    },
+    {
+     "texto": "um",
+     "t": 0.888,
+     "fim": 0.924
+    },
+    {
+     "texto": "chiclete,",
+     "t": 0.924,
+     "fim": 1.531
+    },
+    {
+     "texto": "ele",
+     "t": 1.715,
+     "fim": 1.844
+    },
+    {
+     "texto": "fica",
+     "t": 1.844,
+     "fim": 2.136
+    },
+    {
+     "texto": "sete",
+     "t": 2.136,
+     "fim": 2.498
+    },
+    {
+     "texto": "anos",
+     "t": 2.498,
+     "fim": 2.744
+    },
+    {
+     "texto": "na",
+     "t": 2.744,
+     "fim": 2.854
+    },
+    {
+     "texto": "sua",
+     "t": 2.854,
+     "fim": 3.031
+    },
+    {
+     "texto": "barriga?",
+     "t": 3.031,
+     "fim": 3.425
+    }
+   ]
+  },
+  {
+   "t": 4.073,
+   "fim": 5.196,
+   "texto": "Todo mundo já ouviu isso.",
+   "palavras": [
+    {
+     "texto": "Todo",
+     "t": 4.073,
+     "fim": 4.255
+    },
+    {
+     "texto": "mundo",
+     "t": 4.255,
+     "fim": 4.421
+    },
+    {
+     "texto": "já",
+     "t": 4.421,
+     "fim": 4.525
+    },
+    {
+     "texto": "ouviu",
+     "t": 4.525,
+     "fim": 4.726
+    },
+    {
+     "texto": "isso.",
+     "t": 4.726,
+     "fim": 4.903
+    }
+   ]
+  },
+  {
+   "t": 5.776,
+   "fim": 7.631,
+   "texto": "Mas vem comigo, aqui pra dentro.",
+   "palavras": [
+    {
+     "texto": "Mas",
+     "t": 5.776,
+     "fim": 5.97
+    },
+    {
+     "texto": "vem",
+     "t": 5.97,
+     "fim": 6.091
+    },
+    {
+     "texto": "comigo,",
+     "t": 6.091,
+     "fim": 6.466
+    },
+    {
+     "texto": "aqui",
+     "t": 6.633,
+     "fim": 6.824
+    },
+    {
+     "texto": "pra",
+     "t": 6.824,
+     "fim": 7.002
+    },
+    {
+     "texto": "dentro.",
+     "t": 7.002,
+     "fim": 7.296
+    }
+   ]
+  },
+  {
+   "t": 7.911,
+   "fim": 10.156,
+   "texto": "Esse é o seu estômago: um saco de músculo.",
+   "palavras": [
+    {
+     "texto": "Esse",
+     "t": 7.911,
+     "fim": 8.074
+    },
+    {
+     "texto": "é",
+     "t": 8.074,
+     "fim": 8.279
+    },
+    {
+     "texto": "o",
+     "t": 8.279,
+     "fim": 8.319
+    },
+    {
+     "texto": "seu",
+     "t": 8.319,
+     "fim": 8.455
+    },
+    {
+     "texto": "estômago:",
+     "t": 8.455,
+     "fim": 9.121
+    },
+    {
+     "texto": "um",
+     "t": 9.121,
+     "fim": 9.175
+    },
+    {
+     "texto": "saco",
+     "t": 9.175,
+     "fim": 9.359
+    },
+    {
+     "texto": "de",
+     "t": 9.359,
+     "fim": 9.445
+    },
+    {
+     "texto": "músculo.",
+     "t": 9.445,
+     "fim": 9.81
+    }
+   ]
+  },
+  {
+   "t": 10.436,
+   "fim": 12.719,
+   "texto": "Ele aperta, mistura e joga ácido em tudo.",
+   "palavras": [
+    {
+     "texto": "Ele",
+     "t": 10.436,
+     "fim": 10.557
+    },
+    {
+     "texto": "aperta,",
+     "t": 10.557,
+     "fim": 10.936
+    },
+    {
+     "texto": "mistura",
+     "t": 11.11,
+     "fim": 11.49
+    },
+    {
+     "texto": "e",
+     "t": 11.49,
+     "fim": 11.528
+    },
+    {
+     "texto": "joga",
+     "t": 11.528,
+     "fim": 11.733
+    },
+    {
+     "texto": "ácido",
+     "t": 11.733,
+     "fim": 12.057
+    },
+    {
+     "texto": "em",
+     "t": 12.057,
+     "fim": 12.118
+    },
+    {
+     "texto": "tudo.",
+     "t": 12.118,
+     "fim": 12.371
+    }
+   ]
+  },
+  {
+   "t": 12.999,
+   "fim": 15.04,
+   "texto": "O chiclete não derrete, é verdade.",
+   "palavras": [
+    {
+     "texto": "O",
+     "t": 12.999,
+     "fim": 13.027
+    },
+    {
+     "texto": "chiclete",
+     "t": 13.027,
+     "fim": 13.532
+    },
+    {
+     "texto": "não",
+     "t": 13.532,
+     "fim": 13.546
+    },
+    {
+     "texto": "derrete,",
+     "t": 13.546,
+     "fim": 13.86
+    },
+    {
+     "texto": "é",
+     "t": 13.86,
+     "fim": 14.349
+    },
+    {
+     "texto": "verdade.",
+     "t": 14.349,
+     "fim": 14.699
+    }
+   ]
+  },
+  {
+   "t": 15.32,
+   "fim": 16.572,
+   "texto": "Só que ele também não gruda.",
+   "palavras": [
+    {
+     "texto": "Só",
+     "t": 15.32,
+     "fim": 15.452
+    },
+    {
+     "texto": "que",
+     "t": 15.452,
+     "fim": 15.57
+    },
+    {
+     "texto": "ele",
+     "t": 15.57,
+     "fim": 15.677
+    },
+    {
+     "texto": "também",
+     "t": 15.677,
+     "fim": 15.876
+    },
+    {
+     "texto": "não",
+     "t": 15.876,
+     "fim": 15.991
+    },
+    {
+     "texto": "gruda.",
+     "t": 15.991,
+     "fim": 16.265
+    }
+   ]
+  },
+  {
+   "t": 16.852,
+   "fim": 19.405,
+   "texto": "Então o estômago faz o que faz com tudo: empurra.",
+   "palavras": [
+    {
+     "texto": "Então",
+     "t": 16.852,
+     "fim": 17.025
+    },
+    {
+     "texto": "o",
+     "t": 17.025,
+     "fim": 17.058
+    },
+    {
+     "texto": "estômago",
+     "t": 17.058,
+     "fim": 17.475
+    },
+    {
+     "texto": "faz",
+     "t": 17.475,
+     "fim": 17.686
+    },
+    {
+     "texto": "o",
+     "t": 17.686,
+     "fim": 17.714
+    },
+    {
+     "texto": "que",
+     "t": 17.714,
+     "fim": 17.851
+    },
+    {
+     "texto": "faz",
+     "t": 17.851,
+     "fim": 18.108
+    },
+    {
+     "texto": "com",
+     "t": 18.108,
+     "fim": 18.225
+    },
+    {
+     "texto": "tudo:",
+     "t": 18.225,
+     "fim": 18.483
+    },
+    {
+     "texto": "empurra.",
+     "t": 18.748,
+     "fim": 19.052
+    }
+   ]
+  },
+  {
+   "t": 19.685,
+   "fim": 23.057,
+   "texto": "Ele atravessa o intestino inteiro e, em uns dois dias, sai.",
+   "palavras": [
+    {
+     "texto": "Ele",
+     "t": 19.685,
+     "fim": 19.812
+    },
+    {
+     "texto": "atravessa",
+     "t": 19.812,
+     "fim": 20.287
+    },
+    {
+     "texto": "o",
+     "t": 20.287,
+     "fim": 20.321
+    },
+    {
+     "texto": "intestino",
+     "t": 20.321,
+     "fim": 20.843
+    },
+    {
+     "texto": "inteiro",
+     "t": 20.843,
+     "fim": 21.168
+    },
+    {
+     "texto": "e,",
+     "t": 21.168,
+     "fim": 21.32
+    },
+    {
+     "texto": "em",
+     "t": 21.502,
+     "fim": 21.566
+    },
+    {
+     "texto": "uns",
+     "t": 21.566,
+     "fim": 21.673
+    },
+    {
+     "texto": "dois",
+     "t": 21.673,
+     "fim": 21.924
+    },
+    {
+     "texto": "dias,",
+     "t": 21.924,
+     "fim": 22.235
+    },
+    {
+     "texto": "sai.",
+     "t": 22.417,
+     "fim": 22.692
+    }
+   ]
+  },
+  {
+   "t": 23.637,
+   "fim": 25.549,
+   "texto": "Sete anos? Nem uma semana.",
+   "palavras": [
+    {
+     "texto": "Sete",
+     "t": 23.637,
+     "fim": 23.968
+    },
+    {
+     "texto": "anos?",
+     "t": 23.968,
+     "fim": 24.253
+    },
+    {
+     "texto": "Nem",
+     "t": 24.59,
+     "fim": 24.712
+    },
+    {
+     "texto": "uma",
+     "t": 24.712,
+     "fim": 24.839
+    },
+    {
+     "texto": "semana.",
+     "t": 24.839,
+     "fim": 25.212
+    }
+   ]
+  },
+  {
+   "t": 25.829,
+   "fim": 28.066,
+   "texto": "Agora, se você engolir dez de uma vez...",
+   "palavras": [
+    {
+     "texto": "Agora,",
+     "t": 25.829,
+     "fim": 26.142
+    },
+    {
+     "texto": "se",
+     "t": 26.322,
+     "fim": 26.448
+    },
+    {
+     "texto": "você",
+     "t": 26.448,
+     "fim": 26.698
+    },
+    {
+     "texto": "engolir",
+     "t": 26.698,
+     "fim": 27.038
+    },
+    {
+     "texto": "dez",
+     "t": 27.038,
+     "fim": 27.232
+    },
+    {
+     "texto": "de",
+     "t": 27.232,
+     "fim": 27.365
+    },
+    {
+     "texto": "uma",
+     "t": 27.365,
+     "fim": 27.502
+    },
+    {
+     "texto": "vez...",
+     "t": 27.502,
+     "fim": 27.795
+    }
+   ]
+  }
+ ],
+ "duracao": 28.645,
+ "fonte": "voz-guia br4"
+}

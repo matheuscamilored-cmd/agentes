@@ -8,6 +8,7 @@ import json, os, re, shutil, sys
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 agentes = json.load(open(os.path.join(raiz, '_skills', 'agentes.json'), encoding='utf-8'))
 pedidos = sys.argv[1:]
+TEXTO = ('.md', '.py', '.mjs', '.js', '.json', '.txt', '.html', '.css', '.svg', '.csv', '.sql', '.sh', '.yml', '.yaml')
 erro = False
 for a in agentes:
     if pedidos and a['slug'] not in pedidos: continue
@@ -39,6 +40,11 @@ for a in agentes:
     pares = [(a['prompt'], 'SKILL.md')] + [(r, os.path.join('references', r)) for r in a['refs']]
     linhas = []
     for f, s in pares:
+        if not f.endswith(TEXTO):  # binário (fonte, imagem): confere byte a byte
+            ok = open(os.path.join(pasta, f), 'rb').read() == open(os.path.join(d, s), 'rb').read()
+            erro |= not ok
+            linhas.append(f"{f} {'bytes iguais' if ok else 'FALTA'}")
+            continue
         fl = open(os.path.join(pasta, f), encoding='utf-8').read().splitlines()
         sl = open(os.path.join(d, s), encoding='utf-8').read().splitlines()
         ok = sl[len(sl) - len(fl):] == fl

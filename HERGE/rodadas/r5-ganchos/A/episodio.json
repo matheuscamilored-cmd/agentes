@@ -1,0 +1,3546 @@
+{
+ "nome": "R3 · Camada por Camada #1",
+ "formato": "9:16",
+ "fps": 30,
+ "duracao": 26.38,
+ "biblia": "biblia.json",
+ "personagens": {},
+ "falas": "falas.json",
+ "visemas": "visemas.json",
+ "cenas": {
+  "oficina": {
+   "fundo": "fundo",
+   "camadas": [
+    {
+     "prof": 0.4,
+     "itens": [
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -1000
+        ],
+        [
+         700,
+         -1000
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -920
+        ],
+        [
+         700,
+         -920
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -840
+        ],
+        [
+         700,
+         -840
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -760
+        ],
+        [
+         700,
+         -760
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -680
+        ],
+        [
+         700,
+         -680
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -600
+        ],
+        [
+         700,
+         -600
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -520
+        ],
+        [
+         700,
+         -520
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -440
+        ],
+        [
+         700,
+         -440
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -360
+        ],
+        [
+         700,
+         -360
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -280
+        ],
+        [
+         700,
+         -280
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -200
+        ],
+        [
+         700,
+         -200
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -120
+        ],
+        [
+         700,
+         -120
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -40
+        ],
+        [
+         700,
+         -40
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         40
+        ],
+        [
+         700,
+         40
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         120
+        ],
+        [
+         700,
+         120
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         200
+        ],
+        [
+         700,
+         200
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         280
+        ],
+        [
+         700,
+         280
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         360
+        ],
+        [
+         700,
+         360
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         440
+        ],
+        [
+         700,
+         440
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         520
+        ],
+        [
+         700,
+         520
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         600
+        ],
+        [
+         700,
+         600
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         680
+        ],
+        [
+         700,
+         680
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         760
+        ],
+        [
+         700,
+         760
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         840
+        ],
+        [
+         700,
+         840
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         920
+        ],
+        [
+         700,
+         920
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         1000
+        ],
+        [
+         700,
+         1000
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -680,
+         -1100
+        ],
+        [
+         -680,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -600,
+         -1100
+        ],
+        [
+         -600,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -520,
+         -1100
+        ],
+        [
+         -520,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -440,
+         -1100
+        ],
+        [
+         -440,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -360,
+         -1100
+        ],
+        [
+         -360,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -280,
+         -1100
+        ],
+        [
+         -280,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -1100
+        ],
+        [
+         -200,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -120,
+         -1100
+        ],
+        [
+         -120,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -40,
+         -1100
+        ],
+        [
+         -40,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         40,
+         -1100
+        ],
+        [
+         40,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         120,
+         -1100
+        ],
+        [
+         120,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         200,
+         -1100
+        ],
+        [
+         200,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         280,
+         -1100
+        ],
+        [
+         280,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         360,
+         -1100
+        ],
+        [
+         360,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         440,
+         -1100
+        ],
+        [
+         440,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         520,
+         -1100
+        ],
+        [
+         520,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         600,
+         -1100
+        ],
+        [
+         600,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         680,
+         -1100
+        ],
+        [
+         680,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      }
+     ]
+    }
+   ]
+  },
+  "tela": {
+   "fundo": "noite",
+   "camadas": []
+  },
+  "bancada": {
+   "fundo": "fundo",
+   "camadas": [
+    {
+     "prof": 0.4,
+     "itens": [
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -1000
+        ],
+        [
+         700,
+         -1000
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -920
+        ],
+        [
+         700,
+         -920
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -840
+        ],
+        [
+         700,
+         -840
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -760
+        ],
+        [
+         700,
+         -760
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -680
+        ],
+        [
+         700,
+         -680
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -600
+        ],
+        [
+         700,
+         -600
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -520
+        ],
+        [
+         700,
+         -520
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -440
+        ],
+        [
+         700,
+         -440
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -360
+        ],
+        [
+         700,
+         -360
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -280
+        ],
+        [
+         700,
+         -280
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -200
+        ],
+        [
+         700,
+         -200
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -120
+        ],
+        [
+         700,
+         -120
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         -40
+        ],
+        [
+         700,
+         -40
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         40
+        ],
+        [
+         700,
+         40
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         120
+        ],
+        [
+         700,
+         120
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         200
+        ],
+        [
+         700,
+         200
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         280
+        ],
+        [
+         700,
+         280
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         360
+        ],
+        [
+         700,
+         360
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         440
+        ],
+        [
+         700,
+         440
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         520
+        ],
+        [
+         700,
+         520
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         600
+        ],
+        [
+         700,
+         600
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         680
+        ],
+        [
+         700,
+         680
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         760
+        ],
+        [
+         700,
+         760
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         840
+        ],
+        [
+         700,
+         840
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         920
+        ],
+        [
+         700,
+         920
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -700,
+         1000
+        ],
+        [
+         700,
+         1000
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -680,
+         -1100
+        ],
+        [
+         -680,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -600,
+         -1100
+        ],
+        [
+         -600,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -520,
+         -1100
+        ],
+        [
+         -520,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -440,
+         -1100
+        ],
+        [
+         -440,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -360,
+         -1100
+        ],
+        [
+         -360,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -280,
+         -1100
+        ],
+        [
+         -280,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -1100
+        ],
+        [
+         -200,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -120,
+         -1100
+        ],
+        [
+         -120,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -40,
+         -1100
+        ],
+        [
+         -40,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         40,
+         -1100
+        ],
+        [
+         40,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         120,
+         -1100
+        ],
+        [
+         120,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         200,
+         -1100
+        ],
+        [
+         200,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         280,
+         -1100
+        ],
+        [
+         280,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         360,
+         -1100
+        ],
+        [
+         360,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         440,
+         -1100
+        ],
+        [
+         440,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         520,
+         -1100
+        ],
+        [
+         520,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         600,
+         -1100
+        ],
+        [
+         600,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         680,
+         -1100
+        ],
+        [
+         680,
+         1100
+        ]
+       ],
+       "largura": 4,
+       "cor": "grade",
+       "traco": false
+      }
+     ]
+    },
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 900,
+       "l": 3000,
+       "a": 700,
+       "cor": "cinza",
+       "traco": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "planos": [
+  {
+   "inicio": 0,
+   "fim": 3.878,
+   "cena": "oficina",
+   "camera": [
+    {
+     "t": 0,
+     "zoom": 1.0,
+     "y": -150
+    },
+    {
+     "t": 3.878,
+     "zoom": 1.06,
+     "y": -170
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": 0,
+       "escala": 1.45,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "camadas",
+         "x": 0,
+         "y": 0,
+         "escala": 1,
+         "n": 40,
+         "passo": 12,
+         "largura": 220,
+         "perfil": [
+          0.95,
+          1.0,
+          0.9,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.52,
+          0.46,
+          0.36,
+          0.22,
+          0.08
+         ],
+         "cores": [
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente"
+         ]
+        },
+        {
+         "tipo": "circ",
+         "x": 0,
+         "y": -300,
+         "r": 30,
+         "cor": "azul.luz"
+        }
+       ],
+       "mov": [
+        {
+         "t": 0,
+         "y": 260
+        },
+        {
+         "t": 0.45,
+         "y": 0,
+         "curva": "sai"
+        }
+       ],
+       "ate": 1.563
+      },
+      {
+       "tipo": "prefab",
+       "nome": "camadas",
+       "x": 0,
+       "y": 0,
+       "escala": 1.45,
+       "n": 40,
+       "passo": 12,
+       "largura": 220,
+       "perfil": [
+        0.95,
+        1.0,
+        0.9,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.52,
+        0.46,
+        0.36,
+        0.22,
+        0.08
+       ],
+       "cores": [
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente"
+       ],
+       "de": 1.563,
+       "abrirMov": [
+        {
+         "t": 1.563,
+         "v": 0
+        },
+        {
+         "t": 2.163,
+         "v": 6,
+         "curva": "mola"
+        }
+       ],
+       "mov": [
+        {
+         "t": 1.563,
+         "y": 0
+        },
+        {
+         "t": 2.163,
+         "y": 120,
+         "curva": "mola"
+        }
+       ]
+      },
+      {
+       "tipo": "grupo",
+       "x": 150,
+       "y": -170,
+       "giro": -35,
+       "mov": [
+        {
+         "t": 0,
+         "y": 90
+        },
+        {
+         "t": 0.45,
+         "y": -170,
+         "curva": "sai"
+        },
+        {
+         "t": 1.563,
+         "y": -170
+        },
+        {
+         "t": 2.013,
+         "y": 1400,
+         "curva": "entra"
+        }
+       ],
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "mao",
+         "fechada": true,
+         "manga": "azul",
+         "escala": 1.25
+        }
+       ]
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -260,
+         -80
+        ],
+        [
+         260,
+         -80
+        ]
+       ],
+       "largura": 8,
+       "cor": "papel",
+       "comprimento": 520,
+       "entrada": {
+        "t": 0.5860000000000001,
+        "efeito": "desenhar",
+        "dur": 0.18
+       },
+       "ate": 1.563,
+       "som": "risco"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -260,
+         -200
+        ],
+        [
+         260,
+         -200
+        ]
+       ],
+       "largura": 8,
+       "cor": "papel",
+       "comprimento": 520,
+       "entrada": {
+        "t": 0.6560000000000001,
+        "efeito": "desenhar",
+        "dur": 0.18
+       },
+       "ate": 1.563,
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -260,
+         -320
+        ],
+        [
+         260,
+         -320
+        ]
+       ],
+       "largura": 8,
+       "cor": "papel",
+       "comprimento": 520,
+       "entrada": {
+        "t": 0.7260000000000001,
+        "efeito": "desenhar",
+        "dur": 0.18
+       },
+       "ate": 1.563,
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -260,
+         -440
+        ],
+        [
+         260,
+         -440
+        ]
+       ],
+       "largura": 8,
+       "cor": "papel",
+       "comprimento": 520,
+       "entrada": {
+        "t": 0.796,
+        "efeito": "desenhar",
+        "dur": 0.18
+       },
+       "ate": 1.563,
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -260,
+         -560
+        ],
+        [
+         260,
+         -560
+        ]
+       ],
+       "largura": 8,
+       "cor": "papel",
+       "comprimento": 520,
+       "entrada": {
+        "t": 0.8660000000000001,
+        "efeito": "desenhar",
+        "dur": 0.18
+       },
+       "ate": 1.563,
+       "som": "nenhum"
+      },
+      {
+       "tipo": "texto",
+       "texto": "1000",
+       "x": 300,
+       "y": -700,
+       "tamanho": 130,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 1.663,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 3.878,
+   "fim": 4.541,
+   "cena": "oficina",
+   "camera": [
+    {
+     "t": 3.878,
+     "zoom": 1.08,
+     "y": -10
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "camadas",
+       "x": 0,
+       "y": 120,
+       "escala": 1.45,
+       "n": 40,
+       "passo": 12,
+       "largura": 220,
+       "perfil": [
+        0.95,
+        1.0,
+        0.9,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.52,
+        0.46,
+        0.36,
+        0.22,
+        0.08
+       ],
+       "cores": [
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente"
+       ],
+       "abrir": 6
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": -300,
+       "y": -500,
+       "escala": 0.9,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 3.978,
+        "efeito": "pop"
+       },
+       "som": "plim"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": 310,
+       "y": -380,
+       "escala": 0.9,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 4.128,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": -280,
+       "y": 60,
+       "escala": 0.9,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 4.2780000000000005,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": 300,
+       "y": 180,
+       "escala": 0.9,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 4.428,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 4.541,
+   "fim": 6.6819999999999995,
+   "cena": "oficina",
+   "camera": [
+    {
+     "t": 4.591,
+     "zoom": 1.0,
+     "y": -60
+    },
+    {
+     "t": 6.6819999999999995,
+     "zoom": 1.1,
+     "y": -60
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": -420,
+       "l": 260,
+       "a": 240,
+       "cor": "cinza",
+       "raio": 30
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": -250,
+       "l": 120,
+       "a": 120,
+       "cor": "destaque",
+       "raio": 14
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -50,
+         -190
+        ],
+        [
+         50,
+         -190
+        ],
+        [
+         0,
+         -110
+        ]
+       ],
+       "cor": "apoio2"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "raios",
+       "x": 0,
+       "y": -250,
+       "n": 8,
+       "r0": 120,
+       "r1": 175,
+       "cor": "quente",
+       "largura": 10,
+       "pulsar": 0.06,
+       "pulsarVel": 3,
+       "entrada": {
+        "t": 4.591,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "gota",
+       "x": 0,
+       "y": -40,
+       "escala": 0.9,
+       "cor": "destaque",
+       "entrada": {
+        "t": 5.724,
+        "efeito": "cair"
+       },
+       "mov": [
+        {
+         "t": 6.024,
+         "y": -40
+        },
+        {
+         "t": 6.6819999999999995,
+         "y": 150
+        }
+       ]
+      },
+      {
+       "tipo": "texto",
+       "texto": "PLÁSTICO",
+       "x": 0,
+       "y": -640,
+       "tamanho": 120,
+       "cor": "destaque",
+       "entrada": {
+        "t": 5.282,
+        "efeito": "pop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 6.6819999999999995,
+   "fim": 9.873000000000001,
+   "cena": "tela",
+   "camera": [
+    {
+     "t": 6.6819999999999995,
+     "zoom": 1.0,
+     "y": -150
+    },
+    {
+     "t": 9.873000000000001,
+     "zoom": 1.06,
+     "y": -150
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": -200,
+       "l": 860,
+       "a": 860,
+       "cor": "tinta.luz",
+       "raio": 40
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": -200,
+       "l": 780,
+       "a": 780,
+       "cor": "azul.sombra",
+       "raio": 20,
+       "traco": false
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -120,
+         100
+        ],
+        [
+         120,
+         100
+        ],
+        [
+         70,
+         -40
+        ],
+        [
+         70,
+         -330
+        ],
+        [
+         0,
+         -480
+        ],
+        [
+         -70,
+         -330
+        ],
+        [
+         -70,
+         -40
+        ]
+       ],
+       "cor": "azul.luz",
+       "entrada": {
+        "t": 6.731999999999999,
+        "efeito": "pop"
+       },
+       "flutuar": 14,
+       "flutuarVel": 0.7
+      },
+      {
+       "tipo": "ret",
+       "x": 300,
+       "y": 120,
+       "l": 16,
+       "a": 44,
+       "cor": "apoio2",
+       "raio": 4,
+       "traco": false,
+       "pulsar": 0.5,
+       "pulsarVel": 2
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         100
+        ],
+        [
+         200,
+         100
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 9.290088235294117,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         40
+        ],
+        [
+         200,
+         40
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 9.173352941176471,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -20
+        ],
+        [
+         200,
+         -20
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 9.056617647058824,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -80
+        ],
+        [
+         200,
+         -80
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.939882352941178,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -140
+        ],
+        [
+         200,
+         -140
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.82314705882353,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -200
+        ],
+        [
+         200,
+         -200
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.706411764705884,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -260
+        ],
+        [
+         200,
+         -260
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.589676470588236,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -320
+        ],
+        [
+         200,
+         -320
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.472941176470588,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -380
+        ],
+        [
+         200,
+         -380
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.356205882352942,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -440
+        ],
+        [
+         200,
+         -440
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.239470588235294,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -200,
+         -500
+        ],
+        [
+         200,
+         -500
+        ]
+       ],
+       "largura": 5,
+       "cor": "apoio1",
+       "traco": false,
+       "comprimento": 400,
+       "entrada": {
+        "t": 8.122735294117648,
+        "efeito": "desenhar",
+        "dur": 0.15
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -380,
+         0
+        ],
+        [
+         380,
+         0
+        ]
+       ],
+       "largura": 10,
+       "cor": "apoio2",
+       "traco": false,
+       "mov": [
+        {
+         "t": 8.006,
+         "y": -560
+        },
+        {
+         "t": 9.329,
+         "y": 120,
+         "curva": "linear"
+        }
+       ],
+       "de": 8.006,
+       "ate": 9.379000000000001
+      }
+     ]
+    },
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "texto",
+       "texto": "FATIADOR",
+       "x": 0,
+       "y": -760,
+       "tamanho": 110,
+       "cor": "apoio1",
+       "entrada": {
+        "t": 6.882,
+        "efeito": "pop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 9.873000000000001,
+   "fim": 12.611,
+   "cena": "oficina",
+   "camera": [
+    {
+     "t": 9.873000000000001,
+     "zoom": 1.55,
+     "y": -260
+    },
+    {
+     "t": 12.611,
+     "zoom": 1.7,
+     "y": -260
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": -175,
+       "y": -200,
+       "l": 230,
+       "a": 60,
+       "cor": "destaque",
+       "raio": 12,
+       "entrada": {
+        "t": 9.923000000000002,
+        "efeito": "deslizar-direita"
+       },
+       "flutuar": 10,
+       "flutuarVel": 0.9
+      },
+      {
+       "tipo": "texto",
+       "texto": "=",
+       "x": 0,
+       "y": -200,
+       "tamanho": 150,
+       "cor": "tinta",
+       "entrada": {
+        "t": 10.976,
+        "efeito": "pop"
+       },
+       "sombra": false,
+       "contorno": false
+      },
+      {
+       "tipo": "ret",
+       "x": 175,
+       "y": -230,
+       "l": 230,
+       "a": 30,
+       "cor": "papel",
+       "raio": 4,
+       "entrada": {
+        "t": 11.076,
+        "efeito": "cair"
+       },
+       "flutuar": 8,
+       "flutuarVel": 0.9,
+       "fase": 1.5
+      },
+      {
+       "tipo": "ret",
+       "x": 183,
+       "y": -170,
+       "l": 230,
+       "a": 30,
+       "cor": "papel",
+       "raio": 4,
+       "entrada": {
+        "t": 11.276,
+        "efeito": "cair"
+       },
+       "som": "nenhum",
+       "flutuar": 8,
+       "flutuarVel": 0.9,
+       "fase": 1.5
+      },
+      {
+       "tipo": "texto",
+       "texto": "0,2 mm",
+       "x": 0,
+       "y": -460,
+       "tamanho": 110,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 11.841,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 12.611,
+   "fim": 16.003999999999998,
+   "cena": "bancada",
+   "camera": [
+    {
+     "t": 12.611,
+     "zoom": 1.3,
+     "y": -260
+    },
+    {
+     "t": 16.003999999999998,
+     "zoom": 1.36,
+     "y": -260
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "impressora",
+       "x": 170,
+       "y": -170,
+       "escala": 1.5,
+       "cor": "apoio1",
+       "corBico": "destaque",
+       "bicoY": -60
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -190,
+         -420
+        ],
+        [
+         -190,
+         -620
+        ],
+        [
+         170,
+         -620
+        ],
+        [
+         170,
+         -320
+        ]
+       ],
+       "largura": 10,
+       "cor": "destaque",
+       "comprimento": 1200,
+       "entrada": {
+        "t": 13.038,
+        "efeito": "desenhar",
+        "dur": 0.8
+       },
+       "som": "deslizar"
+      },
+      {
+       "tipo": "grupo",
+       "x": -190,
+       "y": -330,
+       "escala": 1.15,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "carretel",
+         "cor": "destaque",
+         "corLado": "tinta.luz"
+        },
+        {
+         "tipo": "circ",
+         "x": 0,
+         "y": 0,
+         "r": 24,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "elipse",
+         "x": -26,
+         "y": -40,
+         "rx": 15,
+         "ry": 19,
+         "cor": "papel"
+        },
+        {
+         "tipo": "elipse",
+         "x": 26,
+         "y": -40,
+         "rx": 15,
+         "ry": 19,
+         "cor": "papel"
+        },
+        {
+         "tipo": "circ",
+         "x": -22,
+         "y": -37,
+         "r": 8,
+         "cor": "tinta",
+         "traco": false
+        },
+        {
+         "tipo": "circ",
+         "x": 30,
+         "y": -37,
+         "r": 8,
+         "cor": "tinta",
+         "traco": false
+        }
+       ],
+       "entrada": {
+        "t": 12.661000000000001,
+        "efeito": "pop"
+       },
+       "mov": [
+        {
+         "t": 12.938,
+         "giro": 0
+        },
+        {
+         "t": 14.138,
+         "giro": 360,
+         "curva": "linear"
+        }
+       ],
+       "som": "pop"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "raios",
+       "x": 170,
+       "y": -260,
+       "n": 8,
+       "r0": 70,
+       "r1": 120,
+       "cor": "quente",
+       "largura": 9,
+       "pulsar": 0.08,
+       "pulsarVel": 3,
+       "entrada": {
+        "t": 14.662,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "texto",
+       "texto": "200 °C",
+       "x": 140,
+       "y": -720,
+       "tamanho": 110,
+       "cor": "quente",
+       "entrada": {
+        "t": 14.662,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    },
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "texto",
+       "texto": "Fio",
+       "x": -250,
+       "y": 40,
+       "tamanho": 80,
+       "cor": "destaque",
+       "entrada": {
+        "t": 12.838000000000001,
+        "efeito": "pop"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 16.003999999999998,
+   "fim": 20.923,
+   "cena": "bancada",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 16.003999999999998,
+     "zoom": 1.9,
+     "y": 110
+    },
+    {
+     "t": 20.923,
+     "zoom": 2.0,
+     "y": 100
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 255,
+       "l": 420,
+       "a": 30,
+       "cor": "tinta.luz",
+       "raio": 6
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         -150,
+         230
+        ],
+        [
+         150,
+         230
+        ]
+       ],
+       "largura": 40,
+       "cor": "destaque",
+       "comprimento": 300,
+       "entrada": {
+        "t": 17.016,
+        "efeito": "desenhar",
+        "dur": 1.0
+       },
+       "som": "risco"
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         150,
+         185
+        ],
+        [
+         -150,
+         185
+        ]
+       ],
+       "largura": 40,
+       "cor": "destaque.luz",
+       "comprimento": 300,
+       "entrada": {
+        "t": 19.638,
+        "efeito": "desenhar",
+        "dur": 1.0
+       },
+       "som": "risco"
+      },
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": 0,
+       "mov": [
+        {
+         "t": 16.003999999999998,
+         "x": 40,
+         "y": -200
+        },
+        {
+         "t": 16.915999999999997,
+         "x": -150,
+         "y": 0
+        },
+        {
+         "t": 18.016,
+         "x": 150,
+         "y": 0
+        },
+        {
+         "t": 18.803,
+         "x": 150,
+         "y": 0
+        },
+        {
+         "t": 19.103,
+         "x": 150,
+         "y": -50
+        },
+        {
+         "t": 19.638,
+         "x": 150,
+         "y": -50
+        },
+        {
+         "t": 20.638,
+         "x": -150,
+         "y": -50
+        }
+       ],
+       "itens": [
+        {
+         "tipo": "ret",
+         "x": 0,
+         "y": 80,
+         "l": 120,
+         "a": 120,
+         "cor": "destaque",
+         "raio": 14
+        },
+        {
+         "tipo": "poli",
+         "pontos": [
+          [
+           -30,
+           140
+          ],
+          [
+           30,
+           140
+          ],
+          [
+           0,
+           190
+          ]
+         ],
+         "cor": "apoio2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "texto",
+       "texto": "CAMADA 1",
+       "x": 0,
+       "y": -760,
+       "tamanho": 110,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 17.016,
+        "efeito": "pop"
+       },
+       "ate": 19.538
+      },
+      {
+       "tipo": "texto",
+       "texto": "CAMADA 2",
+       "x": 0,
+       "y": -760,
+       "tamanho": 110,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 19.638,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 20.923,
+   "fim": 22.842,
+   "cena": "bancada",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 20.923,
+     "zoom": 1.15,
+     "y": -150
+    },
+    {
+     "t": 22.842,
+     "zoom": 1.25,
+     "y": -170
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "prefab",
+       "nome": "impressora",
+       "x": 0,
+       "y": -150,
+       "escala": 1.9,
+       "cor": "apoio1",
+       "corBico": "destaque",
+       "bicoMov": [
+        {
+         "t": 21.023,
+         "x": 60,
+         "y": 80.0,
+         "curva": "linear"
+        },
+        {
+         "t": 21.143,
+         "x": -60,
+         "y": 67.36842105263159,
+         "curva": "linear"
+        },
+        {
+         "t": 21.262999999999998,
+         "x": 60,
+         "y": 54.736842105263165,
+         "curva": "linear"
+        },
+        {
+         "t": 21.383,
+         "x": -60,
+         "y": 42.10526315789475,
+         "curva": "linear"
+        },
+        {
+         "t": 21.503,
+         "x": 60,
+         "y": 29.47368421052633,
+         "curva": "linear"
+        },
+        {
+         "t": 21.623,
+         "x": -60,
+         "y": 16.84210526315792,
+         "curva": "linear"
+        },
+        {
+         "t": 21.743,
+         "x": 60,
+         "y": 4.210526315789494,
+         "curva": "linear"
+        },
+        {
+         "t": 21.863,
+         "x": -60,
+         "y": -8.421052631578931,
+         "curva": "linear"
+        },
+        {
+         "t": 21.983,
+         "x": 60,
+         "y": -21.05263157894734,
+         "curva": "linear"
+        },
+        {
+         "t": 22.103,
+         "x": -60,
+         "y": -33.68421052631578,
+         "curva": "linear"
+        },
+        {
+         "t": 22.223,
+         "x": 60,
+         "y": -46.31578947368416,
+         "curva": "linear"
+        },
+        {
+         "t": 22.343,
+         "x": -60,
+         "y": -58.9473684210526,
+         "curva": "linear"
+        },
+        {
+         "t": 22.463,
+         "x": 60,
+         "y": -71.57894736842101,
+         "curva": "linear"
+        },
+        {
+         "t": 22.583,
+         "x": -60,
+         "y": -84.21052631578942,
+         "curva": "linear"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "camadas",
+       "x": 0,
+       "y": 81.79999999999998,
+       "escala": 0.7979999999999999,
+       "n": 40,
+       "passo": 12,
+       "largura": 220,
+       "perfil": [
+        0.95,
+        1.0,
+        0.9,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.55,
+        0.52,
+        0.46,
+        0.36,
+        0.22,
+        0.08
+       ],
+       "cores": [
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "apoio1",
+        "apoio1.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "destaque",
+        "destaque.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente",
+        "quente.luz",
+        "quente"
+       ],
+       "alturaMov": [
+        {
+         "t": 21.023,
+         "v": 0.05,
+         "curva": "linear"
+        },
+        {
+         "t": 22.741999999999997,
+         "v": 1,
+         "curva": "linear"
+        }
+       ]
+      },
+      {
+       "tipo": "prefab",
+       "nome": "relogio",
+       "x": 330,
+       "y": -650,
+       "escala": 0.9,
+       "horas": 3,
+       "minutos": 0,
+       "girar": 720,
+       "entrada": {
+        "t": 20.973,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      }
+     ]
+    },
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "texto",
+       "texto": "× 1000",
+       "x": -260,
+       "y": -660,
+       "tamanho": 120,
+       "cor": "apoio2",
+       "entrada": {
+        "t": 20.973,
+        "efeito": "carimbo"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 22.842,
+   "fim": 24.326999999999998,
+   "cena": "oficina",
+   "entrada": {
+    "tipo": "chicote",
+    "dur": 0.3
+   },
+   "camera": [
+    {
+     "t": 22.842,
+     "zoom": 1.0,
+     "y": -150
+    },
+    {
+     "t": 24.326999999999998,
+     "zoom": 1.08,
+     "y": -150
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": 0,
+       "escala": 1.45,
+       "itens": [
+        {
+         "tipo": "prefab",
+         "nome": "camadas",
+         "x": 0,
+         "y": 0,
+         "escala": 1,
+         "n": 40,
+         "passo": 12,
+         "largura": 220,
+         "perfil": [
+          0.95,
+          1.0,
+          0.9,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.52,
+          0.46,
+          0.36,
+          0.22,
+          0.08
+         ],
+         "cores": [
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "apoio1",
+          "apoio1.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "destaque",
+          "destaque.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente",
+          "quente.luz",
+          "quente"
+         ]
+        },
+        {
+         "tipo": "circ",
+         "x": 0,
+         "y": -300,
+         "r": 30,
+         "cor": "azul.luz"
+        }
+       ],
+       "entrada": {
+        "t": 22.892,
+        "efeito": "pop"
+       },
+       "som": "acerto"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": -280,
+       "y": -560,
+       "escala": 0.8,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 23.092,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": 300,
+       "y": -400,
+       "escala": 0.8,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 23.192,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": -300,
+       "y": -150,
+       "escala": 0.8,
+       "cor": "apoio2",
+       "girar": 60,
+       "entrada": {
+        "t": 23.291999999999998,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 24.326999999999998,
+   "fim": 26.38,
+   "cena": "oficina",
+   "camera": [
+    {
+     "t": 24.326999999999998,
+     "zoom": 1.0,
+     "y": -150
+    }
+   ],
+   "respirar": false,
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "grupo",
+       "x": 0,
+       "y": 0,
+       "mov": [
+        {
+         "t": 24.326999999999998,
+         "giro": 0
+        },
+        {
+         "t": 24.826999999999998,
+         "giro": -5
+        },
+        {
+         "t": 25.226999999999997,
+         "giro": 4
+        },
+        {
+         "t": 25.627,
+         "giro": 0
+        }
+       ],
+       "itens": [
+        {
+         "tipo": "grupo",
+         "x": 0,
+         "y": 0,
+         "escala": 1.45,
+         "itens": [
+          {
+           "tipo": "prefab",
+           "nome": "camadas",
+           "x": 0,
+           "y": 0,
+           "escala": 1,
+           "n": 40,
+           "passo": 12,
+           "largura": 220,
+           "perfil": [
+            0.95,
+            1.0,
+            0.9,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.52,
+            0.46,
+            0.36,
+            0.22,
+            0.08
+           ],
+           "cores": [
+            "apoio1.luz",
+            "apoio1",
+            "apoio1.luz",
+            "apoio1",
+            "apoio1.luz",
+            "apoio1",
+            "apoio1.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "destaque",
+            "destaque.luz",
+            "quente",
+            "quente.luz",
+            "quente",
+            "quente.luz",
+            "quente",
+            "quente.luz",
+            "quente",
+            "quente.luz",
+            "quente"
+           ]
+          },
+          {
+           "tipo": "circ",
+           "x": 0,
+           "y": -300,
+           "r": 30,
+           "cor": "azul.luz"
+          }
+         ],
+         "mov": [
+          {
+           "t": 24.326999999999998,
+           "y": 0
+          },
+          {
+           "t": 25.86,
+           "y": 0
+          },
+          {
+           "t": 26.259999999999998,
+           "y": 260,
+           "curva": "entra"
+          }
+         ]
+        },
+        {
+         "tipo": "grupo",
+         "x": 150,
+         "y": -170,
+         "giro": -35,
+         "mov": [
+          {
+           "t": 24.326999999999998,
+           "y": 600
+          },
+          {
+           "t": 24.726999999999997,
+           "y": -170,
+           "curva": "sai"
+          },
+          {
+           "t": 25.86,
+           "y": -170
+          },
+          {
+           "t": 26.259999999999998,
+           "y": 90,
+           "curva": "entra"
+          }
+         ],
+         "itens": [
+          {
+           "tipo": "prefab",
+           "nome": "mao",
+           "fechada": true,
+           "manga": "azul",
+           "escala": 1.25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sons": [
+  {
+   "t": 21.023,
+   "som": "tique",
+   "vol": 0.6
+  },
+  {
+   "t": 21.273,
+   "som": "tique",
+   "vol": 0.6
+  },
+  {
+   "t": 21.523,
+   "som": "tique",
+   "vol": 0.6
+  },
+  {
+   "t": 21.773,
+   "som": "tique",
+   "vol": 0.6
+  },
+  {
+   "t": 22.023,
+   "som": "tique",
+   "vol": 0.6
+  },
+  {
+   "t": 22.273,
+   "som": "tique",
+   "vol": 0.6
+  }
+ ]
+}

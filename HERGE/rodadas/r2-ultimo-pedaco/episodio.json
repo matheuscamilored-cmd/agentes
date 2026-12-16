@@ -1,0 +1,1824 @@
+{
+ "nome": "R2 · O último pedaço",
+ "formato": "9:16",
+ "fps": 30,
+ "duracao": 15.17,
+ "biblia": "biblia.json",
+ "personagens": {
+  "duda": "duda.json",
+  "bia": "bia.json"
+ },
+ "falas": "falas.json",
+ "visemas": "visemas.json",
+ "cenas": {
+  "cozinha": {
+   "fundo": "fundo",
+   "camadas": [
+    {
+     "prof": 0.3,
+     "itens": [
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -90,
+         -960
+        ],
+        [
+         90,
+         -960
+        ],
+        [
+         420,
+         0
+        ],
+        [
+         -420,
+         0
+        ]
+       ],
+       "cor": "parede2",
+       "traco": false
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": -900,
+       "l": 14,
+       "a": 200,
+       "cor": "tinta",
+       "traco": false
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -90,
+         -800
+        ],
+        [
+         90,
+         -800
+        ],
+        [
+         130,
+         -720
+        ],
+        [
+         -130,
+         -720
+        ]
+       ],
+       "cor": "destaque"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "janela",
+       "x": -380,
+       "y": -560,
+       "escala": 0.9,
+       "cor": "noite"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "planos": [
+  {
+   "inicio": 0,
+   "fim": 2.714,
+   "cena": "cozinha",
+   "camera": [
+    {
+     "t": 0,
+     "zoom": 1.12,
+     "y": 40
+    },
+    {
+     "t": 2.714,
+     "zoom": 1.22,
+     "y": 40
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0.8,
+         "y": 0.6
+        },
+        {
+         "t": 1.496,
+         "x": 1,
+         "y": 0.1
+        }
+       ],
+       "cabecaMov": [
+        {
+         "t": 0,
+         "giro": 0
+        },
+        {
+         "t": 1.91,
+         "giro": 4
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        },
+        {
+         "t": 1.646,
+         "x": -1,
+         "y": 0.1
+        }
+       ],
+       "cabecaMov": [
+        {
+         "t": 0,
+         "giro": 0
+        },
+        {
+         "t": 1.91,
+         "giro": -4
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 0,
+       "y": 10,
+       "escala": 1.0,
+       "giro": 0,
+       "corRecheio": "apoio2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 2.714,
+   "fim": 3.739,
+   "cena": "cozinha",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 2.714,
+     "x": -240,
+     "y": -180,
+     "zoom": 2.1
+    },
+    {
+     "t": 3.739,
+     "x": -250,
+     "y": -190,
+     "zoom": 2.205
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "bravo"
+        }
+       ],
+       "poses": [
+        {
+         "t": 2.764,
+         "pose": "apontar"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 1,
+         "y": 0.2
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 0,
+       "y": 10,
+       "escala": 1.0,
+       "giro": 0,
+       "corRecheio": "apoio2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 3.739,
+   "fim": 4.685,
+   "cena": "cozinha",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 3.739,
+     "x": 240,
+     "y": -180,
+     "zoom": 2.1
+    },
+    {
+     "t": 4.685,
+     "x": 250,
+     "y": -190,
+     "zoom": 2.205
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "bravo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "convencido"
+        }
+       ],
+       "poses": [
+        {
+         "t": 3.7889999999999997,
+         "pose": "maos_na_cintura"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -1,
+         "y": 0.2
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 0,
+       "y": 10,
+       "escala": 1.0,
+       "giro": 0,
+       "corRecheio": "apoio2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 4.685,
+   "fim": 6.2299999999999995,
+   "cena": "cozinha",
+   "camera": [
+    {
+     "t": 4.685,
+     "zoom": 1.5,
+     "y": 50
+    },
+    {
+     "t": 6.2299999999999995,
+     "zoom": 1.6,
+     "y": 50
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0.8,
+         "y": 0.6
+        }
+       ],
+       "poses": [
+        {
+         "t": 4.685,
+         "pose": "segurar"
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 0,
+       "y": 10,
+       "escala": 1.0,
+       "giro": 0,
+       "corRecheio": "apoio2",
+       "ate": 5.425
+      },
+      {
+       "tipo": "linha",
+       "pontos": [
+        [
+         0,
+         -80
+        ],
+        [
+         0,
+         100
+        ]
+       ],
+       "largura": 10,
+       "cor": "papel",
+       "comprimento": 180,
+       "entrada": {
+        "t": 5.175,
+        "efeito": "desenhar",
+        "dur": 0.2
+       },
+       "ate": 5.425
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -90,
+       "y": 25,
+       "escala": 0.62,
+       "giro": -8,
+       "corRecheio": "apoio2",
+       "de": 5.425,
+       "mov": [
+        {
+         "t": 5.425,
+         "x": -20
+        },
+        {
+         "t": 5.725,
+         "x": -110,
+         "curva": "sai"
+        }
+       ],
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 90,
+       "y": 10,
+       "escala": 0.82,
+       "giro": 8,
+       "corRecheio": "apoio2",
+       "de": 5.425,
+       "mov": [
+        {
+         "t": 5.425,
+         "x": 20
+        },
+        {
+         "t": 5.725,
+         "x": 120,
+         "curva": "sai"
+        }
+       ],
+       "entrada": {
+        "t": 5.425,
+        "efeito": "pop"
+       },
+       "som": "pop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 6.2299999999999995,
+   "fim": 7.493,
+   "cena": "cozinha",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 6.2299999999999995,
+     "x": -240,
+     "y": -180,
+     "zoom": 2.3
+    },
+    {
+     "t": 7.493,
+     "x": -250,
+     "y": -190,
+     "zoom": 2.415
+    }
+   ],
+   "tremores": [
+    [
+     6.769,
+     0.3,
+     10
+    ]
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "bravo"
+        }
+       ],
+       "poses": [
+        {
+         "t": 6.279999999999999,
+         "pose": "apontar"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 1,
+         "y": 0.5
+        }
+       ],
+       "tremer": [
+        [
+         6.769,
+         7.493
+        ]
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "envergonhado"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -110,
+       "y": 25,
+       "escala": 0.62,
+       "giro": -8,
+       "corRecheio": "apoio2"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 120,
+       "y": 10,
+       "escala": 0.82,
+       "giro": 8,
+       "corRecheio": "apoio2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 7.493,
+   "fim": 11.258,
+   "cena": "cozinha",
+   "respirar": false,
+   "camera": [
+    {
+     "t": 7.493,
+     "zoom": 1.55,
+     "y": 50
+    },
+    {
+     "t": 9.886999999999999,
+     "zoom": 1.7,
+     "y": 60
+    },
+    {
+     "t": 10.337,
+     "zoom": 4.5,
+     "y": 60,
+     "curva": "sai"
+    },
+    {
+     "t": 11.258,
+     "zoom": 4.7,
+     "y": 60
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "bravo"
+        },
+        {
+         "t": 8.961,
+         "e": "surpreso"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0.8,
+         "y": 0.6
+        }
+       ],
+       "poses": [
+        {
+         "t": 7.493,
+         "pose": "segurar"
+        }
+       ],
+       "cabecaMov": [
+        {
+         "t": 8.961,
+         "giro": 0
+        },
+        {
+         "t": 10.187,
+         "giro": 10
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "bravo"
+        },
+        {
+         "t": 8.961,
+         "e": "surpreso"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        }
+       ],
+       "poses": [
+        {
+         "t": 7.493,
+         "pose": "segurar"
+        }
+       ],
+       "cabecaMov": [
+        {
+         "t": 8.961,
+         "giro": 0
+        },
+        {
+         "t": 10.187,
+         "giro": -10
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -110,
+       "y": 25,
+       "escala": 0.62,
+       "giro": -8,
+       "corRecheio": "apoio2",
+       "ate": 8.040999999999999
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 120,
+       "y": 10,
+       "escala": 0.82,
+       "giro": 8,
+       "corRecheio": "apoio2",
+       "ate": 8.040999999999999
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -150,
+       "y": 50,
+       "escala": 0.45,
+       "giro": -10,
+       "corRecheio": "apoio2",
+       "de": 8.040999999999999,
+       "ate": 8.911,
+       "entrada": {
+        "t": 8.040999999999999,
+        "efeito": "pop"
+       },
+       "som": "pop"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -55,
+       "y": 50,
+       "escala": 0.4,
+       "giro": 6,
+       "corRecheio": "apoio2",
+       "de": 8.040999999999999,
+       "ate": 8.911,
+       "entrada": {
+        "t": 8.040999999999999,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 55,
+       "y": 50,
+       "escala": 0.5,
+       "giro": -4,
+       "corRecheio": "apoio2",
+       "de": 8.040999999999999,
+       "ate": 8.911,
+       "entrada": {
+        "t": 8.040999999999999,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 150,
+       "y": 50,
+       "escala": 0.42,
+       "giro": 12,
+       "corRecheio": "apoio2",
+       "de": 8.040999999999999,
+       "ate": 8.911,
+       "entrada": {
+        "t": 8.040999999999999,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -210,
+       "y": 75,
+       "escala": 0.24,
+       "giro": -10,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "pop2"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -150,
+       "y": 75,
+       "escala": 0.2,
+       "giro": 0,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -90,
+       "y": 75,
+       "escala": 0.26,
+       "giro": 10,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": -30,
+       "y": 75,
+       "escala": 0.22,
+       "giro": -10,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 30,
+       "y": 75,
+       "escala": 0.25,
+       "giro": 0,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "pop2"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 90,
+       "y": 75,
+       "escala": 0.2,
+       "giro": 10,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 150,
+       "y": 75,
+       "escala": 0.27,
+       "giro": -10,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 210,
+       "y": 75,
+       "escala": 0.21,
+       "giro": 0,
+       "corRecheio": "apoio2",
+       "de": 8.911,
+       "ate": 10.087,
+       "entrada": {
+        "t": 8.911,
+        "efeito": "pop"
+       },
+       "som": "nenhum"
+      },
+      {
+       "tipo": "circ",
+       "x": 0,
+       "y": 96,
+       "r": 9,
+       "cor": "queijo",
+       "entrada": {
+        "t": 10.087,
+        "efeito": "pop"
+       },
+       "som": "plim"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "brilho",
+       "x": 16,
+       "y": 80,
+       "escala": 0.12,
+       "cor": "papel",
+       "entrada": {
+        "t": 10.386999999999999,
+        "efeito": "pop"
+       },
+       "som": "nenhum",
+       "girar": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 11.258,
+   "fim": 12.362,
+   "cena": "cozinha",
+   "camera": [
+    {
+     "t": 11.258,
+     "zoom": 1.3,
+     "y": -20
+    },
+    {
+     "t": 12.362,
+     "zoom": 1.35,
+     "y": -20
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "triste"
+        },
+        {
+         "t": 12.212000000000002,
+         "e": "muito_feliz"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 1,
+         "y": 0.1
+        }
+       ],
+       "poses": [
+        {
+         "t": 12.212000000000002,
+         "pose": "maos_na_cintura"
+        }
+       ],
+       "pulos": [
+        12.262
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "feliz"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -1,
+         "y": 0.1
+        }
+       ],
+       "poses": [
+        {
+         "t": 11.258,
+         "pose": "encolher"
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "circ",
+       "x": 0,
+       "y": 96,
+       "r": 9,
+       "cor": "queijo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 12.362,
+   "fim": 13.919,
+   "cena": "cozinha",
+   "entrada": {
+    "tipo": "iris",
+    "cor": "tinta",
+    "dur": 0.4
+   },
+   "respirar": false,
+   "camera": [
+    {
+     "t": 12.362,
+     "zoom": 1.0
+    }
+   ],
+   "camadas": [
+    {
+     "hud": true,
+     "itens": [
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 0,
+       "l": 1200,
+       "a": 2000,
+       "cor": "noite",
+       "traco": false,
+       "raio": 0
+      },
+      {
+       "tipo": "prefab",
+       "nome": "relogio",
+       "x": 0,
+       "y": -330,
+       "escala": 1.6,
+       "horas": 9,
+       "minutos": 0,
+       "entrada": {
+        "t": 12.562,
+        "efeito": "pop"
+       },
+       "som": "tique",
+       "pulsar": 0.03,
+       "pulsarVel": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "inicio": 13.919,
+   "fim": 15.17,
+   "cena": "cozinha",
+   "camera": [
+    {
+     "t": 13.919,
+     "zoom": 1.12,
+     "y": 40
+    },
+    {
+     "t": 15.17,
+     "zoom": 1.12,
+     "y": 40
+    }
+   ],
+   "camadas": [
+    {
+     "prof": 1,
+     "itens": [
+      {
+       "tipo": "personagem",
+       "quem": "duda",
+       "x": -300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": 0.45,
+       "fala": [
+        [
+         2.834,
+         3.559
+        ],
+        [
+         6.35,
+         7.313
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": 0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "personagem",
+       "quem": "bia",
+       "x": 300,
+       "y": 260,
+       "escala": 1.9,
+       "vista": -0.45,
+       "fala": [
+        [
+         3.859,
+         4.505
+        ],
+        [
+         11.508,
+         12.162
+        ]
+       ],
+       "expr": [
+        {
+         "t": 0,
+         "e": "pensativo"
+        }
+       ],
+       "olhar": [
+        {
+         "t": 0,
+         "x": -0.8,
+         "y": 0.6
+        }
+       ]
+      },
+      {
+       "tipo": "poli",
+       "pontos": [
+        [
+         -260,
+         100
+        ],
+        [
+         260,
+         100
+        ],
+        [
+         300,
+         -110
+        ],
+        [
+         -220,
+         -110
+        ]
+       ],
+       "cor": "papelao"
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 90,
+       "l": 540,
+       "a": 40,
+       "cor": "papelao",
+       "raio": 6
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 640,
+       "l": 1300,
+       "a": 1040,
+       "cor": "madeira",
+       "raio": 0
+      },
+      {
+       "tipo": "ret",
+       "x": 0,
+       "y": 120,
+       "l": 1300,
+       "a": 40,
+       "cor": "madeira.luz",
+       "raio": 0
+      },
+      {
+       "tipo": "elipse",
+       "x": 0,
+       "y": 102,
+       "rx": 170,
+       "ry": 26,
+       "cor": "papel"
+      },
+      {
+       "tipo": "prefab",
+       "nome": "pizza",
+       "x": 0,
+       "y": 10,
+       "escala": 1.0,
+       "giro": 0,
+       "corRecheio": "apoio2"
+      }
+     ]
+    }
+   ],
+   "entrada": {
+    "tipo": "iris",
+    "cor": "tinta",
+    "dur": 0.4
+   }
+  }
+ ],
+ "sons": [
+  {
+   "t": 7.840999999999999,
+   "som": "risco"
+  },
+  {
+   "t": 8.711,
+   "som": "risco"
+  }
+ ]
+}

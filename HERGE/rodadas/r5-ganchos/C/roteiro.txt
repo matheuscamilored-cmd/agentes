@@ -1,0 +1,13 @@
+# R5 · gancho C
+# final: laço
+Você sabia que dá pra imprimir um brinquedo fatiado?
+Parece mágica, mas é plástico derretido.
+Primeiro, o computador corta o desenho em camadas.
+Cada uma tem a espessura de duas folhas de papel.
+Então o fio de plástico entra no bico, a duzentos graus.
+Derrete, e o bico desenha a primeira camada.
+Sobe um tiquinho e desenha a próxima.
+Mil camadas mais tarde...
+[pausa 0.3]
+o brinquedo está pronto.
+Tudo porque alguém pensou:

@@ -1,0 +1,436 @@
+{
+ "falas": [
+  {
+   "t": 0.15,
+   "fim": 2.802,
+   "texto": "Você consegue fatiar um foguete em mil camadas?",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 0.15,
+     "fim": 0.396
+    },
+    {
+     "texto": "consegue",
+     "t": 0.396,
+     "fim": 0.777
+    },
+    {
+     "texto": "fatiar",
+     "t": 0.777,
+     "fim": 1.213
+    },
+    {
+     "texto": "um",
+     "t": 1.213,
+     "fim": 1.247
+    },
+    {
+     "texto": "foguete",
+     "t": 1.247,
+     "fim": 1.716
+    },
+    {
+     "texto": "em",
+     "t": 1.716,
+     "fim": 1.778
+    },
+    {
+     "texto": "mil",
+     "t": 1.778,
+     "fim": 1.919
+    },
+    {
+     "texto": "camadas?",
+     "t": 1.919,
+     "fim": 2.448
+    }
+   ]
+  },
+  {
+   "t": 3.082,
+   "fim": 5.606,
+   "texto": "Parece mágica, mas é plástico derretido.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Parece",
+     "t": 3.082,
+     "fim": 3.426
+    },
+    {
+     "texto": "mágica,",
+     "t": 3.426,
+     "fim": 3.675
+    },
+    {
+     "texto": "mas",
+     "t": 3.675,
+     "fim": 4.063
+    },
+    {
+     "texto": "é",
+     "t": 4.063,
+     "fim": 4.366
+    },
+    {
+     "texto": "plástico",
+     "t": 4.366,
+     "fim": 4.809
+    },
+    {
+     "texto": "derretido.",
+     "t": 4.809,
+     "fim": 5.259
+    }
+   ]
+  },
+  {
+   "t": 5.886,
+   "fim": 8.798,
+   "texto": "Primeiro, o computador corta o desenho em camadas.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Primeiro,",
+     "t": 5.886,
+     "fim": 6.342
+    },
+    {
+     "texto": "o",
+     "t": 6.52,
+     "fim": 6.548
+    },
+    {
+     "texto": "computador",
+     "t": 6.548,
+     "fim": 7.091
+    },
+    {
+     "texto": "corta",
+     "t": 7.091,
+     "fim": 7.416
+    },
+    {
+     "texto": "o",
+     "t": 7.416,
+     "fim": 7.448
+    },
+    {
+     "texto": "desenho",
+     "t": 7.448,
+     "fim": 7.85
+    },
+    {
+     "texto": "em",
+     "t": 7.85,
+     "fim": 7.913
+    },
+    {
+     "texto": "camadas.",
+     "t": 7.913,
+     "fim": 8.442
+    }
+   ]
+  },
+  {
+   "t": 9.078,
+   "fim": 11.535,
+   "texto": "Cada uma tem a espessura de duas folhas de papel.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Cada",
+     "t": 9.078,
+     "fim": 9.336
+    },
+    {
+     "texto": "uma",
+     "t": 9.336,
+     "fim": 9.467
+    },
+    {
+     "texto": "tem",
+     "t": 9.467,
+     "fim": 9.575
+    },
+    {
+     "texto": "a",
+     "t": 9.575,
+     "fim": 9.614
+    },
+    {
+     "texto": "espessura",
+     "t": 9.614,
+     "fim": 10.071
+    },
+    {
+     "texto": "de",
+     "t": 10.071,
+     "fim": 10.16
+    },
+    {
+     "texto": "duas",
+     "t": 10.16,
+     "fim": 10.396
+    },
+    {
+     "texto": "folhas",
+     "t": 10.396,
+     "fim": 10.739
+    },
+    {
+     "texto": "de",
+     "t": 10.739,
+     "fim": 10.826
+    },
+    {
+     "texto": "papel.",
+     "t": 10.826,
+     "fim": 11.185
+    }
+   ]
+  },
+  {
+   "t": 11.815,
+   "fim": 14.928,
+   "texto": "Então o fio de plástico entra no bico, a duzentos graus.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Então",
+     "t": 11.815,
+     "fim": 11.992
+    },
+    {
+     "texto": "o",
+     "t": 11.992,
+     "fim": 12.022
+    },
+    {
+     "texto": "fio",
+     "t": 12.022,
+     "fim": 12.213
+    },
+    {
+     "texto": "de",
+     "t": 12.213,
+     "fim": 12.303
+    },
+    {
+     "texto": "plástico",
+     "t": 12.303,
+     "fim": 12.929
+    },
+    {
+     "texto": "entra",
+     "t": 12.929,
+     "fim": 13.137
+    },
+    {
+     "texto": "no",
+     "t": 13.137,
+     "fim": 13.236
+    },
+    {
+     "texto": "bico,",
+     "t": 13.236,
+     "fim": 13.522
+    },
+    {
+     "texto": "a",
+     "t": 13.703,
+     "fim": 13.746
+    },
+    {
+     "texto": "duzentos",
+     "t": 13.746,
+     "fim": 14.166
+    },
+    {
+     "texto": "graus.",
+     "t": 14.166,
+     "fim": 14.566
+    }
+   ]
+  },
+  {
+   "t": 15.208,
+   "fim": 17.607,
+   "texto": "Derrete, e o bico desenha a primeira camada.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Derrete,",
+     "t": 15.208,
+     "fim": 15.625
+    },
+    {
+     "texto": "e",
+     "t": 15.8,
+     "fim": 15.834
+    },
+    {
+     "texto": "o",
+     "t": 15.834,
+     "fim": 15.865
+    },
+    {
+     "texto": "bico",
+     "t": 15.865,
+     "fim": 16.1
+    },
+    {
+     "texto": "desenha",
+     "t": 16.1,
+     "fim": 16.408
+    },
+    {
+     "texto": "a",
+     "t": 16.408,
+     "fim": 16.447
+    },
+    {
+     "texto": "primeira",
+     "t": 16.447,
+     "fim": 16.853
+    },
+    {
+     "texto": "camada.",
+     "t": 16.853,
+     "fim": 17.257
+    }
+   ]
+  },
+  {
+   "t": 17.887,
+   "fim": 19.847,
+   "texto": "Sobe um tiquinho e desenha a próxima.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Sobe",
+     "t": 17.887,
+     "fim": 18.169
+    },
+    {
+     "texto": "um",
+     "t": 18.169,
+     "fim": 18.202
+    },
+    {
+     "texto": "tiquinho",
+     "t": 18.202,
+     "fim": 18.686
+    },
+    {
+     "texto": "e",
+     "t": 18.686,
+     "fim": 18.722
+    },
+    {
+     "texto": "desenha",
+     "t": 18.722,
+     "fim": 19.021
+    },
+    {
+     "texto": "a",
+     "t": 19.021,
+     "fim": 19.058
+    },
+    {
+     "texto": "próxima.",
+     "t": 19.058,
+     "fim": 19.508
+    }
+   ]
+  },
+  {
+   "t": 20.127,
+   "fim": 21.466,
+   "texto": "Mil camadas mais tarde...",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Mil",
+     "t": 20.127,
+     "fim": 20.259
+    },
+    {
+     "texto": "camadas",
+     "t": 20.259,
+     "fim": 20.694
+    },
+    {
+     "texto": "mais",
+     "t": 20.694,
+     "fim": 20.933
+    },
+    {
+     "texto": "tarde...",
+     "t": 20.933,
+     "fim": 21.217
+    }
+   ]
+  },
+  {
+   "t": 22.046,
+   "fim": 23.251,
+   "texto": "o brinquedo está pronto.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "o",
+     "t": 22.046,
+     "fim": 22.073
+    },
+    {
+     "texto": "brinquedo",
+     "t": 22.073,
+     "fim": 22.47
+    },
+    {
+     "texto": "está",
+     "t": 22.47,
+     "fim": 22.663
+    },
+    {
+     "texto": "pronto.",
+     "t": 22.663,
+     "fim": 22.945
+    }
+   ]
+  },
+  {
+   "t": 23.531,
+   "fim": 24.911,
+   "texto": "Tudo porque alguém pensou:",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Tudo",
+     "t": 23.531,
+     "fim": 23.731
+    },
+    {
+     "texto": "porque",
+     "t": 23.731,
+     "fim": 24.101
+    },
+    {
+     "texto": "alguém",
+     "t": 24.101,
+     "fim": 24.272
+    },
+    {
+     "texto": "pensou:",
+     "t": 24.272,
+     "fim": 24.663
+    }
+   ]
+  }
+ ],
+ "duracao": 25.491,
+ "fonte": "voz-guia br4"
+}

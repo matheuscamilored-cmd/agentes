@@ -1,0 +1,58 @@
+{
+ "nome": "Fatias (série de teste do HERGÉ: mini-histórias de casa)",
+ "versao": "1.0",
+ "paleta": {
+  "fundo": "#363A60",
+  "parede2": "#4A4F80",
+  "papel": "#FFFFFF",
+  "tinta": "#1B1B2F",
+  "pele": "#F2C6A0",
+  "pele2": "#8D5A3B",
+  "cabelo": "#2E1F1A",
+  "roupa": "#EF8354",
+  "calca": "#4F5D75",
+  "destaque": "#FFD166",
+  "apoio1": "#06D6A0",
+  "apoio2": "#EF476F",
+  "queijo": "#FFD166",
+  "madeira": "#B5835A",
+  "luz": "#FFF3B0",
+  "noite": "#22223B",
+  "papelao": "#C9A27A"
+ },
+ "traco": {
+  "largura": 9,
+  "cor": "tinta",
+  "fixo": true
+ },
+ "sombreado": {
+  "ligado": false
+ },
+ "luz": [
+  0,
+  -1
+ ],
+ "sombra": {
+  "mistura": 0.25,
+  "texto": true,
+  "cor": "tinta",
+  "dx": 0,
+  "dy": 8
+ },
+ "cantos": 0.3,
+ "legenda": {
+  "fonte": "Nunito",
+  "peso": 800,
+  "tamanho": 84,
+  "y": 0.62,
+  "cor": "papel",
+  "destaque": "destaque",
+  "contorno": "tinta",
+  "contornoLargura": 20,
+  "palavrasPorVez": 3,
+  "caixaAlta": true
+ },
+ "camera": {
+  "respirar": 0.01
+ }
+}
