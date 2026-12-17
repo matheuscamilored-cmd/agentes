@@ -11,7 +11,7 @@
 | Linha 3 e nota de calibragem | Versão 1.7 e a nota de 17/12/2026. |
 | 2 | Duas linhas novas: PARKER, página de série (o padrão é do PARKER 9.1 e vale no perfil dark de série; taxa de visita é do vídeo, taxa de seguir é da página) e HERGÉ, capa e gancho (capa de série 8.21 com o cartão do mundo; `# contexto:` e `# quebra:` no roteiro). |
 | 11 | Gancho com contexto (regra do Matheus de 17/12/2026, nos três canais): o normal + a quebra = a pergunta; sociedade, criado numa frase ou na tela; quebra até ~6 s. |
-| 11 e 24 (19h12) | Parágrafo novo "O fim primeiro e a contradição" (Short de ciência sobre uma formiga mandado pelo Matheus como exemplo de gancho: o fim no quadro 0, a quebra que contradiz o contexto, uma peça por vez, o CTA que continua a curiosidade; sem PNL) e o fim do item 11 da auto-revisão; nota de calibragem com uma frase no fim. Lido sem o áudio. |
+| 11 e 24 (19h12) | Parágrafo novo "O fim primeiro e a contradição" (Short de ciência sobre uma formiga mandado pelo Matheus como exemplo de gancho: o fim no quadro 0, a quebra que contradiz o contexto, uma peça por vez, o CTA que continua a curiosidade; sem PNL) e o fim do item 11 da auto-revisão; nota de calibragem com uma frase no fim. Lido sem o áudio. Mais a pergunta "E se..." do Matheus (19h10, Depois do Flash) como molde preferido quando o contexto cabe numa frase. |
 | 12 | Capa com o gancho dentro: título curto com palavra em vermelho + o cartão do mundo + a etiqueta da parte; conceito da referência, não cópia. |
 | 16 | Correção em linha nova: Reels ligados fora desde 28/10/2026; Reels de teste a partir de 200 seguidores. Página de série com as 8 peças do PARKER 9.1 e o caso do @regrasdas3h (45 → 89). |
 | 22 | `kit_instagram.py funil` e `pagina`; `HERGE/kit/capa.py`. |
@@ -22,7 +22,7 @@
 
 **Reciprocidade.** O PARKER v1.19 (seção 2 e 9.1) e o HERGÉ v1.8 (seção 2, 8.21 e 8.22) trazem o lado deles na mesma entrega.
 
-**Manifesto.** `NYX/NYX_v1_7.md` (84929 bytes, 624 linhas, SHA-256 `8567e88a42e6fec6`), feita a partir de `NYX/NYX_v1_6.md` (76060 bytes, 607 linhas, SHA-256 `d8f894c6d45f632d`); `NYX/NYX_base_2026_12_17_b.md` (novo); a ficha (esta); `NYX/NYX_v1_7_bateria.md` (a bateria da v1.1 inteira, mais os casos 37 a 41); a skill em `NYX/skill/`. Estado: **estável, não validada** (a página nova só se prova com a taxa de seguir lida antes e depois).
+**Manifesto.** `NYX/NYX_v1_7.md` (85172 bytes, 624 linhas, SHA-256 `1aa043f885eec338`), feita a partir de `NYX/NYX_v1_6.md` (76060 bytes, 607 linhas, SHA-256 `d8f894c6d45f632d`); `NYX/NYX_base_2026_12_17_b.md` (novo); a ficha (esta); `NYX/NYX_v1_7_bateria.md` (a bateria da v1.1 inteira, mais os casos 37 a 41); a skill em `NYX/skill/`. Estado: **estável, não validada** (a página nova só se prova com a taxa de seguir lida antes e depois).
 
 **Pontos em aberto novos.** (1) Os números por Reel do @regrasdas3h (alcance, visitas ao perfil, seguidores) para o `funil`; (2) o Matheus aplicar a página (bio, nome, destaques, fixados, capas) e a leitura em 7 dias; (3) a cor fixa de cada série nova; (4) a aba de destaques separada (E1.12, não confirmado); (5) as versões da NYX de v1.2 a v1.6 saíram sem bateria própria: esta bateria parte da v1.1 e soma os casos novos; os casos das v1.2 a v1.6 ficam para a próxima revisão. Novo (19h12): o texto da narração do Short da formiga, que foi lido sem o áudio.
 
