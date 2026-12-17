@@ -101,3 +101,25 @@ O quadro do MÉLIÈS sai igual ao do `filmar.mjs` (0 pixels diferentes, medido e
 
 Rode o `--testar` de cada script que mudou e mande ao Thomas quando mexer na segurança (rede, pasta do episódio).
 Versão nova do kit vai com a versão nova do HERGÉ (nota de calibragem e ficha).
+
+## Versão do Instagram para ganhar seguidores (HERGÉ v1.4, `seguir.py`, seção 8.17)
+
+O vídeo pronto ganha, ao lado, uma versão com o selo PARTE 1 no 1º quadro e a fala de seguir antes da última fala
+(o laço do fim continua). A fala de seguir entra primeiro com a voz grátis (8.7); a paga só com o vídeo aprovado, o OK
+do Matheus e o custo exato (8.13).
+
+```
+python3 $K/seguir.py inserir --base PASTA --cta fala.mp3 --palavras palavras.json --texto "Me segue: na parte dois, ..." --saida PASTA_IG
+cd PASTA_IG && FALAS_MONTAR=falas_montar.json python3 montar.py     # o montar.py lê falas_montar.json (sem a fala nova)
+python3 $K/seguir.py plano --ep episodio.json --quem ana --proxima "tema da parte 2" [--y 560 --escala 2.0]
+# depois os passos 5 e 6 (trilha com a duração nova, eventos, mixar, filmar, conferir)
+```
+
+No `montar.py`, leia as falas assim: `json.load(open(os.environ.get('FALAS_MONTAR', 'falas.json')))`.
+
+## Mulher fofa e feminina no molde (HERGÉ v1.4)
+
+`"feminina": true`, `"bochechas": "rosa.luz"`, `"labios": "rosa.sombra"`, `"brincos": "apoio2"` e `corpo.forma: "cintura"`;
+cabeça ×1,14, olho +4 e mais baixo (altura 0,07), corpo ×0,86, pernas ×0,85, braços ×0,9. Grávida: `corpo.barriga`
+até 1,5, de 3/4. Mão por unidade de escala sai do molde: ombro em x = largura × 0,47 e y = −pernas − corpo × 0,74;
+braço = 0,55 + 0,5 do comprimento, nos ângulos da pose.

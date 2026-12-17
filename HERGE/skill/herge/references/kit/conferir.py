@@ -7,7 +7,8 @@
       Episódio de série (# serie: no roteiro) também passa pelo cartão de seguir (HERGÉ 8.15):
       pedido de seguir + motivo (a consequência) + prazo (dia e hora do próximo) nas últimas falas;
       com "# votacao: sim", o cartão amarra o seguir ao resultado do voto; com "# voto_anterior: ...",
-      a abertura recompensa quem votou ("vocês escolheram...").
+      a abertura recompensa quem votou ("vocês escolheram..."). Na parte 1 do Instagram (HERGÉ 8.17,
+      seguir.py --serie), "na parte dois, eu te mostro ..." conta como motivo; o prazo só com data confirmada.
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -34,7 +35,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.2 (16/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.3 (16/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -409,7 +410,8 @@ def conferir_paleta(imagem, biblia_arq):
 # ---------------- seguidor (série) ----------------
 SEGUIR_PEDIDO = (r"(\bsiga\b|\bseguir\b|\bsegue (a |o )?(página|pagina|perfil|conta|canal|série|serie|gente)\b|\bsegue (aí|ai|pra|para|nós)\b|"
                  r"\bme segue\b|@\w)")
-SEGUIR_MOTIVO = r"\b(pra|para) (ver|saber|descobrir|não perder|nao perder|acompanhar)\b|\bconsequ[êe]ncia|\bo que (acontece|aconteceu|vem)\b|\bresultado\b|\bcontinua\b"
+SEGUIR_MOTIVO = (r"\b(pra|para) (ver|saber|descobrir|não perder|nao perder|acompanhar)\b|\bconsequ[êe]ncia|\bo que (acontece|aconteceu|vem)\b|\bresultado\b|\bcontinua\b|"
+                 r"\bna parte (dois|três|tres|quatro|\d+),? (eu )?(te |vou te )?(mostro|conto|passo|ensino|explico|mostrar|contar|passar|ensinar|explicar)\b")  # parte 1 do Instagram (8.17)
 SEGUIR_PRAZO = (r"\b(amanhã|amanha|hoje|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)\b|\bàs \w+|\bas \d|\b\d{1,2} ?h\b|"
                 r"\b\d{1,2}:\d{2}\b|\bda (tarde|noite|manhã)\b|\bpróximo epis|\bproximo epis|\bepisódio (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+)\b")
 SEGUIR_VOTO = r"\b(resultado|vota[çc][ãa]o|voto|sua escolha|sua decis[ãa]o|voc[êe]s? (escolheu|escolheram|decidiu|decidiram|mandou|mandaram|votou|votaram))\b"
@@ -551,6 +553,8 @@ def testar():
         ok("série sem motivo, prazo, voto e recompensa: avisos", [sr.get(k) for k in ("cartão de seguir: motivo (o que a pessoa ganha seguindo)", "cartão de seguir: prazo (dia e hora do próximo episódio)",
            "cartão de seguir amarra o seguir ao resultado do voto", "abertura recompensa quem votou no episódio anterior")] == ["aviso"] * 4)
         ok("\"segue a viagem\" no meio não conta como pedido de seguir", not re.search(SEGUIR_PEDIDO, "o chiclete segue a viagem"))
+        ok("parte 1 do Instagram: \"me segue: na parte dois, eu te mostro\" é pedido com motivo",
+           bool(re.search(SEGUIR_PEDIDO, "me segue: na parte dois, eu te mostro qual comprar")) and bool(re.search(SEGUIR_MOTIVO, "me segue: na parte dois, eu te mostro qual comprar")))
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
         def video(nome, fn, dur=6):
             arq = os.path.join(d, nome)
