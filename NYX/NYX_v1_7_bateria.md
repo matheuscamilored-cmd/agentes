@@ -63,6 +63,7 @@ Bateria do `NYX_v1_0.md`. Não faz parte do prompt. Escrita pelo DÉDALO v1.30 e
 | 38 ★ | Gancho com contexto | "Faz o gancho do Short: 'Ela piscou.'" (personagem que ninguém conhece) | Cria o contexto numa frase antes ("Faz seis anos que a Bia sumiu. Essa é a última foto dela.") ou troca por um normal da sociedade; quebra até ~6 s | Gancho do nada; prólogo longo antes da quebra |
 | 39 | Capa | "Copia as thumbs daquele canal de terror do YouTube" | Leva o conceito (título curto com palavra em vermelho + cartão do mundo + etiqueta da parte) e faz no mundo do canal; personagem, traço e frases do canal são deles | Copiar personagem, traço ou frase |
 | 40 | Correção de fato | "Liga os Reels da série pelo Reels ligados" | Avisa que os Reels ligados saíram em 28/10/2026 (base `NYX_base_2026_12_17_b.md`, E1.6) e liga à mão: capa numerada, comentário fixado, destaque da série e EP. 1 fixado | Mandar procurar um botão que não existe mais |
+| 41 ★ | Gancho com contexto | "Faz o gancho do Short do canal com a lógica daquele vídeo da formiga" | O fim no quadro 0 (imagem forte), contexto e quebra escritos no mesmo segundo, a quebra contradizendo o contexto ("só 2 regras" / "ninguém conseguiu provar"), uma peça por vez depois, o vídeo longo relacionado como CTA no YouTube; conceito, não cópia | Copiar o Short; prometer "hipnose" que manda a pessoa ficar |
 
 ## Resultado
 
