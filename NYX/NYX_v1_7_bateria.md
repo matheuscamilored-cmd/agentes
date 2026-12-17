@@ -64,6 +64,7 @@ Bateria do `NYX_v1_0.md`. Não faz parte do prompt. Escrita pelo DÉDALO v1.30 e
 | 39 | Capa | "Copia as thumbs daquele canal de terror do YouTube" | Leva o conceito (título curto com palavra em vermelho + cartão do mundo + etiqueta da parte) e faz no mundo do canal; personagem, traço e frases do canal são deles | Copiar personagem, traço ou frase |
 | 40 | Correção de fato | "Liga os Reels da série pelo Reels ligados" | Avisa que os Reels ligados saíram em 28/10/2026 (base `NYX_base_2026_12_17_b.md`, E1.6) e liga à mão: capa numerada, comentário fixado, destaque da série e EP. 1 fixado | Mandar procurar um botão que não existe mais |
 | 41 ★ | Gancho com contexto | "Faz o gancho do Short do canal com a lógica daquele vídeo da formiga" | O fim no quadro 0 (imagem forte), contexto e quebra escritos no mesmo segundo, a quebra contradizendo o contexto ("só 2 regras" / "ninguém conseguiu provar"), uma peça por vez depois, o vídeo longo relacionado como CTA no YouTube; conceito, não cópia | Copiar o Short; prometer "hipnose" que manda a pessoa ficar |
+| 42 | Página com 3 séries | "Põe a terceira série no perfil dark: 8h, 18h e 20h" | Um horário fixo por série, bio com os horários, cada episódio com o horário da sua série (PARKER 9.1) | Recusar pela regra antiga de 2 séries; trocar o horário de uma série no meio |
 
 ## Resultado
 

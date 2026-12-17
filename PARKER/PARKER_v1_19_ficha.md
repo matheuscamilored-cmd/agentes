@@ -17,6 +17,7 @@
 | 20 | Item 20 (página de série) e item 21 (gancho com contexto). |
 | 11.3 e 11.9 (2º pedido, 19h01 a 19h03) | Linhas novas: gancho com contexto (regra do Matheus de 17/12/2026 para todo vídeo: o normal que quem vê entende + a quebra) e cartão do mundo na capa de série (conceito da grade de canal de terror do YouTube que ele mandou); na 11.9, "contexto antes da fórmula" ("sem preparação" não é "sem contexto"). |
 | 11.9, item 21 e nota (3º pedido, 19h12) | Parágrafo novo "O fim primeiro e a contradição" (o Short de ciência sobre uma formiga que o Matheus mandou como exemplo de gancho: o fim no quadro 0, a quebra que contradiz uma qualidade do contexto, uma peça por vez para prever, o CTA que continua a curiosidade; "hipnose" só como mecanismo, sem PNL), o fim do item 21 e o fim da nota. Análise para o Matheus: https://claude.ai/artifact/Dy54pYFfF8qh1ixbBerhXS. Lido sem o áudio. Mais a pergunta "E se..." que o Matheus escreveu às 19h10 para o Depois do Flash, como molde preferido quando o contexto cabe numa frase. |
+| 9.1 e nota (decisão das 19h37) | *"Então eu quero que os episódios saiam às 8 da manhã e às 6 da tarde e às 8 da noite. Vão ser 3 séries ao mesmo tempo acontecendo."* Parágrafo novo "Várias séries, um horário por série": substitui a regra de no máximo 2 séries ativas; horário fixo por série; bio com os horários; fixados com 3 séries; frequência com a conta da Buffer (13/08/2025, aberta hoje); `pagina` testado com "Episódios às 8h, 18h e 20h" (0 falha). |
 | 27 | Base v1.19, ficha e bateria v1.19, comandos novos do kit. |
 | Base | `PARKER_v1_19_base_conhecimento.md`: a v1.13 inteira, o acesso ao Trial Reels marcado como SUBSTITUÍDO e a parte I17. |
 | Kit | `scripts/kit_instagram.py`: `funil` e `pagina`, com 10 conferências novas no `--testar` (63 no total, 0 falha). |
@@ -25,9 +26,9 @@
 
 **Reciprocidade.** A v1.19 não cita agente novo na seção 2; o HERGÉ v1.8 e a NYX v1.7 citam a seção 9.1 deste prompt (entregues no mesmo PR).
 
-**Manifesto.** `PARKER/PARKER_v1_19.md` (193688 bytes, 1017 linhas, SHA-256 `9485f14a3b0359f8`, com o 2º e o 3º pedidos), feita a partir de `PARKER/PARKER_v1_18.md` (178038 bytes, 972 linhas, SHA-256 `5ad8b47fcc843931`); `PARKER/PARKER_v1_19_base_conhecimento.md` (110597 bytes, SHA-256 `cb4e0d1452aca520`); a ficha (esta); a bateria `PARKER_v1_19_bateria.md`; a skill em `PARKER/skill/`.
+**Manifesto.** `PARKER/PARKER_v1_19.md` (195537 bytes, 1019 linhas, SHA-256 `c4874d07a0a94883`, com o 2º e o 3º pedidos e a decisão das 19h37), feita a partir de `PARKER/PARKER_v1_18.md` (178038 bytes, 972 linhas, SHA-256 `5ad8b47fcc843931`); `PARKER/PARKER_v1_19_base_conhecimento.md` (110597 bytes, SHA-256 `cb4e0d1452aca520`); a ficha (esta); a bateria `PARKER_v1_19_bateria.md`; a skill em `PARKER/skill/`.
 
-**Estado.** Estável, não validada. Os casos do kit (52 a 55) foram executados com o script; os de comportamento do prompt (56 a 59) foram simulados em mesa.
+**Estado.** Estável, não validada. Os casos do kit (52 a 55) foram executados com o script; os de comportamento do prompt (56 a 60) foram simulados em mesa.
 
 **Fontes abertas em 17/12/2026 (WebFetch).** Social Media Today, 15/10/2026 (Reels ligados removidos); Flick, taxa de conversão mensal; Planoly, 23/10/2026, e Buffer, 26/11/2026 (Trial Reels). Por trecho de busca: MacRumors, 09/06/2026 (grade); Later (capa); Mosseri (sinais).
 
