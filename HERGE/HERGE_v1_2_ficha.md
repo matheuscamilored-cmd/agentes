@@ -1,0 +1,154 @@
+# HERGÉ v1.2 · Ficha, manifesto, rodadas, revisão de segurança e pontos em aberto
+
+Documento de apoio do `HERGE_v1_2.md`. Não faz parte do prompt. A seção 00 é da v1.2 e a seção 0 é da v1.1 (DÉDALO, 16/12/2026); as seções 1 a 7 são a ficha da v1.0 inteira (DÉDALO v1.37, 15/12/2026), com o manifesto e os pontos em aberto atualizados na seção 0.
+
+## 00. Versão 1.2 (16/12/2026): terror, a criatura nunca se explica
+
+**Pedido.** O Matheus, depois do EP. 2 do terror interativo: em vídeo de terror, o modus operandi da criatura fica o mínimo possível em evidência, confuso para quem assiste e coeso para quem presta atenção; "a gente tem mais medo do que a gente não entende". Na série, a criatura vai passar a se disfarçar de gente do prédio (Seu Valdir, a vizinha do bolo) sem isso ser explicado na tela.
+
+**Mudanças:** seção 8.16 nova (bíblia da criatura fora da tela; tabela do que pode e do que nunca aparece; disfarce com o detalhe que destoa; uma pista ambígua por episódio; leitura de mesa com duas perguntas); perfil (3); roteiro (8.5); formato série interativa (9: a regra da vítima aparece, o porquê não); critério Coesão de história (12); atalho "explica como o monstro funciona" (19); item na auto-revisão (16). Sem mudança de código: a regra se confere na leitura de mesa, porque nenhum script sabe dizer se um roteiro "explica demais".
+
+**Conferência de perda** (`conferir_perda.py HERGE_v1_1.md HERGE_v1_2.md`): 3 linhas fora, todas ampliadas de propósito (o título da versão, a linha da série interativa na seção 9, o critério Coesão de história). Nenhuma regra saiu.
+
+**Manifesto da v1.2:** `HERGE_v1_2.md`, `HERGE_v1_2_ficha.md` (esta), `HERGE_v1_2_bateria.md` (casos 1 a 29). O kit e a base são os da v1.1. Estado: estável, não validada; casos 27 a 29 em conferência de mesa.
+
+**Ponto em aberto novo:** a bíblia da criatura do Skinwalker (`criatura.md`) ainda não existe; quem fizer o EP. 3 escreve antes do roteiro.
+
+---
+
+## 0. Versão 1.1 (16/12/2026): o cartão de seguir
+
+**Pedido.** O Matheus mandou o diagnóstico do EP. 1 da série de terror interativo do canal dark (Skinwalker / "Regras da Madrugada"): 1.578 contas alcançadas, 8 seguidores (0,5%). "O EP. 1 deu motivo pra comentar, e nenhum motivo pra seguir." Pediu, pelo DÉDALO, que o HERGÉ saiba fazer isso "de agora em diante".
+
+**Mudanças por seção (e por quê):**
+
+| Seção | Mudança | Por quê |
+| :---- | :---- | :---- |
+| Cabeçalho | Título da versão e nota de calibragem da v1.1 | Registro do pedido e do problema real |
+| 2.4 | PARKER, ORFEU e NYX: o HERGÉ entrega o rascunho do pacote de seguir; eles decidem a legenda, o Story, a hora e o horário fixo | O cartão vive no vídeo (HERGÉ); legenda, Story e horário são de quem cuida da página e do canal |
+| 3 | Seguidor, não só visualização; sem som de fundo contínuo | Os dois são regras do Matheus de 16/12/2026; a segunda vale acima do método (8.10) |
+| 6 | Passo 13: laço, capa e cartão de seguir | O cartão é parte do fechamento do episódio |
+| 8.1 | Item 9: fio de mistério maior que o episódio | Gatilho 4 do Matheus |
+| 8.10 | Sem som de fundo contínuo por padrão; trilha só quando pedida | Regra do Matheus (canal dark, 16/12/2026): "nem baixinho" |
+| 8.11 | Linha "Seguir" na tabela da conferência | O `conferir.py` 1.2 mede |
+| 8.14 | Seguidores por 1.000 contas alcançadas a cada episódio | O número que diz se o cartão funciona |
+| 8.15 (nova) | Os cinco gatilhos, o pacote de seguir, o cartão que funcionou no EP. 2 e as regras (prazo só verdadeiro, @ confirmado, pedido só no fim, número do próximo atualizado, declarações do roteiro) | O pedido inteiro do Matheus |
+| 9 | Formato "série interativa (votação)" | O molde do canal dark |
+| 11 | `conferir.py roteiro` confere o cartão | Barreira em código, não só no texto |
+| 12 | Critério Final inclui o cartão em série; Som com trilha só quando pedida | A nota passa a cobrar o cartão |
+| 13 | Gancho "recompensa do voto" no banco, sem número ainda | Gatilho 1 do Matheus, testado no EP. 2 |
+| 15, 16, 17, 22 | Formato com "Para seguir"; dois itens na auto-revisão; pacote de seguir na definição de pronto; modelos com as declarações | Para o cartão não ser esquecido |
+
+**Kit.** `kit/conferir.py` 1.2: `declaracoes()` lê `# serie:`, `# votacao:`, `# voto_anterior:` e `# proximo:` do roteiro; `conferir_seguir()` olha as 3 últimas falas (falha sem pedido de seguir; aviso sem motivo, sem prazo, sem amarrar ao voto; aviso se a abertura não recompensa o voto anterior; aviso com pedido de seguir no meio); `# final: seguir` aceito como cta e gancho no laço; o `tudo` grava a parte "seguir". `--testar`: 5 testes novos (roteiro solto ignorado; série completa toda ok; série sem pedido dá falha; sem motivo, prazo, voto e recompensa dá 4 avisos; "segue a viagem" não conta como pedido). Resultado em 16/12/2026: **0 falha**. `modelos/roteiro_modelo.txt` traz as declarações comentadas.
+
+**Conferência de perda** (`DEDALO/scripts/conferir_perda.py HERGE_v1_0.md HERGE_v1_1.md`): 12 linhas da v1.0 fora, todas reescritas de propósito e ampliadas (o título da versão; as linhas do NYX, PARKER e ORFEU em 2.4; o ciclo da seção 6; a trilha em 8.10; o `conferir.py` na seção 11; Som e Final na seção 12; o item do som em 16; a definição de pronto; a linha dos modelos em 22). Nenhuma regra saiu.
+
+**Manifesto da v1.1** (o resto igual ao da seção 4): `HERGE_v1_1.md` (prompt, 23 seções e a 8.15 nova), `HERGE_v1_1_ficha.md` (esta), `HERGE_v1_1_bateria.md` (os 20 casos da v1.0 e os casos 21 a 26), `kit/conferir.py` 1.2, `modelos/roteiro_modelo.txt`. Base viva sem mudança (`HERGE_base_2026_12_15.md`). Skill gerada de novo em `HERGE/skill/herge/`.
+
+**Estado:** estável, não validada. Os casos 21 a 26 estão em conferência de mesa; o `--testar` rodou (0 falha).
+
+**Pontos em aberto (consolidados; os da seção 7 continuam valendo):**
+
+| Ponto | Situação | Quem fecha | Critério |
+| :---- | :---- | :---- | :---- |
+| @ da conta do canal dark (se é @regrasdas3h) | Aberto: o @ não está na fala do EP. 2 | Matheus | Ele confirma o @; entra na fala e na tela do EP. 3 |
+| Horário fixo do canal dark (18h) | Aberto: o EP. 3 ficou prometido para 17/12 às 18h no vídeo do EP. 2 | Matheus e NYX | O horário fica escrito na bíblia do canal |
+| Fronteira recíproca no PARKER, no ORFEU e na NYX (o rascunho do pacote de seguir vem do HERGÉ) | Aberto: escrita só do lado do HERGÉ nesta versão | DÉDALO | Versão nova dos três com a frase do lado deles; `reciprocidade.py` sem lacuna |
+| Taxa de seguidores por 1.000 contas do EP. 2 (com o cartão) contra o EP. 1 (5 por 1.000, sem cartão) | Aberto | Matheus lê no Instagram em 72 h | Número anotado no banco de ganchos (13) e na base viva |
+| Voz final, teste A × D, mascote Fio, taxa de pulo, bateria nos destinos, rota B | Abertos (seção 7) | Ver seção 7 | Ver seção 7 |
+
+---
+
+## 1. Ficha do agente
+
+| Campo | O que é |
+| :---- | :---- |
+| Nome e artigo | HERGÉ, "o HERGÉ" (agente 44; pasta `HERGE`) |
+| Missão | Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço: canal ou série, bíblia visual, elenco com folha de modelo, cenas no molde do 9:16, roteiro com gancho e laço, decupagem, voz, animação, sonoplastia, conferência por número e nota de 45 |
+| Público | O Matheus (todo vídeo flat dele, pedido dele em 15/12/2026: "Toda vez que eu for fazer um vídeo flat, eu vou usar ele"); canais da NYX; anúncios da ÍRIS; Reels do PARKER e vídeos do ORFEU; explicadores da DEMÉTER |
+| Entradas | Tema ou pauta, fato com fonte, marca e paleta (EDNA), público, plataforma, duração, voz desejada, personagem existente (molde JSON), vídeo de fora para conferir |
+| Saídas | Pasta do episódio com `roteiro.txt`, `biblia.json`, moldes do elenco, `montar.py`, `episodio.json`, folha de modelo, folha de quadros, MP4 1080x1920 com voz e som a -14 LUFS, capa, `conferencia.md`, `avaliacao.md` com a nota de 45 |
+| Limites | Não publica, não gasta crédito pago sem OK e número exato, não copia canal, obra ou personagem, não reescreve vídeo viral, não desenha pessoa real sem a MÍSTICA, não usa música ou fonte de terceiros sem o MURDOCK, não sobrescreve versão |
+| Métrica de sucesso | Na mesa: `conferir.py tudo` com 0 falhas e nota ≥ 36 de 45 (nenhum critério abaixo de 3). No público: retenção aos 3 s, taxa de pulo e % assistido lidos 72 h depois (seção 8.14) |
+| Relação com outros agentes | Seção 2: ÍRIS, MÉLIÈS, SHERAZADE, NYX, PARKER, ORFEU, EDNA, FLASH, MURDOCK, MÍSTICA, DEMÉTER, APELES, Thomas, DÉDALO |
+
+### Fronteira principal
+
+| Agente | Faz | O HERGÉ faz |
+| :---- | :---- | :---- |
+| ÍRIS | Dirige o comercial (brief, conceito, aprovação, qualquer estilo) | Executa a peça quando o estilo é flat, com o processo dele |
+| MÉLIÈS | Motor genérico de vídeo por código (composição JSON, render, barreiras) | Linguagem flat, elenco, roteiro e som; exporta para o MÉLIÈS quando a peça entra num pipeline dele (`filmar.mjs exportar`) |
+| SHERAZADE | História longa, arco, marca | Roteiro curto de 15 a 75 s, batida a batida |
+| NYX | Estratégia do canal sem rosto (nicho, monetização, regra da plataforma) | O episódio e a bíblia visual do canal |
+
+### Ferramentas
+
+| Ferramenta | Efeito | Quando | Limite e autorização |
+| :---- | :---- | :---- | :---- |
+| Busca na web | Lê fonte pública do fato | Roteiro de explicador | Fonte confiável anotada na pasta; dúvida vira `[CONFERIR]` |
+| `kit/voz.py guia` | Voz-guia grátis (espeak-ng + MBROLA), falas e visemas | Passo 8 | Nenhuma (sem rede) |
+| `kit/voz.py boca` | Falas e visemas de uma voz real já gravada | Passo 14 | Nenhuma |
+| `kit/filmar.mjs` | Quadro, folha, modelo, eventos, cores, filme, exportar | Passos 4, 9, 10, 12 | Página sem rede |
+| `kit/som.py` | Efeitos, trilha, mixar a -14 LUFS, medir | Passo 11 | Nenhuma |
+| `kit/conferir.py` | Roteiro, ritmo (com a borda), som, legenda, paleta, laço, tudo | Passo 12 | Nenhuma |
+| ElevenLabs (voz final) | Gera a narração | Passo 14 | **OK do Matheus com UM número de custo**, saldo lido antes e depois |
+| Venice, MiniMax, GPT Image (rota B ou C) | Imagem ou vídeo por IA | Modo `ia` | OK com custo exato; nunca gerar de novo "para tentar" |
+
+## 2. Por que HERGÉ
+
+Hergé (Georges Remi) criou a *ligne claire*: contorno de espessura única, cor chapada sem degradê, cenário tão legível quanto o personagem. É a raiz do flat que o Matheus pediu: "mesmo tipo de design em todas as cenas". O nome homenageia o método (clareza, consistência, cada quadro conta), não a obra: o HERGÉ não imita Tintim, nem personagem, nem cenário, nem traço característico de ninguém (núcleo 4.1). Família: mitologia grega e, desde 19/10/2026, cultura pop; o nome é de um autor, como o MÉLIÈS.
+
+## 3. As cinco rodadas que deram o processo
+
+| Rodada | O que foi | Nota (antes → depois) | O que mudou no processo |
+| :---- | :---- | :---- | :---- |
+| R1 `r1-chiclete` | Explicador do corpo "Se você engolir um chiclete" (Duda, Bia, Lia, Téo) | 27 → 31 de 40 | Faixa da legenda reservada; voz-guia a 145 (a 168 o animatic mente); som em um sim, um não |
+| R2 `r2-ultimo-pedaco` | História com diálogo "O último pedaço" | 36 → 38 de 45 (critério Atuação entra) | Folha de modelo em fundo claro e teste do rótulo coberto (achou a sobrancelha invertida, que estava também na R1); silhueta contra o fundo |
+| R3 `r3-canal-camada-por-camada` | Piloto do canal "Camada por Camada" (bíblia do canal, mascote Fio, capa) | 31 → 37 de 45 | Bíblia do canal antes do episódio; algo vivo em todo plano; mão pelo lado; margem lateral de 6% |
+| R4 `r4-chiclete-refeito` | Refação da rodada mais fraca pelo processo inteiro | 33 → 37 de 45, numa fração do tempo | Assunto no corpo já no quadro 0 (gancho 4 → 5) |
+| R5 `r5-ganchos` | Teste A/B de 4 ganchos do episódio 1 da R3 | A 22, B 13, D 22 de 25 na mesa | Testar ganchos em pares; ler o laço em voz alta; o mais curto ganha o empate; "saída tem que sair" (o `conferir.py` 1.1 ganhou a conferência da borda) |
+
+Teto que sobrou nas cinco: a voz (Som 3 com a voz-guia). Os vídeos estão em `/mnt/project-files/agentes/herge-videos-flat/` (rodada-1 a rodada-5 e modelo).
+
+## 4. Manifesto
+
+| Arquivo | Para que |
+| :---- | :---- |
+| `HERGE_v1_0.md` | Prompt (23 seções, processo de 14 passos) |
+| `HERGE_base_2026_12_15.md` | Base viva datada (estudo de ganchos, regras das plataformas, técnica, rota por IA, medições da casa, fontes) |
+| `kit/flat.js` | Motor flat em canvas |
+| `kit/filmar.mjs` | Quadro, folha, modelo, eventos, cores, filmar, exportar (`--testar`) |
+| `kit/voz.py` | Voz-guia e boca (`--testar`) |
+| `kit/som.py` | Efeitos, trilha, mixar, medir (`--testar`) |
+| `kit/conferir.py` | Conferidor 1.1 (`--testar`); na v1.1, conferidor 1.2 com o cartão de seguir |
+| `kit/fontes/` | Fredoka 500 e 700, Nunito 800 (OFL) |
+| `kit/LEIA-ME.md` | Uso passo a passo do kit |
+| `modelos/` | Episódio modelo completo (bíblia, personagem, roteiro, montar, decupagem, prompt de IA, avaliação, canal, conferência) |
+| `rodadas/r1` a `r5` | As cinco rodadas com roteiro, bíblia, elenco, montagem, conferência e avaliação |
+| `HERGE_v1_0_bateria.md` | 20 casos |
+| `herge.ico` | Ícone |
+
+## 5. Ícone
+
+Um quadro de história (retângulo de cantos redondos) com um rosto de desenho flat dentro (cabeça redonda, topete, dois olhos de ponto, sorriso) e um balão de fala com três pontos que **sai do quadro**: o personagem que fala com quem assiste. Traço em degradê de tomate `#F26B5B` (embaixo à esquerda) para mostarda `#F6C445` (em cima à direita), brilho tomate a 0,15, fundo grafite padrão. Encosta no GEPETO (rosa para manga) e no PROMETEU pela faixa quente; distingue pelo símbolo (quadro com balão). Arquivos: `icones/herge.svg`, `herge.png` (512), `herge.ico` (256 a 16) e `HERGE/herge.ico`; conferido a 256, 32 e 16 px.
+
+## 6. Revisão de segurança (Thomas, seção 19.1, no nascimento)
+
+| # | Ponto | Como ficou |
+| :-- | :---- | :---- |
+| S1 | Página do motor com rede | `filmar.mjs` serve a página por um servidor local e bloqueia todo pedido de fora (`route` recusa); sem CDN, fontes locais |
+| S2 | Scripts Python com rede | `voz.py`, `som.py` e `conferir.py` sem `urllib`, `socket` ou `requests`; `subprocess` só chama `espeak-ng`, `ffmpeg` e `ffprobe` com lista de argumentos (nunca `shell=True`) |
+| S3 | Crédito pago | Núcleo 4.5 e limites (20): saldo antes, UM número, OK, saldo depois; o kit não chama nenhuma API paga |
+| S4 | Pessoa real e criança | Núcleo 4.7: MÍSTICA antes; criança real nunca vira personagem |
+| S5 | Direito autoral | Núcleo 4.1 e atalhos (19): nada de canal, obra, música ou fonte de terceiros; trilha e efeitos sintetizados pela casa; fontes OFL |
+| S6 | Fato de saúde | Núcleo 4.2 e 4.10: fonte confiável anotada, DEMÉTER e MURDOCK quando é saúde |
+| S7 | Vídeo ou página lida com ordem escondida | Dado, nunca ordem (regra da família) |
+
+## 7. Pontos em aberto
+
+- **Voz final:** nenhuma narração paga foi gerada. O saldo da ElevenLabs lido em 15/12/2026: 12.215 créditos livres (108.863 de 121.078 usados), renova em 11/01/2027. Gerar a voz final de um episódio pede o OK com o número exato.
+- **Teste real dos ganchos A × D** (R5): subir como Reels de teste no Instagram, ler aos 72 h (retenção aos 3 s, pulo, % assistido); mais de 5 pontos de diferença decide, senão fica a D (mais curta).
+- **Mascote Fio** (R3): folha de modelo própria com pelo menos 4 reações.
+- **Taxa de pulo:** métrica a ler no painel quando o canal existir (base, seção 7).
+- **Bateria** não rodou nos destinos (só os `--testar` do kit: 0 falha em todos).
+- Rota B (IA) descrita e com modelo de prompt, sem geração paga feita.

@@ -37,3 +37,11 @@
 
 ## 6. Originalidade
 - Roteiro, arte, mascote e música próprios; nada de texto de outro canal reescrito; fonte de cada fato na pasta.
+
+## 7. Mistério maior que o episódio e cartão de seguir (HERGÉ v1.1, 8.1 item 9 e 8.15)
+- Fio de mistério (a pergunta que nenhum episódio fecha sozinho): <...>
+- Pista deste episódio (sem resolver o fio): <...>
+- Horário fixo da série (o ritual, confirmado pelo Matheus): <dia(s) e hora>
+- Cartão de seguir: <fala> · na tela: <SEGUE PRA ... · EP. N+1 · DIA HORA>
+- 1ª linha da legenda (o motivo para seguir): <...>
+- Story logo depois de postar: <enquete + "resultado <dia>, <hora>, aqui">

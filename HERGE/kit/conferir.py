@@ -4,6 +4,10 @@
   python3 HERGE/kit/conferir.py roteiro roteiro.txt [--falas falas.json] [--formato explicador|historia|anuncio]
       Gancho (1ª fala), "você" nos 3 primeiros segundos, aberturas proibidas, fala por segundo,
       frase comprida, conectores "mas/então" contra "e depois", laço de texto e duração.
+      Episódio de série (# serie: no roteiro) também passa pelo cartão de seguir (HERGÉ 8.15):
+      pedido de seguir + motivo (a consequência) + prazo (dia e hora do próximo) nas últimas falas;
+      com "# votacao: sim", o cartão amarra o seguir ao resultado do voto; com "# voto_anterior: ...",
+      a abertura recompensa quem votou ("vocês escolheram...").
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -30,7 +34,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.1 (15/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.2 (16/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -81,11 +85,11 @@ def item(nome, estado, valor=None, dica=None):
 
 # ---------------- roteiro ----------------
 def final_declarado(arq):
-    """Comentário "# final: laço | gancho | cta" no roteiro diz como o vídeo termina (escolha consciente)."""
+    """Comentário "# final: laço | gancho | cta | seguir" no roteiro diz como o vídeo termina (escolha consciente)."""
     for ln in open(arq, encoding="utf-8"):
         m = re.match(r"^#\s*final\s*:\s*(\w+)", ln.strip().lower())
         if m:
-            return {"laco": "laço", "laço": "laço", "gancho": "gancho", "cta": "cta"}.get(m.group(1), m.group(1))
+            return {"laco": "laço", "laço": "laço", "gancho": "gancho", "cta": "cta", "seguir": "seguir"}.get(m.group(1), m.group(1))
     return None
 
 
@@ -151,10 +155,10 @@ def conferir_roteiro(arq, falas_json=None, formato="explicador"):
     c1 = set(palavras(textos[0])) - PALAVRAS_VAZIAS; cn = set(palavras(textos[-1])) - PALAVRAS_VAZIAS
     laco = bool(c1 & cn) or textos[-1].rstrip().endswith(("...", "…", ",", ":")) or bool(re.search(r"\b(começo|de novo|outra vez|volta)\b", textos[-1].lower()))
     fd = final_declarado(arq)
-    out.append(item("final declarado no roteiro (# final: laço, gancho ou cta)", "ok" if fd else "aviso", fd,
-                    None if fd else "escolha como termina: laço (recomeça sem emenda), gancho (parte 2) ou cta"))
-    out.append(item("laço: a última fala puxa a primeira", "ok" if laco or fd in ("gancho", "cta") else "aviso", sorted(c1 & cn)[:4] or None,
-                    None if laco or fd in ("gancho", "cta") else "feche voltando ao gancho (mesma palavra ou frase que emenda na primeira)"))
+    out.append(item("final declarado no roteiro (# final: laço, gancho, cta ou seguir)", "ok" if fd else "aviso", fd,
+                    None if fd else "escolha como termina: laço (recomeça sem emenda), gancho (parte 2), cta ou seguir (cartão de seguir da série)"))
+    out.append(item("laço: a última fala puxa a primeira", "ok" if laco or fd in ("gancho", "cta", "seguir") else "aviso", sorted(c1 & cn)[:4] or None,
+                    None if laco or fd in ("gancho", "cta", "seguir") else "feche voltando ao gancho (mesma palavra ou frase que emenda na primeira)"))
     lo, hi = LIMITES["duracao"].get(formato, (15, 60))
     out.append(item("duração do formato %s (%d a %d s)" % (formato, lo, hi), "ok" if lo <= duracao <= hi else ("falha" if formato == "anuncio" and duracao > hi else "aviso"),
                     round(duracao, 1)))
@@ -267,7 +271,7 @@ def conferir_laco(video, final=None):
     a = q[0].astype(np.int16); b = q[-1].astype(np.int16)
     sim = 1 - float(np.mean(np.abs(a - b))) / 255 * 4  # 25% de diferença média = 0
     sim = max(0.0, round(sim, 3))
-    if final in ("gancho", "cta"):
+    if final in ("gancho", "cta", "seguir"):
         return [item("laço visual (final declarado: %s, não precisa emendar)" % final, "ok", sim)]
     return [item("laço visual (último quadro parecido com o 1º)", "ok" if sim >= LIMITES["laco_ok"] else "aviso", sim,
                  None if sim >= LIMITES["laco_ok"] else "feche o vídeo no mesmo enquadramento do começo para recomeçar sem emenda")]
@@ -402,6 +406,60 @@ def conferir_paleta(imagem, biblia_arq):
     return out
 
 
+# ---------------- seguidor (série) ----------------
+SEGUIR_PEDIDO = (r"(\bsiga\b|\bseguir\b|\bsegue (a |o )?(página|pagina|perfil|conta|canal|série|serie|gente)\b|\bsegue (aí|ai|pra|para|nós)\b|"
+                 r"\bme segue\b|@\w)")
+SEGUIR_MOTIVO = r"\b(pra|para) (ver|saber|descobrir|não perder|nao perder|acompanhar)\b|\bconsequ[êe]ncia|\bo que (acontece|aconteceu|vem)\b|\bresultado\b|\bcontinua\b"
+SEGUIR_PRAZO = (r"\b(amanhã|amanha|hoje|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)\b|\bàs \w+|\bas \d|\b\d{1,2} ?h\b|"
+                r"\b\d{1,2}:\d{2}\b|\bda (tarde|noite|manhã)\b|\bpróximo epis|\bproximo epis|\bepisódio (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+)\b")
+SEGUIR_VOTO = r"\b(resultado|vota[çc][ãa]o|voto|sua escolha|sua decis[ãa]o|voc[êe]s? (escolheu|escolheram|decidiu|decidiram|mandou|mandaram|votou|votaram))\b"
+VOTO_RECOMPENSA = r"\bvoc[êe]s? (escolheu|escolheram|decidiu|decidiram|mandou|mandaram|votou|votaram|pediu|pediram)\b|\bvoc[êe]s? (que )?(manda|decide)"
+
+
+def declaracoes(arq):
+    """Comentários do roteiro: "# serie: nome · ep 2", "# votacao: sim", "# voto_anterior: fica na cozinha", "# proximo: amanhã 18h"."""
+    d = {}
+    for ln in open(arq, encoding="utf-8"):
+        m = re.match(r"^#\s*(serie|série|votacao|votação|voto_anterior|proximo|próximo)\s*:\s*(.+)$", ln.strip(), re.I)
+        if m:
+            k = m.group(1).lower().replace("é", "e").replace("ç", "c").replace("ã", "a").replace("ó", "o")
+            d[k] = m.group(2).strip()
+    return d
+
+
+def conferir_seguir(arq, formato="explicador"):
+    """Episódio de série pede seguidor dentro do vídeo (pedido + motivo + prazo), não só na legenda."""
+    dec = declaracoes(arq)
+    if "serie" not in dec or formato == "anuncio":
+        return []
+    textos = [re.sub(r"\[[^\]]*\]", "", f["texto"]).strip() for f in ler_roteiro(arq) if "texto" in f]
+    if not textos:
+        return []
+    fim = " ".join(textos[-3:]).lower()          # o cartão final: até as 3 últimas falas
+    meio = " ".join(textos[:-3]).lower()
+    out = []
+    pedido = re.search(SEGUIR_PEDIDO, fim)
+    out.append(item("cartão de seguir: pedido de seguir na narração do fim", "ok" if pedido else "falha", None,
+                    None if pedido else "série pede seguidor dentro do vídeo: \"Segue a página pra ver...\" nas últimas falas (texto na tela junto)"))
+    motivo = re.search(SEGUIR_MOTIVO, fim)
+    out.append(item("cartão de seguir: motivo (o que a pessoa ganha seguindo)", "ok" if motivo else "aviso", None,
+                    None if motivo else "dê o motivo: \"pra ver a consequência\", \"pra saber o que acontece\""))
+    prazo = re.search(SEGUIR_PRAZO, fim)
+    out.append(item("cartão de seguir: prazo (dia e hora do próximo episódio)", "ok" if prazo else "aviso", dec.get("proximo"),
+                    None if prazo else "diga quando: \"episódio três amanhã, às seis da tarde\" (só com a data que o Matheus confirmou)"))
+    if dec.get("votacao", "").lower() in ("sim", "s", "1", "true"):
+        voto = re.search(SEGUIR_VOTO, fim)
+        out.append(item("cartão de seguir amarra o seguir ao resultado do voto", "ok" if voto else "aviso", None,
+                        None if voto else "\"o resultado dessa votação abre o próximo episódio\": quem votou é o seguidor mais quente"))
+    if dec.get("voto_anterior"):
+        rec = re.search(VOTO_RECOMPENSA, " ".join(textos[:2]).lower())
+        out.append(item("abertura recompensa quem votou no episódio anterior", "ok" if rec else "aviso", dec["voto_anterior"][:40],
+                        None if rec else "abra com o resultado: \"Vocês escolheram ... \" (recompensa quem votou e chama quem chegou agora)"))
+    if re.search(SEGUIR_PEDIDO, meio):
+        out.append(item("pedido de seguir só no cartão final", "aviso", None, "pedido no meio corta a história: deixe só no fim"))
+    return out
+
+
 # ---------------- tudo ----------------
 def resumo(itens):
     f = sum(1 for i in itens if i["estado"] == "falha"); a = sum(1 for i in itens if i["estado"] == "aviso")
@@ -413,6 +471,9 @@ def tudo(pasta, formato="explicador"):
     rel = {"versao": VERSAO, "pasta": os.path.abspath(pasta), "partes": {}}
     if os.path.exists(P("roteiro.txt")):
         rel["partes"]["roteiro"] = conferir_roteiro(P("roteiro.txt"), P("falas.json"), formato)
+        sg = conferir_seguir(P("roteiro.txt"), formato)
+        if sg:
+            rel["partes"]["seguir"] = sg
     ep = next((P(n) for n in ("episodio.json", "ep.json") if os.path.exists(P(n))), None)
     if ep:
         rel["partes"]["legenda"] = conferir_legenda(ep)
@@ -473,6 +534,23 @@ def testar():
         ok("roteiro ruim: frase comprida reprovada", rr.get("frases até 14 palavras") == "falha")
         ok("roteiro ruim: \"e depois\" avisado", rr.get("causa e virada (\"mas/então\" mais que \"e depois\")") == "aviso")
         ok("anúncio acima de 15 s reprovado", any(i["estado"] == "falha" for i in conferir_roteiro(ruim, formato="anuncio") if i["item"].startswith("duração")))
+        # seguidor (série)
+        ok("roteiro solto (sem # serie) não passa pelo cartão de seguir", conferir_seguir(bom) == [])
+        ser_bom = os.path.join(d, "serie_bom.txt")
+        open(ser_bom, "w", encoding="utf-8").write("# serie: regras da madrugada · ep 2\n# votacao: sim\n# voto_anterior: fica na cozinha\n# proximo: amanhã 18h\n"
+                                                   "Vocês escolheram a opção dois. Ficar na cozinha.\nA luz apagou.\nEle te chamou pelo nome.\n"
+                                                   "Um: elevador. Dois: escada. Comenta.\nO resultado dessa votação abre o próximo episódio.\n"
+                                                   "Segue a página pra ver a consequência. Episódio três, amanhã, às seis da tarde.\n")
+        ser_ruim = os.path.join(d, "serie_ruim.txt")
+        open(ser_ruim, "w", encoding="utf-8").write("# serie: regras da madrugada · ep 2\n# votacao: sim\n# voto_anterior: fica na cozinha\n"
+                                                    "A cozinha estava escura.\nA luz apagou.\nEle te chamou pelo nome.\nUm: elevador. Dois: escada. Comenta aí.\n")
+        sb = {i["item"]: i["estado"] for i in conferir_seguir(ser_bom)}
+        sr = {i["item"]: i["estado"] for i in conferir_seguir(ser_ruim)}
+        ok("série com cartão completo: tudo ok", sb and all(v == "ok" for v in sb.values()))
+        ok("série sem pedido de seguir: falha", sr.get("cartão de seguir: pedido de seguir na narração do fim") == "falha")
+        ok("série sem motivo, prazo, voto e recompensa: avisos", [sr.get(k) for k in ("cartão de seguir: motivo (o que a pessoa ganha seguindo)", "cartão de seguir: prazo (dia e hora do próximo episódio)",
+           "cartão de seguir amarra o seguir ao resultado do voto", "abertura recompensa quem votou no episódio anterior")] == ["aviso"] * 4)
+        ok("\"segue a viagem\" no meio não conta como pedido de seguir", not re.search(SEGUIR_PEDIDO, "o chiclete segue a viagem"))
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
         def video(nome, fn, dur=6):
             arq = os.path.join(d, nome)
@@ -547,7 +625,7 @@ def main():
             pos.append(a[i]); i += 1
     cmd = pos[0]
     if cmd == "roteiro":
-        imprimir(conferir_roteiro(pos[1], opc.get("falas"), opc.get("formato", "explicador")))
+        imprimir(conferir_roteiro(pos[1], opc.get("falas"), opc.get("formato", "explicador")) + conferir_seguir(pos[1], opc.get("formato", "explicador")))
     elif cmd == "ritmo":
         itens, m = conferir_ritmo(pos[1]); imprimir(itens); print(json.dumps(m, ensure_ascii=False))
     elif cmd == "som":

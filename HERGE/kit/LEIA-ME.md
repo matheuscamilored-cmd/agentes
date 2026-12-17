@@ -28,6 +28,8 @@ mv biblia_modelo.json biblia.json; mv personagem_modelo.json nina.json; mv rotei
 
 # 1. roteiro conferido antes da voz
 python3 $K/conferir.py roteiro roteiro.txt --formato explicador
+# episódio de série: declare # serie:, # votacao:, # voto_anterior:, # proximo: e # final: seguir no roteiro;
+# o conferir cobra o cartão de seguir (pedido + motivo + prazo nas últimas falas; HERGÉ 8.15)
 
 # 2. voz-guia (145 palavras por minuto): voz_guia.wav, falas.json, visemas.json
 python3 $K/voz.py guia roteiro.txt
