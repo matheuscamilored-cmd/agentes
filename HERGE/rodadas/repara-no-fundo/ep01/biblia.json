@@ -1,0 +1,31 @@
+{
+ "_nota": "Bíblia da página Repara no Fundo (EP. 1 A Chamada, 17/12/2026). Sala fria (azul), casa da vó quente (laranja). A coisa só existe dentro de reflexo (coisa + osso).",
+ "nome": "Repara no Fundo", "versao": "1.0",
+ "_papeis": {
+  "fundo": "noite da página", "papel": "legenda, olho, brilho", "tinta": "contorno",
+  "pele": "vó", "pele2": "Nina", "pele3": "você (mãos)", "cabelo": "Nina", "grisalho": "vó",
+  "cardiga": "vó", "pijama": "Nina", "moletom": "você", "calca": "calça e sapato", "coelho": "pelúcia da Nina",
+  "sofa": "sofá da sala", "parede": "sala (fria)", "piso": "chão da sala", "tapete": "tapete da sala",
+  "parede2": "casa da vó (quente)", "piso2": "chão da vó", "abajur": "luz quente", "madeira": "móveis",
+  "moldura": "espelho da vó", "tela": "TV apagada, vidro escuro", "vidro": "janela à noite", "cortina": "cortina",
+  "coisa": "a coisa (só em reflexo)", "osso": "contorno pálido da coisa",
+  "chinelo": "o objeto barato da regra", "quente": "desligar, perigo", "destaque": "palavra da capa e do voto", "ui": "barras da chamada", "verde": "chamada ativa"
+ },
+ "paleta": {
+  "fundo": "#22293B", "papel": "#FFFFFF", "tinta": "#121521",
+  "pele": "#EDBE96", "pele2": "#8A5A3B", "pele3": "#C68E62", "cabelo": "#2A1C16", "grisalho": "#E4E2EA",
+  "cardiga": "#4F8A5B", "pijama": "#F2C94C", "moletom": "#5C6B8A", "calca": "#2B3245", "coelho": "#A8ADB8",
+  "sofa": "#3E5C8F", "parede": "#3A4766", "piso": "#2B3350", "tapete": "#8C4256",
+  "parede2": "#B9734A", "piso2": "#6B4632", "abajur": "#FFC76A", "madeira": "#7A5536",
+  "moldura": "#D2A64A", "tela": "#121826", "vidro": "#1E2C45", "cortina": "#6E537F",
+  "coisa": "#06080F", "osso": "#C9D4E3", "chinelo": "#3BA4D8",
+  "quente": "#E5484D", "destaque": "#F2B84B", "ui": "#1A1F2C", "verde": "#3DBE6B"
+ },
+ "traco": { "largura": 6, "cor": "tinta", "fixo": true },
+ "sombreado": { "ligado": true, "deslocamento": 0.06 },
+ "luz": [-1, -1],
+ "sombra": { "mistura": 0.22, "texto": true, "cor": "tinta", "dx": 0, "dy": 8 },
+ "cantos": 0.12,
+ "legenda": { "fonte": "Fredoka", "peso": 700, "tamanho": 84, "y": 0.62, "cor": "papel", "destaque": "destaque", "contorno": "tinta", "contornoLargura": 16, "palavrasPorVez": 3 },
+ "camera": { "respirar": 0.008 }
+}

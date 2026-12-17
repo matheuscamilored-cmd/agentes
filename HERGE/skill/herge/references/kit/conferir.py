@@ -12,7 +12,7 @@
       Episódio de série de terror (formato serie, ou "# formato: serie" no roteiro; HERGÉ 8.18, Fórmula 3H, desde a 1.4):
       1ª fala sem resumo ("na véspera", "no episódio anterior", "parte dois") nem endereço; a recompensa do voto entra
       como ação + selo na tela ("# selo_voto: VOCÊS ESCOLHERAM: ESCADA") ou na 2ª/3ª fala, nunca como 1ª fala; a virada
-      marcada com "# virada: ..." logo antes da fala cai entre 35% e 60% do tempo; duração de 61 a 110 s.
+      marcada com "# virada: ..." logo antes da fala cai entre 35% e 60% do tempo; duração de 61 a 130 s (1.6: o Matheus liberou "uns 2 min" em 17/12/2026).
       Desde a 1.5 (Estrutura de Vídeos v1.0): pedidos em lista no fim ("curte, comenta, compartilha e segue")
       viram aviso (um pedido falado, uma promessa escrita); em todo formato, promessa vazia na abertura
       ("você não vai acreditar", "fica até o final") é falha.
@@ -46,7 +46,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.5 (17/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.6 (17/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -55,7 +55,7 @@ LIMITES = {
     "frase_max": 14,                # palavras por frase (aviso acima; falha acima de 20)
     "frase_falha": 20,
     "silabas_por_s": 6.0,           # estimativa sem falas.json
-    "duracao": {"explicador": (20, 60), "historia": (15, 60), "anuncio": (6, 15), "serie": (61, 110)},  # serie: TikTok paga a partir de 1 min; Reels até 3 min (Fórmula 3H)
+    "duracao": {"explicador": (20, 60), "historia": (15, 60), "anuncio": (6, 15), "serie": (61, 130)},  # serie: TikTok paga a partir de 1 min; Reels até 3 min (Fórmula 3H); 1.6: até 130 s, "o video pode ter uns 2 min (...) o que n pode é ele ficar arrastado ou atropelado" (Matheus, 17/12/2026)
     "primeiro_mov_s": 0.5,          # movimento já no 1º segundo (43 de 46 vídeos)
     "batida_max_s": 2.5,            # mais que isso sem nada novo na tela = queda
     "batida_min_s": 0.6,            # mediana abaixo disso = pisca-pisca (rodada 1: 0,83 s num explicador que lê bem)
