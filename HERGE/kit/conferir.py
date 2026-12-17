@@ -13,6 +13,9 @@
       1ª fala sem resumo ("na véspera", "no episódio anterior", "parte dois") nem endereço; a recompensa do voto entra
       como ação + selo na tela ("# selo_voto: VOCÊS ESCOLHERAM: ESCADA") ou na 2ª/3ª fala, nunca como 1ª fala; a virada
       marcada com "# virada: ..." logo antes da fala cai entre 35% e 60% do tempo; duração de 61 a 110 s.
+      Desde a 1.5 (Estrutura de Vídeos v1.0): pedidos em lista no fim ("curte, comenta, compartilha e segue")
+      viram aviso (um pedido falado, uma promessa escrita); em todo formato, promessa vazia na abertura
+      ("você não vai acreditar", "fica até o final") é falha.
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -24,7 +27,9 @@
   python3 HERGE/kit/conferir.py laco video.mp4
       Quanto o último quadro parece com o primeiro (vídeo que recomeça sem emenda).
   python3 HERGE/kit/conferir.py luz video.mp4
-      Quadro 0 aceso (o 1º segundo é a capa) e quanto do vídeo fica quase preto no celular (desde a 1.4).
+      Quadro 0 aceso (o 1º segundo é a capa) e quanto do vídeo fica quase preto no celular (desde a 1.4);
+      o 1º quadro literal também não pode ser preto, nem um quadro só (desde a 1.5, Estrutura de Vídeos v1.0:
+      os EP. 1 e EP. 2 do Regras das 3h começam com 1 quadro preto, que a média do 1º segundo não pegava).
   python3 HERGE/kit/conferir.py tudo pasta_do_episodio [--formato ...]
       Roda o que achar na pasta (roteiro.txt, falas.json, episodio.json, video.mp4, mix.wav) e grava
       conferencia.json e conferencia.md.
@@ -41,7 +46,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.4 (17/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.5 (17/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -70,11 +75,15 @@ LIMITES = {
     "luz_quadro0": 60,              # 1º segundo: 5% da tela com brilho >= 60 (percentil 95, cinza 0 a 255); EP. 1 deu 80 (rosto aceso), EP. 2 deu 19 (preto com título)
     "escuro_luma": 22,              # segundo "quase preto" no celular: brilho médio < 22 em 0 a 255 (= 35 na escala de vídeo 16 a 235)
     "escuro_max": 0.15,             # fração de segundos quase pretos (EP. 1: 0 de 124; EP. 2: 29 de 155 = 19%)
+    "quadro0_literal": 40,          # 1º quadro sozinho, percentil 95 (1.5): EP. 1 e EP. 2 deram 2 (quadro preto antes da cena)
+    "pedidos_max": 2,               # verbos de pedido diferentes nas últimas falas (1.5): 3 ou mais = lista de pedidos
 }
 
 PROIBIDAS = [r"^ol[áa]\b", r"^oi\b", r"^oi,? gente", r"^fala,? galera", r"^e a[ií],? (galera|pessoal)", r"neste v[ií]deo",
              r"^hoje (eu )?(vamos|vou)", r"^bem[- ]vindos?", r"^no v[ií]deo de hoje", r"^antes de come[çc]ar"]
 BATIDAS = [r"^voc[êe] sabia\b", r"^(e )?se eu te dissesse"]
+# promessa vazia e pedido para ficar (Estrutura de Vídeos v1.0, 8.2; 1.5): a abertura mostra, não promete
+VAZIAS = [r"n[ãa]o vai acreditar", r"\b(fica|fique|assiste|assista|veja|vê) at[ée] o (fim|final)\b", r"\bespera at[ée] o (fim|final)\b"]
 CONECTOR_BOM = r"\b(mas|só que|porém|então|por isso|aí que|daí|até que|de repente)\b"
 CONECTOR_RUIM = r"\b(e depois|e então|e aí depois|e em seguida|aí depois)\b"
 PALAVRAS_VAZIAS = set("a o as os um uma uns umas de do da dos das em no na nos nas e é que se por para pra com sem ao à "
@@ -131,6 +140,9 @@ def conferir_roteiro(arq, falas_json=None, formato=None):
         out.append(item("abertura sem fórmula batida", "aviso", g[:60], "\"Você sabia\" é a abertura mais gasta: troque por \"Se você...\" ou pela cena"))
     else:
         out.append(item("abertura sem cumprimento nem \"neste vídeo\"", "ok"))
+    vz = next((m for m in (re.search(p, " ".join(textos[:3]).lower()) for p in VAZIAS) if m), None)
+    out.append(item("abertura sem promessa vazia (\"não vai acreditar\", \"fica até o final\")", "falha" if vz else "ok", vz.group(0) if vz else None,
+                    None if not vz else "mostre a coisa acontecendo em vez de prometer (Estrutura de Vídeos v1.0, 8.2)"))
     numero = bool(re.search(r"\d", g)) or bool(re.search(r"\b(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|cem|mil|milhões?)\b", gl))
     conflito = bool(re.search(r"\b(mas|só que|sobrou|último|última|contra|nunca|ninguém|todo mundo|proibid|errad|perig)", gl))
     curiosidade = bool(re.search(r"\b(se|quando|por que|porque|como)\b", gl)) or "?" in g or numero or conflito
@@ -298,10 +310,15 @@ def conferir_luz(video, q=None, fps=30):
     if not seg:
         return []
     q0 = float(np.percentile(q[:fps], 95))
+    lit = [float(np.percentile(f, 95)) for f in q[:fps]]
+    pretos = next((i for i, v in enumerate(lit) if v >= LIMITES["quadro0_literal"]), len(lit))
     escuros = [i for i, v in enumerate(seg) if v < LIMITES["escuro_luma"]]
     frac = len(escuros) / len(seg)
     out = [item("quadro 0 aceso (1º segundo com 5%% da tela em brilho >= %d)" % LIMITES["luz_quadro0"], "ok" if q0 >= LIMITES["luz_quadro0"] else "falha", round(q0, 1),
                 None if q0 >= LIMITES["luz_quadro0"] else "o 1º segundo é a capa: o perigo aceso, nunca tela preta (EP. 2: capa preta, 10 views em 41 min)"),
+           item("1º quadro sem preto (nem um quadro; brilho >= %d no percentil 95)" % LIMITES["quadro0_literal"], "ok" if pretos == 0 else "falha",
+                round(lit[0], 1) if lit else None, None if pretos == 0 else
+                "%d quadro(s) preto(s) antes da cena (%.2f s): corte o começo (ffmpeg -ss %.3f) ou comece já na cena acesa; o feed e a miniatura pegam o quadro 0 (Estrutura v1.0, 6.1)" % (pretos, pretos / fps, pretos / fps)),
            item("pouco escuro no celular (até %d%% dos segundos quase pretos)" % (LIMITES["escuro_max"] * 100), "ok" if frac <= LIMITES["escuro_max"] else "aviso",
                 f"{len(escuros)} de {len(seg)} s", None if frac <= LIMITES["escuro_max"] else
                 "terror precisa de contraste, não de escuro: deixe um ponto aceso (tela, fresta, luz de emergência); quase pretos em " + ", ".join(f"{s}s" for s in escuros[:8]))]
@@ -516,6 +533,9 @@ def conferir_seguir(arq, formato="explicador"):
 # ---------------- episódio de série de terror (Fórmula 3H, desde a 1.4) ----------------
 RESUMO = (r"\b(na v[ée]spera|no (epis[óo]dio|ep\.?) (anterior|passado)|no [úu]ltimo epis[óo]dio|da [úu]ltima vez|at[ée] agora|"
           r"parte (dois|tr[êe]s|quatro|\d+)|relembrando|recapitulando|resumindo|antes,? (uma|a) coisa|previously)\b")
+PEDIDOS = {"curtir": r"\bcurt(e|a|am|ir)\b", "comentar": r"\bcoment(a|e|em|ar)\b", "compartilhar": r"\bcompartilh(a|e|em|ar)\b",
+           "salvar": r"\bsalv(a|e|em|ar)\b(?! (ele|ela|o|a|os|as|seu|sua|vocês?)\b)", "seguir": r"\b(me )?segue (a|o|essa|esse|nossa|nosso|a gente)?\s*(p[áa]gina|perfil|canal)\b|\bsegue pra\b|\bme segue\b",
+           "inscrever": r"\binscrev(e|a|er)\b", "mandar": r"\bmand(a|e) (pra|para) (algu[ée]m|quem|um amigo|uma amiga)"}
 ENDERECO = r"\b(condom[ií]nio|bloco [a-z0-9]\b|apartamento \d|apto\.? ?\d|rua [a-zà-ÿ]+ \d|n[úu]mero \d{2,})"
 
 
@@ -579,6 +599,11 @@ def conferir_serie(arq, falas_json=None):
         out.append(item("virada no ponto de fuga (%d%% a %d%% do tempo)" % (lo * 100, hi * 100), "ok" if lo <= pct <= hi else "aviso",
                         f"{round(tv, 1)} s de {round(total, 1)} s ({round(pct * 100)}%)",
                         None if lo <= pct <= hi else ("cedo demais: falta escada de tensão antes" if pct < lo else "tarde demais: quem ia sair já saiu (EP. 2: porteiro a 62-80%)")))
+    fim = " ".join(textos[-4:]).lower()
+    ped = sorted({k for k, p in PEDIDOS.items() if re.search(p, fim)})
+    out.append(item("um pedido falado no fim, não uma lista (até %d tipos)" % LIMITES["pedidos_max"], "ok" if len(ped) <= LIMITES["pedidos_max"] else "aviso",
+                    ", ".join(ped) or None, None if len(ped) <= LIMITES["pedidos_max"] else
+                    "\"curte, comenta, compartilha e segue\" não dá motivo para nenhum: uma pergunta falada na cena e o seguir com motivo e data na tela (Estrutura v1.0, 14.1)"))
     return out
 
 
@@ -704,6 +729,17 @@ def testar():
         vt = [i for i in conferir_serie(tarde) if i["item"].startswith("virada no ponto")]
         ok("virada a 40% passa", vm and vm[0]["estado"] == "ok")
         ok("virada a 90% é aviso (quem ia sair já saiu)", vt and vt[0]["estado"] == "aviso")
+        # promessa vazia e lista de pedidos (1.5)
+        vaz = rot("vazia.txt", "Você não vai acreditar no que tem na escada.\nA luz acende.\nMas ninguém subiu.\n")
+        ok("promessa vazia na abertura é falha", any(i["estado"] == "falha" and i["item"].startswith("abertura sem promessa vazia") for i in conferir_roteiro(vaz)))
+        ok("abertura que mostra: sem promessa vazia", any(i["estado"] == "ok" and i["item"].startswith("abertura sem promessa vazia") for i in conferir_roteiro(bom)))
+        lista = rot("lista.txt", cab + deg * 4 + "# virada: o celular toca\n" + deg * 5 + "Curte, comenta, compartilha e segue a página pra ver o episódio quatro.\n")
+        umped = rot("umped.txt", cab + deg * 4 + "# virada: o celular toca\n" + deg * 5 + "Você decide por ele: um ou dois.\nSegue a página pra ver o que o Dedé faz.\n")
+        pl = [i for i in conferir_serie(lista) if i["item"].startswith("um pedido falado")]
+        pu = [i for i in conferir_serie(umped) if i["item"].startswith("um pedido falado")]
+        ok("\"curte, comenta, compartilha e segue\" no fim é aviso", pl and pl[0]["estado"] == "aviso")
+        ok("pergunta na cena + seguir com motivo: um pedido só", pu and pu[0]["estado"] == "ok")
+        ok("\"salva ele\" na história não conta como pedido de salvar", not re.search(PEDIDOS["salvar"], "você salva ele ou a mãe?"))
         ok("\"# formato: serie\" no roteiro vale sem --formato", formato_do(meio) == "serie" and formato_do(bom) == "explicador"
            and any(i["item"].startswith("duração do formato serie") for i in conferir_roteiro(meio)))
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
@@ -739,6 +775,11 @@ def testar():
         lv = {i["item"][:12]: i["estado"] for i in conferir_luz(vv)}
         ok("vídeo preto: quadro 0 escuro é falha e escuro demais é aviso", le.get("quadro 0 ace") == "falha" and le.get("pouco escuro") == "aviso")
         ok("vídeo aceso: luz ok", lv.get("quadro 0 ace") == "ok" and lv.get("pouco escuro") == "ok")
+        # 1º quadro literal (1.5): 2 quadros pretos e depois a cena acesa (o 1º segundo passa, o quadro 0 não)
+        vpq = video("preto_no_comeco.mp4", lambda i: np.zeros((170, 96), np.uint8) if i < 2 else vivo(i))
+        lp = {i["item"][:12]: i["estado"] for i in conferir_luz(vpq)}
+        ok("2 quadros pretos no começo: 1º segundo passa, 1º quadro é falha", lp.get("quadro 0 ace") == "ok" and any(i["item"].startswith("1º quadro sem preto") and i["estado"] == "falha" for i in conferir_luz(vpq)))
+        ok("vídeo aceso desde o 1º quadro: 1º quadro ok", any(i["item"].startswith("1º quadro sem preto") and i["estado"] == "ok" for i in conferir_luz(vv)))
         vr = video("rabo.mp4", lambda i: vivo(i) if i < 120 else vivo(119), dur=8)
         ok("4 s parados no fim é aviso (cartão morto)", any(i["item"].startswith("fim sem rabo") and i["estado"] == "aviso" for i in conferir_ritmo(vr)[0]))
         ok("vídeo vivo até o fim: sem rabo", any(i["item"].startswith("fim sem rabo") and i["estado"] == "ok" for i in conferir_ritmo(vv)[0]))
