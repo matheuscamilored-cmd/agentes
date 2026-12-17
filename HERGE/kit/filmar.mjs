@@ -2,7 +2,7 @@
 // HERGÉ · filmar.mjs — filma um episódio flat (episodio.json) quadro a quadro e entrega MP4, quadros e folhas.
 //
 //   node HERGE/kit/filmar.mjs quadro   <episodio.json> <segundo> [--saida q.png]
-//   node HERGE/kit/filmar.mjs folha    <episodio.json> [--n 12] [--saida folha.jpg]      (contato de quadros)
+//   node HERGE/kit/filmar.mjs folha    <episodio.json> [--n 12 | --tempos 0,1.5,3] [--saida folha.jpg]  (contato de quadros)
 //   node HERGE/kit/filmar.mjs modelo   <episodio.json> <personagem> [--saida modelo.png]  (folha de modelo)
 //   node HERGE/kit/filmar.mjs eventos  <episodio.json> [--saida eventos.json]             (para o som.py)
 //   node HERGE/kit/filmar.mjs cores    <episodio.json>                                    (cores usadas x bíblia)
@@ -21,7 +21,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const VERSAO = 'HERGÉ filmar.mjs 1.0 (15/12/2026)';
+const VERSAO = 'HERGÉ filmar.mjs 1.1 (17/12/2026)';
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const FORMATOS = { '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350], '16:9': [1920, 1080] };
 
@@ -107,13 +107,15 @@ export async function quadro(arq, t, saida) {
   try { const b = await quadroPng(p.pagina, Number(t)); saida = saida || `${nome}_${t}s.png`; fs.writeFileSync(saida, b); return saida; } finally { await p.nav.close(); }
 }
 
-export async function folha(arq, n = 12, saida) {
+export async function folha(arq, n = 12, saida, tempos) {
   const { ep, nome } = carregar(arq);
   const p = await abrir(ep);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'herge-folha-'));
   try {
+    const ts = tempos && tempos.length ? tempos : Array.from({ length: n }, (_, i) => (ep.duracao * (i + 0.5)) / n);
+    n = ts.length;
     for (let i = 0; i < n; i++) {
-      const t = (ep.duracao * (i + 0.5)) / n;
+      const t = ts[i];
       fs.writeFileSync(path.join(tmp, `${String(i).padStart(3, '0')}.jpg`), await quadroJpeg(p.pagina, t, 0.85));
     }
     saida = saida || `${nome}_folha.jpg`;
@@ -220,6 +222,31 @@ async function testar() {
   let recusou = false; const ep3 = Object.assign({}, ep, { biblia: '../fora.json' }); fs.writeFileSync(path.join(tmp, 'ep3.json'), JSON.stringify(ep3));
   try { carregar(path.join(tmp, 'ep3.json')); } catch { recusou = true; } ok('arquivo fora da pasta é recusado', recusou);
   const h = exportar(arq, path.join(tmp, 'c.html')); ok('composição para o MÉLIÈS tem o meta', fs.readFileSync(h, 'utf8').includes('name="melies"'));
+  // reflexo (1.1): grupo recortado, transparência e o reflexo dentro das lentes dos óculos
+  const persO = JSON.parse(JSON.stringify(pers)); persO.molde.oculos = { cor: 'tinta', lente: 'papel', opacidade: 0.2, raio: 2.4, largura: 5 };
+  const ep4 = { formato: '9:16', fps: 10, duracao: 1, biblia, personagens: { p: persO }, cenas: { a: { fundo: 'fundo', camadas: [] } },
+    planos: [{ inicio: 0, fim: 1, cena: 'a', respirar: false, camadas: [{ prof: 1, itens: [
+      { tipo: 'grupo', x: 0, y: 0, recorte: { tipo: 'circ', x: 0, y: 0, r: 100 }, itens: [{ tipo: 'ret', x: 0, y: 0, l: 600, a: 600, cor: 'destaque', traco: false }] },
+      { tipo: 'ret', x: 0, y: -460, l: 200, a: 200, cor: 'tinta', traco: false, opacidade: 0 },
+      { tipo: 'ret', x: 0, y: 460, l: 200, a: 200, cor: 'tinta', traco: false, opacidadeMov: [{ t: 0, v: 0 }, { t: 1, v: 1 }] },
+      { tipo: 'personagem', quem: 'p', x: -300, y: 700, escala: 2, reflexoOculos: [{ tipo: 'ret', x: 0, y: 0, l: 300, a: 300, cor: 'roupa', traco: false }] }] }] }] };
+  const arq4 = path.join(tmp, 'ep4.json'); fs.writeFileSync(arq4, JSON.stringify(ep4));
+  const p4 = await abrir(carregar(arq4).ep);
+  try {
+    const px = await p4.pagina.evaluate(async () => {
+      await window.herge.irPara(0.9);
+      const c = document.getElementById('quadro').getContext('2d'); const ler = (x, y) => Array.from(c.getImageData(x, y, 1, 1).data.slice(0, 3));
+      const olhoX = 540 - 300 - 0.36 * 150 / 2 * 2, olhoY = 960 + 700 - (90 + 130 + 0.42 * 140 - 0.02 * 140) * 2; // lente esquerda (escala 2)
+      return { dentro: ler(540, 960), fora: ler(540 + 150, 960), invisivel: ler(540, 960 - 460), quase: ler(540, 960 + 460), lente: ler(Math.round(olhoX - 14), Math.round(olhoY - 14)) };
+    });
+    const perto = (a, b, d = 12) => a.every((v, i) => Math.abs(v - b[i]) <= d);
+    ok('grupo recortado: dentro do círculo', perto(px.dentro, [255, 107, 74]));
+    ok('grupo recortado: fora do círculo fica o fundo', perto(px.fora, [255, 232, 194]));
+    ok('opacidade 0 não desenha', perto(px.invisivel, [255, 232, 194]));
+    ok('opacidadeMov acende com o tempo (em 0,9 já aparece)', !perto(px.quase, [255, 232, 194], 60));
+    ok('reflexo dentro da lente', perto(px.lente, [58, 134, 255], 40));
+  } finally { await p4.nav.close(); }
+  const f2 = await folha(arq, 4, path.join(tmp, 'f2.jpg'), [0.1, 1.5]); ok('folha com tempos escolhidos', fs.statSync(f2).size > 3000);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`${VERSAO}: ${falhas} falha(s)`);
   process.exit(falhas ? 1 : 0);
@@ -235,7 +262,7 @@ if (principal) {
   (async () => {
     if (opc.testar) return testar();
     if (cmd === 'quadro') console.log(await quadro(alvo, extra, opc.saida));
-    else if (cmd === 'folha') console.log(await folha(alvo, Number(opc.n || 12), opc.saida));
+    else if (cmd === 'folha') console.log(await folha(alvo, Number(opc.n || 12), opc.saida, opc.tempos ? String(opc.tempos).split(',').map(Number) : null));
     else if (cmd === 'modelo') console.log(JSON.stringify(await modelo(alvo, extra, opc.saida)));
     else if (cmd === 'eventos') console.log(JSON.stringify(await eventos(alvo, opc.saida)));
     else if (cmd === 'cores') console.log(JSON.stringify(await cores(alvo), null, 1));

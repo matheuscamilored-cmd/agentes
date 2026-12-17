@@ -1,0 +1,12 @@
+{ "_nota": "Você: adolescente de moletom; o rosto fica sempre atrás do celular (quem vê é você).",
+  "nome": "Você", "molde": {
+  "pele": "pele3",
+  "cabeca": { "forma": "circulo", "largura": 168, "altura": 160 },
+  "cabelo": { "estilo": "topete", "cor": "cabelo" },
+  "olhos": { "distancia": 0.36, "tamanho": 11, "altura": 0.02 },
+  "nariz": "ponto",
+  "corpo": { "forma": "trapezio", "largura": 140, "altura": 130, "cor": "moletom", "detalhe": "gola", "corDetalhe": "moletom.sombra" },
+  "pernas": { "comprimento": 92, "largura": 30, "cor": "calca" },
+  "bracos": { "comprimento": 120, "largura": 27, "cor": "moletom" },
+  "sapato": "tinta"
+}}
