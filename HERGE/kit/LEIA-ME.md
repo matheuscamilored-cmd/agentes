@@ -6,7 +6,7 @@ Nunito vêm com a licença OFL (`fontes/LICENCA-fontes.txt`). Cada script tem `-
 ## O que precisa
 
 - Node 22 e Playwright com Chromium (na nuvem do Claude Code já vêm), ffmpeg.
-- Python 3 com numpy e Pillow.
+- Python 3 com numpy e Pillow (o `capa.py` usa só o Pillow).
 - Voz-guia: `apt-get install espeak-ng mbrola mbrola-br1 mbrola-br3 mbrola-br4` (uma vez).
 - Narração grátis neural (HERGÉ v1.7): `pip install kokoro-onnx` e, das releases do kokoro-onnx no GitHub (`model-files-v1.0`),
   `kokoro-v1.0.int8.onnx` e `voices-v1.0.bin` numa pasta (`$KOKORO_DIR` ou `~/.cache/kokoro`). Na nuvem do Claude Code o
@@ -55,6 +55,31 @@ python3 $K/som.py mixar --eventos eventos.json --voz voz_guia.wav --trilha trilh
 node $K/filmar.mjs filmar episodio.json --audio mix.wav --saida episodio.mp4
 python3 $K/conferir.py tudo .
 ```
+
+## Capa de série (HERGÉ v1.8, 8.21 e 8.22)
+
+```
+# capa inteira a partir de uma cena 1080x1920 sem legenda (quadro do vídeo ou cena montada só para a capa)
+python3 $K/capa.py nova --cena cena.png --titulo "NÃO FALA SEU *NOME*" --ep 1 [--decisao 2] \
+    --serie SKINWALKER --cor "#E11D48" [--cartao "Mãe|Se alguém perguntar seu nome, mente."] --saida capa.jpg
+# faixa da série numa capa que já tem título, episódio e decisão
+python3 $K/capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida capa.jpg
+# cartão do mundo (mensagem, notificação, avaliação de app) numa capa pronta, longe do rosto
+python3 $K/capa.py cartao --entrada capa.jpg --quem "Mel" --msg "Tô presa no banheiro. Quem tá aí com vocês?" \
+    --app "Grupo: Festa do Pijama" --x 70 --y 800 --w 520 --saida capa2.jpg
+# capa do destaque (ícone para a página, iniciais da série na cor dela)
+python3 $K/capa.py destaque --texto "SKINWALKER" --cor "#E11D48" --icone serie --saida destaque.jpg
+python3 $K/capa.py teste
+```
+
+Título até 5 palavras (`*palavra*` em vermelho, `/` quebra a linha); todo texto entre as alturas 240 e 1680 (corte 3:4 da
+grade). A capa sobe depois de postar: Reel › ⋯ › Editar › Editar capa › Adicionar do rolo da câmera.
+
+## Gancho com contexto (HERGÉ v1.8, 8.22; `conferir.py` 1.7)
+
+No topo do roteiro: `# contexto: sociedade: ...` (o normal que todo mundo já entende), `# contexto: criado: ...` (mundo
+novo, dito numa fala curta antes da quebra) ou `# contexto: tela: ...` (o normal na imagem). E `# quebra: ...` na linha
+logo antes da fala em que o padrão se quebra (no topo, quando é a 1ª fala). A quebra chega até 6 s.
 
 ## Voz final (só com o OK do Matheus e o custo exato)
 
