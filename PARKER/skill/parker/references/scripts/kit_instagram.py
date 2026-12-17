@@ -755,8 +755,10 @@ def cmd_funil(a):
 
 # ---------------------------------------------------------------- página de série (desde a v1.19)
 
-NOME_MAX = 30
+NOME_MAX = 30   # referência antiga; o app do Matheus aceitou 35 letras em 17/12/2026 (vira AVISO, não FALHA)
 BIO_MAX = 150
+BIO_DOBRA = 100  # letras que o perfil mostra antes do "mais": no Android do Matheus (17/12/2026) a bio de 140 cortou na ~106ª
+LARGURA_LINHA = 44  # letras por linha na tela do celular (no mesmo print couberam 45 e a 46ª quebrou); emoji conta 2
 GENEROS_PADRAO = ['terror', 'serie', 'série', 'historia', 'história', 'animado', 'animacao', 'animação', 'suspense',
                   'misterio', 'mistério', 'humor', 'novela', 'curiosidade', 'receita', 'treino']
 RE_HORA = re.compile(r'(\b\d{1,2}\s?h\b|\b\d{1,2}:\d{2}\b|todo dia|todos os dias|toda (segunda|terça|terca|quarta|quinta|sexta)|'
@@ -764,6 +766,22 @@ RE_HORA = re.compile(r'(\b\d{1,2}\s?h\b|\b\d{1,2}:\d{2}\b|todo dia|todos os dias
 RE_QUANDO_CONTEXTO = re.compile(r'(sa(i|em)\b|nov[oa]s?\b|epis[oó]dio|\bep\b|\btodo\b|\btoda\b|posta|estreia)', re.I)
 RE_INICIO = re.compile(r'(ep\.?\s?0?1\b|epis[oó]dio\s?(1|um)\b|comece|come[cç]a (por|aqui)|parte\s?1\b)', re.I)
 RE_COMENTA = re.compile(r'\bcoment(a|e|em)\b', re.I)
+
+
+def largura_tela(linha):
+    """Largura aproximada no celular: emoji e símbolo largo contam 2, seletor de variação não conta."""
+    n = 0
+    for ch in linha:
+        o = ord(ch)
+        if o in (0xFE0F, 0x200D):
+            continue
+        n += 2 if o >= 0x2300 else 1
+    return n
+
+
+def linhas_na_tela(bio):
+    """Linhas que a bio ocupa no perfil: cada linha escrita quebra a cada LARGURA_LINHA."""
+    return sum(max(1, -(-largura_tela(l) // LARGURA_LINHA)) for l in bio.splitlines() if l.strip())
 
 
 def checar_pagina(nome, bio, fixados=None, destaques=None, series=None, generos=None):
@@ -774,16 +792,21 @@ def checar_pagina(nome, bio, fixados=None, destaques=None, series=None, generos=
 
     generos = [g.lower() for g in (generos or GENEROS_PADRAO)]
     n_nome = len(nome)
-    if n_nome > NOME_MAX:
-        item('nome', 'FALHA', f'{n_nome} letras; o campo nome tem {NOME_MAX}')
-    elif not any(g in sem_acento(nome.lower()) or g in nome.lower() for g in generos):
+    if not any(g in sem_acento(nome.lower()) or g in nome.lower() for g in generos):
         item('nome', 'FALHA', 'sem palavra de gênero que alguém buscaria (ex.: "• Terror animado")')
+    elif n_nome > NOME_MAX:
+        item('nome', 'AVISO', f'{n_nome} letras; o app aceitou 35 em 17/12/2026, mas nome longo pode cortar na busca e na tela: confira')
     else:
         item('nome', 'OK', f'{n_nome} de {NOME_MAX} letras, com palavra de busca')
     n_bio = len(bio)
     linhas = [l for l in bio.splitlines() if l.strip()]
     item('bio_tamanho', 'OK' if n_bio <= BIO_MAX else 'FALHA', f'{n_bio} de {BIO_MAX} letras')
-    item('bio_linhas', 'OK' if len(linhas) <= 4 else 'FALHA', f'{len(linhas)} linha(s); até 4 leem sem tocar em "mais"')
+    na_tela = linhas_na_tela(bio)
+    cabe = na_tela <= 4 and n_bio <= BIO_DOBRA
+    item('bio_linhas', 'OK' if cabe else 'FALHA',
+         f'{len(linhas)} linha(s) escritas, {na_tela} na tela, {n_bio} letras; '
+         + ('cabe sem o "mais"' if cabe else
+            f'o perfil corta com "mais" (cerca de {BIO_DOBRA} letras ou 4 linhas na tela) e esconde o fim da bio'))
     frases = [f for f in re.split(r'[.!?\n]+', bio) if f.strip()]
     quando = any(RE_HORA.search(f) and RE_QUANDO_CONTEXTO.search(f) for f in frases)
     item('bio_quando', 'OK' if quando else 'FALHA',
@@ -1131,8 +1154,7 @@ def testar():
         ok(True, 'funil: formato errado recusa')
     # página de série (v1.19)
     boa = checar_pagina('Regras das 3h • Terror animado',
-                        'Séries de terror animadas. Você escolhe o que acontece.\n'
-                        'As histórias acontecem às 3h. Os episódios saem às 18h.\n👇 Comece pelo EP. 1 fixado',
+                        '🗳️ Você decide o que acontece\n⏰ Episódios às 8h, 18h e 20h\n👇 Comece pelo EP. 1 fixado',
                         ['Comece aqui', 'Skinwalker EP1', 'Festa EP1'], ['Comece aqui', 'Skinwalker', 'Festa do Pijama'],
                         ['Skinwalker', 'Festa do Pijama'])
     ok(boa['falhas'] == 0, 'pagina: o padrão do @regrasdas3h passa')
@@ -1141,7 +1163,14 @@ def testar():
     nomes_falha = {i['item'] for i in velha['itens'] if i['estado'] == 'FALHA'}
     ok({'nome', 'bio_quando', 'bio_inicio', 'bio_sem_voto', 'fixados', 'destaques'} <= nomes_falha,
        'pagina: a bio antiga falha onde deve (\"às 3h\" é o mundo da história, não o horário do episódio)')
-    ok(checar_pagina('x' * 31 + ' terror', 'b')['itens'][0]['estado'] == 'FALHA', 'pagina: nome acima de 30')
+    ok(checar_pagina('x' * 31 + ' terror', 'b')['itens'][0]['estado'] == 'AVISO', 'pagina: nome acima de 30 é aviso')
+    ok(checar_pagina('x' * 31, 'b')['itens'][0]['estado'] == 'FALHA', 'pagina: nome sem gênero falha')
+    cortou = checar_pagina('Regras das 3h • Animações de Terror',
+                           'Séries de terror animadas. Você escolhe o que acontece.\n'
+                           'As histórias acontecem às 3h. Episódios às 8h, 18h e 20h.\n👇 Comece pelo EP. 1 fixado')
+    ok([i for i in cortou['itens'] if i['item'] == 'bio_linhas'][0]['estado'] == 'FALHA',
+       'pagina: a bio de 140 letras que cortou no print de 17/12/2026 falha')
+    ok(linhas_na_tela('Séries de terror animadas. Você escolhe o que acontece.') == 2, 'pagina: linha de 55 letras quebra em 2')
     # entrada grande
     try:
         ler_texto('x' * (LIMITE_ENTRADA + 1))
