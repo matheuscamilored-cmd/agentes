@@ -180,3 +180,5 @@ Propriedades novas do `flat.js`:
   de largura no desenho do reflexo).
 
 Exemplo inteiro: `HERGE/rodadas/repara-no-fundo/ep01/` (TV, janela, espelho e óculos com reflexo; ritmo de suspense da 8.20).
+
+**v1.11 (18/12/2026):** `estetica/` traz a estética do medo (papel 2D, noite que não é preta, pintura sombreada, retrato por relevo com luz de verdade); uso no `estetica/LEIA-ME.md` e teste em `python3 HERGE/kit/estetica/testar.py`. O `conferir.py` 1.9 reprova morreu, morte, matou, morto, suicídio na fala (HERGÉ 8.24).

@@ -26,6 +26,9 @@
       "porém", "todavia", "contudo" e "no entanto" são aviso (formal demais para a fala); a quebra ligada por "e" ("...e
       estivesse na garagem", "E hoje, ela piscou") é aviso; sem conectivo depois de uma fala de contexto, aviso. Em toda a
       narração, conectivo formal e "mais" escrito no lugar de "mas" (vírgula + "mais" + pronome) são aviso.
+      Desde a 1.9 (HERGÉ 8.24, regra do Matheus de 18/12/2026): palavra que derruba o alcance na fala é FALHA: morreu,
+      morte, morto(a), matou, matar, assassino, cadáver, suicídio ("se matou"). Troque por "foi levado", "sumiu", "não
+      voltou", "ninguém viu mais". "Morro" (o lugar), "mata" (a floresta) e "matar a saudade/a sede" passam.
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -56,7 +59,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.8 (18/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.9 (18/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -100,6 +103,12 @@ CONECTOR_BOM = r"\b(mas|só que|porém|entretanto|então|por isso|aí que|daí|a
 # "porém", "todavia", "contudo" e "no entanto" soam de livro na narração (Matheus, 18/12/2026)
 DOBRA_VALE = r"\b(entretanto|só que)\b"
 DOBRA_FORMAL = r"\b(porém|todavia|contudo|no entanto|não obstante)\b"
+# 1.9 (HERGÉ 8.24): palavras que derrubam o alcance (Matheus, 18/12/2026: "morreu, se suicidou (...) diminui no
+# algoritmo"). Suicídio e autolesão são proibidos no Instagram até em desenho; violência mostrada sai das recomendações;
+# "morreu" sozinho não tem regra escrita: fica de fora por precaução.
+ALCANCE = (r"\b(morr(?:eu|eram|er|endo|i|eria|essem?|e)|mort[eoa]s?|mat(?:ou|aram|ar|ei|amos|ando|aria|asse)|"
+           r"assassin\w*|suic[ií]d\w*|cad[áa]ver(?:es)?)\b")
+ALCANCE_LIVRE = r"\bmat(?:ar|ou|ando) (?:a |essa |minha |sua )?(?:saudade|sede|fome|tempo|aula)"
 # a quebra ligada por "e": depois de pontuação ("..., e", "... e") ou "e" + verbo no subjuntivo do "E se" ("e estivesse")
 DOBRA_E = r"([,.…;:]\s*e\b)|(\be\s+([\wà-ÿ]+\s+)?[\wà-ÿ]+(sse|ssem)\b)"
 # "mais" (quantidade) escrito no lugar de "mas" (virada): vírgula + "mais" + pronome ou tempo; "quanto mais" fica de fora
@@ -211,6 +220,11 @@ def conferir_roteiro(arq, falas_json=None, formato=None):
                     ", ".join(formal + mais) or None,
                     None if not (formal or mais) else ("\"mas\" é a virada, \"mais\" é quantidade: corrija a escrita (a legenda mostra)" if mais else
                     "formal demais para a narração: troque por \"mas\" (ou \"entretanto\") (Matheus, 18/12/2026)")))
+    # 1.9 (HERGÉ 8.24): nada de morreu/matou/morto/suicídio na fala (a legenda mostra a mesma palavra)
+    ruins = sorted(set(m.group(1) for tx in textos for m in re.finditer(ALCANCE, re.sub(ALCANCE_LIVRE, "", tx.lower()))))
+    out.append(item("sem palavra que derruba o alcance (morreu, morte, matou, morto, suicídio)", "falha" if ruins else "ok",
+                    ", ".join(ruins) or None,
+                    None if not ruins else "troque por \"foi levado\", \"sumiu\", \"não voltou\" (Matheus, 18/12/2026); suicídio nunca, nem em desenho"))
     c1 = set(palavras(textos[0])) - PALAVRAS_VAZIAS; cn = set(palavras(textos[-1])) - PALAVRAS_VAZIAS
     laco = bool(c1 & cn) or textos[-1].rstrip().endswith(("...", "…", ",", ":")) or bool(re.search(r"\b(começo|de novo|outra vez|volta)\b", textos[-1].lower()))
     fd = final_declarado(arq)
@@ -889,6 +903,14 @@ def testar():
         ok("\"mais\" no lugar de \"mas\" (\", mais te ligou\"): aviso", lg(rot("ms.txt", "Ela tava no avião, mais te ligou da garagem.\n")).get("estado") == "aviso")
         ok("\"quanto mais você corre, mais você cansa\" não é erro", lg(rot("qm.txt", "Quanto mais você corre, mais você cansa.\n")).get("estado") == "ok")
         ok("\"porém\" no meio da narração: aviso", lg(rot("pm.txt", "A porta tava trancada. Porém, alguém entrou.\n")).get("estado") == "aviso")
+        # palavras que derrubam o alcance (1.9, HERGÉ 8.24, regra do Matheus de 18/12/2026)
+        al = lambda arq: next((i for i in conferir_roteiro(arq) if i["item"].startswith("sem palavra que derruba")), {})
+        ok("\"alguém morreu essa noite\": falha", al(rot("al1.txt", "Alguém morreu essa noite... e outra coisa voltou no lugar.\n")).get("estado") == "falha")
+        ok("\"alguém foi levado essa noite\": ok", al(rot("al2.txt", "Alguém foi levado essa noite... e outra coisa voltou no lugar.\n")).get("estado") == "ok")
+        ok("\"ele se matou\" e \"suicídio\": falha", all(al(rot("al%d.txt" % k, f)).get("estado") == "falha"
+                                                        for k, f in ((3, "Dizem que ele se matou ali.\n"), (4, "Foi suicídio, disse o jornal.\n"))))
+        ok("\"o corpo tava morto\" e \"a morte\": falha", al(rot("al5.txt", "A morte chegou cedo. Ele tava morto.\n")).get("valor") == "morte, morto")
+        ok("\"morro\", \"mata\" e \"matar a saudade\" passam", al(rot("al6.txt", "Subiu o morro, entrou na mata pra matar a saudade.\n")).get("estado") == "ok")
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
         def video(nome, fn, dur=6):
             arq = os.path.join(d, nome)
