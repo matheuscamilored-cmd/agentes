@@ -6,8 +6,11 @@ Nunito vêm com a licença OFL (`fontes/LICENCA-fontes.txt`). Cada script tem `-
 ## O que precisa
 
 - Node 22 e Playwright com Chromium (na nuvem do Claude Code já vêm), ffmpeg.
-- Python 3 com numpy e Pillow.
+- Python 3 com numpy e Pillow (o `capa.py` usa só o Pillow).
 - Voz-guia: `apt-get install espeak-ng mbrola mbrola-br1 mbrola-br3 mbrola-br4` (uma vez).
+- Narração grátis neural (HERGÉ v1.7): `pip install kokoro-onnx` e, das releases do kokoro-onnx no GitHub (`model-files-v1.0`),
+  `kokoro-v1.0.int8.onnx` e `voices-v1.0.bin` numa pasta (`$KOKORO_DIR` ou `~/.cache/kokoro`). Na nuvem do Claude Code o
+  edge-tts não conecta (proxy sem WebSocket) e o Hugging Face não baixa: use este.
 
 ## Conferir o kit
 
@@ -15,6 +18,7 @@ Nunito vêm com a licença OFL (`fontes/LICENCA-fontes.txt`). Cada script tem `-
 python3 HERGE/kit/conferir.py --testar
 python3 HERGE/kit/som.py --testar
 python3 HERGE/kit/voz.py --testar
+python3 HERGE/kit/voz_kokoro.py --testar      # não precisa do modelo
 node HERGE/kit/filmar.mjs --testar
 ```
 
@@ -51,6 +55,31 @@ python3 $K/som.py mixar --eventos eventos.json --voz voz_guia.wav --trilha trilh
 node $K/filmar.mjs filmar episodio.json --audio mix.wav --saida episodio.mp4
 python3 $K/conferir.py tudo .
 ```
+
+## Capa de série (HERGÉ v1.8, 8.21 e 8.22)
+
+```
+# capa inteira a partir de uma cena 1080x1920 sem legenda (quadro do vídeo ou cena montada só para a capa)
+python3 $K/capa.py nova --cena cena.png --titulo "NÃO FALA SEU *NOME*" --ep 1 [--decisao 2] \
+    --serie SKINWALKER --cor "#E11D48" [--cartao "Mãe|Se alguém perguntar seu nome, mente."] --saida capa.jpg
+# faixa da série numa capa que já tem título, episódio e decisão
+python3 $K/capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida capa.jpg
+# cartão do mundo (mensagem, notificação, avaliação de app) numa capa pronta, longe do rosto
+python3 $K/capa.py cartao --entrada capa.jpg --quem "Mel" --msg "Tô presa no banheiro. Quem tá aí com vocês?" \
+    --app "Grupo: Festa do Pijama" --x 70 --y 800 --w 520 --saida capa2.jpg
+# capa do destaque (ícone para a página, iniciais da série na cor dela)
+python3 $K/capa.py destaque --texto "SKINWALKER" --cor "#E11D48" --icone serie --saida destaque.jpg
+python3 $K/capa.py teste
+```
+
+Título até 5 palavras (`*palavra*` em vermelho, `/` quebra a linha); todo texto entre as alturas 240 e 1680 (corte 3:4 da
+grade). A capa sobe depois de postar: Reel › ⋯ › Editar › Editar capa › Adicionar do rolo da câmera.
+
+## Gancho com contexto (HERGÉ v1.8, 8.22; `conferir.py` 1.7)
+
+No topo do roteiro: `# contexto: sociedade: ...` (o normal que todo mundo já entende), `# contexto: criado: ...` (mundo
+novo, dito numa fala curta antes da quebra) ou `# contexto: tela: ...` (o normal na imagem). E `# quebra: ...` na linha
+logo antes da fala em que o padrão se quebra (no topo, quando é a 1ª fala). A quebra chega até 6 s.
 
 ## Voz final (só com o OK do Matheus e o custo exato)
 
@@ -123,3 +152,27 @@ No `montar.py`, leia as falas assim: `json.load(open(os.environ.get('FALAS_MONTA
 cabeça ×1,14, olho +4 e mais baixo (altura 0,07), corpo ×0,86, pernas ×0,85, braços ×0,9. Grávida: `corpo.barriga`
 até 1,5, de 3/4. Mão por unidade de escala sai do molde: ombro em x = largura × 0,47 e y = −pernas − corpo × 0,74;
 braço = 0,55 + 0,5 do comprimento, nos ângulos da pose.
+
+## Narração grátis, reflexo e folha por instantes (HERGÉ v1.7)
+
+```
+# narração grátis Kokoro (no lugar do passo 2): voz.wav, falas.json (tempo de cada palavra) e visemas.json
+KOKORO_DIR=<pasta do modelo> python3 $K/voz_kokoro.py roteiro.txt --vel pm_alex=0.88,pf_dora=0.86
+# no roteiro: "# vozes: narrador=pm_alex, vó=pf_dora" e as falas "Vó: ..." (uma voz por personagem)
+
+# folha com os instantes que importam (cada revelação), em vez de 12 iguais
+node $K/filmar.mjs folha episodio.json --tempos 0,3.7,12.5,51.5 --saida folha.jpg
+
+# mixagem SEM trilha (regra do Matheus de 16/12/2026); --trilha só no canal em que ele pediu
+python3 $K/som.py mixar --eventos eventos.json --voz voz.wav --duracao <segundos> --saida mix.wav
+```
+
+Propriedades novas do `flat.js`:
+- `opacidade` (0 a 1) em qualquer item e `opacidadeMov` ([{t, v}]) para acender ou apagar devagar; multiplica a do grupo de fora.
+- Grupo com `recorte`: `{"tipo": "ret", "x", "y", "l", "a"}`, `{"tipo": "circ", "x", "y", "r"}`, `{"tipo": "elipse", "x", "y", "rx", "ry"}`
+  ou `{"tipo": "caminho", "d"}`; o que está dentro do grupo não vaza (vidro de TV, janela, espelho, tela de celular).
+- Molde do personagem com `oculos`: `{"cor", "lente", "opacidade", "raio", "largura", "forma"}`.
+- Personagem com `reflexoOculos`: lista de itens desenhados dentro de cada lente, cortados nela (a lente mede 200 unidades
+  de largura no desenho do reflexo).
+
+Exemplo inteiro: `HERGE/rodadas/repara-no-fundo/ep01/` (TV, janela, espelho e óculos com reflexo; ritmo de suspense da 8.20).

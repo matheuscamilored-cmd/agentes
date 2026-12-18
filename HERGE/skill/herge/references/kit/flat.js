@@ -321,7 +321,7 @@
     if (o.pulsar) esc *= 1 + Math.sin(t * Math.PI * 2 * (o.pulsarVel || 1.5)) * o.pulsar;
     ctx.save();
     if (o.tremer) { const k = Math.floor(t * 24); ctx.translate((ruido(k) - 0.5) * o.tremer, (ruido(k + 99) - 0.5) * o.tremer); }
-    ctx.globalAlpha *= ev.alfa;
+    ctx.globalAlpha *= ev.alfa * Math.max(0, Math.min(1, chaves(o.opacidadeMov, t, 'v', o.opacidade != null ? o.opacidade : 1)));
     ctx.translate(x, y); ctx.rotate(giro * Math.PI / 180); ctx.scale(esc * (o.espelhar ? -1 : 1), esc);
     const props = Object.assign({}, o, { abrir: o.abrirMov ? chaves(o.abrirMov, t, 'v', 0) : o.abrir, altura: o.alturaMov ? chaves(o.alturaMov, t, 'v', 0) : o.altura, progresso: o.progressoMov ? chaves(o.progressoMov, t, 'v', 0) : o.progresso, bicoX: o.bicoMov ? chaves(o.bicoMov, t, 'x', 0) : o.bicoX, bicoY: o.bicoMov ? chaves(o.bicoMov, t, 'y', o.bicoY != null ? o.bicoY : -60) : o.bicoY });
     if (o.tipo === 'prefab') {
@@ -331,6 +331,7 @@
     } else if (o.tipo === 'texto') {
       desenharTexto(o, ev);
     } else if (o.tipo === 'grupo') {
+      if (o.recorte) { const r = o.recorte; if (r.tipo === 'caminho') { ctx.clip(new Path2D(r.d)); } else if (tracarForma(Object.assign({ raio: 0 }, r))) ctx.clip(); }
       (o.itens || []).forEach((it) => desenharObjeto(it, t));
     } else if (o.tipo === 'personagem') {
       desenharAtor(o, t);
@@ -593,6 +594,20 @@
         else { ctx.moveTo(-r * 1.2, 0); ctx.lineTo(r * 1.2, 0); }
         ctx.stroke(); ctx.restore();
       });
+    }
+    // óculos (molde): {cor, lente, opacidade, raio (x tamanho do olho), largura, forma: redondo|quadrado}
+    if (s.oculos && !costas) {
+      const OC = s.oculos, R = (OC.raio || 2.8) * r, lw = OC.largura || Math.max(5, r * 0.5);
+      const lente = (lx) => { if ((OC.forma || 'redondo') === 'quadrado') caminhoRet(lx, olhoY, R * 2.2, R * 1.8, R * 0.5); else { ctx.beginPath(); ctx.ellipse(lx, olhoY, R * 1.08, R, 0, 0, 7); } };
+      const a0 = ctx.globalAlpha;
+      ctx.save(); olhosX.forEach((ox) => {
+        lente(ox); ctx.globalAlpha = a0 * (OC.opacidade != null ? OC.opacidade : 0.22); ctx.fillStyle = cor(OC.lente || 'papel'); ctx.fill(); ctx.globalAlpha = a0;
+        // reflexo nas lentes (personagem.reflexoOculos: itens comuns, recortados pela lente; a lente mede 200 de largura)
+        if (o.reflexoOculos && o.reflexoOculos.length) { ctx.save(); ctx.clip(); ctx.translate(ox, olhoY); const k = R * 1.08 / 100; ctx.scale(k, k); o.reflexoOculos.forEach((it) => desenharObjeto(it, t)); ctx.restore(); lente(ox); }
+        ctx.lineWidth = lw; ctx.strokeStyle = cor(OC.cor || 'tinta'); ctx.stroke();
+      });
+      if (olhosX.length === 2) { ctx.beginPath(); ctx.moveTo(olhosX[0] + R * 1.05, olhoY - R * 0.2); ctx.quadraticCurveTo((olhosX[0] + olhosX[1]) / 2, olhoY - R * 0.55, olhosX[1] - R * 1.05, olhoY - R * 0.2); ctx.lineWidth = lw * 0.8; ctx.stroke(); }
+      ctx.restore();
     }
     // nariz
     if (s.nariz === 'ponto' && !perfil) { ctx.fillStyle = cor(s.pele + '.sombra'); ctx.beginPath(); ctx.ellipse(fx + sx * L * 0.02, olhoY + Hc * 0.16, L * 0.05, L * 0.04, 0, 0, 7); ctx.fill(); }
