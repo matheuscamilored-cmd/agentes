@@ -1,5 +1,7 @@
 Fontes deste kit (baixadas de fonts.gstatic.com em 15/12/2026, recorte latino):
 - Fredoka (pesos 500 e 700), de Milena Brandão e Hafontia. Licença SIL Open Font License 1.1.
 - Nunito (peso 800), de Vernon Adams, Cyreal e Jacques Le Bailly. Licença SIL Open Font License 1.1.
+- Barlow Condensed (pesos 700 e 800), de Jeremy Tribby. Licença SIL Open Font License 1.1. Copiadas em 17/12/2026
+  para o capa.py (HERGÉ v1.8), dos arquivos TTF já usados nas capas do projeto (origem: Google Fonts).
 A OFL deixa usar, embutir em vídeo e redistribuir junto do kit; não deixa vender a fonte sozinha.
 Texto da licença: https://openfontlicense.org

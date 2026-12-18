@@ -1,0 +1,13 @@
+{ "_nota": "Vó Cida: molde feminina (cabeça x1,14, olho +4, corpo x0,86, pernas x0,85, braços x0,9), óculos grossos de armação vermelha.",
+  "nome": "Vó Cida", "molde": {
+  "pele": "pele", "feminina": true, "bochechas": "pele.sombra", "labios": "pele.sombra.sombra",
+  "cabeca": { "forma": "circulo", "largura": 188, "altura": 180 },
+  "cabelo": { "estilo": "franja", "cor": "grisalho" },
+  "olhos": { "distancia": 0.36, "tamanho": 13, "altura": 0.07 },
+  "oculos": { "cor": "quente", "lente": "papel", "opacidade": 0.15, "raio": 2.4, "largura": 7 },
+  "nariz": "curva",
+  "corpo": { "forma": "cintura", "largura": 130, "altura": 116, "cor": "cardiga", "detalhe": "gola", "corDetalhe": "papel" },
+  "pernas": { "comprimento": 81, "largura": 28, "cor": "calca" },
+  "bracos": { "comprimento": 112, "largura": 25, "cor": "cardiga" },
+  "sapato": "tinta"
+}}

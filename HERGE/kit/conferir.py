@@ -12,10 +12,15 @@
       Episódio de série de terror (formato serie, ou "# formato: serie" no roteiro; HERGÉ 8.18, Fórmula 3H, desde a 1.4):
       1ª fala sem resumo ("na véspera", "no episódio anterior", "parte dois") nem endereço; a recompensa do voto entra
       como ação + selo na tela ("# selo_voto: VOCÊS ESCOLHERAM: ESCADA") ou na 2ª/3ª fala, nunca como 1ª fala; a virada
-      marcada com "# virada: ..." logo antes da fala cai entre 35% e 60% do tempo; duração de 61 a 110 s.
+      marcada com "# virada: ..." logo antes da fala cai entre 35% e 60% do tempo; duração de 61 a 130 s (1.6: o Matheus liberou "uns 2 min" em 17/12/2026).
       Desde a 1.5 (Estrutura de Vídeos v1.0): pedidos em lista no fim ("curte, comenta, compartilha e segue")
       viram aviso (um pedido falado, uma promessa escrita); em todo formato, promessa vazia na abertura
       ("você não vai acreditar", "fica até o final") é falha.
+      Desde a 1.7 (HERGÉ 8.22, regra do Matheus de 17/12/2026): todo gancho tem contexto. O roteiro declara
+      "# contexto: sociedade: ..." (o normal que todo mundo já entende), "# contexto: criado: ..." (o mundo novo, dito
+      numa fala curta antes da quebra) ou "# contexto: tela: ..." (o normal mostrado na imagem ou num texto na tela), e
+      "# quebra: ..." na linha logo antes da fala em que o padrão se quebra (no topo = na 1ª fala). Sem as duas linhas,
+      aviso; contexto criado sem fala antes da quebra, aviso; quebra depois de 6 s, aviso (o contexto ficou comprido).
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -46,7 +51,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.5 (17/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.7 (17/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -55,7 +60,7 @@ LIMITES = {
     "frase_max": 14,                # palavras por frase (aviso acima; falha acima de 20)
     "frase_falha": 20,
     "silabas_por_s": 6.0,           # estimativa sem falas.json
-    "duracao": {"explicador": (20, 60), "historia": (15, 60), "anuncio": (6, 15), "serie": (61, 110)},  # serie: TikTok paga a partir de 1 min; Reels até 3 min (Fórmula 3H)
+    "duracao": {"explicador": (20, 60), "historia": (15, 60), "anuncio": (6, 15), "serie": (61, 130)},  # serie: TikTok paga a partir de 1 min; Reels até 3 min (Fórmula 3H); 1.6: até 130 s, "o video pode ter uns 2 min (...) o que n pode é ele ficar arrastado ou atropelado" (Matheus, 17/12/2026)
     "primeiro_mov_s": 0.5,          # movimento já no 1º segundo (43 de 46 vídeos)
     "batida_max_s": 2.5,            # mais que isso sem nada novo na tela = queda
     "batida_min_s": 0.6,            # mediana abaixo disso = pisca-pisca (rodada 1: 0,83 s num explicador que lê bem)
@@ -77,6 +82,7 @@ LIMITES = {
     "escuro_max": 0.15,             # fração de segundos quase pretos (EP. 1: 0 de 124; EP. 2: 29 de 155 = 19%)
     "quadro0_literal": 40,          # 1º quadro sozinho, percentil 95 (1.5): EP. 1 e EP. 2 deram 2 (quadro preto antes da cena)
     "pedidos_max": 2,               # verbos de pedido diferentes nas últimas falas (1.5): 3 ou mais = lista de pedidos
+    "quebra_ate_s": 6.0,            # a quebra do padrão chega até 6 s (1.7): contexto criado "rapidamente", numa fala curta (Matheus, 17/12/2026)
 }
 
 PROIBIDAS = [r"^ol[áa]\b", r"^oi\b", r"^oi,? gente", r"^fala,? galera", r"^e a[ií],? (galera|pessoal)", r"neste v[ií]deo",
@@ -148,6 +154,7 @@ def conferir_roteiro(arq, falas_json=None, formato=None):
     curiosidade = bool(re.search(r"\b(se|quando|por que|porque|como)\b", gl)) or "?" in g or numero or conflito
     out.append(item("gancho abre uma pergunta ou um conflito (se/quando, ?, número, disputa)", "ok" if curiosidade else "aviso", g[:60],
                     None if curiosidade else "o gancho precisa deixar uma pergunta (ou uma briga) na cabeça de quem vê"))
+    out += conferir_contexto(arq, falas_json)  # 1.7: gancho com contexto (HERGÉ 8.22)
     # tempo: das falas.json (voz) ou estimado pelas sílabas
     tempos = None
     if falas_json and os.path.exists(falas_json):
@@ -478,10 +485,10 @@ VOTO_RECOMPENSA = r"\bvoc[êe]s? (escolheu|escolheram|decidiu|decidiram|mandou|m
 
 def declaracoes(arq):
     """Comentários do roteiro: "# serie: nome · ep 2", "# votacao: sim", "# voto_anterior: fica na cozinha", "# proximo: amanhã 18h",
-    "# formato: serie" e "# selo_voto: VOCÊS ESCOLHERAM: ESCADA" (1.4)."""
+    "# formato: serie" e "# selo_voto: VOCÊS ESCOLHERAM: ESCADA" (1.4); "# contexto: ..." e "# quebra: ..." (1.7)."""
     d = {}
     for ln in open(arq, encoding="utf-8"):
-        m = re.match(r"^#\s*(serie|série|votacao|votação|voto_anterior|proximo|próximo|formato|selo_voto)\s*:\s*(.+)$", ln.strip(), re.I)
+        m = re.match(r"^#\s*(serie|série|votacao|votação|voto_anterior|proximo|próximo|formato|selo_voto|contexto|quebra)\s*:\s*(.+)$", ln.strip(), re.I)
         if m:
             k = m.group(1).lower().replace("é", "e").replace("ç", "c").replace("ã", "a").replace("ó", "o")
             d[k] = m.group(2).strip()
@@ -539,12 +546,13 @@ PEDIDOS = {"curtir": r"\bcurt(e|a|am|ir)\b", "comentar": r"\bcoment(a|e|em|ar)\b
 ENDERECO = r"\b(condom[ií]nio|bloco [a-z0-9]\b|apartamento \d|apto\.? ?\d|rua [a-zà-ÿ]+ \d|n[úu]mero \d{2,})"
 
 
-def tempos_das_falas(arq, falas_json=None):
-    """Início estimado de cada linha do roteiro (falas, pausas e marcas "# virada"). Com falas.json, o tempo da voz."""
+def tempos_das_falas(arq, falas_json=None, marca="virada"):
+    """Início estimado de cada linha do roteiro (falas, pausas e marcas "# virada", ou "# quebra" com marca="quebra").
+    Com falas.json, o tempo da voz."""
     linhas = []
     for ln in open(arq, encoding="utf-8"):
         ln = ln.strip()
-        if re.match(r"^#\s*virada\b", ln, re.I):
+        if re.match(r"^#\s*" + marca + r"\b", ln, re.I):
             linhas.append(("virada", None))
         elif ln and not ln.startswith("#"):
             linhas.append(("linha", ln))
@@ -570,6 +578,35 @@ def tempos_das_falas(arq, falas_json=None):
     if not reais:
         total = t
     return inicios, marcas, total
+
+
+def conferir_contexto(arq, falas_json=None):
+    """Gancho com contexto (HERGÉ 8.22, 1.7). Regra do Matheus de 17/12/2026: "Todo gancho precisa de um contexto que
+    faça sentido (...) que já está implementado na sociedade (...) ou você cria rapidamente o contexto antes de puxar o
+    gancho (...) se você colocar do nada aí, ninguém vai entender." O normal que quem vê reconhece + o que foge dele."""
+    dec = declaracoes(arq)
+    ctx, qb = dec.get("contexto"), dec.get("quebra")
+    nome = "gancho com contexto (# contexto: o normal que quem vê entende · # quebra: o que foge dele)"
+    if not (ctx and qb):
+        falta = " e ".join(k for k, v in (("# contexto:", ctx), ("# quebra:", qb)) if not v)
+        return [item(nome, "aviso", "falta " + falta,
+                     "escreva no topo \"# contexto: sociedade: ...\" (o que todo mundo já entende), \"criado: ...\" (o mundo novo, numa fala curta "
+                     "antes do gancho) ou \"tela: ...\" (o normal na imagem), e \"# quebra: ...\" na linha antes da fala em que o padrão se quebra; "
+                     "gancho do nada, ninguém entende (Matheus, 17/12/2026)")]
+    tipo = ctx.split(":")[0].strip().lower()
+    tipo = {"sociedade": "sociedade", "criado": "criado", "criada": "criado", "tela": "tela"}.get(tipo, "sociedade")
+    out = [item(nome, "ok", f"{tipo}: {ctx.split(':', 1)[-1].strip()[:30]} → {qb[:30]}")]
+    inicios, marcas, total = tempos_das_falas(arq, falas_json, marca="quebra")
+    falas_antes = sum(1 for k, (t, _) in enumerate(inicios) if marcas and k < marcas[0] and t == "fala")
+    tq = 0.0 if not marcas else (inicios[marcas[0]][1] if marcas[0] < len(inicios) else total)
+    lim = LIMITES["quebra_ate_s"]
+    out.append(item("quebra do padrão até %d s (contexto rápido)" % lim, "ok" if tq <= lim else "aviso", round(tq, 1),
+                    None if tq <= lim else "o contexto ficou comprido: diga o mundo em uma fala curta (ou mostre na tela) e quebre o padrão logo depois"))
+    if tipo == "criado":
+        out.append(item("contexto criado vem antes da quebra (uma fala curta)", "ok" if falas_antes >= 1 else "aviso", falas_antes,
+                        None if falas_antes >= 1 else "contexto que ninguém conhece precisa ser dito antes da quebra: uma fala curta "
+                        "(\"Faz seis anos que a Bia sumiu.\"), ou mostre na tela e declare \"# contexto: tela: ...\""))
+    return out
 
 
 def conferir_serie(arq, falas_json=None):
@@ -742,6 +779,20 @@ def testar():
         ok("\"salva ele\" na história não conta como pedido de salvar", not re.search(PEDIDOS["salvar"], "você salva ele ou a mãe?"))
         ok("\"# formato: serie\" no roteiro vale sem --formato", formato_do(meio) == "serie" and formato_do(bom) == "explicador"
            and any(i["item"].startswith("duração do formato serie") for i in conferir_roteiro(meio)))
+        # gancho com contexto (1.7, HERGÉ 8.22)
+        cx = lambda arq, comeco: next((i["estado"] for i in conferir_contexto(arq) if i["item"].startswith(comeco)), None)
+        ok("roteiro sem # contexto e # quebra: aviso", cx(bom, "gancho com contexto") == "aviso")
+        soc = rot("soc.txt", "# contexto: sociedade: a luz do corredor só acende quando alguém passa\n# quebra: acendeu sem ninguém passar\n"
+                  "A luz lá de baixo acendeu. Mas você nem pisou na escada.\nA luz apagou.\n")
+        ok("contexto da sociedade com a quebra na 1ª fala: ok", cx(soc, "gancho com contexto") == "ok" and cx(soc, "quebra do padrão") == "ok")
+        cr0 = rot("cr0.txt", "# contexto: criado: a Bia sumiu na noite da foto\n# quebra: a Bia pisca na foto\nEla piscou.\nNa foto.\n")
+        ok("contexto criado sem fala antes da quebra: aviso", cx(cr0, "contexto criado vem antes") == "aviso")
+        cr1 = rot("cr1.txt", "# contexto: criado: a Bia sumiu na noite da foto\nFaz seis anos que a Bia sumiu. Essa é a última foto dela.\n"
+                  "# quebra: a Bia pisca na foto\nE hoje, ela piscou pra você.\n")
+        ok("contexto criado numa fala curta antes da quebra: ok", cx(cr1, "contexto criado vem antes") == "ok" and cx(cr1, "quebra do padrão") == "ok")
+        crl = rot("crl.txt", "# contexto: criado: a Bia sumiu na noite da foto\n" + "Faz seis anos que a Bia sumiu naquela noite de inverno.\n" * 4
+                  + "# quebra: a Bia pisca na foto\nE hoje, ela piscou pra você.\n")
+        ok("contexto comprido (quebra depois de 6 s): aviso", cx(crl, "quebra do padrão") == "aviso")
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
         def video(nome, fn, dur=6):
             arq = os.path.join(d, nome)
