@@ -356,6 +356,7 @@ O motor (`kit/flat.js`) desenha cada quadro pelo tempo t (o mesmo episódio dá 
 - **Silêncio na virada:** a trilha para antes da revelação ou da piada (`--pausas 12.4-13.0`).
 - **Volume final:** -14 LUFS integrado, pico verdadeiro até -1 dBTP (`som.py mixar`, que mede e corrige sozinho).
 - Efeitos, trilha e mixagem são sintetizados no `som.py` (sem banco de sons, sem licença de terceiros). Música ou efeito de fora passa pelo MURDOCK.
+- **Exceção, desde a v1.11: som da natureza e de gente é gravação de verdade** (mar, chuva, vento, rangido, grito, passo na pedra). Ruído sintético nesses soa "feio e pixelado" e rangido sintético "parece um pum" (Matheus, 18/12/2026). Ver 8.25.
 
 ### 8.11 Conferência e nota (passo 12)
 
@@ -671,6 +672,21 @@ Regra do Matheus (18/12/2026, 11h48): *"Palavras como morreu, se suicidou, esse 
 | suicídio, se matou (nunca, nem em desenho) | (fora da história) |
 
 Mostre o efeito, não o ferimento (sangue numa camisa, sim; corpo ou ferida, não). "Morro" (o lugar), "mata" (a floresta) e "matar a saudade/a sede" passam. O `conferir.py` 1.9 reprova essas palavras no `roteiro`; o pacote de postagem (legenda, comentário fixado, Story) segue a mesma lista.
+
+
+### 8.25 Som de verdade: banco livre CC0 (desde a v1.11)
+
+Pedido do Matheus (18/12/2026, 17h54), depois do EP. 1 v4 do O Rochedo: *"o som da água não parece um som de água, é um som feio e pixelado. Pesquisa sons de água livres na internet, que eu posso usar (...) E o som de rangido também deve ter som livre."* E o grito: *"coloca o som de um grito de alguém, que não dê pra distinguir muito bem se é homem ou mulher (...) Não pode falar um grito, mas coloca o grito."*
+
+1. **Onde buscar:** Freesound, só com o filtro de licença **Creative Commons 0** (`https://freesound.org/search/?q=...&f=license:"Creative Commons 0"`). CC0 é domínio público: posta, monetiza e corta sem crédito. Nada de CC BY-NC (não comercial) nem Sampling+; CC BY só com o crédito na legenda e o OK do MURDOCK. A prévia em alta (`cdn.freesound.org/previews/...-hq.ogg`) baixa sem login e basta para o celular.
+2. **Confira a página de cada som** (licença escrita na página, não só no filtro) e guarde id, título, autor, link e licença num `creditos.md` que vai junto com a entrega.
+3. **Gravação de verdade, nunca som feito por IA** (banco de sons gerados não serve: é o mesmo "pixelado"). No espectrograma, rangido de verdade tem harmônicos tortos que escorregam (atrito); tom reto e limpo é sintetizador, descarte.
+4. **Mar na pedra:** monte um banco de estouros (os picos de 3 ou 4 gravações diferentes, 0,3 s antes do pico até ~1 s de rabo) e use um estouro diferente a cada vez; nivelado por RMS, não por pico. O mesmo banco substitui qualquer "estouro" de ruído (o `crash` sintético).
+5. **Rangido:** porta = trecho lento de porta de madeira (escolha a janela de mais energia, sem a batida do fim); barco e cabo = cabo de amarração ou casco de madeira. Passa-alta em ~150 Hz para tirar o ronco que vira "pum".
+6. **Grito sem gênero:** um grito gravado subido ~4 semitons com o timbre junto (rubberband `formant=shifted`), passa-alta 260 Hz, passa-baixa 4,2 kHz e eco curto de pedra, longe. A fundamental fica perto de 500 Hz, no meio entre homem e mulher. A narração nunca diz "um grito": a frase para ("Antes do sol nascer...") e o grito entra no lugar da palavra.
+7. **A regra do sem som de fundo continua:** o som gravado entra como efeito pontual, preso à ação (onda que bate, porta que abre); nada de mar contínuo por baixo da voz.
+
+Exemplo pronto: O Rochedo EP. 1 v4, `o-rochedo/codigo/v4_pintura/sons_livres.py` (banco de ondas, rangidos, grito) e `sons_livres/CREDITOS.md` (9 sons CC0).
 
 ---
 
