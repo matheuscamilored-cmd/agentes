@@ -23,15 +23,15 @@
 | 9.1 peça 6 e nota (20h07) | *"Como que eu faço para esse comece aqui, quando a pessoa arrastar para o lado, direto para o vídeo?"* Vídeo dentro do carrossel Comece aqui: o 1º minuto do EP. 1 de cada série em 4:5 (9:16 inteiro no meio, laterais desfocadas), com o cartão "CONTINUA NO EP. 1"; lâmina não leva a outro post. Feito para o @regrasdas3h em `pagina-padrao/comece-aqui-v2/` (arquivos do projeto). Às 20h17 o Matheus achou esquisito (ver 60 s e ter de ir ao perfil ver o resto); o padrão ficou o carrossel de imagens, e o vídeo só quando o Comece aqui circula fora do perfil. |
 | 27 | Base v1.19, ficha e bateria v1.19, comandos novos do kit. |
 | Base | `PARKER_v1_19_base_conhecimento.md`: a v1.13 inteira, o acesso ao Trial Reels marcado como SUBSTITUÍDO e a parte I17. |
-| Kit | `scripts/kit_instagram.py`: `funil` e `pagina`, com 10 conferências novas no `--testar` (63 no total, 0 falha). |
+| Kit | `scripts/kit_instagram.py`: `funil` e `pagina`, com 11 conferências novas no `--testar` (67 no total, 0 falha, contando as da bio que cabe e do nome sem as 3h). |
 
 **Conferência de perda.** `DEDALO/scripts/conferir_perda.py PARKER/PARKER_v1_18.md PARKER/PARKER_v1_19.md`: 6 linhas fora, todas ampliadas de propósito com o texto antigo inteiro dentro da linha nova: o título da versão; a grade do feed (frase nova no fim); o contrato com o HERGÉ (frase nova no fim); o Trial Reels (acesso no fim); a noite da postagem (frase da v1.19 no fim; o "ligar os Reels" antigo ficou, com a correção ao lado); a linha do kit na seção 27 (comandos novos no fim). Base: 2 linhas fora (o cabeçalho, que virou "(Cabeçalho anterior)", e o acesso ao Trial Reels, com o texto antigo depois de "Texto anterior:").
 
 **Reciprocidade.** A v1.19 não cita agente novo na seção 2; o HERGÉ v1.8 e a NYX v1.7 citam a seção 9.1 deste prompt (entregues no mesmo PR).
 
-**Manifesto.** `PARKER/PARKER_v1_19.md` (198395 bytes, 1020 linhas, SHA-256 `feda7260d9f83282`, com o 2º e o 3º pedidos, a decisão das 19h37, a linha "Post pronto antes" das 19h51, a bio que cabe das 19h58 e o vídeo no Comece aqui das 20h07, recusado como padrão às 20h17), feita a partir de `PARKER/PARKER_v1_18.md` (178038 bytes, 972 linhas, SHA-256 `5ad8b47fcc843931`); `PARKER/PARKER_v1_19_base_conhecimento.md` (110597 bytes, SHA-256 `cb4e0d1452aca520`); a ficha (esta); a bateria `PARKER_v1_19_bateria.md`; a skill em `PARKER/skill/`.
+**Manifesto.** `PARKER/PARKER_v1_19.md` (200940 bytes, 1022 linhas, SHA-256 `8b9b5c6c2b52a362`, com o 2º e o 3º pedidos, a decisão das 19h37, a linha "Post pronto antes" das 19h51, a bio que cabe das 19h58, o vídeo no Comece aqui das 20h07, recusado como padrão às 20h17, os fixados em 3 carrosséis das 20h18-20h26 e a página sem as 3h das 22h49), feita a partir de `PARKER/PARKER_v1_18.md` (178038 bytes, 972 linhas, SHA-256 `5ad8b47fcc843931`); `PARKER/PARKER_v1_19_base_conhecimento.md` (110597 bytes, SHA-256 `cb4e0d1452aca520`); a ficha (esta); a bateria `PARKER_v1_19_bateria.md`; a skill em `PARKER/skill/`.
 
-**Estado.** Estável, não validada. Os casos do kit (52 a 55) foram executados com o script; o caso 62 também foi executado com o script; os de comportamento do prompt (56 a 61) foram simulados em mesa.
+**Estado.** Estável, não validada. Os casos do kit (52 a 55) foram executados com o script; os casos 62 e 63 (este, nome e bio sem as 3h: 0 falha) também foram executados com o script; os de comportamento do prompt (56 a 61) foram simulados em mesa.
 
 **Fontes abertas em 17/12/2026 (WebFetch).** Social Media Today, 15/10/2026 (Reels ligados removidos); Flick, taxa de conversão mensal; Planoly, 23/10/2026, e Buffer, 26/11/2026 (Trial Reels). Por trecho de busca: MacRumors, 09/06/2026 (grade); Later (capa); Mosseri (sinais).
 

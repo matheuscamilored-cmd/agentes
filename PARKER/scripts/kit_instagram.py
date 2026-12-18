@@ -1158,6 +1158,12 @@ def testar():
                         ['Comece aqui', 'Skinwalker EP1', 'Festa EP1'], ['Comece aqui', 'Skinwalker', 'Festa do Pijama'],
                         ['Skinwalker', 'Festa do Pijama'])
     ok(boa['falhas'] == 0, 'pagina: o padrão do @regrasdas3h passa')
+    sem3h = checar_pagina('Contos de Terror • Você Decide',
+                          '🩸 Terror animado em que VOCÊ decide\n⏰ Episódios às 8h, 18h e 20h\n👇 Comece pelos fixados',
+                          ['Comece aqui', 'Ainda não acabou', 'Aconteceu com você'],
+                          ['Comece aqui', 'Skinwalker', 'Festa do Pijama', 'Depois do Flash', 'Votações'],
+                          ['Skinwalker', 'Festa do Pijama', 'Depois do Flash'])
+    ok(sem3h['falhas'] == 0, 'pagina: nome e bio sem as 3h (17/12/2026 22h49) passam')
     velha = checar_pagina('Regras das 3h', 'Histórias de terror às 3h. Uma regra por vídeo. Você decide o que acontece. '
                           'Comenta 1, 2 ou 3.', [], [], ['Skinwalker'])
     nomes_falha = {i['item'] for i in velha['itens'] if i['estado'] == 'FALHA'}
