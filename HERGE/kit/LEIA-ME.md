@@ -81,6 +81,10 @@ No topo do roteiro: `# contexto: sociedade: ...` (o normal que todo mundo já en
 novo, dito numa fala curta antes da quebra) ou `# contexto: tela: ...` (o normal na imagem). E `# quebra: ...` na linha
 logo antes da fala em que o padrão se quebra (no topo, quando é a 1ª fala). A quebra chega até 6 s.
 
+Desde o `conferir.py` 1.8 (HERGÉ v1.10): a quebra vira com "mas" ("E se sua mãe estivesse no avião, a dez mil
+quilômetros, mas te ligasse da garagem?"; em fala separada, "Mas hoje, ela piscou pra você."). "Entretanto" também passa;
+"e", "porém", "todavia", "contudo", "no entanto" e "mais" no lugar de "mas" dão aviso.
+
 ## Voz final (só com o OK do Matheus e o custo exato)
 
 ```

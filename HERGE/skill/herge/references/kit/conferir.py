@@ -21,6 +21,11 @@
       numa fala curta antes da quebra) ou "# contexto: tela: ..." (o normal mostrado na imagem ou num texto na tela), e
       "# quebra: ..." na linha logo antes da fala em que o padrão se quebra (no topo = na 1ª fala). Sem as duas linhas,
       aviso; contexto criado sem fala antes da quebra, aviso; quebra depois de 6 s, aviso (o contexto ficou comprido).
+      Desde a 1.8 (HERGÉ 8.22, regra do Matheus de 18/12/2026): a dobradiça entre o normal e a quebra é o "mas" ("o mas é a
+      quebra de paradigma"). Na fala marcada com "# quebra:", "mas" passa; "entretanto" e "só que" passam lembrando o "mas";
+      "porém", "todavia", "contudo" e "no entanto" são aviso (formal demais para a fala); a quebra ligada por "e" ("...e
+      estivesse na garagem", "E hoje, ela piscou") é aviso; sem conectivo depois de uma fala de contexto, aviso. Em toda a
+      narração, conectivo formal e "mais" escrito no lugar de "mas" (vírgula + "mais" + pronome) são aviso.
   python3 HERGE/kit/conferir.py ritmo video.mp4
       Primeiro movimento, batidas visuais (algo muda na tela) e trechos parados, medidos nos quadros.
   python3 HERGE/kit/conferir.py som mix.wav [--eventos eventos.json]
@@ -51,7 +56,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from voz import ler_roteiro, silabas  # noqa: E402
 
-VERSAO = "HERGÉ conferir.py 1.7 (17/12/2026)"
+VERSAO = "HERGÉ conferir.py 1.8 (18/12/2026)"
 
 LIMITES = {
     "gancho_palavras": 12,          # 1ª fala curta: cabe em ~1,5 s de leitura
@@ -90,7 +95,15 @@ PROIBIDAS = [r"^ol[áa]\b", r"^oi\b", r"^oi,? gente", r"^fala,? galera", r"^e a[
 BATIDAS = [r"^voc[êe] sabia\b", r"^(e )?se eu te dissesse"]
 # promessa vazia e pedido para ficar (Estrutura de Vídeos v1.0, 8.2; 1.5): a abertura mostra, não promete
 VAZIAS = [r"n[ãa]o vai acreditar", r"\b(fica|fique|assiste|assista|veja|vê) at[ée] o (fim|final)\b", r"\bespera at[ée] o (fim|final)\b"]
-CONECTOR_BOM = r"\b(mas|só que|porém|então|por isso|aí que|daí|até que|de repente)\b"
+CONECTOR_BOM = r"\b(mas|só que|porém|entretanto|então|por isso|aí que|daí|até que|de repente)\b"
+# a dobradiça da quebra (1.8, HERGÉ 8.22): "mas" é a virada da nossa fala; "entretanto" faz o mesmo sem soar formal;
+# "porém", "todavia", "contudo" e "no entanto" soam de livro na narração (Matheus, 18/12/2026)
+DOBRA_VALE = r"\b(entretanto|só que)\b"
+DOBRA_FORMAL = r"\b(porém|todavia|contudo|no entanto|não obstante)\b"
+# a quebra ligada por "e": depois de pontuação ("..., e", "... e") ou "e" + verbo no subjuntivo do "E se" ("e estivesse")
+DOBRA_E = r"([,.…;:]\s*e\b)|(\be\s+([\wà-ÿ]+\s+)?[\wà-ÿ]+(sse|ssem)\b)"
+# "mais" (quantidade) escrito no lugar de "mas" (virada): vírgula + "mais" + pronome ou tempo; "quanto mais" fica de fora
+MAIS_NO_LUGAR = r",\s*mais\s+(te|me|lhe|nos|ele|ela|eles|elas|você|vocês|eu|hoje|agora|aí|de repente|não|quando|ninguém)\b"
 CONECTOR_RUIM = r"\b(e depois|e então|e aí depois|e em seguida|aí depois)\b"
 PALAVRAS_VAZIAS = set("a o as os um uma uns umas de do da dos das em no na nos nas e é que se por para pra com sem ao à "
                       "eu tu ele ela nós vós eles elas você vocês seu sua seus suas meu minha isso isto esse essa este esta "
@@ -191,6 +204,13 @@ def conferir_roteiro(arq, falas_json=None, formato=None):
     bons = len(re.findall(CONECTOR_BOM, tudo)); ruins = len(re.findall(CONECTOR_RUIM, tudo))
     out.append(item("causa e virada (\"mas/então\" mais que \"e depois\")", "ok" if bons >= max(1, ruins) else "aviso", {"mas_entao": bons, "e_depois": ruins},
                     None if bons >= max(1, ruins) else "troque \"e depois\" por \"mas\" ou \"então\": cada fala tem que causar a seguinte"))
+    # 1.8 (HERGÉ 8.22): a virada na língua da fala, "mas" escrito certo e nada de conectivo de livro
+    formal = sorted(set(m.group(1) for m in re.finditer(DOBRA_FORMAL, tudo)))
+    mais = [m.group(0) for tx in textos for m in re.finditer(MAIS_NO_LUGAR, tx.lower()) if "quanto mais" not in tx.lower()]
+    out.append(item("virada na língua da fala (\"mas\", não \"mais\" nem \"porém/todavia\")", "aviso" if formal or mais else "ok",
+                    ", ".join(formal + mais) or None,
+                    None if not (formal or mais) else ("\"mas\" é a virada, \"mais\" é quantidade: corrija a escrita (a legenda mostra)" if mais else
+                    "formal demais para a narração: troque por \"mas\" (ou \"entretanto\") (Matheus, 18/12/2026)")))
     c1 = set(palavras(textos[0])) - PALAVRAS_VAZIAS; cn = set(palavras(textos[-1])) - PALAVRAS_VAZIAS
     laco = bool(c1 & cn) or textos[-1].rstrip().endswith(("...", "…", ",", ":")) or bool(re.search(r"\b(começo|de novo|outra vez|volta)\b", textos[-1].lower()))
     fd = final_declarado(arq)
@@ -580,6 +600,41 @@ def tempos_das_falas(arq, falas_json=None, marca="virada"):
     return inicios, marcas, total
 
 
+def fala_da_quebra(arq):
+    """Texto da fala marcada com "# quebra:" (a 1ª fala depois da marca) e o da fala de antes (None se a quebra é a 1ª)."""
+    pos, n = None, 0
+    for ln in open(arq, encoding="utf-8"):
+        ln = ln.strip()
+        if pos is None and re.match(r"^#\s*quebra\b", ln, re.I):
+            pos = n
+        elif ln and not ln.startswith("#"):
+            n += 1
+    if pos is None:
+        return None, None
+    falas = ler_roteiro(arq)
+    limpa = lambda f: re.sub(r"\[[^\]]*\]", "", f["texto"]).strip()
+    depois = next((limpa(f) for f in falas[pos:] if "texto" in f), None)
+    antes = next((limpa(f) for f in reversed(falas[:pos]) if "texto" in f), None)
+    return depois, antes
+
+
+def dobradica(fala, antes=None):
+    """A palavra que liga o normal à quebra (HERGÉ 8.22, 1.8): "mas", "entretanto"/"só que", formal, "e" ou nenhuma."""
+    t = fala.lower().strip()
+    corpo = re.sub(r"^e se\b", "", t)           # a moldura "E se..." não é a dobradiça
+    if re.search(r"\bmas\b", corpo):
+        return "mas", "mas"
+    m = re.search(DOBRA_VALE, corpo)
+    if m:
+        return "vale", m.group(1)
+    m = re.search(DOBRA_FORMAL, corpo)
+    if m:
+        return "formal", m.group(1)
+    if (antes and not t.startswith("e se") and re.match(r"^e\b", t)) or re.search(DOBRA_E, corpo):
+        return "e", "e"
+    return None, None
+
+
 def conferir_contexto(arq, falas_json=None):
     """Gancho com contexto (HERGÉ 8.22, 1.7). Regra do Matheus de 17/12/2026: "Todo gancho precisa de um contexto que
     faça sentido (...) que já está implementado na sociedade (...) ou você cria rapidamente o contexto antes de puxar o
@@ -606,6 +661,24 @@ def conferir_contexto(arq, falas_json=None):
         out.append(item("contexto criado vem antes da quebra (uma fala curta)", "ok" if falas_antes >= 1 else "aviso", falas_antes,
                         None if falas_antes >= 1 else "contexto que ninguém conhece precisa ser dito antes da quebra: uma fala curta "
                         "(\"Faz seis anos que a Bia sumiu.\"), ou mostre na tela e declare \"# contexto: tela: ...\""))
+    # 1.8: a dobradiça entre o normal e a quebra é o "mas" (Matheus, 18/12/2026: "o mas é a quebra de paradigma")
+    fq, fa = fala_da_quebra(arq)
+    if fq:
+        tipo_d, palavra = dobradica(fq, fa)
+        nome = "a quebra vira com \"mas\" (o normal, MAS o que ele não deixa)"
+        if tipo_d == "mas":
+            out.append(item(nome, "ok", "mas"))
+        elif tipo_d == "vale":
+            out.append(item(nome, "ok", palavra, "vale; o \"mas\" é o da nossa fala, use quando couber"))
+        elif tipo_d == "formal":
+            out.append(item(nome, "aviso", palavra, "formal demais para a narração: troque por \"mas\" (ou \"entretanto\")"))
+        elif tipo_d == "e":
+            out.append(item(nome, "aviso", "e", "o \"e\" soma, não vira: diga o normal e ligue a quebra com \"mas\" "
+                            "(\"E se sua mãe estivesse no avião, a dez mil quilômetros, mas te ligasse da garagem?\"; \"Mas hoje, ela piscou pra você.\")"))
+        elif fa and tipo != "tela":
+            out.append(item(nome, "aviso", "sem conectivo", "o contexto foi dito numa fala antes: abra a quebra com \"Mas\" (\"Mas hoje, ela piscou pra você.\")"))
+        else:
+            out.append(item(nome, "ok", "contexto implícito" if tipo != "tela" else "contexto na tela"))
     return out
 
 
@@ -793,6 +866,29 @@ def testar():
         crl = rot("crl.txt", "# contexto: criado: a Bia sumiu na noite da foto\n" + "Faz seis anos que a Bia sumiu naquela noite de inverno.\n" * 4
                   + "# quebra: a Bia pisca na foto\nE hoje, ela piscou pra você.\n")
         ok("contexto comprido (quebra depois de 6 s): aviso", cx(crl, "quebra do padrão") == "aviso")
+        # a quebra vira com "mas" (1.8, HERGÉ 8.22, regra do Matheus de 18/12/2026)
+        dq = lambda arq: next((i for i in conferir_contexto(arq) if i["item"].startswith("a quebra vira")), {})
+        def gancho(nome, falas, tipo="sociedade: a mãe viajou de avião"):
+            return rot(nome, "# contexto: " + tipo + "\n" + falas)
+        e4 = gancho("e4.txt", "# quebra: a ligação vem da garagem\nE se sua mãe ligasse de um avião... e estivesse na garagem?\nVocê tá na escada.\n")
+        ok("gancho do EP. 4 (\"...e estivesse na garagem\"): aviso do \"e\"", dq(e4).get("estado") == "aviso" and dq(e4).get("valor") == "e")
+        m4 = gancho("m4.txt", "# quebra: a ligação vem da garagem\nE se sua mãe estivesse no avião, a dez mil quilômetros, mas te ligasse da garagem?\nVocê tá na escada.\n")
+        ok("gancho corrigido pelo Matheus (\"...mas te ligasse da garagem\"): ok", dq(m4).get("estado") == "ok" and dq(m4).get("valor") == "mas")
+        base = "# contexto: criado: a Bia sumiu na noite da foto\nFaz seis anos que a Bia sumiu. Essa é a última foto dela.\n# quebra: a Bia pisca\n"
+        ok("contexto numa fala + \"E hoje, ela piscou\": aviso do \"e\"", dq(cr1).get("valor") == "e" and dq(cr1).get("estado") == "aviso")
+        ok("contexto numa fala + \"Mas hoje, ela piscou\": ok", dq(rot("mh.txt", base + "Mas hoje, ela piscou pra você.\n")).get("estado") == "ok")
+        en = dq(rot("en.txt", base + "Entretanto, hoje ela piscou pra você.\n"))
+        ok("\"entretanto\" passa lembrando o \"mas\"", en.get("estado") == "ok" and en.get("valor") == "entretanto" and "mas" in en.get("dica", ""))
+        ok("\"porém\" e \"todavia\" na quebra: aviso (formal)", all(dq(rot("f%d.txt" % k, base + w + " hoje, ela piscou pra você.\n")).get("estado") == "aviso"
+                                                                for k, w in enumerate(("Porém", "Todavia"))))
+        ok("contexto numa fala + quebra sem conectivo: aviso", dq(rot("sc.txt", base + "Hoje, ela piscou pra você.\n")).get("valor") == "sem conectivo")
+        es = gancho("es.txt", "# quebra: a foto pisca\nE se a foto da sua irmã, sumida há seis anos, piscasse pra você?\nÉ a foto da Bia.\n", "criado: a Bia sumiu")
+        ok("\"E se a foto da sua irmã, sumida há seis anos, piscasse pra você?\" (molde dele): ok", dq(es).get("estado") == "ok")
+        ok("contexto na tela sem conectivo: ok", dq(gancho("tl.txt", "Repara nos óculos da vó.\n# quebra: três cabeças\nQuantas cabeças você conta?\n", "tela: a chamada com a vó")).get("estado") == "ok")
+        lg = lambda arq: next((i for i in conferir_roteiro(arq) if i["item"].startswith("virada na língua")), {})
+        ok("\"mais\" no lugar de \"mas\" (\", mais te ligou\"): aviso", lg(rot("ms.txt", "Ela tava no avião, mais te ligou da garagem.\n")).get("estado") == "aviso")
+        ok("\"quanto mais você corre, mais você cansa\" não é erro", lg(rot("qm.txt", "Quanto mais você corre, mais você cansa.\n")).get("estado") == "ok")
+        ok("\"porém\" no meio da narração: aviso", lg(rot("pm.txt", "A porta tava trancada. Porém, alguém entrou.\n")).get("estado") == "aviso")
         # vídeos sintéticos: um parado e um com batidas a cada 1,5 s
         def video(nome, fn, dur=6):
             arq = os.path.join(d, nome)

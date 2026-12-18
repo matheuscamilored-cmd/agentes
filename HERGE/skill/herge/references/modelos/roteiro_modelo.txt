@@ -7,6 +7,7 @@
 # Gancho com contexto (HERGÉ 8.22, regra do Matheus de 17/12/2026): o normal que quem vê já entende + o que foge dele.
 # contexto: sociedade, criado (dito numa fala curta antes da quebra) ou tela (mostrado na imagem). Ponha o "# quebra:"
 # na linha logo antes da fala em que o padrão se quebra (aqui, a 1ª fala).
+# A quebra vira com "mas" (HERGÉ 8.22, v1.10): "[o normal], mas [o que ele não deixa]"; "entretanto" se o "mas" não couber; nunca "e" nem "porém".
 # contexto: sociedade: peça de plástico parece lisa
 # quebra: de perto, ela é feita de listras
 # Episódio de série (HERGÉ 8.15): tire o "# " das linhas abaixo e termine com o cartão de seguir (# final: seguir).
