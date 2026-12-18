@@ -71,7 +71,60 @@ def palavras(t):
 
 def eh_emoji(c):
     o = ord(c)
-    return 0x1F300 <= o <= 0x1FAFF or 0x2600 <= o <= 0x27BF or 0x1F000 <= o <= 0x1F2FF
+    return (0x1F300 <= o <= 0x1FAFF or 0x2600 <= o <= 0x27BF or 0x1F000 <= o <= 0x1F2FF or
+            o in (0x231A, 0x231B, 0x2328, 0x23CF, 0x24C2, 0x25B6, 0x25C0, 0x2B50, 0x2B55, 0x3030, 0x303D, 0x3297, 0x3299) or
+            0x23E9 <= o <= 0x23FA or 0x2B05 <= o <= 0x2B07 or 0x2B1B <= o <= 0x2B1C or 0x2934 <= o <= 0x2935)
+
+
+TECLA = '0123456789#*'
+
+
+def emojis_da_linha(l):
+    """Posições (início, fim) de cada emoji da linha, por desenho. Tecla de número (1️⃣) conta como emoji."""
+    achados, i = [], 0
+    while i < len(l):
+        if l[i] in TECLA and l[i + 1:i + 3] in ('\ufe0f\u20e3',) or (l[i] in TECLA and l[i + 1:i + 2] == '\u20e3'):
+            fim = i + (3 if l[i + 1:i + 2] == '\ufe0f' else 2)
+            achados.append((i, fim))
+            i = fim
+        elif eh_emoji(l[i]):
+            ini = i
+            i += 1
+            while i < len(l) and (l[i] in '\u200d\ufe0f' or 0x1F3FB <= ord(l[i]) <= 0x1F3FF or
+                                  (l[i - 1] == '\u200d' and eh_emoji(l[i]))):
+                i += 1
+            achados.append((ini, i))
+        else:
+            i += 1
+    return achados
+
+
+def checar_emojis(texto):
+    """Regra dos emojis do Matheus (18/12/2026, FLASH 13.14): toda linha começa com um emoji que diz o assunto;
+    um segundo só no fim (o tom) ou colado ao primeiro (o número da opção); nunca 3 seguidos, nunca no meio da frase.
+    Linha só de hashtags fica de fora."""
+    sem, enfileirado, meio, linhas = [], [], [], 0
+    for n, l in enumerate(texto.strip().split('\n'), 1):
+        l = l.strip()
+        if not l or all(p.startswith('#') for p in l.split()):
+            continue
+        linhas += 1
+        em = emojis_da_linha(l)
+        if not em or em[0][0] != 0:
+            sem.append((n, l[:30]))
+        seguidos, fim_ant = 1, None
+        for a, b in em:
+            seguidos = seguidos + 1 if fim_ant is not None and l[fim_ant:a].strip() == '' else 1
+            if seguidos >= 3:
+                enfileirado.append(n)
+                break
+            fim_ant = b
+        for a, b in em:
+            antes, depois = l[:a].rstrip(), l[b:].lstrip()
+            if antes and depois and re.search(r'\w$', antes) and re.match(r'\w', depois) and not emojis_da_linha(antes[-2:]):
+                meio.append(n)
+                break
+    return {'linhas': linhas, 'sem_emoji': sem, 'enfileirado': sorted(set(enfileirado)), 'meio': sorted(set(meio))}
 
 
 def contar_emojis(t):
@@ -209,8 +262,9 @@ def nota_gancho(texto):
         elim.append('saudação no começo')
     if re.search(r'(?:^|\s)#\w', texto):
         elim.append('hashtag no gancho')
-    if contar_emojis(texto):
-        elim.append('emoji no gancho')
+    em_g = emojis_da_linha(texto)
+    if em_g and not (len(em_g) == 1 and em_g[0][0] == 0):
+        elim.append('emoji no gancho (só um, no começo da linha, vale: regra dos emojis, FLASH 13.14)')
     vals = list(crit.values())
     nota = clamp(round(0.6 * statistics.mean(vals) + 0.4 * min(vals) - 15 * len(elim)))
     if nota >= 70 and min(vals) >= 55 and not elim:
@@ -487,10 +541,17 @@ def checar_legenda(texto, corte=CORTE_LEGENDA, termos=None, publi=False):
     else:
         item('UM PEDIDO', 'REVER', ('nenhum pedido' if not tipos else f'{len(tipos)} pedidos ({", ".join(tipos)})') +
              ': uma chamada só por post (seção 12.1)')
-    em = contar_emojis(t)
-    dens = em * 100 / max(1, len(t))
-    if dens > 4:
-        item('EMOJI', 'REVER', f'{em} emojis em {len(t)} caracteres: emoji é pontuação, não enfeite')
+    ce = checar_emojis(t)
+    if ce['sem_emoji']:
+        mostra = '; '.join(f'linha {n} "{x}"' for n, x in ce['sem_emoji'][:3])
+        item('EMOJI POR LINHA', 'REVER', f'{len(ce["sem_emoji"])} de {ce["linhas"]} linha(s) sem emoji no começo ({mostra}): '
+             'toda linha começa com o emoji do assunto (regra dos emojis do Matheus, FLASH 13.14)')
+    else:
+        item('EMOJI POR LINHA', 'OK', f'as {ce["linhas"]} linhas começam com emoji')
+    if ce['enfileirado']:
+        item('EMOJI ENFILEIRADO', 'REVER', 'linha(s) ' + ', '.join(map(str, ce['enfileirado'])) + ': 3 emojis seguidos; no máximo 2 (o do assunto e o da opção)')
+    if ce['meio']:
+        item('EMOJI NO MEIO', 'REVER', 'linha(s) ' + ', '.join(map(str, ce['meio'])) + ': emoji no meio da frase; leve para o começo (assunto) ou o fim (tom)')
     inv = invisiveis(t)
     if inv:
         item('INVISÍVEIS', 'REVER', f'{len(inv)} caractere(s) invisível(is) ({inv[0][1]}...): veja de onde o texto veio')
@@ -556,7 +617,7 @@ ESTRUTURAS = [
     ('3+ palavras em maiúsculas seguidas', r'\b[A-ZÀ-Ú]{3,}(\s+[A-ZÀ-Ú]{3,}){2,}\b', 'maiúscula é grito; use uma palavra, se tanto'),
     ('"siga para mais" e parecidos', r'\b(siga|segue) (para|pra) mais\b|\bativa o sininho\b', 'troque pelo próximo passo real'),
 ]
-EMOJIS_DE_MAQUINA = '🚀🔥💡✨🎯💯✅👇📈🙌'
+EMOJIS_DE_MAQUINA = '🚀🔥💡✨🎯💯📈🙌'  # sem ✅ e 👇 desde a v1.20: estão no dicionário do FLASH 13.14
 
 
 def checar_maquina(texto):
@@ -572,12 +633,17 @@ def checar_maquina(texto):
         for m in re.finditer(rx, alvo, re.I if not nome.startswith('3+') else 0):
             linha = alvo.count('\n', 0, m.start()) + 1
             marcas.append({'tipo': 'estrutura', 'trecho': nome, 'linha': linha, 'dica': dica})
-    em = [c for c in t if c in EMOJIS_DE_MAQUINA]
-    if em:
-        marcas.append({'tipo': 'emoji', 'trecho': ''.join(sorted(set(em))), 'linha': 0, 'dica': 'emoji de enfeite; tire ou use um só'})
-    for i, l in enumerate(t.split('\n'), 1):
-        if l.strip() and eh_emoji(l.strip()[0]):
-            marcas.append({'tipo': 'estrutura', 'trecho': 'lista com emoji como marcador', 'linha': i, 'dica': 'número ou traço'})
+    # Desde a v1.20 (regra dos emojis do Matheus, 18/12/2026, FLASH 13.14): emoji no começo de cada linha é o padrão
+    # da casa, não enfeite. Enfeite é o emoji no meio da frase ou o "de máquina" que não diz assunto nenhum.
+    ce = checar_emojis(t)
+    for n in ce['meio']:
+        marcas.append({'tipo': 'emoji', 'trecho': 'emoji no meio da frase', 'linha': n,
+                       'dica': 'leve para o começo da linha (o assunto) ou o fim (o tom)'})
+    for n, l in enumerate(t.split('\n'), 1):
+        em = emojis_da_linha(l.strip())
+        if em and em[0][0] == 0 and l.strip()[em[0][0]:em[0][1]].rstrip('\ufe0f') in EMOJIS_DE_MAQUINA:
+            marcas.append({'tipo': 'emoji', 'trecho': l.strip()[:em[0][1]], 'linha': n,
+                           'dica': 'emoji de enfeite no começo: troque pelo emoji do assunto da linha (dicionário do FLASH 13.14)'})
             break
     frases = [f for f in re.findall(r'[^.!?\n]+[.!?]*', t) if len(palavras(f)) > 2]
     if len(frases) >= 4:
@@ -1074,8 +1140,8 @@ def testar():
     # legenda
     leg = checar_legenda('#viral #fyp #explore #reels #amor #loja #promo\nCompre agora')
     ok(leg['veredito'] == 'CORRIGIR', 'legenda com 7 hashtags e # no começo é CORRIGIR')
-    boa = checar_legenda('Perdi R$ 3.200 vendendo sem margem. A conta que resolveu está no carrossel.\n\n'
-                         'Organizador de gaveta impresso em 3D, feito em Atibaia.\n\nSalve para fazer a sua conta.\n\n'
+    boa = checar_legenda('💸 Perdi R$ 3.200 vendendo sem margem. A conta que resolveu está no carrossel.\n\n'
+                         '🗂️ Organizador de gaveta impresso em 3D, feito em Atibaia.\n\n📌 Salve para fazer a sua conta.\n\n'
                          '#organizacao #impressao3d', termos=['organizador de gaveta'])
     ok(boa['veredito'] == 'PRONTA', 'legenda boa é PRONTA')
     ok(checar_legenda('Olha que lindo. Comente EU QUERO e salve e me chama no direct')['veredito'] != 'PRONTA', 'vários pedidos')
@@ -1086,6 +1152,22 @@ def testar():
     pub2 = checar_legenda('Testei o pote da marca X por 30 dias e mostro tudo aqui, com fotos, medidas, preço e o que '
                           'achei de cada tampa depois de um mês inteiro de uso na cozinha.\n#publi', publi=True)
     ok([i for i in pub2['itens'] if i['item'] == 'PUBLICIDADE'][0]['estado'] == 'CORRIGIR', 'publi depois do mais')
+    # regra dos emojis (v1.20, FLASH 13.14): toda linha começa com o emoji do assunto
+    ep2 = ('🎬 Festa do Pijama · EP. 2: Não Solta a Mão\n👻 Terror interativo: VOCÊ decide\n\n'
+           '✅ Vocês escolheram: ajudar a Lari\n🤝 As 4 amigas saíram do forte de mãos dadas\n'
+           '🔦 Na volta... tinha uma lanterna a mais 😱\n\n🗳️ Comenta o número:\n1️⃣ ✋ Puxa a Duda\n2️⃣ 🧡 Traz a Mel junto\n\n'
+           '⏰ Voto até hoje, 23h\n📺 EP. 3 amanhã, 8h\n🔔 Segue pra não perder\n\n📖 É ficção\n'
+           '#terror #historiadeterror #festadopijama #suspense #vocedecide')
+    le = checar_legenda(ep2)
+    ok([i for i in le['itens'] if i['item'] == 'EMOJI POR LINHA'][0]['estado'] == 'OK', 'EP.2 real: toda linha com emoji (⏰ e 1️⃣ contam)')
+    ok(le['veredito'] == 'PRONTA', 'EP.2 real é PRONTA')
+    ok(checar_emojis('Voto até hoje\n⏰ 23h')['sem_emoji'] == [(1, 'Voto até hoje')], 'linha sem emoji apontada')
+    ok(checar_emojis('🔥🔥🔥 promo')['enfileirado'] == [1], '3 seguidos apontados')
+    ok(checar_emojis('1️⃣ ✋ Puxa a Duda')['enfileirado'] == [], 'número da opção + emoji não é enfileirado')
+    ok(checar_emojis('📣 Olha isso 🔥 agora')['meio'] == [1], 'emoji no meio da frase apontado')
+    ok(checar_emojis('#terror #suspense')['linhas'] == 0, 'linha de hashtags fica de fora')
+    ok(not [m for m in checar_maquina(ep2)['marcas'] if m['tipo'] == 'emoji'], 'emoji do assunto não é marca de máquina')
+    ok(nota_gancho('🎬 Sua irmã sumiu há 6 anos. Hoje a foto dela piscou.')['eliminatorias'] == [], 'um emoji no começo do gancho vale')
     # emoji composto conta 1 e não é invisível
     ok(contar_emojis('👩\u200d💻') == 1, 'emoji composto conta 1')
     ok(invisiveis('oi 👩\u200d💻') == [], 'junção de emoji não é invisível')
