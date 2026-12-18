@@ -12,7 +12,7 @@
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.11 e a nota de 18/12/2026. |
 | 8.16 | Três blocos novos: revelação em degraus (antes da prova só estrago humano; o protagonista resiste; aceita só quando a coisa se mostra), a coisa não sabe que foi vista (de perfil, nunca olhando a lente) e fala e imagem contam a mesma coisa (a cena do cabo). |
-| 8.23 (nova) | A estética do medo: 7 regras dos dois estilos (paleta do ícone, uma luz quente por cena, noite que não é preta, contraluz, olho do lado escuro do mesmo tamanho, tela que nunca para, interface fora da faixa da legenda), o papel 2D, a pintura sombreada (facetas, rosto por relevo, expressão por números, criatura em volumes) e a referência do RE Village (Platige Image) só como princípio. |
+| 8.23 (nova) | A estética do medo: 7 regras dos dois estilos (paleta do ícone, uma luz quente por cena, noite que não é preta, contraluz, olho do lado escuro do mesmo tamanho, tela que nunca para, interface fora da faixa da legenda), o papel 2D, a pintura sombreada (facetas, rosto por relevo, expressão por números, criatura em volumes) e a referência do RE Village (Platige Image) só como princípio. Depois do EP. 1 v4 (15h36), a **silhueta em uma mancha só** (`kit/estetica/sil.py`): sem furo, sem traço interno, proporção de gente, de perfil, borda acesa do lado da luz, criatura quase gente e errada. |
 | 8.24 (nova) | Palavras que derrubam o alcance: a tabela do que não usar e do que usar, e o efeito no lugar do ferimento. |
 | 11 | Linha do `kit/estetica/` e parágrafo do `conferir.py` 1.9. |
 | 16 | Dois itens novos na auto-revisão. |
