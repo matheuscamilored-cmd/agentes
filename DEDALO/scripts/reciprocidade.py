@@ -8,13 +8,17 @@ import glob, os, re, sys
 
 NOMES = {'DEDALO': 'DÉDALO', 'THOMAS': 'Thomas', 'LUDO': 'LUDO', '3D_MAKER': '3D MAKER', 'HERMES': 'HERMES',
          'PARKER': 'PARKER', 'MIDAS': 'MIDAS', 'ARGOS': 'ARGOS', 'MURDOCK': 'MURDOCK', 'DEMETER': 'DEMÉTER',
-         'TESEU': 'TESEU', 'QUIRON': 'QUÍRON', 'MISTICA': 'MÍSTICA', 'IRIS': 'ÍRIS', 'SHERAZADE': 'SHERAZADE', 'EDNA': 'EDNA', 'ARACNE': 'ARACNE', 'FLASH': 'FLASH', 'LEONIDAS': 'LEÔNIDAS', 'HESTIA': 'HÉSTIA', 'TALES': 'TALES', 'ORFEU': 'ORFEU', 'APOLO': 'APOLO', 'PROMETEU': 'PROMETEU', 'APELES': 'APELES', 'VITRUVIO': 'VITRÚVIO', 'HEFESTO': 'HEFESTO', 'MONETA': 'MONETA', 'NESTOR': 'NESTOR', 'ATLAS': 'ATLAS', 'PALAMEDES': 'PALAMEDES', 'MARCO': 'MARCO', 'GEPETO': 'GEPETO', 'DIOGENES': 'DIÓGENES', 'MACGYVER': 'MACGYVER', 'ULISSES': 'ULISSES', 'MELIES': 'MÉLIÈS', 'SOCRATES': 'SÓCRATES', 'NYX': 'NYX', 'ARTEMIS': 'ÁRTEMIS', 'ARIADNE': 'ARIADNE', 'SELDON': 'SELDON', 'HERGE': 'HERGÉ'}
+         'TESEU': 'TESEU', 'QUIRON': 'QUÍRON', 'MISTICA': 'MÍSTICA', 'IRIS': 'ÍRIS', 'SHERAZADE': 'SHERAZADE', 'EDNA': 'EDNA', 'ARACNE': 'ARACNE', 'FLASH': 'FLASH', 'LEONIDAS': 'LEÔNIDAS', 'HESTIA': 'HÉSTIA', 'TALES': 'TALES', 'ORFEU': 'ORFEU', 'APOLO': 'APOLO', 'PROMETEU': 'PROMETEU', 'APELES': 'APELES', 'VITRUVIO': 'VITRÚVIO', 'HEFESTO': 'HEFESTO', 'MONETA': 'MONETA', 'NESTOR': 'NESTOR', 'ATLAS': 'ATLAS', 'PALAMEDES': 'PALAMEDES', 'MARCO': 'MARCO', 'GEPETO': 'GEPETO', 'DIOGENES': 'DIÓGENES', 'MACGYVER': 'MACGYVER', 'ULISSES': 'ULISSES', 'MELIES': 'MÉLIÈS', 'SOCRATES': 'SÓCRATES', 'NYX': 'NYX', 'ARTEMIS': 'ÁRTEMIS', 'ARIADNE': 'ARIADNE', 'SELDON': 'SELDON', 'HERGE': 'HERGÉ', 'MORFEU': 'MORFEU'}
 # Arquivos que não são o prompt (a versão compara como números: v1.10 vem depois de v1.9).
 NAO_PROMPT = re.compile(r'_(ficha|bateria|base|pedido|limites|biblioteca|plano|rascunho|troca)')
 
 def versao(f):
     m = re.search(r'_v(\d+)_(\d+)', f)
     return (int(m.group(1)), int(m.group(2)))
+
+def cita(nome, texto):
+    # Palavra inteira: desde o MORFEU (21/12/2026), "ORFEU" achava-se dentro de "MORFEU".
+    return re.search(r'(?<!\w)' + re.escape(nome) + r'(?!\w)', texto) is not None
 
 def main(raiz='.'):
     txt, sec2 = {}, {}
@@ -30,7 +34,7 @@ def main(raiz='.'):
     lacunas = 0
     for a in txt:
         for b in txt:
-            if a != b and NOMES[b] in sec2[a] and NOMES[a] not in txt[b]:
+            if a != b and cita(NOMES[b], sec2[a]) and not cita(NOMES[a], txt[b]):
                 print(f'{a} cita {b} na seção 2, mas {b} não cita {a}'); lacunas += 1
     print(f'{lacunas} lacunas')
     return lacunas
