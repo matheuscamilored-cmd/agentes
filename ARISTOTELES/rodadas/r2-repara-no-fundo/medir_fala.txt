@@ -1,0 +1,20 @@
+ARISTÓTELES · medir_fala · roteiro_v1_0.txt
+  208 palavras faladas, 73.2 s de fala a 2.84 por segundo + 1.3 s de pausa = 74.5 s
+  orçamento para 73 s: 205 palavras (-3)
+  narrador: 22 falas, 179 palavras (~63 s)
+  Vó: 4 falas, 29 palavras (~10 s)
+  INFO (linha 15): eco: "reflexo" duas vezes perto. repetição de propósito (ritmo) passa; sem propósito, troque uma
+  INFO (linha 5): sigla ou palavra em maiúsculas: "TV" (5 vez(es)). a voz lê letra por letra ou como palavra? diga no mapa de pronúncia (a legenda continua igual)
+  resultado: 0 falha(s), 0 aviso(s)
+
+ARISTÓTELES · medir_fala · roteiro.txt
+  303 palavras faladas, 106.7 s de fala a 2.84 por segundo + 16.3 s de pausa = 123.0 s
+  orçamento para 123 s: 303 palavras (+0)
+  narrador: 31 falas, 242 palavras (~85 s)
+  Vó: 7 falas, 61 palavras (~21 s)
+  INFO (linha 5): eco: "aparece" duas vezes perto. repetição de propósito (ritmo) passa; sem propósito, troque uma
+  INFO (linha 25): eco: "tela" duas vezes perto. repetição de propósito (ritmo) passa; sem propósito, troque uma
+  INFO (linha 26): eco: "vidro" duas vezes perto. repetição de propósito (ritmo) passa; sem propósito, troque uma
+  INFO (linha 34): eco: "fica" duas vezes perto. repetição de propósito (ritmo) passa; sem propósito, troque uma
+  INFO (linha 8): sigla ou palavra em maiúsculas: "TV" (6 vez(es)). a voz lê letra por letra ou como palavra? diga no mapa de pronúncia (a legenda continua igual)
+  resultado: 0 falha(s), 0 aviso(s)

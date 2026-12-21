@@ -1,0 +1,15 @@
+ARISTÓTELES · nota_gancho (corte em 60; quem decide entre os finalistas é o público)
+1.  86 PASSA  "Repara nos óculos da vó. Quantas cabeças você conta?" (9 palavras)
+     concreto 75 · você 100 · tensão 100 · curto 100 · elo mais fraco: concreto
+2.  82 PASSA  "Você tá numa chamada com a vó. Mas tem alguém a mais no vidro." (14 palavras)
+     concreto 75 · você 100 · tensão 100 · curto 75 · elo mais fraco: concreto
+3.  62 PASSA  "Você nunca devia ter virado a câmera pra TV." (9 palavras)
+     concreto 50 · você 100 · tensão 45 · curto 100 · elo mais fraco: tensão
+     conserto: abra uma pergunta ou um contraste que só o vídeo fecha ("mas", "quantas cabeças?", algo que não devia estar lá) ou diga o que se perde
+4.  26 CORTA  "Hoje eu vou contar o que aconteceu na chamada da vó." (11 palavras)
+     concreto 25 · você 0 · tensão 50 · curto 100 · elo mais fraco: você
+     FALHA: abre com saudação ou fórmula gasta
+     conserto: fale com quem assiste: "você", "repara", "olha" na primeira metade da frase
+5.  24 CORTA  "Na chamada de vídeo, a vó tem três cabeças no reflexo." (11 palavras)
+     concreto 60 · você 0 · tensão 0 · curto 100 · elo mais fraco: você
+     conserto: fale com quem assiste: "você", "repara", "olha" na primeira metade da frase

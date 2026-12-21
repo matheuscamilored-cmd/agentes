@@ -1,0 +1,87 @@
+{
+ "_nota": "Modelo da memória de série do ARISTÓTELES v1.0. Copie para a pasta da série, apague os exemplos e preencha. Confira com: python3 ARISTOTELES/scripts/conferir_serie.py serie.json",
+ "serie": "<nome>",
+ "versao": "1.0",
+ "promessa": "<o que quem segue ganha, em uma frase>",
+ "motor": "<o que gera conflito episódio após episódio; se acabar, a série acaba>",
+ "pergunta_da_serie": "<a pergunta grande; pode nunca ser respondida>",
+ "biblia_revisada_no_ep": 1,
+ "personagens": [
+  {
+   "id": "prota",
+   "nome": "<Nome>",
+   "apelidos": [],
+   "papel": "<protagonista>",
+   "fixo": [
+    "<o que nunca muda: jeito de falar, objeto, medo, idade>"
+   ],
+   "estado": {
+    "1": "<onde está e como está no fim do EP. 1>"
+   },
+   "sai_no_ep": null
+  }
+ ],
+ "regras": [
+  {
+   "id": "R1",
+   "texto": "<regra do mundo>",
+   "desde_ep": 1,
+   "palavras": [
+    "<palavra que aparece quando ela vale>"
+   ]
+  }
+ ],
+ "pistas": [
+  {
+   "id": "P1",
+   "texto": "<o detalhe>",
+   "tipo": "pista | promessa | misterio",
+   "plantada_ep": 1,
+   "paga_ep": null,
+   "palavras": [
+    "<palavras que o roteiro usa para plantar e pagar>"
+   ]
+  }
+ ],
+ "relacoes": [
+  {
+   "a": "prota",
+   "b": "<id>",
+   "nivel": {
+    "1": 30
+   }
+  }
+ ],
+ "episodios": [
+  {
+   "ep": 1,
+   "titulo": "<título>",
+   "tipo": "construcao | virada | alivio | climax",
+   "resumo": "<1 ou 2 frases: o que aconteceu e o que mudou>",
+   "roteiros": [
+    "ep01/roteiro.txt"
+   ],
+   "voto": {
+    "opcoes": [
+     {
+      "nome": "<opção 1>",
+      "custo": "<o que ela custa>",
+      "so_neste_caminho": [
+       "<palavra que só existe nela>"
+      ]
+     },
+     {
+      "nome": "<opção 2>",
+      "custo": "<o que ela custa>"
+     }
+    ],
+    "verdade": "<o que é verdade, decidido ANTES do voto>",
+    "planos": {
+     "<opção 1>": "<o que acontece no próximo se ela vencer>",
+     "<opção 2>": "<idem>"
+    },
+    "vencedor": null
+   }
+  }
+ ]
+}

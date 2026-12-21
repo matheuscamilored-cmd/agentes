@@ -1,0 +1,24 @@
+ARISTÓTELES · conferir_serie · Regras das 3h (até o EP. 3)
+  pistas abertas: P4
+  AVISO P1 · serie.json > pistas > P2
+      plantada no EP. 2 e paga no EP. 3
+      conserto: pista paga no mesmo episódio ou no seguinte vira explicação; segure pelo menos 2 episódios, ou chame de virada do episódio
+  AVISO V5 · serie.json > EP. 2 > voto > escada
+      opção sem custo
+      conserto: as duas opções custam algo (alguém que ele ama, tempo, um objeto); voto sem custo ou com resposta certa não divide o público
+  AVISO V5 · serie.json > EP. 2 > voto > elevador
+      opção sem custo
+      conserto: as duas opções custam algo (alguém que ele ama, tempo, um objeto); voto sem custo ou com resposta certa não divide o público
+  AVISO V6 · serie.json > EP. 2 > voto
+      o voto não diz qual é a verdade escondida
+      conserto: decida em "verdade" o que é verdade (quem ligou, o que está no escuro) ANTES do voto: é ela que faz as pistas pagarem nos dois caminhos
+  FALHA V1 · serie.json > EP. 3 > voto
+      a opção "descer" não tem o caminho escrito
+      conserto: escreva em "planos" o que acontece se ela vencer ANTES de publicar o voto: as pistas têm de pagar com qualquer vencedor
+  FALHA V1 · serie.json > EP. 3 > voto
+      a opção "voltar" não tem o caminho escrito
+      conserto: escreva em "planos" o que acontece se ela vencer ANTES de publicar o voto: as pistas têm de pagar com qualquer vencedor
+  AVISO V6 · serie.json > EP. 3 > voto
+      o voto não diz qual é a verdade escondida
+      conserto: decida em "verdade" o que é verdade (quem ligou, o que está no escuro) ANTES do voto: é ela que faz as pistas pagarem nos dois caminhos
+  resultado: 2 falha(s), 5 aviso(s)

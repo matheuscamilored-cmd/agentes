@@ -1,0 +1,210 @@
+{
+ "_nota": "Memória da série Regras das 3h (@regrasdas3h), montada pelo ARISTÓTELES v1.0 em 21/12/2026 a partir da Fórmula 3H v1.0, do EP03_A_ESCADA_v1_0.md e dos dois roteiros do EP. 3 (HERGE/rodadas/regras-das-3h/ep03). Rodada 1 do agente. Versão 1.1: o ARISTÓTELES decidiu a verdade do EP. 3 e escreveu os dois caminhos do EP. 4 (PROPOSTA, a aprovar pelo Matheus antes de gravar).",
+ "serie": "Regras das 3h",
+ "versao": "1.1",
+ "promessa": "Uma regra nova por noite. Você decide se ele sobrevive.",
+ "motor": "Uma coisa copia as pessoas do prédio e só precisa do seu nome; cada episódio traz uma regra nova que vira o relógio do perigo, e o público escolhe o caminho.",
+ "pergunta_da_serie": "O que é essa coisa e o que ela quer com o nome? (nunca responde)",
+ "biblia_revisada_no_ep": 3,
+ "personagens": [
+  {
+   "id": "dede",
+   "nome": "Você",
+   "apelidos": [
+    "Dedé"
+   ],
+   "papel": "protagonista, narrado em segunda pessoa",
+   "fixo": [
+    "a narração fala com você",
+    "o nome Dedé é a prova de identidade",
+    "mora no 9º andar"
+   ],
+   "estado": {
+    "3": "na escada, entre o 8º e o 7º, com o irmão pela mão"
+   }
+  },
+  {
+   "id": "irmao",
+   "nome": "Irmão",
+   "papel": "o irmão pequeno",
+   "fixo": [
+    "nunca larga o robô",
+    "o robô apita baixinho (motivo sonoro)"
+   ],
+   "estado": {
+    "3": "atendeu a ligação da 'mãe' no viva-voz"
+   }
+  },
+  {
+   "id": "mae",
+   "nome": "Mãe",
+   "papel": "a voz das regras",
+   "fixo": [
+    "ensinou as regras",
+    "está num voo pro outro lado do mundo desde o EP. 1"
+   ],
+   "estado": {
+    "3": "ligou dizendo que está na garagem (ou é a cópia)"
+   }
+  },
+  {
+   "id": "valdir",
+   "nome": "Valdir",
+   "apelidos": [
+    "Seu Valdir"
+   ],
+   "papel": "porteiro",
+   "fixo": [
+    "fica na portaria"
+   ],
+   "estado": {
+    "3": "a cópia dele chamou pelo nome no 9º; o de verdade está na portaria"
+   }
+  },
+  {
+   "id": "coisa",
+   "nome": "A coisa",
+   "papel": "a criatura",
+   "fixo": [
+    "copia gente conhecida e erra num detalhe",
+    "só precisa do seu nome",
+    "nunca se explica"
+   ]
+  }
+ ],
+ "regras": [
+  {
+   "id": "R3",
+   "texto": "Se a luz acender sozinha... não vai até ela.",
+   "desde_ep": 3,
+   "palavras": [
+    "luz",
+    "acende"
+   ]
+  }
+ ],
+ "pistas": [
+  {
+   "id": "P1",
+   "texto": "a mãe está num voo pro outro lado do mundo",
+   "tipo": "pista",
+   "plantada_ep": 1,
+   "paga_ep": 3,
+   "palavras": [
+    "avião",
+    "voo",
+    "outro lado do mundo"
+   ]
+  },
+  {
+   "id": "P2",
+   "texto": "o sensor da escada só acende quando alguém se mexe",
+   "tipo": "pista",
+   "plantada_ep": 2,
+   "paga_ep": 3,
+   "palavras": [
+    "luz de escada",
+    "se mexe"
+   ]
+  },
+  {
+   "id": "P3",
+   "texto": "a cópia do EP. 1 não sabia do robô",
+   "tipo": "pista",
+   "plantada_ep": 1,
+   "paga_ep": 3,
+   "palavras": [
+    "robô"
+   ]
+  },
+  {
+   "id": "P4",
+   "texto": "o que é a coisa e o que ela quer com o nome",
+   "tipo": "misterio",
+   "plantada_ep": 1,
+   "palavras": [
+    "nome"
+   ]
+  },
+  {
+   "id": "P5",
+   "texto": "o robô bipa mais rápido perto da coisa",
+   "tipo": "pista",
+   "plantada_ep": 1,
+   "palavras": [
+    "robô",
+    "bipa",
+    "apita"
+   ]
+  }
+ ],
+ "relacoes": [],
+ "episodios": [
+  {
+   "ep": 1,
+   "titulo": "O Nome",
+   "tipo": "virada",
+   "resumo": "A coisa copiou o irmão; o robô denunciou o irmão falso. Voto com resposta certa (Fórmula 3H): firmou o hábito, não dividiu."
+  },
+  {
+   "ep": 2,
+   "titulo": "O Escuro",
+   "tipo": "construcao",
+   "resumo": "Descer pelo elevador ou pela escada; abertura com resumo e o endereço perdeu metade do público aos 18 s (Fórmula 3H).",
+   "voto": {
+    "opcoes": [
+     {
+      "nome": "escada"
+     },
+     {
+      "nome": "elevador"
+     }
+    ],
+    "planos": {
+     "escada": "EP. 3 roteiro.txt",
+     "elevador": "EP. 3 roteiro_se_venceu_elevador.txt (cai na mesma escada em 10 s)"
+    },
+    "vencedor": "escada",
+    "verdade": "(não registrada na época; o EP. 3 tratou os dois caminhos como o mesmo andar da escada)"
+   }
+  },
+  {
+   "ep": 3,
+   "titulo": "A Escada",
+   "tipo": "virada",
+   "resumo": "A luz sobe a escada andar por andar; a 'mãe' liga dizendo que está na garagem, mas está num avião, e sabe do robô.",
+   "roteiros": [
+    "../../../HERGE/rodadas/regras-das-3h/ep03/roteiro.txt",
+    "../../../HERGE/rodadas/regras-das-3h/ep03/roteiro_se_venceu_elevador.txt"
+   ],
+   "voto": {
+    "opcoes": [
+     {
+      "nome": "descer",
+      "custo": "passar por quem está parado no escuro do sétimo"
+     },
+     {
+      "nome": "voltar",
+      "custo": "passar pelo Seu Valdir no nono"
+     }
+    ],
+    "verdade": "A ligação é a coisa, chamando do sétimo com o número da mãe (por isso o celular do sétimo tocou com o mesmo toque e parou quando ela falou). Ela soube do robô porque ouviu o bipe na escada (EP. 3, mãos dadas: \"O robô dele apita baixinho\"). A mãe de verdade continua no avião.",
+    "planos": {
+     "descer": "EP. 4 abre no escuro do sétimo, passando pelo contorno no corrimão; o robô bipa mais rápido quando ele está perto (o mesmo detector do EP. 1). Na garagem não há carro: só um celular no chão, aceso, \"MÃE · chamando\". A luz da garagem acende sozinha (regra nº 3 de novo). Custo pago: estão longe de casa, no lugar que a coisa escolheu. Regra nº 4 nasce aqui.",
+     "voltar": "EP. 4 abre subindo para o nono; o \"Seu Valdir\" está na porta do apartamento, de costas. O robô bipa mais rápido perto dele. Ele diz \"Dedé\" com a voz da mãe (a coisa errou o detalhe: trocou as vozes). Custo pago: o apartamento não é mais seguro, e o celular toca de novo lá embaixo. Regra nº 4 nasce aqui."
+    },
+    "pistas_que_pagam_nos_dois": [
+     "P3 (o robô): a coisa aprendeu ouvindo o bipe",
+     "o celular do sétimo: era ela",
+     "P1 (o avião): a mãe de verdade está no ar"
+    ]
+   }
+  },
+  {
+   "ep": 4,
+   "titulo": "(a definir pelo voto do EP. 3)",
+   "tipo": "virada",
+   "resumo": "PROPOSTA: ver os planos do voto do EP. 3."
+  }
+ ]
+}
