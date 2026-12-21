@@ -1,0 +1,19 @@
+# cota · cenario_a_tudo.json
+  LifeFit: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Zelo: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Linktor: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Holofote: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Estúdio de Vídeo: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Marmiteca: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Rumo: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Escola da Julia: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Catálogo 3D: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  Glow Summer Bronze: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  5 projeto(s) do Supabase x 1500 séries
+séries ativas de métricas: 7.900 de 10.000 (79%)
+execuções de teste de API (sites e rotinas): 86.400 de 100.000 (86,4%)
+usuários ativos: 1 de 3 (33,3%)
+AVISO  execuções de teste de API (sites e rotinas): 86.400 de 100.000 (86%). Acima da margem de 80%: qualquer crescimento passa do grátis.
+AVISO  [CONFERIR] series_por_teste = 40 é estimativa: troque pelo número da página Usage na 1ª semana.
+AVISO  [CONFERIR] series_por_supabase = 1500 é estimativa: troque pelo número da página Usage na 1ª semana.
+Cabe no grátis.

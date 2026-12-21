@@ -1,0 +1,31 @@
+{
+ "_leia": "Cenário B: só os projetos com sucesso (degrau 1 ou 2; exemplo com 3), site a cada 5 min em 2 locais, rotina a cada 5 min, 2 Supabase.",
+ "usuarios": 2,
+ "supabase_projetos": 2,
+ "testes": [
+  {
+   "nome": "Zelo",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 2
+  },
+  {
+   "nome": "Linktor",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 2
+  },
+  {
+   "nome": "Holofote",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 2
+  },
+  {
+   "nome": "Holofote · relógio",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  }
+ ]
+}

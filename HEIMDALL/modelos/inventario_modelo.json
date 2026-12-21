@@ -1,0 +1,9 @@
+{
+  "_leia": "HEIMDALL · inventário da vigia para o cota.py. Um teste por site ou rotina vigiada; estimativas [CONFERIR] até a 1ª semana ligada.",
+  "usuarios": 1,
+  "supabase_projetos": 0,
+  "testes": [
+    {"nome": "<site>", "url": "https://<site>", "tipo": "api", "a_cada_min": 5, "locais": 1}
+  ],
+  "estimativas": {}
+}

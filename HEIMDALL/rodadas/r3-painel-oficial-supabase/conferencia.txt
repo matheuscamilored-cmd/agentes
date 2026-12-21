@@ -1,0 +1,13 @@
+# conferir_painel · /tmp/quar/supagraf/dashboard.json
+93 painéis, 0 alertas · 0 FALHA, 56 AVISO
+
+Contagem por código:
+      1 AVISO  A3
+      1 AVISO  A5
+     54 AVISO  A6
+
+Primeiros avisos de cada código:
+AVISO  A3 fonte de dados com uid fixo (prometheus): troque por variável para subir noutra conta.
+AVISO  A5 93 painéis: é painel de diagnóstico. O de vigia tem até 8, cada um com uma pergunta.
+AVISO  A6 Connected clients: gráfico sem unidade (segundos, %, quantidade...).
+AVISO  A6 Managed Postgres connections: gráfico sem unidade (segundos, %, quantidade...).

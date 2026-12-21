@@ -1,0 +1,18 @@
+SET
+SET
+      rotina       |   quando    | ultimo_status | falhas_24h | minutos_desde 
+-------------------+-------------+---------------+------------+---------------
+ parada            | */5 * * * * | succeeded     |          0 |           120
+ lifefit-lembretes | 0 * * * *   | succeeded     |          0 |            40
+ holofote-relogio  | * * * * *   | succeeded     |          1 |             1
+(3 rows)
+
+psql:/tmp/conf.sql:5: ERROR:  permission denied for table conversas
+psql:/tmp/conf.sql:6: ERROR:  cannot insert into view "rotinas"
+DETAIL:  Views containing GROUP BY are not automatically updatable.
+HINT:  To enable inserting into the view, provide an INSTEAD OF INSERT trigger or an unconditional ON INSERT DO INSTEAD rule.
+ statement_timeout 
+-------------------
+ 0
+(1 row)
+

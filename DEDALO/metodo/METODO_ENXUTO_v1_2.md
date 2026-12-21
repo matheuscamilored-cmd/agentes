@@ -1,6 +1,6 @@
 # MÉTODO ENXUTO DA CASA: PROBLEMA, O QUE JÁ EXISTE, O MENOR LANÇAMENTO, O CLIENTE USANDO E A MELHORIA
 
-## Versão 1.1 (26/11/2026): o SELDON no ciclo, o procedimento Incorporar na etapa 2 (ferramenta de fora) e a bancada de testes medindo os próprios agentes (Híbrido XML + Markdown)
+## Versão 1.2 (21/12/2026): o cardápio de quando dá certo, com o degrau de confiabilidade do HEIMDALL (o Grafana e o SRE do Google) como uma das opções (Híbrido XML + Markdown)
 
 > **Função:** dar a todo produto, MVP, serviço, canal ou agente da casa o mesmo caminho curto: entender o problema e quem paga, ver o que já existe, lançar a menor coisa que prova a parte mais arriscada, olhar o cliente usando com números que decidem e, numa data marcada, melhorar, mudar de rota ou parar. Dono do método: **DÉDALO** (desde a v1.32). Quem aplica cada parte: seção 10.
 
@@ -9,6 +9,8 @@
 > **Fontes.** Eric Ries, *The Lean Startup* (2011; no Brasil, *A Startup Enxuta*), resumido de memória e escrito com palavras da casa, sem citação longa; o livro não foi relido nesta data. Post de @kobrenegocios no Instagram (13/11/2026), lido pela página pública em 26/11/2026. Regra "produto começa pelo comprador" (25/10/2026). MVPs da casa de 24/11/2026 (cookies, velas MACAJU, gerenciador de anúncios).
 
 > **Versão 1.1 (26/11/2026).** Três acréscimos, nada tirado: o **SELDON** (agente 41, simulador de público, PR #69) entra no ciclo entre as etapas 3 e 4, para ensaiar a peça antes de gastar (pedido de arquivos compartilhados dele); a etapa 2 ganha o caminho das **ferramentas de fora**, o procedimento Incorporar do DIÓGENES v1.2 (a régua que o Matheus deu no mesmo dia: não descartar nada útil, pegar, melhorar e trazer para dentro); e o ciclo dos próprios agentes ganha a **bancada** (`_skills/avaliar.py`, DÉDALO v1.36), que mede cada versão. É a onda 1 da revisão das coisas de fora.
+
+> **Versão 1.2 (21/12/2026).** Um acréscimo, nada tirado: a etapa 6 ganha a seção **8.5, o cardápio de quando dá certo**, a pedido do Matheus (*"Grafana (...) pesquise a respeito, agregue aos nossos agentes"*, *"deixa como uma das opções de expansão e melhoria para projetos que estão tendo sucesso"* e *"sre google, pesquise a respeito, agregue a nossos agentes"*, 21/12/2026). Entre as opções está o **degrau de confiabilidade** do HEIMDALL (agente 47): vigia, meta por jornada do cliente com orçamento de erro, alertas e o Grafana Cloud Free, só para projeto que passou na régua e tem gente dependendo. A tabela da seção 10 ganha a linha do HEIMDALL. Os 5 porquês (seção 9) passam a ter um irmão: o pós-incidente sem culpa do HEIMDALL, quando a falha é de sistema.
 
 ---
 
@@ -170,6 +172,21 @@ Depois que a hipótese de valor passou, escolha um motor principal e meça só o
 - **Indicação (motor que espalha):** cada cliente traz outros. Número: quantos novos clientes cada cliente traz.
 - **Anúncio pago:** o lucro que um cliente deixa ao longo do tempo paga o custo de trazê-lo. Número: lucro por cliente maior que o custo por cliente (MONETA faz a conta; HERMES mede o custo).
 
+### 8.5 Quando dá certo: o cardápio de expansão e melhoria (desde a v1.2)
+
+A decisão "perseverar" com os números acima da régua abre um cardápio. Escolha **uma ou duas** opções por ciclo, cada uma com o número que decide e a régua escrita antes, como em qualquer ciclo:
+
+| Opção | Quando faz sentido | Número que decide | Quem |
+| :---- | :---- | :---- | :---- |
+| Crescer pelo motor | O motor principal (8.4) já se paga | O número do motor (recompra, indicação, lucro por cliente x custo por cliente) | HERMES, MIDAS, MONETA |
+| Ampliar ou aproximar (8.2) | O cliente pede mais, ou uma parte do produto puxa o resto | Uso da parte nova pela turma | DÉDALO, PROMETEU |
+| Cuidar do custo e da margem | Cresce a venda e a margem cai | Margem por unidade e por cliente | MONETA, NESTOR |
+| **Subir o degrau de confiabilidade** | Software com gente dependendo: cliente pagando, rotina que roda para o cliente, a queda já custou dinheiro ou reclamação | Quedas que o cliente viu antes de nós; orçamento de erro gasto no mês | **HEIMDALL** (seção 8 dele: vigia, meta, Grafana Cloud Free), Thomas no código |
+| Automatizar o braçal | O dono faz a mesma tarefa toda semana na mão | Horas por mês devolvidas | HEIMDALL (sistemas), MACGYVER (tokens), Thomas |
+| Proteger | Cresce a exposição (mais clientes, mais dado) | Pendências de lei e de segurança zeradas | MURDOCK, Thomas |
+
+A confiabilidade não entra antes disso: projeto que ainda valida fica com o que a Vercel e o Supabase já mostram, e a atenção vai para a hipótese. Projeto que parou perde a vigia no mesmo dia.
+
 ## 9. O REGISTRO DO QUE APRENDEMOS (O CICLO NO PAPEL)
 
 Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e cada ciclo acrescenta uma linha no registro. O arquivo fica na pasta do assunto (por exemplo `agentes/mvp-cookies-gourmet/CICLO_cookies.md`), com nome e data.
@@ -215,6 +232,7 @@ Todo produto, MVP, serviço, canal ou campanha nova abre com o quadro abaixo, e 
 | O que já existe em ferramenta de fora: o que trazer, como e com que melhoria (procedimento Incorporar) | **DIÓGENES** | DIÓGENES v1.2, seção 11.9 |
 | Medir cada versão de agente: estrutura, gatilho e a bateria com e sem o agente (a bancada) | **DÉDALO** | DÉDALO v1.36, seção 15; `_skills/avaliar.py` |
 | Economia de tokens no próprio trabalho | MACGYVER | Corte vermelho nunca |
+| Quando dá certo em software: o degrau de confiabilidade (vigia, meta, orçamento de erro, alertas, Grafana) e o pós-incidente sem culpa | **HEIMDALL** | HEIMDALL v1.0, seções 8 a 14; Método 8.5 |
 
 ## 11. O CICLO NOS PRÓPRIOS AGENTES
 

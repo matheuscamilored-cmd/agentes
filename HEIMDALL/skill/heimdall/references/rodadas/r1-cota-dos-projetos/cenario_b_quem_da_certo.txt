@@ -1,0 +1,12 @@
+# cota · cenario_b_quem_da_certo.json
+  Zelo: api, a cada 5 min em 2 local(is) = 17.280 por mês
+  Linktor: api, a cada 5 min em 2 local(is) = 17.280 por mês
+  Holofote: api, a cada 5 min em 2 local(is) = 17.280 por mês
+  Holofote · relógio: api, a cada 5 min em 1 local(is) = 8.640 por mês
+  2 projeto(s) do Supabase x 1500 séries
+séries ativas de métricas: 3.280 de 10.000 (32,8%)
+execuções de teste de API (sites e rotinas): 60.480 de 100.000 (60,5%)
+usuários ativos: 2 de 3 (66,7%)
+AVISO  [CONFERIR] series_por_teste = 40 é estimativa: troque pelo número da página Usage na 1ª semana.
+AVISO  [CONFERIR] series_por_supabase = 1500 é estimativa: troque pelo número da página Usage na 1ª semana.
+Cabe no grátis.
