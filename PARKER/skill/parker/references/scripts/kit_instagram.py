@@ -10,6 +10,9 @@ Comandos (todos aceitam --json para a saída em JSON):
   maquina   guia de texto sem cara de máquina (aponta; não reescreve nem esconde nada)
   perfil    nota do perfil de 0 a 100 a partir das notas 0 a 2 da seção 8 do PARKER
   bombou    o que saiu da curva numa lista de posts (múltiplo sobre a mediana da conta)
+  funil     taxa de visita (visitas ao perfil / alcance) e taxa de seguir (seguidores / visitas) por Reel,
+            com a mediana da própria página e onde está o vazamento (desde a v1.19)
+  pagina    confere nome, bio, fixados e destaques contra o padrão de página de série (PARKER 9.1, v1.19)
   --testar  conferências internas
 
 Entrada de texto: arquivo, "-" (entrada padrão) ou o texto entre aspas. Limite de 200 mil caracteres.
@@ -674,6 +677,178 @@ def cmd_perfil(a):
         print('Refaça nesta ordem (mais pontos perdidos primeiro): ' + ', '.join(r['refazer_nesta_ordem']))
     print('Depois de refazer, dê a nota de novo e diga o número real, mesmo que não chegue a 100.')
 
+# ---------------------------------------------------------------- funil (desde a v1.19)
+
+REF_SEGUIR_FLICK = 13.5   # % visita -> seguir, média mensal da Flick (jan/2025, 4.078 contas) [SECUNDÁRIA], base I17
+
+
+def ler_post_funil(txt):
+    """'EP1=1578/60/8' -> ('EP1', 1578, 60, 8): alcance, visitas ao perfil, seguidores."""
+    if '=' not in txt or txt.count('/') != 2:
+        raise ValueError(f'"{txt}": use nome=alcance/visitas/seguidores (ex.: EP1=1578/60/8)')
+    nome, nums = txt.split('=', 1)
+    try:
+        a, v, s = (numero(x) for x in nums.split('/'))
+    except (TypeError, ValueError):
+        raise ValueError(f'"{txt}": alcance, visitas e seguidores são números')
+    if a is None or v is None or s is None or a <= 0 or v < 0 or s < 0:
+        raise ValueError(f'"{txt}": alcance maior que zero; visitas e seguidores sem número negativo')
+    return nome.strip(), a, v, s
+
+
+def analisar_funil(posts):
+    linhas = []
+    for nome, a, v, s in posts:
+        linhas.append({'post': nome, 'alcance': a, 'visitas': v, 'seguidores': s,
+                       'taxa_visita_pct': round(100 * v / a, 2),
+                       'taxa_seguir_pct': round(100 * s / v, 1) if v else None,
+                       'seguidores_por_1000': round(1000 * s / a, 2),
+                       'avisos': ([] if v <= a else ['mais visitas que alcance: confira o print']) +
+                                 ([] if s <= v else ['mais seguidores que visitas: parte seguiu direto no Reel'])})
+    tv = [l['taxa_visita_pct'] for l in linhas]
+    ts = [l['taxa_seguir_pct'] for l in linhas if l['taxa_seguir_pct'] is not None]
+    med_v = statistics.median(tv)
+    med_s = statistics.median(ts) if ts else None
+    for l in linhas:
+        onde = []
+        if len(linhas) >= 3:
+            if l['taxa_visita_pct'] < med_v:
+                onde.append('Reel (gancho, final sem motivo para ver mais)')
+            if l['taxa_seguir_pct'] is not None and med_s is not None and l['taxa_seguir_pct'] < med_s:
+                onde.append('perfil (bio, capas, fixados, destaques)')
+        l['abaixo_da_mediana_em'] = onde
+    total_v = sum(l['visitas'] for l in linhas)
+    total_s = sum(l['seguidores'] for l in linhas)
+    geral = round(100 * total_s / total_v, 1) if total_v else None
+    leitura = []
+    if len(linhas) < 3:
+        leitura.append('menos de 3 posts: sem mediana da página, compare só com a referência grossa')
+    if geral is not None and geral < REF_SEGUIR_FLICK:
+        leitura.append(f'taxa de seguir {geral}% abaixo de ~{REF_SEGUIR_FLICK}% (média Flick, régua grossa): '
+                       'arrume o perfil antes de mexer no vídeo (PARKER 9.1)')
+    elif geral is not None:
+        leitura.append(f'taxa de seguir {geral}% na média ou acima (~{REF_SEGUIR_FLICK}%): o perfil segura; '
+                       'mais seguidores vêm de mais visitas (gancho, final, mais Reels)')
+    return {'posts': linhas, 'mediana_visita_pct': med_v, 'mediana_seguir_pct': med_s,
+            'taxa_seguir_geral_pct': geral, 'leitura': leitura}
+
+
+def cmd_funil(a):
+    try:
+        r = analisar_funil([ler_post_funil(x) for x in a.posts])
+    except ValueError as e:
+        raise SystemExit(str(e))
+    if a.json:
+        return print(json.dumps(r, ensure_ascii=False, indent=2))
+    print('post        alcance  visitas  seguid.  visita%  seguir%  por 1.000')
+    for l in r['posts']:
+        ts = '—' if l['taxa_seguir_pct'] is None else f"{l['taxa_seguir_pct']:.1f}"
+        print(f"{l['post'][:10]:<10} {l['alcance']:>8.0f} {l['visitas']:>8.0f} {l['seguidores']:>8.0f} "
+              f"{l['taxa_visita_pct']:>8.2f} {ts:>8} {l['seguidores_por_1000']:>10.2f}")
+        for x in l['avisos'] + ['abaixo da mediana: ' + y for y in l['abaixo_da_mediana_em']]:
+            print('   - ' + x)
+    print(f"Mediana da página: visita {r['mediana_visita_pct']}%, seguir {r['mediana_seguir_pct']}%")
+    for x in r['leitura']:
+        print('Leitura: ' + x)
+    print('Uma mudança por vez; compare 7 dias contra os 7 anteriores (PARKER 8).')
+
+
+# ---------------------------------------------------------------- página de série (desde a v1.19)
+
+NOME_MAX = 30   # referência antiga; o app do Matheus aceitou 35 letras em 17/12/2026 (vira AVISO, não FALHA)
+BIO_MAX = 150
+BIO_DOBRA = 100  # letras que o perfil mostra antes do "mais": no Android do Matheus (17/12/2026) a bio de 140 cortou na ~106ª
+LARGURA_LINHA = 44  # letras por linha na tela do celular (no mesmo print couberam 45 e a 46ª quebrou); emoji conta 2
+GENEROS_PADRAO = ['terror', 'serie', 'série', 'historia', 'história', 'animado', 'animacao', 'animação', 'suspense',
+                  'misterio', 'mistério', 'humor', 'novela', 'curiosidade', 'receita', 'treino']
+RE_HORA = re.compile(r'(\b\d{1,2}\s?h\b|\b\d{1,2}:\d{2}\b|todo dia|todos os dias|toda (segunda|terça|terca|quarta|quinta|sexta)|'
+                     r'(segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo)s?\b)', re.I)
+RE_QUANDO_CONTEXTO = re.compile(r'(sa(i|em)\b|nov[oa]s?\b|epis[oó]dio|\bep\b|\btodo\b|\btoda\b|posta|estreia)', re.I)
+RE_INICIO = re.compile(r'(ep\.?\s?0?1\b|epis[oó]dio\s?(1|um)\b|comece|come[cç]a (por|aqui)|parte\s?1\b)', re.I)
+RE_COMENTA = re.compile(r'\bcoment(a|e|em)\b', re.I)
+
+
+def largura_tela(linha):
+    """Largura aproximada no celular: emoji e símbolo largo contam 2, seletor de variação não conta."""
+    n = 0
+    for ch in linha:
+        o = ord(ch)
+        if o in (0xFE0F, 0x200D):
+            continue
+        n += 2 if o >= 0x2300 else 1
+    return n
+
+
+def linhas_na_tela(bio):
+    """Linhas que a bio ocupa no perfil: cada linha escrita quebra a cada LARGURA_LINHA."""
+    return sum(max(1, -(-largura_tela(l) // LARGURA_LINHA)) for l in bio.splitlines() if l.strip())
+
+
+def checar_pagina(nome, bio, fixados=None, destaques=None, series=None, generos=None):
+    itens = []
+
+    def item(n, estado, msg):
+        itens.append({'item': n, 'estado': estado, 'msg': msg})
+
+    generos = [g.lower() for g in (generos or GENEROS_PADRAO)]
+    n_nome = len(nome)
+    if not any(g in sem_acento(nome.lower()) or g in nome.lower() for g in generos):
+        item('nome', 'FALHA', 'sem palavra de gênero que alguém buscaria (ex.: "• Terror animado")')
+    elif n_nome > NOME_MAX:
+        item('nome', 'AVISO', f'{n_nome} letras; o app aceitou 35 em 17/12/2026, mas nome longo pode cortar na busca e na tela: confira')
+    else:
+        item('nome', 'OK', f'{n_nome} de {NOME_MAX} letras, com palavra de busca')
+    n_bio = len(bio)
+    linhas = [l for l in bio.splitlines() if l.strip()]
+    item('bio_tamanho', 'OK' if n_bio <= BIO_MAX else 'FALHA', f'{n_bio} de {BIO_MAX} letras')
+    na_tela = linhas_na_tela(bio)
+    cabe = na_tela <= 4 and n_bio <= BIO_DOBRA
+    item('bio_linhas', 'OK' if cabe else 'FALHA',
+         f'{len(linhas)} linha(s) escritas, {na_tela} na tela, {n_bio} letras; '
+         + ('cabe sem o "mais"' if cabe else
+            f'o perfil corta com "mais" (cerca de {BIO_DOBRA} letras ou 4 linhas na tela) e esconde o fim da bio'))
+    frases = [f for f in re.split(r'[.!?\n]+', bio) if f.strip()]
+    quando = any(RE_HORA.search(f) and RE_QUANDO_CONTEXTO.search(f) for f in frases)
+    item('bio_quando', 'OK' if quando else 'FALHA',
+         'diz quando sai episódio' if quando else 'não diz quando sai episódio (dia ou hora fixa, na mesma frase)')
+    item('bio_inicio', 'OK' if RE_INICIO.search(bio) else 'FALHA',
+         'aponta por onde começar' if RE_INICIO.search(bio) else 'não diz por onde começar ("Comece pelo EP. 1 fixado")')
+    item('bio_sem_voto', 'FALHA' if RE_COMENTA.search(bio) else 'OK',
+         'pede comentário na bio: o voto mora no vídeo' if RE_COMENTA.search(bio) else 'sem pedido de comentário')
+    if fixados is not None:
+        fx = [f.strip() for f in fixados if f.strip()]
+        tem_porta = any(re.search(r'comece|trailer|come[cç]a', f, re.I) for f in fx)
+        estado = 'OK' if len(fx) == 3 and tem_porta else 'FALHA'
+        item('fixados', estado, f'{len(fx)} de 3' + ('' if tem_porta else '; falta o "Comece aqui"'))
+    if destaques is not None:
+        ds = [d.strip() for d in destaques if d.strip()]
+        faltam = [s for s in (series or []) if not any(sem_acento(s.lower()) in sem_acento(d.lower()) for d in ds)]
+        porta = any(re.search(r'comece|come[cç]a', d, re.I) for d in ds)
+        longos = [d for d in ds if len(d) > 16]
+        msg = []
+        if not porta:
+            msg.append('falta "Comece aqui"')
+        if faltam:
+            msg.append('falta destaque da série: ' + ', '.join(faltam))
+        if longos:
+            msg.append('nome com mais de 16 letras: ' + ', '.join(longos))
+        item('destaques', 'FALHA' if msg else 'OK', '; '.join(msg) or f'{len(ds)} destaques, um por série')
+    falhas = sum(1 for i in itens if i['estado'] == 'FALHA')
+    return {'itens': itens, 'falhas': falhas}
+
+
+def cmd_pagina(a):
+    r = checar_pagina(a.nome, ler_texto(a.bio), a.fixados.split(',') if a.fixados else None,
+                      a.destaques.split(',') if a.destaques else None,
+                      [s.strip() for s in a.series.split(',')] if a.series else None,
+                      [g.strip() for g in a.generos.split(',')] if a.generos else None)
+    if a.json:
+        return print(json.dumps(r, ensure_ascii=False, indent=2))
+    for i in r['itens']:
+        print(f"{i['estado']:<6}{i['item']:<14}{i['msg']}")
+    print(f"{r['falhas']} falha(s). Padrão: PARKER 9.1 (página de série).")
+
+
 
 # ---------------------------------------------------------------- bombou
 
@@ -962,6 +1137,46 @@ def testar():
     ok(open(alvo, encoding='utf-8').read() == 'c', 'sobrescreve só com a opção')
     os.remove(alvo)
     os.rmdir(d)
+    # funil (v1.19)
+    rf = analisar_funil([('EP1', 1578, 60, 8), ('EP2', 117, 2, 0), ('EP3', 900, 30, 2)])
+    ok(rf['posts'][0]['taxa_visita_pct'] == 3.8 and rf['posts'][0]['taxa_seguir_pct'] == 13.3, 'funil: taxas do EP1')
+    ok(rf['posts'][0]['seguidores_por_1000'] == 5.07, 'funil: 8 em 1.578 = 5,07 por 1.000')
+    ok(any('abaixo' in x for x in rf['leitura']), 'funil: geral abaixo da referência dito')
+    rm = analisar_funil([('A', 1000, 40, 6), ('B', 1000, 20, 3), ('C', 1000, 50, 2)])
+    onde_c = ' '.join(rm['posts'][2]['abaixo_da_mediana_em'])
+    ok('perfil' in onde_c and 'Reel' not in onde_c, 'funil: vazamento no perfil apontado (C)')
+    ok('Reel' in ' '.join(rm['posts'][1]['abaixo_da_mediana_em']), 'funil: vazamento no Reel apontado (B)')
+    ok('seguiu direto' in ' '.join(analisar_funil([('X', 100, 1, 3)])['posts'][0]['avisos']), 'funil: seguir direto no Reel')
+    try:
+        ler_post_funil('EP1=1578/60')
+        ok(False, 'funil: formato errado recusa')
+    except ValueError:
+        ok(True, 'funil: formato errado recusa')
+    # página de série (v1.19)
+    boa = checar_pagina('Regras das 3h • Terror animado',
+                        '🗳️ Você decide o que acontece\n⏰ Episódios às 8h, 18h e 20h\n👇 Comece pelo EP. 1 fixado',
+                        ['Comece aqui', 'Skinwalker EP1', 'Festa EP1'], ['Comece aqui', 'Skinwalker', 'Festa do Pijama'],
+                        ['Skinwalker', 'Festa do Pijama'])
+    ok(boa['falhas'] == 0, 'pagina: o padrão do @regrasdas3h passa')
+    sem3h = checar_pagina('Contos de Terror • Você Decide',
+                          '🩸 Terror animado em que VOCÊ decide\n⏰ Episódios às 8h, 18h e 20h\n👇 Comece pelos fixados',
+                          ['Comece aqui', 'Ainda não acabou', 'Aconteceu com você'],
+                          ['Comece aqui', 'Skinwalker', 'Festa do Pijama', 'Depois do Flash', 'Votações'],
+                          ['Skinwalker', 'Festa do Pijama', 'Depois do Flash'])
+    ok(sem3h['falhas'] == 0, 'pagina: nome e bio sem as 3h (17/12/2026 22h49) passam')
+    velha = checar_pagina('Regras das 3h', 'Histórias de terror às 3h. Uma regra por vídeo. Você decide o que acontece. '
+                          'Comenta 1, 2 ou 3.', [], [], ['Skinwalker'])
+    nomes_falha = {i['item'] for i in velha['itens'] if i['estado'] == 'FALHA'}
+    ok({'nome', 'bio_quando', 'bio_inicio', 'bio_sem_voto', 'fixados', 'destaques'} <= nomes_falha,
+       'pagina: a bio antiga falha onde deve (\"às 3h\" é o mundo da história, não o horário do episódio)')
+    ok(checar_pagina('x' * 31 + ' terror', 'b')['itens'][0]['estado'] == 'AVISO', 'pagina: nome acima de 30 é aviso')
+    ok(checar_pagina('x' * 31, 'b')['itens'][0]['estado'] == 'FALHA', 'pagina: nome sem gênero falha')
+    cortou = checar_pagina('Regras das 3h • Animações de Terror',
+                           'Séries de terror animadas. Você escolhe o que acontece.\n'
+                           'As histórias acontecem às 3h. Episódios às 8h, 18h e 20h.\n👇 Comece pelo EP. 1 fixado')
+    ok([i for i in cortou['itens'] if i['item'] == 'bio_linhas'][0]['estado'] == 'FALHA',
+       'pagina: a bio de 140 letras que cortou no print de 17/12/2026 falha')
+    ok(linhas_na_tela('Séries de terror animadas. Você escolhe o que acontece.') == 2, 'pagina: linha de 55 letras quebra em 2')
     # entrada grande
     try:
         ler_texto('x' * (LIMITE_ENTRADA + 1))
@@ -999,6 +1214,15 @@ def main(argv=None):
     m.add_argument('texto', help='texto (arquivo, - ou texto)')
     pf = sub.add_parser('perfil', help='nota do perfil de 0 a 100')
     pf.add_argument('notas', nargs='+', help='item=nota (0, 1 ou 2): ' + ' '.join(x[0] for x in PESOS_PERFIL))
+    fu = sub.add_parser('funil', help='taxa de visita e taxa de seguir por Reel (desde a v1.19)')
+    fu.add_argument('posts', nargs='+', help='nome=alcance/visitas/seguidores, ex.: EP1=1578/60/8')
+    pg = sub.add_parser('pagina', help='confere a página contra o padrão de página de série (desde a v1.19)')
+    pg.add_argument('--nome', required=True, help='campo nome do perfil')
+    pg.add_argument('--bio', required=True, help='bio (arquivo, - ou texto)')
+    pg.add_argument('--fixados', help='os posts fixados, separados por vírgula')
+    pg.add_argument('--destaques', help='nomes dos destaques, separados por vírgula')
+    pg.add_argument('--series', help='séries ativas da página, separadas por vírgula')
+    pg.add_argument('--generos', help='palavras de gênero aceitas no nome (padrão: terror, série, história...)')
     bo = sub.add_parser('bombou', help='o que saiu da curva numa lista de posts')
     bo.add_argument('arquivo', help='CSV ou TSV com cabeçalho (conta, seguidores, mediana, views, gancho...) ou -')
     bo.add_argument('--saida', help='grava o relatório em arquivo .md (na pasta do projeto)')
@@ -1007,7 +1231,8 @@ def main(argv=None):
         s.add_argument('--json', action='store_true', help='saída em JSON')
     a = p.parse_args(argv)
     {'gancho': cmd_gancho, 'formulas': cmd_formulas, 'batidas': cmd_batidas, 'legenda': cmd_legenda,
-     'maquina': cmd_maquina, 'perfil': cmd_perfil, 'bombou': cmd_bombou}[a.cmd](a)
+     'maquina': cmd_maquina, 'perfil': cmd_perfil, 'bombou': cmd_bombou, 'funil': cmd_funil,
+     'pagina': cmd_pagina}[a.cmd](a)
     return 0
 
 

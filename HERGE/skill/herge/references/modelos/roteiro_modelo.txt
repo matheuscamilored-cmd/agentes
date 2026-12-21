@@ -4,6 +4,11 @@
 # # vozes: narrador=br3, nina=br4
 # fonte: peça de impressora 3D comum, camada de 0,2 mm (base do HERGÉ, seção 6)
 # final: laço
+# Gancho com contexto (HERGÉ 8.22, regra do Matheus de 17/12/2026): o normal que quem vê já entende + o que foge dele.
+# contexto: sociedade, criado (dito numa fala curta antes da quebra) ou tela (mostrado na imagem). Ponha o "# quebra:"
+# na linha logo antes da fala em que o padrão se quebra (aqui, a 1ª fala).
+# contexto: sociedade: peça de plástico parece lisa
+# quebra: de perto, ela é feita de listras
 # Episódio de série (HERGÉ 8.15): tire o "# " das linhas abaixo e termine com o cartão de seguir (# final: seguir).
 # # serie: nome da série · ep 2
 # # votacao: sim
