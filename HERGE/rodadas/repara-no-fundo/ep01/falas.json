@@ -1,0 +1,1825 @@
+{
+ "falas": [
+  {
+   "t": 0.15,
+   "fim": 3.708,
+   "texto": "Repara nos óculos da vó. Quantas cabeças você conta?",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Repara",
+     "t": 0.16,
+     "fim": 0.697
+    },
+    {
+     "texto": "nos",
+     "t": 0.697,
+     "fim": 0.876
+    },
+    {
+     "texto": "óculos",
+     "t": 0.876,
+     "fim": 1.412
+    },
+    {
+     "texto": "da",
+     "t": 1.412,
+     "fim": 1.591
+    },
+    {
+     "texto": "vó.",
+     "t": 1.591,
+     "fim": 1.77
+    },
+    {
+     "texto": "Quantas",
+     "t": 2.04,
+     "fim": 2.398
+    },
+    {
+     "texto": "cabeças",
+     "t": 2.398,
+     "fim": 2.934
+    },
+    {
+     "texto": "você",
+     "t": 2.934,
+     "fim": 3.292
+    },
+    {
+     "texto": "conta?",
+     "t": 3.292,
+     "fim": 3.65
+    }
+   ]
+  },
+  {
+   "t": 4.928,
+   "fim": 8.001,
+   "texto": "Três. Mas na sala só tem você e a sua irmã, a Nina.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Três.",
+     "t": 4.938,
+     "fim": 5.116
+    },
+    {
+     "texto": "Mas",
+     "t": 5.116,
+     "fim": 5.294
+    },
+    {
+     "texto": "na",
+     "t": 5.294,
+     "fim": 5.471
+    },
+    {
+     "texto": "sala",
+     "t": 5.471,
+     "fim": 5.826
+    },
+    {
+     "texto": "só",
+     "t": 5.826,
+     "fim": 6.004
+    },
+    {
+     "texto": "tem",
+     "t": 6.004,
+     "fim": 6.182
+    },
+    {
+     "texto": "você",
+     "t": 6.182,
+     "fim": 6.537
+    },
+    {
+     "texto": "e",
+     "t": 6.537,
+     "fim": 6.715
+    },
+    {
+     "texto": "a",
+     "t": 6.715,
+     "fim": 6.892
+    },
+    {
+     "texto": "sua",
+     "t": 6.892,
+     "fim": 7.07
+    },
+    {
+     "texto": "irmã,",
+     "t": 7.07,
+     "fim": 7.425
+    },
+    {
+     "texto": "a",
+     "t": 7.425,
+     "fim": 7.603
+    },
+    {
+     "texto": "Nina.",
+     "t": 7.603,
+     "fim": 7.958
+    }
+   ]
+  },
+  {
+   "t": 8.221,
+   "fim": 12.553,
+   "texto": "Seus pais trabalham de noite. E às onze, a vó sempre liga pra Nina.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Seus",
+     "t": 8.231,
+     "fim": 8.458
+    },
+    {
+     "texto": "pais",
+     "t": 8.458,
+     "fim": 8.684
+    },
+    {
+     "texto": "trabalham",
+     "t": 8.684,
+     "fim": 9.363
+    },
+    {
+     "texto": "de",
+     "t": 9.363,
+     "fim": 9.589
+    },
+    {
+     "texto": "noite.",
+     "t": 9.589,
+     "fim": 10.041
+    },
+    {
+     "texto": "E",
+     "t": 10.331,
+     "fim": 10.497
+    },
+    {
+     "texto": "às",
+     "t": 10.497,
+     "fim": 10.664
+    },
+    {
+     "texto": "onze,",
+     "t": 10.664,
+     "fim": 10.996
+    },
+    {
+     "texto": "a",
+     "t": 10.996,
+     "fim": 11.162
+    },
+    {
+     "texto": "vó",
+     "t": 11.162,
+     "fim": 11.328
+    },
+    {
+     "texto": "sempre",
+     "t": 11.328,
+     "fim": 11.661
+    },
+    {
+     "texto": "liga",
+     "t": 11.661,
+     "fim": 11.993
+    },
+    {
+     "texto": "pra",
+     "t": 11.993,
+     "fim": 12.159
+    },
+    {
+     "texto": "Nina.",
+     "t": 12.159,
+     "fim": 12.491
+    }
+   ]
+  },
+  {
+   "t": 12.773,
+   "fim": 15.762,
+   "texto": "Boa noite, meu anjo. Lembra das regras da vó?",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "Boa",
+     "t": 12.783,
+     "fim": 13.011
+    },
+    {
+     "texto": "noite,",
+     "t": 13.011,
+     "fim": 13.468
+    },
+    {
+     "texto": "meu",
+     "t": 13.468,
+     "fim": 13.696
+    },
+    {
+     "texto": "anjo.",
+     "t": 13.696,
+     "fim": 14.153
+    },
+    {
+     "texto": "Lembra",
+     "t": 14.403,
+     "fim": 14.78
+    },
+    {
+     "texto": "das",
+     "t": 14.78,
+     "fim": 14.968
+    },
+    {
+     "texto": "regras",
+     "t": 14.968,
+     "fim": 15.345
+    },
+    {
+     "texto": "da",
+     "t": 15.345,
+     "fim": 15.534
+    },
+    {
+     "texto": "vó?",
+     "t": 15.534,
+     "fim": 15.723
+    }
+   ]
+  },
+  {
+   "t": 15.982,
+   "fim": 19.611,
+   "texto": "O que aparece no vidro e não aparece na sala... já entrou.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "O",
+     "t": 15.992,
+     "fim": 16.14
+    },
+    {
+     "texto": "que",
+     "t": 16.14,
+     "fim": 16.288
+    },
+    {
+     "texto": "aparece",
+     "t": 16.288,
+     "fim": 16.879
+    },
+    {
+     "texto": "no",
+     "t": 16.879,
+     "fim": 17.026
+    },
+    {
+     "texto": "vidro",
+     "t": 17.026,
+     "fim": 17.322
+    },
+    {
+     "texto": "e",
+     "t": 17.322,
+     "fim": 17.47
+    },
+    {
+     "texto": "não",
+     "t": 17.47,
+     "fim": 17.618
+    },
+    {
+     "texto": "aparece",
+     "t": 17.618,
+     "fim": 18.209
+    },
+    {
+     "texto": "na",
+     "t": 18.209,
+     "fim": 18.356
+    },
+    {
+     "texto": "sala...",
+     "t": 18.356,
+     "fim": 18.652
+    },
+    {
+     "texto": "já",
+     "t": 18.932,
+     "fim": 19.149
+    },
+    {
+     "texto": "entrou.",
+     "t": 19.149,
+     "fim": 19.582
+    }
+   ]
+  },
+  {
+   "t": 19.831,
+   "fim": 22.646,
+   "texto": "Se acontecer, tira a Nina de perto do vidro.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "Se",
+     "t": 19.841,
+     "fim": 20.015
+    },
+    {
+     "texto": "acontecer,",
+     "t": 20.015,
+     "fim": 20.71
+    },
+    {
+     "texto": "tira",
+     "t": 20.71,
+     "fim": 21.057
+    },
+    {
+     "texto": "a",
+     "t": 21.057,
+     "fim": 21.231
+    },
+    {
+     "texto": "Nina",
+     "t": 21.231,
+     "fim": 21.578
+    },
+    {
+     "texto": "de",
+     "t": 21.578,
+     "fim": 21.752
+    },
+    {
+     "texto": "perto",
+     "t": 21.752,
+     "fim": 22.1
+    },
+    {
+     "texto": "do",
+     "t": 22.1,
+     "fim": 22.273
+    },
+    {
+     "texto": "vidro.",
+     "t": 22.273,
+     "fim": 22.621
+    }
+   ]
+  },
+  {
+   "t": 22.866,
+   "fim": 25.961,
+   "texto": "E nunca deixa um vidro olhar pro outro. Vira porta.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "E",
+     "t": 22.876,
+     "fim": 23.042
+    },
+    {
+     "texto": "nunca",
+     "t": 23.042,
+     "fim": 23.375
+    },
+    {
+     "texto": "deixa",
+     "t": 23.375,
+     "fim": 23.707
+    },
+    {
+     "texto": "um",
+     "t": 23.707,
+     "fim": 23.873
+    },
+    {
+     "texto": "vidro",
+     "t": 23.873,
+     "fim": 24.205
+    },
+    {
+     "texto": "olhar",
+     "t": 24.205,
+     "fim": 24.538
+    },
+    {
+     "texto": "pro",
+     "t": 24.538,
+     "fim": 24.704
+    },
+    {
+     "texto": "outro.",
+     "t": 24.704,
+     "fim": 25.036
+    },
+    {
+     "texto": "Vira",
+     "t": 25.246,
+     "fim": 25.591
+    },
+    {
+     "texto": "porta.",
+     "t": 25.591,
+     "fim": 25.936
+    }
+   ]
+  },
+  {
+   "t": 26.981,
+   "fim": 30.025,
+   "texto": "Você acha graça. Até olhar pra TV apagada.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 26.991,
+     "fim": 27.378
+    },
+    {
+     "texto": "acha",
+     "t": 27.378,
+     "fim": 27.764
+    },
+    {
+     "texto": "graça.",
+     "t": 27.764,
+     "fim": 28.151
+    },
+    {
+     "texto": "Até",
+     "t": 28.331,
+     "fim": 28.665
+    },
+    {
+     "texto": "olhar",
+     "t": 28.665,
+     "fim": 28.999
+    },
+    {
+     "texto": "pra",
+     "t": 28.999,
+     "fim": 29.166
+    },
+    {
+     "texto": "TV",
+     "t": 29.166,
+     "fim": 29.333
+    },
+    {
+     "texto": "apagada.",
+     "t": 29.333,
+     "fim": 30.001
+    }
+   ]
+  },
+  {
+   "t": 30.845,
+   "fim": 33.317,
+   "texto": "No reflexo, tem um chinelo no tapete.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "No",
+     "t": 30.855,
+     "fim": 31.042
+    },
+    {
+     "texto": "reflexo,",
+     "t": 31.042,
+     "fim": 31.606
+    },
+    {
+     "texto": "tem",
+     "t": 31.606,
+     "fim": 31.793
+    },
+    {
+     "texto": "um",
+     "t": 31.793,
+     "fim": 31.981
+    },
+    {
+     "texto": "chinelo",
+     "t": 31.981,
+     "fim": 32.544
+    },
+    {
+     "texto": "no",
+     "t": 32.544,
+     "fim": 32.732
+    },
+    {
+     "texto": "tapete.",
+     "t": 32.732,
+     "fim": 33.295
+    }
+   ]
+  },
+  {
+   "t": 33.537,
+   "fim": 35.472,
+   "texto": "No tapete de verdade...",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "No",
+     "t": 33.547,
+     "fim": 33.781
+    },
+    {
+     "texto": "tapete",
+     "t": 33.781,
+     "fim": 34.482
+    },
+    {
+     "texto": "de",
+     "t": 34.482,
+     "fim": 34.716
+    },
+    {
+     "texto": "verdade...",
+     "t": 34.716,
+     "fim": 35.417
+    }
+   ]
+  },
+  {
+   "t": 36.492,
+   "fim": 37.134,
+   "texto": "nada.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "nada.",
+     "t": 36.502,
+     "fim": 37.112
+    }
+   ]
+  },
+  {
+   "t": 38.154,
+   "fim": 40.669,
+   "texto": "Você volta pra TV. O chinelo sumiu.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 38.164,
+     "fim": 38.601
+    },
+    {
+     "texto": "volta",
+     "t": 38.601,
+     "fim": 39.038
+    },
+    {
+     "texto": "pra",
+     "t": 39.038,
+     "fim": 39.256
+    },
+    {
+     "texto": "TV.",
+     "t": 39.256,
+     "fim": 39.474
+    },
+    {
+     "texto": "O",
+     "t": 39.644,
+     "fim": 39.809
+    },
+    {
+     "texto": "chinelo",
+     "t": 39.809,
+     "fim": 40.304
+    },
+    {
+     "texto": "sumiu.",
+     "t": 40.304,
+     "fim": 40.634
+    }
+   ]
+  },
+  {
+   "t": 41.489,
+   "fim": 44.441,
+   "texto": "Tá no vidro da janela. Bem de frente pra TV.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Tá",
+     "t": 41.499,
+     "fim": 41.659
+    },
+    {
+     "texto": "no",
+     "t": 41.659,
+     "fim": 41.819
+    },
+    {
+     "texto": "vidro",
+     "t": 41.819,
+     "fim": 42.139
+    },
+    {
+     "texto": "da",
+     "t": 42.139,
+     "fim": 42.299
+    },
+    {
+     "texto": "janela.",
+     "t": 42.299,
+     "fim": 42.779
+    },
+    {
+     "texto": "Bem",
+     "t": 42.989,
+     "fim": 43.222
+    },
+    {
+     "texto": "de",
+     "t": 43.222,
+     "fim": 43.455
+    },
+    {
+     "texto": "frente",
+     "t": 43.455,
+     "fim": 43.922
+    },
+    {
+     "texto": "pra",
+     "t": 43.922,
+     "fim": 44.155
+    },
+    {
+     "texto": "TV.",
+     "t": 44.155,
+     "fim": 44.389
+    }
+   ]
+  },
+  {
+   "t": 45.661,
+   "fim": 47.462,
+   "texto": "É só a Nina, rindo pra vó.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "É",
+     "t": 45.671,
+     "fim": 45.852
+    },
+    {
+     "texto": "só",
+     "t": 45.852,
+     "fim": 46.033
+    },
+    {
+     "texto": "a",
+     "t": 46.033,
+     "fim": 46.214
+    },
+    {
+     "texto": "Nina,",
+     "t": 46.214,
+     "fim": 46.576
+    },
+    {
+     "texto": "rindo",
+     "t": 46.576,
+     "fim": 46.938
+    },
+    {
+     "texto": "pra",
+     "t": 46.938,
+     "fim": 47.119
+    },
+    {
+     "texto": "vó.",
+     "t": 47.119,
+     "fim": 47.301
+    }
+   ]
+  },
+  {
+   "t": 47.682,
+   "fim": 50.054,
+   "texto": "Sentada bem na frente da TV.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Sentada",
+     "t": 47.692,
+     "fim": 48.459
+    },
+    {
+     "texto": "bem",
+     "t": 48.459,
+     "fim": 48.715
+    },
+    {
+     "texto": "na",
+     "t": 48.715,
+     "fim": 48.97
+    },
+    {
+     "texto": "frente",
+     "t": 48.97,
+     "fim": 49.481
+    },
+    {
+     "texto": "da",
+     "t": 49.481,
+     "fim": 49.737
+    },
+    {
+     "texto": "TV.",
+     "t": 49.737,
+     "fim": 49.992
+    }
+   ]
+  },
+  {
+   "t": 51.874,
+   "fim": 52.748,
+   "texto": "Você viu?",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 51.884,
+     "fim": 52.444
+    },
+    {
+     "texto": "viu?",
+     "t": 52.444,
+     "fim": 52.724
+    }
+   ]
+  },
+  {
+   "t": 53.568,
+   "fim": 56.438,
+   "texto": "Atrás dela, no reflexo, tem alguém curvado.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Atrás",
+     "t": 53.578,
+     "fim": 53.957
+    },
+    {
+     "texto": "dela,",
+     "t": 53.957,
+     "fim": 54.336
+    },
+    {
+     "texto": "no",
+     "t": 54.336,
+     "fim": 54.525
+    },
+    {
+     "texto": "reflexo,",
+     "t": 54.525,
+     "fim": 55.093
+    },
+    {
+     "texto": "tem",
+     "t": 55.093,
+     "fim": 55.282
+    },
+    {
+     "texto": "alguém",
+     "t": 55.282,
+     "fim": 55.85
+    },
+    {
+     "texto": "curvado.",
+     "t": 55.85,
+     "fim": 56.418
+    }
+   ]
+  },
+  {
+   "t": 56.658,
+   "fim": 58.171,
+   "texto": "A Nina não vê nada.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "A",
+     "t": 56.668,
+     "fim": 56.88
+    },
+    {
+     "texto": "Nina",
+     "t": 56.88,
+     "fim": 57.303
+    },
+    {
+     "texto": "não",
+     "t": 57.303,
+     "fim": 57.514
+    },
+    {
+     "texto": "vê",
+     "t": 57.514,
+     "fim": 57.725
+    },
+    {
+     "texto": "nada.",
+     "t": 57.725,
+     "fim": 58.148
+    }
+   ]
+  },
+  {
+   "t": 58.991,
+   "fim": 61.667,
+   "texto": "Vira a câmera pra Nina, deixa eu ver ela.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "Vira",
+     "t": 59.001,
+     "fim": 59.34
+    },
+    {
+     "texto": "a",
+     "t": 59.34,
+     "fim": 59.509
+    },
+    {
+     "texto": "câmera",
+     "t": 59.509,
+     "fim": 60.017
+    },
+    {
+     "texto": "pra",
+     "t": 60.017,
+     "fim": 60.186
+    },
+    {
+     "texto": "Nina,",
+     "t": 60.186,
+     "fim": 60.525
+    },
+    {
+     "texto": "deixa",
+     "t": 60.525,
+     "fim": 60.864
+    },
+    {
+     "texto": "eu",
+     "t": 60.864,
+     "fim": 61.033
+    },
+    {
+     "texto": "ver",
+     "t": 61.033,
+     "fim": 61.202
+    },
+    {
+     "texto": "ela.",
+     "t": 61.202,
+     "fim": 61.541
+    }
+   ]
+  },
+  {
+   "t": 61.887,
+   "fim": 63.326,
+   "texto": "Você vira devagar.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 61.897,
+     "fim": 62.274
+    },
+    {
+     "texto": "vira",
+     "t": 62.274,
+     "fim": 62.651
+    },
+    {
+     "texto": "devagar.",
+     "t": 62.651,
+     "fim": 63.217
+    }
+   ]
+  },
+  {
+   "t": 64.346,
+   "fim": 68.512,
+   "texto": "A TV entra no fundo da chamada... e o sofá do reflexo tá vazio.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "A",
+     "t": 64.356,
+     "fim": 64.541
+    },
+    {
+     "texto": "TV",
+     "t": 64.541,
+     "fim": 64.725
+    },
+    {
+     "texto": "entra",
+     "t": 64.725,
+     "fim": 65.095
+    },
+    {
+     "texto": "no",
+     "t": 65.095,
+     "fim": 65.279
+    },
+    {
+     "texto": "fundo",
+     "t": 65.279,
+     "fim": 65.648
+    },
+    {
+     "texto": "da",
+     "t": 65.648,
+     "fim": 65.833
+    },
+    {
+     "texto": "chamada...",
+     "t": 65.833,
+     "fim": 66.386
+    },
+    {
+     "texto": "e",
+     "t": 66.656,
+     "fim": 66.822
+    },
+    {
+     "texto": "o",
+     "t": 66.822,
+     "fim": 66.987
+    },
+    {
+     "texto": "sofá",
+     "t": 66.987,
+     "fim": 67.318
+    },
+    {
+     "texto": "do",
+     "t": 67.318,
+     "fim": 67.484
+    },
+    {
+     "texto": "reflexo",
+     "t": 67.484,
+     "fim": 67.98
+    },
+    {
+     "texto": "tá",
+     "t": 67.98,
+     "fim": 68.145
+    },
+    {
+     "texto": "vazio.",
+     "t": 68.145,
+     "fim": 68.476
+    }
+   ]
+  },
+  {
+   "t": 69.332,
+   "fim": 71.135,
+   "texto": "Ele sumiu. Você solta o ar.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Ele",
+     "t": 69.342,
+     "fim": 69.692
+    },
+    {
+     "texto": "sumiu.",
+     "t": 69.692,
+     "fim": 70.042
+    },
+    {
+     "texto": "Você",
+     "t": 70.042,
+     "fim": 70.392
+    },
+    {
+     "texto": "solta",
+     "t": 70.392,
+     "fim": 70.742
+    },
+    {
+     "texto": "o",
+     "t": 70.742,
+     "fim": 70.917
+    },
+    {
+     "texto": "ar.",
+     "t": 70.917,
+     "fim": 71.092
+    }
+   ]
+  },
+  {
+   "t": 72.355,
+   "fim": 74.091,
+   "texto": "Só que a vó parou de sorrir.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Só",
+     "t": 72.365,
+     "fim": 72.547
+    },
+    {
+     "texto": "que",
+     "t": 72.547,
+     "fim": 72.728
+    },
+    {
+     "texto": "a",
+     "t": 72.728,
+     "fim": 72.909
+    },
+    {
+     "texto": "vó",
+     "t": 72.909,
+     "fim": 73.09
+    },
+    {
+     "texto": "parou",
+     "t": 73.09,
+     "fim": 73.452
+    },
+    {
+     "texto": "de",
+     "t": 73.452,
+     "fim": 73.633
+    },
+    {
+     "texto": "sorrir.",
+     "t": 73.633,
+     "fim": 73.995
+    }
+   ]
+  },
+  {
+   "t": 75.111,
+   "fim": 77.831,
+   "texto": "No espelho atrás dela... tem alguém curvado.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "No",
+     "t": 75.121,
+     "fim": 75.283
+    },
+    {
+     "texto": "espelho",
+     "t": 75.283,
+     "fim": 75.771
+    },
+    {
+     "texto": "atrás",
+     "t": 75.771,
+     "fim": 76.096
+    },
+    {
+     "texto": "dela...",
+     "t": 76.096,
+     "fim": 76.421
+    },
+    {
+     "texto": "tem",
+     "t": 76.651,
+     "fim": 76.816
+    },
+    {
+     "texto": "alguém",
+     "t": 76.816,
+     "fim": 77.314
+    },
+    {
+     "texto": "curvado.",
+     "t": 77.314,
+     "fim": 77.811
+    }
+   ]
+  },
+  {
+   "t": 78.051,
+   "fim": 81.782,
+   "texto": "Sua TV apareceu na tela da vó. E o espelho dela vê a tela.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Sua",
+     "t": 78.061,
+     "fim": 78.241
+    },
+    {
+     "texto": "TV",
+     "t": 78.241,
+     "fim": 78.421
+    },
+    {
+     "texto": "apareceu",
+     "t": 78.421,
+     "fim": 79.141
+    },
+    {
+     "texto": "na",
+     "t": 79.141,
+     "fim": 79.321
+    },
+    {
+     "texto": "tela",
+     "t": 79.321,
+     "fim": 79.681
+    },
+    {
+     "texto": "da",
+     "t": 79.681,
+     "fim": 79.861
+    },
+    {
+     "texto": "vó.",
+     "t": 79.861,
+     "fim": 80.041
+    },
+    {
+     "texto": "E",
+     "t": 80.311,
+     "fim": 80.44
+    },
+    {
+     "texto": "o",
+     "t": 80.44,
+     "fim": 80.569
+    },
+    {
+     "texto": "espelho",
+     "t": 80.569,
+     "fim": 80.956
+    },
+    {
+     "texto": "dela",
+     "t": 80.956,
+     "fim": 81.214
+    },
+    {
+     "texto": "vê",
+     "t": 81.214,
+     "fim": 81.343
+    },
+    {
+     "texto": "a",
+     "t": 81.343,
+     "fim": 81.472
+    },
+    {
+     "texto": "tela.",
+     "t": 81.472,
+     "fim": 81.731
+    }
+   ]
+  },
+  {
+   "t": 82.002,
+   "fim": 84.587,
+   "texto": "Vidro viu vidro. Você mandou ele pra vó.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Vidro",
+     "t": 82.012,
+     "fim": 82.424
+    },
+    {
+     "texto": "viu",
+     "t": 82.424,
+     "fim": 82.63
+    },
+    {
+     "texto": "vidro.",
+     "t": 82.63,
+     "fim": 83.042
+    },
+    {
+     "texto": "Você",
+     "t": 83.242,
+     "fim": 83.574
+    },
+    {
+     "texto": "mandou",
+     "t": 83.574,
+     "fim": 83.907
+    },
+    {
+     "texto": "ele",
+     "t": 83.907,
+     "fim": 84.239
+    },
+    {
+     "texto": "pra",
+     "t": 84.239,
+     "fim": 84.406
+    },
+    {
+     "texto": "vó.",
+     "t": 84.406,
+     "fim": 84.572
+    }
+   ]
+  },
+  {
+   "t": 84.807,
+   "fim": 86.071,
+   "texto": "E ela não sabe.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "E",
+     "t": 84.817,
+     "fim": 85.007
+    },
+    {
+     "texto": "ela",
+     "t": 85.007,
+     "fim": 85.387
+    },
+    {
+     "texto": "não",
+     "t": 85.387,
+     "fim": 85.577
+    },
+    {
+     "texto": "sabe.",
+     "t": 85.577,
+     "fim": 85.957
+    }
+   ]
+  },
+  {
+   "t": 86.791,
+   "fim": 89.332,
+   "texto": "Que cara é essa, filha? Não tem nada aqui.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "Que",
+     "t": 86.821,
+     "fim": 86.998
+    },
+    {
+     "texto": "cara",
+     "t": 86.998,
+     "fim": 87.351
+    },
+    {
+     "texto": "é",
+     "t": 87.351,
+     "fim": 87.527
+    },
+    {
+     "texto": "essa,",
+     "t": 87.527,
+     "fim": 87.88
+    },
+    {
+     "texto": "filha?",
+     "t": 87.88,
+     "fim": 88.233
+    },
+    {
+     "texto": "Não",
+     "t": 88.233,
+     "fim": 88.409
+    },
+    {
+     "texto": "tem",
+     "t": 88.409,
+     "fim": 88.586
+    },
+    {
+     "texto": "nada",
+     "t": 88.586,
+     "fim": 88.938
+    },
+    {
+     "texto": "aqui.",
+     "t": 88.938,
+     "fim": 89.291
+    }
+   ]
+  },
+  {
+   "t": 89.552,
+   "fim": 91.31,
+   "texto": "Ela olha o corredor. Nada.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Ela",
+     "t": 89.562,
+     "fim": 89.908
+    },
+    {
+     "texto": "olha",
+     "t": 89.908,
+     "fim": 90.254
+    },
+    {
+     "texto": "o",
+     "t": 90.254,
+     "fim": 90.427
+    },
+    {
+     "texto": "corredor.",
+     "t": 90.427,
+     "fim": 90.946
+    },
+    {
+     "texto": "Nada.",
+     "t": 90.946,
+     "fim": 91.292
+    }
+   ]
+  },
+  {
+   "t": 92.13,
+   "fim": 93.789,
+   "texto": "Ela volta pra câmera.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Ela",
+     "t": 92.14,
+     "fim": 92.548
+    },
+    {
+     "texto": "volta",
+     "t": 92.548,
+     "fim": 92.955
+    },
+    {
+     "texto": "pra",
+     "t": 92.955,
+     "fim": 93.159
+    },
+    {
+     "texto": "câmera.",
+     "t": 93.159,
+     "fim": 93.77
+    }
+   ]
+  },
+  {
+   "t": 94.609,
+   "fim": 96.673,
+   "texto": "No espelho, ele tá mais perto.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "No",
+     "t": 94.619,
+     "fim": 94.819
+    },
+    {
+     "texto": "espelho,",
+     "t": 94.819,
+     "fim": 95.419
+    },
+    {
+     "texto": "ele",
+     "t": 95.419,
+     "fim": 95.819
+    },
+    {
+     "texto": "tá",
+     "t": 95.819,
+     "fim": 96.019
+    },
+    {
+     "texto": "mais",
+     "t": 96.019,
+     "fim": 96.219
+    },
+    {
+     "texto": "perto.",
+     "t": 96.219,
+     "fim": 96.619
+    }
+   ]
+  },
+  {
+   "t": 98.293,
+   "fim": 99.828,
+   "texto": "Nossa... que friagem.",
+   "quem": "vó",
+   "palavras": [
+    {
+     "texto": "Nossa...",
+     "t": 98.303,
+     "fim": 98.903
+    },
+    {
+     "texto": "que",
+     "t": 98.903,
+     "fim": 99.203
+    },
+    {
+     "texto": "friagem.",
+     "t": 99.203,
+     "fim": 99.803
+    }
+   ]
+  },
+  {
+   "t": 100.848,
+   "fim": 103.453,
+   "texto": "E do seu lado, a porta continua aberta.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "E",
+     "t": 100.858,
+     "fim": 101.039
+    },
+    {
+     "texto": "do",
+     "t": 101.039,
+     "fim": 101.221
+    },
+    {
+     "texto": "seu",
+     "t": 101.221,
+     "fim": 101.402
+    },
+    {
+     "texto": "lado,",
+     "t": 101.402,
+     "fim": 101.765
+    },
+    {
+     "texto": "a",
+     "t": 101.765,
+     "fim": 101.946
+    },
+    {
+     "texto": "porta",
+     "t": 101.946,
+     "fim": 102.309
+    },
+    {
+     "texto": "continua",
+     "t": 102.309,
+     "fim": 102.853
+    },
+    {
+     "texto": "aberta.",
+     "t": 102.853,
+     "fim": 103.398
+    }
+   ]
+  },
+  {
+   "t": 104.473,
+   "fim": 109.842,
+   "texto": "Se você desligar, a porta fecha e a Nina fica segura. Mas a vó fica sozinha com ele.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Se",
+     "t": 104.483,
+     "fim": 104.642
+    },
+    {
+     "texto": "você",
+     "t": 104.642,
+     "fim": 104.96
+    },
+    {
+     "texto": "desligar,",
+     "t": 104.96,
+     "fim": 105.437
+    },
+    {
+     "texto": "a",
+     "t": 105.437,
+     "fim": 105.596
+    },
+    {
+     "texto": "porta",
+     "t": 105.596,
+     "fim": 105.914
+    },
+    {
+     "texto": "fecha",
+     "t": 105.914,
+     "fim": 106.232
+    },
+    {
+     "texto": "e",
+     "t": 106.232,
+     "fim": 106.391
+    },
+    {
+     "texto": "a",
+     "t": 106.391,
+     "fim": 106.55
+    },
+    {
+     "texto": "Nina",
+     "t": 106.55,
+     "fim": 106.868
+    },
+    {
+     "texto": "fica",
+     "t": 106.868,
+     "fim": 107.186
+    },
+    {
+     "texto": "segura.",
+     "t": 107.186,
+     "fim": 107.663
+    },
+    {
+     "texto": "Mas",
+     "t": 108.053,
+     "fim": 108.213
+    },
+    {
+     "texto": "a",
+     "t": 108.213,
+     "fim": 108.374
+    },
+    {
+     "texto": "vó",
+     "t": 108.374,
+     "fim": 108.535
+    },
+    {
+     "texto": "fica",
+     "t": 108.535,
+     "fim": 108.857
+    },
+    {
+     "texto": "sozinha",
+     "t": 108.857,
+     "fim": 109.34
+    },
+    {
+     "texto": "com",
+     "t": 109.34,
+     "fim": 109.501
+    },
+    {
+     "texto": "ele.",
+     "t": 109.501,
+     "fim": 109.823
+    }
+   ]
+  },
+  {
+   "t": 110.062,
+   "fim": 114.192,
+   "texto": "Se você ficar, guia a vó. Mas a porta fica aberta, do lado da Nina.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Se",
+     "t": 110.072,
+     "fim": 110.257
+    },
+    {
+     "texto": "você",
+     "t": 110.257,
+     "fim": 110.627
+    },
+    {
+     "texto": "ficar,",
+     "t": 110.627,
+     "fim": 110.997
+    },
+    {
+     "texto": "guia",
+     "t": 110.997,
+     "fim": 111.182
+    },
+    {
+     "texto": "a",
+     "t": 111.182,
+     "fim": 111.367
+    },
+    {
+     "texto": "vó.",
+     "t": 111.367,
+     "fim": 111.552
+    },
+    {
+     "texto": "Mas",
+     "t": 111.842,
+     "fim": 111.996
+    },
+    {
+     "texto": "a",
+     "t": 111.996,
+     "fim": 112.151
+    },
+    {
+     "texto": "porta",
+     "t": 112.151,
+     "fim": 112.46
+    },
+    {
+     "texto": "fica",
+     "t": 112.46,
+     "fim": 112.77
+    },
+    {
+     "texto": "aberta,",
+     "t": 112.77,
+     "fim": 113.234
+    },
+    {
+     "texto": "do",
+     "t": 113.234,
+     "fim": 113.388
+    },
+    {
+     "texto": "lado",
+     "t": 113.388,
+     "fim": 113.698
+    },
+    {
+     "texto": "da",
+     "t": 113.698,
+     "fim": 113.852
+    },
+    {
+     "texto": "Nina.",
+     "t": 113.852,
+     "fim": 114.162
+    }
+   ]
+  },
+  {
+   "t": 114.412,
+   "fim": 116.789,
+   "texto": "Você desliga ou fica? Um ou dois.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Você",
+     "t": 114.422,
+     "fim": 114.847
+    },
+    {
+     "texto": "desliga",
+     "t": 114.847,
+     "fim": 115.485
+    },
+    {
+     "texto": "ou",
+     "t": 115.485,
+     "fim": 115.698
+    },
+    {
+     "texto": "fica?",
+     "t": 115.698,
+     "fim": 116.123
+    },
+    {
+     "texto": "Um",
+     "t": 116.123,
+     "fim": 116.336
+    },
+    {
+     "texto": "ou",
+     "t": 116.336,
+     "fim": 116.549
+    },
+    {
+     "texto": "dois.",
+     "t": 116.549,
+     "fim": 116.762
+    }
+   ]
+  },
+  {
+   "t": 117.009,
+   "fim": 120.374,
+   "texto": "O resultado abre o episódio dois, às seis da tarde.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "O",
+     "t": 117.019,
+     "fim": 117.202
+    },
+    {
+     "texto": "resultado",
+     "t": 117.202,
+     "fim": 117.936
+    },
+    {
+     "texto": "abre",
+     "t": 117.936,
+     "fim": 118.302
+    },
+    {
+     "texto": "o",
+     "t": 118.302,
+     "fim": 118.486
+    },
+    {
+     "texto": "episódio",
+     "t": 118.486,
+     "fim": 119.219
+    },
+    {
+     "texto": "dois,",
+     "t": 119.219,
+     "fim": 119.402
+    },
+    {
+     "texto": "às",
+     "t": 119.402,
+     "fim": 119.586
+    },
+    {
+     "texto": "seis",
+     "t": 119.586,
+     "fim": 119.769
+    },
+    {
+     "texto": "da",
+     "t": 119.769,
+     "fim": 119.952
+    },
+    {
+     "texto": "tarde.",
+     "t": 119.952,
+     "fim": 120.319
+    }
+   ]
+  },
+  {
+   "t": 120.594,
+   "fim": 122.664,
+   "texto": "Segue pra ver quem você salvou.",
+   "quem": "narrador",
+   "palavras": [
+    {
+     "texto": "Segue",
+     "t": 120.604,
+     "fim": 121.058
+    },
+    {
+     "texto": "pra",
+     "t": 121.058,
+     "fim": 121.284
+    },
+    {
+     "texto": "ver",
+     "t": 121.284,
+     "fim": 121.511
+    },
+    {
+     "texto": "quem",
+     "t": 121.511,
+     "fim": 121.738
+    },
+    {
+     "texto": "você",
+     "t": 121.738,
+     "fim": 122.191
+    },
+    {
+     "texto": "salvou.",
+     "t": 122.191,
+     "fim": 122.644
+    }
+   ]
+  }
+ ],
+ "duracao": 123.184,
+ "fonte": "kokoro 82M (pf_dora, pm_alex), grátis e local"
+}

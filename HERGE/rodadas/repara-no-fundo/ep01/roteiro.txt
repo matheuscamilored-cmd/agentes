@@ -1,0 +1,66 @@
+# serie: repara no fundo · ep 1 · A Chamada
+# formato: serie
+# votacao: sim
+# proximo: 18h (dia a confirmar com o Matheus)
+# final: seguir
+# vozes: narrador=pm_alex, vó=pf_dora
+# fonte: roteiro original v1.1 (Estrutura de Vídeos v1.0): você, a irmã Nina (6 anos), a vó Cida que liga toda noite às onze; mais devagar, com suspense (bomba de Hitchcock, pista que o público acha antes do narrador, falso susto, silêncio antes da revelação)
+Repara nos óculos da vó. Quantas cabeças você conta?
+[pausa 1.0]
+Três. Mas na sala só tem você e a sua irmã, a Nina.
+Seus pais trabalham de noite. E às onze, a vó sempre liga pra Nina.
+Vó: Boa noite, meu anjo. Lembra das regras da vó?
+Vó: O que aparece no vidro e não aparece na sala... já entrou.
+Vó: Se acontecer, tira a Nina de perto do vidro.
+Vó: E nunca deixa um vidro olhar pro outro. Vira porta.
+[pausa 0.8]
+Você acha graça. Até olhar pra TV apagada.
+[pausa 0.6]
+No reflexo, tem um chinelo no tapete.
+No tapete de verdade...
+[pausa 0.8]
+nada.
+[pausa 0.8]
+Você volta pra TV. O chinelo sumiu.
+[pausa 0.6]
+Tá no vidro da janela. Bem de frente pra TV.
+[pausa 1.0]
+É só a Nina, rindo pra vó.
+Sentada bem na frente da TV.
+[pausa 1.6]
+Você viu?
+[pausa 0.6]
+Atrás dela, no reflexo, tem alguém curvado.
+A Nina não vê nada.
+[pausa 0.6]
+Vó: Vira a câmera pra Nina, deixa eu ver ela.
+Você vira devagar.
+[pausa 0.8]
+A TV entra no fundo da chamada... e o sofá do reflexo tá vazio.
+[pausa 0.6]
+Ele sumiu. Você solta o ar.
+[pausa 1.0]
+# virada: o alívio é a porta: a TV entrou no fundo da câmera (pista: o chinelo pulou da TV para a janela da frente)
+Só que a vó parou de sorrir.
+[pausa 0.8]
+No espelho atrás dela... tem alguém curvado.
+Sua TV apareceu na tela da vó. E o espelho dela vê a tela.
+Vidro viu vidro. Você mandou ele pra vó.
+E ela não sabe.
+[pausa 0.5]
+Vó: Que cara é essa, filha? Não tem nada aqui.
+Ela olha o corredor. Nada.
+[pausa 0.6]
+Ela volta pra câmera.
+[pausa 0.6]
+No espelho, ele tá mais perto.
+[pausa 1.4]
+Vó: Nossa... que friagem.
+[pausa 0.8]
+E do seu lado, a porta continua aberta.
+[pausa 0.8]
+Se você desligar, a porta fecha e a Nina fica segura. Mas a vó fica sozinha com ele.
+Se você ficar, guia a vó. Mas a porta fica aberta, do lado da Nina.
+Você desliga ou fica? Um ou dois.
+O resultado abre o episódio dois, às seis da tarde.
+Segue pra ver quem você salvou.
