@@ -1,0 +1,21 @@
+{
+  "apiVersion": 1,
+  "groups": [{
+    "orgId": 1, "name": "vigia-rotinas", "folder": "HEIMDALL", "interval": "5m",
+    "rules": [{
+      "uid": "rotina-parada", "title": "Rotina parada ou falhando · <projeto>",
+      "condition": "C", "for": "10m", "noDataState": "Alerting", "execErrState": "Alerting",
+      "labels": {"quem": "matheus", "gravidade": "chama-agora"},
+      "annotations": {
+        "summary": "A rotina {{ $labels.rotina }} não roda há {{ $values.B }} minutos ou falhou.",
+        "o_que_fazer": "1) Supabase do projeto > Integrations > Cron > a rotina > Last run: ler o erro. 2) Se for o relógio do Holofote: ver se /api/relogio responde e se o segredo bate. 3) Consertou: anotar no pós-incidente (modelos/pos_incidente.md)."
+      },
+      "data": [
+        {"refId": "A", "datasourceUid": "${DS_SUPABASE}", "relativeTimeRange": {"from": 600, "to": 0},
+         "model": {"format": "table", "rawSql": "select rotina, case when ultimo_status = 'failed' then 9999 else coalesce(minutos_desde, 9999) end as atraso from painel.rotinas limit 50"}},
+        {"refId": "B", "datasourceUid": "__expr__", "model": {"type": "reduce", "expression": "A", "reducer": "last"}},
+        {"refId": "C", "datasourceUid": "__expr__", "model": {"type": "threshold", "expression": "B", "conditions": [{"evaluator": {"type": "gt", "params": [15]}}]}}
+      ]
+    }]
+  }]
+}

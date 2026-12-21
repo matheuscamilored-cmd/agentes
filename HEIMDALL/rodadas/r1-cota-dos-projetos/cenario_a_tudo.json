@@ -1,0 +1,67 @@
+{
+ "_leia": "Cenário A: vigiar tudo (10 sites a cada 5 min e 5 projetos do Supabase), estimativas padrão [CONFERIR].",
+ "usuarios": 1,
+ "supabase_projetos": 5,
+ "testes": [
+  {
+   "nome": "LifeFit",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Zelo",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Linktor",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Holofote",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Estúdio de Vídeo",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Marmiteca",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Rumo",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Escola da Julia",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Catálogo 3D",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  },
+  {
+   "nome": "Glow Summer Bronze",
+   "tipo": "api",
+   "a_cada_min": 5,
+   "locais": 1
+  }
+ ]
+}
