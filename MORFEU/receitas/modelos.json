@@ -1,0 +1,599 @@
+{
+  "versao": "1.0",
+  "data_precos": "2026-12-21",
+  "fonte_precos": "OpenArt MCP (openart_model_list e openart_model_cost), conta Starter do Matheus, lidos em 21/12/2026. Preço muda: antes de gerar, confirme a config exata com openart_model_cost. Tabela com mais de 14 dias = [VELHO].",
+  "regras_gerais": {
+    "sem_campo_negativo": "Nenhum modelo da OpenArt pelo MCP tem campo de negativo: o que não pode aparecer vira frase positiva ('hands resting naturally') mais uma cauda curta ('No on-screen text, no watermark').",
+    "ingles": "Prompt em inglês; fala entre aspas no idioma da fala.",
+    "orcamento": "Um número só, aprovado antes; saldo antes e depois (regra de crédito pago do Matheus, 15/12/2026)."
+  },
+  "modelos": [
+    {
+      "id": "vivix-w1",
+      "nome": "Vivix W1",
+      "uso": "rascunho barato e teste de receita",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 5,
+        "max": 15,
+        "seguras": [
+          5,
+          8,
+          10,
+          15
+        ]
+      },
+      "resolucoes": [
+        "720p",
+        "1080p",
+        "1440p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": null
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "extras": {
+        "enhancePrompt": false
+      },
+      "som": "trilha sempre incluída (pode vir música que não foi pedida: troque na montagem)",
+      "preco": {
+        "tipo": "por_segundo",
+        "creditos_por_segundo": {
+          "720p": 5
+        },
+        "conferido": {
+          "720p_5s_9:16": 25
+        }
+      },
+      "sabe_bem": "custo; referências como Image 1, Video 1, Audio 1",
+      "cuidado": "fidelidade menor; use para provar a ideia e a receita antes do modelo caro",
+      "um_movimento": true,
+      "multi_tomada": false
+    },
+    {
+      "id": "pixverseV6",
+      "nome": "PixVerse V6",
+      "uso": "movimento de câmera estável, anime e 3D",
+      "modos": [
+        "text2video",
+        "image2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 1,
+        "max": 15,
+        "seguras": [
+          4,
+          5,
+          8
+        ]
+      },
+      "resolucoes": [
+        "360p",
+        "540p",
+        "720p",
+        "1080p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": null,
+        "som": "generateAudio"
+      },
+      "formatos": [],
+      "extras": {},
+      "som": "opcional (generateAudio)",
+      "preco": {
+        "tipo": "tabela_5s",
+        "creditos_5s": {
+          "540p": 50,
+          "720p": 70
+        },
+        "conferido": {
+          "720p_5s_sem_som": 70
+        }
+      },
+      "sabe_bem": "câmera firme e natural (padrão do openeffect para movimento de câmera), animação 3D e anime",
+      "cuidado": "image2video segue o formato da foto (não há campo de formato): gere a foto já em 9:16",
+      "um_movimento": true,
+      "multi_tomada": false
+    },
+    {
+      "id": "minimax-h3-swift",
+      "nome": "MiniMax H3 Swift",
+      "uso": "rápido e barato com som, quadro inicial e final",
+      "modos": [
+        "text2video",
+        "image2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 2,
+        "max": 15,
+        "seguras": [
+          5,
+          6,
+          8,
+          10
+        ]
+      },
+      "resolucoes": [
+        "480p",
+        "768p"
+      ],
+      "resolucao_padrao": "768p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": null,
+        "som": "generateAudio"
+      },
+      "formatos": [],
+      "extras": {
+        "enhancePrompt": false
+      },
+      "som": "ligado por padrão",
+      "preco": {
+        "tipo": "tabela_5s",
+        "creditos_5s": {
+          "480p": 40,
+          "768p": 75
+        },
+        "conferido": {
+          "480p_5s_com_som": 40,
+          "768p_5s_com_som": 75
+        }
+      },
+      "sabe_bem": "física realista em movimento, transição A para B",
+      "cuidado": "enhancePrompt vem ligado e reescreve o prompt: deixe false para valer a receita",
+      "um_movimento": true,
+      "multi_tomada": false
+    },
+    {
+      "id": "wan3-0",
+      "nome": "Wan 3.0",
+      "uso": "tomada longa e coerente (até 30 s) com som",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 5,
+        "max": 30,
+        "seguras": [
+          5,
+          10,
+          15,
+          30
+        ]
+      },
+      "resolucoes": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": null
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {
+        "mode": "standard"
+      },
+      "som": "trilha de saída",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 100,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "movimento e sujeito consistentes numa tomada longa; hyperlapse e timelapse",
+      "cuidado": "tier 'prime' custa 1,75x; o campo mode do formulário não é o modo de geração",
+      "um_movimento": false,
+      "multi_tomada": false
+    },
+    {
+      "id": "kling-v3",
+      "nome": "Kling 3.0",
+      "uso": "transformação, efeito e câmera precisa",
+      "modos": [
+        "text2video",
+        "image2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 3,
+        "max": 15,
+        "seguras": [
+          5,
+          10
+        ]
+      },
+      "resolucoes": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": "generateAudio"
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {},
+      "som": "sincronizado",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 175,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "padrão do openeffect para transformação e atmosfera; multi-shot nativo; dolly zoom e bullet time",
+      "cuidado": "caro para teste: prove a receita no Vivix antes",
+      "um_movimento": false,
+      "multi_tomada": true
+    },
+    {
+      "id": "kling-4-flash",
+      "nome": "Kling 4.0 Flash",
+      "uso": "Kling 4 mais barato, 720p",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": false,
+      "duracao": {
+        "min": 3,
+        "max": 20,
+        "seguras": [
+          5,
+          10
+        ]
+      },
+      "resolucoes": [
+        "720p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": null
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {},
+      "som": "",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 250,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "personagem consistente com referência de imagem e vídeo",
+      "cuidado": "só quadro inicial",
+      "um_movimento": false,
+      "multi_tomada": false
+    },
+    {
+      "id": "kling-4-omni",
+      "nome": "Kling 4.0",
+      "uso": "o melhor em personagem fixo e câmera precisa",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 3,
+        "max": 30,
+        "seguras": [
+          5,
+          10,
+          15
+        ]
+      },
+      "resolucoes": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": null
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {},
+      "som": "",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 375,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "consistência de personagem (até 10 imagens e 5 vídeos de referência), movimentos complexos",
+      "cuidado": "o mais caro da lista do dia a dia: só para a tomada final",
+      "um_movimento": false,
+      "multi_tomada": true
+    },
+    {
+      "id": "veo3-1",
+      "nome": "Veo 3.1",
+      "uso": "realismo com som e fala",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 4,
+        "max": 8,
+        "seguras": [
+          4,
+          6,
+          8
+        ]
+      },
+      "resolucoes": [
+        "720p",
+        "1080p",
+        "4k"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": "generateAudio"
+      },
+      "formatos": [
+        "16:9",
+        "9:16"
+      ],
+      "extras": {},
+      "som": "nativo (fala, efeito, música)",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 120,
+        "config": "config padrão do modelo (tier lite, confirme)"
+      },
+      "sabe_bem": "pessoa e lugar realistas, fala com boca certa",
+      "cuidado": "4 a 8 s só; diga o som (efeito, ambiente, 'no music') ou ele inventa trilha",
+      "um_movimento": true,
+      "multi_tomada": false
+    },
+    {
+      "id": "byte-plus-seedance-2-mini",
+      "nome": "Seedance 2.0 Mini",
+      "uso": "gente realista e fala, mais barato",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 4,
+        "max": 15,
+        "seguras": [
+          4,
+          5,
+          6,
+          8,
+          10,
+          12,
+          15
+        ]
+      },
+      "resolucoes": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": "generateAudio"
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {},
+      "som": "música, efeito e fala sincronizada",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 200,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "blocos com tempo [00:00-00:05] viram cortes de verdade e reancoram rosto e roupa",
+      "cuidado": "durações 7, 9, 11, 13 e 14 s podem ser recusadas; cite cada referência com a função dela ([Image1] = rosto)",
+      "um_movimento": false,
+      "multi_tomada": true
+    },
+    {
+      "id": "byte-plus-seedance-2",
+      "nome": "Seedance 2.0",
+      "uso": "o melhor em gente, bicho e fala",
+      "modos": [
+        "text2video",
+        "image2video",
+        "element2video"
+      ],
+      "endFrame": true,
+      "duracao": {
+        "min": 4,
+        "max": 15,
+        "seguras": [
+          4,
+          5,
+          6,
+          8,
+          10,
+          12,
+          15
+        ]
+      },
+      "resolucoes": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "resolucao_padrao": "720p",
+      "params": {
+        "duracao": "duration",
+        "resolucao": "resolution",
+        "formato": "aspectRatio",
+        "som": "generateAudio"
+      },
+      "formatos": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "extras": {},
+      "som": "música, efeito e fala sincronizada",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 400,
+        "config": "config padrão do modelo (confirme)"
+      },
+      "sabe_bem": "UGC, conversa, microdrama com várias tomadas num clipe",
+      "cuidado": "caro: rascunho no Mini",
+      "um_movimento": false,
+      "multi_tomada": true
+    },
+    {
+      "id": "smart-shot",
+      "nome": "Smart Shot",
+      "uso": "plano de filmagem (storyboard, planta da câmera, luz) antes do vídeo",
+      "modos": [
+        "preview-shot-plan",
+        "generate-shot-video"
+      ],
+      "endFrame": false,
+      "duracao": {
+        "min": 5,
+        "max": 10,
+        "seguras": [
+          5
+        ]
+      },
+      "resolucoes": [],
+      "resolucao_padrao": "",
+      "params": {
+        "duracao": null,
+        "resolucao": null,
+        "formato": null,
+        "som": null
+      },
+      "formatos": [],
+      "extras": {},
+      "som": "",
+      "preco": {
+        "tipo": "padrao",
+        "creditos": 60,
+        "config": "preview-shot-plan (o vídeo junto custa 235)"
+      },
+      "sabe_bem": "folha de produção de uma cena, parecida com o storyboard do Higgsfield",
+      "cuidado": "é imagem; o vídeo vem do nextStep que ele devolve",
+      "um_movimento": false,
+      "multi_tomada": false
+    }
+  ],
+  "imagens": [
+    {
+      "id": "gpt-image-2-5-flare",
+      "nome": "GPT Image 2.5 Flare",
+      "uso": "quadro inicial geral, texto na imagem, produto",
+      "preco": {
+        "creditos": 10,
+        "config": "1 imagem, 2k, 9:16, qualidade medium"
+      },
+      "params": {
+        "formato": "aspectRatio",
+        "resolucao": "resolutionTier"
+      }
+    },
+    {
+      "id": "byte-plus-seedream-5-5",
+      "nome": "Seedream 5.5",
+      "uso": "o mais barato, fundo transparente",
+      "preco": {
+        "creditos": 9,
+        "config": "padrão"
+      },
+      "params": {}
+    },
+    {
+      "id": "nano-banana-2",
+      "nome": "Nano Banana 2",
+      "uso": "gente e bicho realistas, foto de anúncio",
+      "preco": {
+        "creditos": 20,
+        "config": "padrão"
+      },
+      "params": {}
+    }
+  ],
+  "rotas_fora_da_openart": [
+    {
+      "rota": "Estúdio de Vídeo (repo videomaker)",
+      "modelos": "MiniMax H3 (API), Venice (Wan 2.7 e Wan 2.7 Enhanced, Krea 2 Turbo para imagem), GPT Image, Grok Imagine e HappyHorse (PR #13, esperando SQL 10 e chaves)",
+      "quando": "pedido dentro do estúdio, limite do dia, pastas e compartilhar"
+    },
+    {
+      "rota": "Higgsfield oficial (MCP https://mcp.higgsfield.ai/mcp)",
+      "modelos": "Seedance 2.5, Kling 3.0, Veo 3.1, Sora 2, Wan 2.6, Soul, Cinema Studio, Marketing Studio, Virality Predictor",
+      "quando": "só se o Matheus assinar um plano pago (Plus US$ 59/mês, 1.200 créditos; MCP gasta crédito sempre, sem o ilimitado)"
+    },
+    {
+      "rota": "ElevenLabs (conector creative_generate_video)",
+      "modelos": "modelos de vídeo do ElevenLabs Flows",
+      "quando": "quando o vídeo e a voz saem juntos no mesmo fluxo; estimate_only antes"
+    }
+  ]
+}

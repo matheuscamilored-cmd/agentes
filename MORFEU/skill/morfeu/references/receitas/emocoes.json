@@ -1,0 +1,31 @@
+{
+  "versao": "1.0",
+  "data": "2026-12-21",
+  "credito": "Ideia de casar a emoção da cena com o movimento, o plano e a lente estudada em OSideMedia/higgsfield-ai-prompt-skill (MIT, tabela de sincronia câmera-emoção e câmera por gênero, lida em 21/12/2026). Tabela escrita na casa, com os ids de camera.json.",
+  "regra": "A câmera sente junto com a cena: calma pede movimento lento ou parado; tensão pede aproximação que cresce; choque pede tranco ou crash zoom; grandeza pede grua e câmera baixa. Movimento que briga com a emoção é o erro mais comum de vídeo com IA que parece amador.",
+  "emocoes": [
+    {"id": "calma", "nome": "Calma, paz", "camera": ["parada", "pan-lento", "micro-aproximacao"], "plano": "aberto", "angulo": "olho", "lente": "35mm", "evitar": ["crash-zoom-in", "chicote", "mao-livre"]},
+    {"id": "intimidade", "nome": "Intimidade, carinho", "camera": ["micro-aproximacao", "dolly-in"], "plano": "close", "angulo": "olho", "lente": "85mm", "evitar": ["drone-fpv", "olho-de-peixe"]},
+    {"id": "tensao", "nome": "Tensão, suspense", "camera": ["dolly-in", "micro-aproximacao", "holandes"], "plano": "meio-primeiro", "angulo": "baixo", "lente": "50mm", "evitar": ["prato-giratorio", "hyperlapse"]},
+    {"id": "medo", "nome": "Medo, terror", "camera": ["mao-livre", "dolly-zoom-in", "revela-por-tras"], "plano": "close", "angulo": "alto", "lente": "35mm", "evitar": ["prato-giratorio", "orbita-360"]},
+    {"id": "choque", "nome": "Choque, surpresa", "camera": ["crash-zoom-in", "tranco", "dolly-zoom-in"], "plano": "close-extremo", "angulo": "olho", "lente": "50mm", "evitar": ["pan-lento"]},
+    {"id": "grandeza", "nome": "Grandeza, poder, heroísmo", "camera": ["grua-sobe", "arco", "super-dolly-out"], "plano": "americano", "angulo": "baixo", "lente": "35mm", "evitar": ["zenital", "mao-livre"]},
+    {"id": "solidao", "nome": "Solidão, pequenez", "camera": ["dolly-out", "grua-sobe", "terra-zoom-out"], "plano": "muito-aberto", "angulo": "alto", "lente": "35mm", "evitar": ["crash-zoom-in"]},
+    {"id": "energia", "nome": "Energia, ação, adrenalina", "camera": ["corrida-acao", "drone-fpv", "chicote"], "plano": "medio", "angulo": "minhoca", "lente": "35mm", "evitar": ["parada", "pan-lento"]},
+    {"id": "alegria", "nome": "Alegria, festa", "camera": ["arco", "mao-livre", "grua-sobe"], "plano": "medio", "angulo": "olho", "lente": "35mm", "evitar": ["holandes", "dolly-zoom-in"]},
+    {"id": "luxo", "nome": "Luxo, desejo de produto", "camera": ["prato-giratorio", "micro-aproximacao", "rack-focus"], "plano": "detalhe", "angulo": "olho", "lente": "macro", "evitar": ["mao-livre", "chicote", "olho-de-peixe"]},
+    {"id": "revelacao", "nome": "Revelação, antes e depois", "camera": ["revela-por-tras", "tilt-revela", "dolly-out"], "plano": "medio", "angulo": "olho", "lente": "50mm", "evitar": ["parada"]},
+    {"id": "sonho", "nome": "Sonho, memória, magia", "camera": ["levitacao", "orbita-360", "obturador-lento"], "plano": "aberto", "angulo": "olho", "lente": "50mm", "evitar": ["tranco", "mao-livre"]},
+    {"id": "confusao", "nome": "Confusão, vertigem", "camera": ["dolly-zoom-out", "holandes", "snorricam"], "plano": "meio-primeiro", "angulo": "olho", "lente": "35mm", "evitar": ["prato-giratorio"]}
+  ],
+  "generos": [
+    {"id": "comercial-produto", "nome": "Comercial de produto", "principal": ["prato-giratorio", "micro-aproximacao", "rack-focus"], "apoio": ["arco", "grua-desce"], "evitar": ["mao-livre", "olho-de-peixe", "chicote"]},
+    {"id": "ugc", "nome": "UGC (gente comum mostrando)", "principal": ["mao-livre", "parada"], "apoio": ["micro-aproximacao"], "evitar": ["grua-por-cima", "drone-fpv", "bullet-time"]},
+    {"id": "terror", "nome": "Terror e suspense", "principal": ["dolly-in", "revela-por-tras", "mao-livre"], "apoio": ["dolly-zoom-in", "holandes"], "evitar": ["prato-giratorio", "hyperlapse"]},
+    {"id": "acao", "nome": "Ação", "principal": ["corrida-acao", "drone-fpv", "perseguicao-carro"], "apoio": ["chicote", "bullet-time"], "evitar": ["pan-lento", "parada"]},
+    {"id": "drama", "nome": "Drama, microdrama de novela", "principal": ["micro-aproximacao", "dolly-in", "parada"], "apoio": ["rack-focus", "pan-lento"], "evitar": ["olho-de-peixe", "chicote"]},
+    {"id": "viral-efeito", "nome": "Efeito viral (transformação)", "principal": ["parada", "crash-zoom-in", "orbita-360"], "apoio": ["tranco"], "evitar": ["mao-livre"]},
+    {"id": "paisagem", "nome": "Lugar, viagem, abertura de série", "principal": ["grua-sobe", "drone-fpv", "timelapse-paisagem"], "apoio": ["hyperlapse", "terra-zoom-out"], "evitar": ["crash-zoom-in"]},
+    {"id": "musica", "nome": "Clipe musical", "principal": ["arco", "orbita-360", "chicote"], "apoio": ["obturador-lento", "snorricam"], "evitar": ["parada"]}
+  ]
+}

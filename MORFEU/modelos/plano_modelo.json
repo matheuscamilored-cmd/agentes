@@ -1,0 +1,17 @@
+{
+  "titulo": "Luminária impressa em 3D, anúncio de 15 s (exemplo)",
+  "formato": "9:16",
+  "anuncio": true,
+  "tipo": "produto",
+  "teto": 150,
+  "tomadas": [
+    {"nome": "gancho: a luz acende", "sujeito": "a matte black 3D-printed lamp on a walnut desk", "foto": true,
+     "modelo": "vivix-w1", "camera": "crash-zoom-in", "duracao": 5,
+     "acao": "the lamp switches on and warm light blooms across the dark desk", "luz": "dark room, warm practical light"},
+    {"nome": "prova: textura de perto", "sujeito": "a matte black 3D-printed lamp on a walnut desk", "foto": true,
+     "modelo": "minimax-h3-swift", "resolucao": "480p", "camera": "micro-aproximacao", "duracao": 5, "plano": "detalhe",
+     "luz": "soft warm key light from the left", "sem_som": false},
+    {"nome": "fim: a mesa inteira", "sujeito": "a matte black 3D-printed lamp on a walnut desk", "foto": true,
+     "modelo": "vivix-w1", "camera": "dolly-out", "duracao": 5, "luz": "cozy evening home office"}
+  ]
+}
