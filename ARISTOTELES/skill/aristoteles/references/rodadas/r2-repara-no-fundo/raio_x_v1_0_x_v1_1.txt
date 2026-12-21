@@ -1,0 +1,14 @@
+ARISTÓTELES · raio_x · 1 referência(s) x o nosso (técnica, nunca a obra)
+  medida | ref 1 | nosso | leitura | nosso x mediana
+  duração (s) | 73.8 | 123.2 | uma referência só | +67%
+  cortes por minuto | 21.1 | 14.1 | uma referência só | -33%
+  plano mais comum (s) | 2.8 | 3.7 | uma referência só | +32%
+  primeiro corte (s) | 3.7 | 3.8 | uma referência só | +3%
+  silêncio (% do tempo) | 1.7 | 13.9 | uma referência só | +718%
+  pausas | 2 | 19 | uma referência só | +850%
+  palavras por minuto | 169 | 148 | uma referência só | -12%
+  fala (% do tempo) | - | 79.6 |  | 
+  palavras do gancho | 9 | 9 | uma referência só | +0%
+  "você" no gancho | sim | sim |  | 
+  perguntas | 3 | 5 | uma referência só | +67%
+  o fim pede algo | sim | sim |  | 

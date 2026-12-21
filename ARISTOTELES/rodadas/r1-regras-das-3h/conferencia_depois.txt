@@ -1,0 +1,12 @@
+ARISTÓTELES · conferir_serie · Regras das 3h (até o EP. 4)
+  pistas abertas: P4, P5
+  AVISO P1 · serie.json > pistas > P2
+      plantada no EP. 2 e paga no EP. 3
+      conserto: pista paga no mesmo episódio ou no seguinte vira explicação; segure pelo menos 2 episódios, ou chame de virada do episódio
+  AVISO V5 · serie.json > EP. 2 > voto > escada
+      opção sem custo
+      conserto: as duas opções custam algo (alguém que ele ama, tempo, um objeto); voto sem custo ou com resposta certa não divide o público
+  AVISO V5 · serie.json > EP. 2 > voto > elevador
+      opção sem custo
+      conserto: as duas opções custam algo (alguém que ele ama, tempo, um objeto); voto sem custo ou com resposta certa não divide o público
+  resultado: 0 falha(s), 3 aviso(s)
