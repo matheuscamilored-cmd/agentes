@@ -1,0 +1,6 @@
+Ace by DAISY 1.x (@daisy/ace, MIT), rodado em 23/12/2026 na nuvem com o Chromium do ambiente (ace-puppeteer):
+  1ª montagem: falhou em 9 arquivos, "epub-type-has-matching-role" (moderado): o epub:type sem o papel ARIA igual
+  (doc-toc, doc-chapter, doc-introduction, doc-bibliography). O epubcheck não pega isso.
+  Correção no montar_ebook.py: role="doc-<tipo>" em toda seção, no sumário e na capa.
+  2ª montagem: earl:outcome = pass, 0 problemas.
+Como rodar no PC: npm i -g @daisy/ace  e depois  ace -o relatorio livro.epub  (abre relatorio/report.html).

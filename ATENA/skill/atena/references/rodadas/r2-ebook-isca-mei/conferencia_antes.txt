@@ -1,0 +1,26 @@
+ATENA · conferir_ebook · Guia Completo do MEI
+nota 0/100 · 8 falha(s) · 12 aviso(s) · NÃO MONTE AINDA
+  FALHA  [E1] sem '## Introdução' com a promessa (o que a pessoa consegue no fim) e como usar o livro
+  FALHA  [E1] 'O que é o MEI': sem '### Faça agora' (o que a pessoa faz com isso hoje)
+  FALHA  [E1] 'Como abrir': sem '### Faça agora' (o que a pessoa faz com isso hoje)
+  FALHA  [E2] 'Como abrir': Flesch 5.4 (muito difícil); frases e palavras mais curtas
+  FALHA  [E1] 'Obrigações': sem '### Faça agora' (o que a pessoa faz com isso hoje)
+  FALHA  [E3] 'O que é o MEI': frase de 56 palavras: 'No mundo atual, empreender tornou-se uma jornada transformad...'
+  FALHA  [E3] 'Como abrir': frase de 46 palavras: 'Para abrir o MEI é necessário acessar o portal, realizar o l...'
+  FALHA  [E5] imagem 'passos.png' sem texto alternativo (diga o que a imagem mostra)
+  aviso  [E1] 'O que é o MEI': sem fecho ('### Em uma frase' ou '### Resumo')
+  aviso  [E2] 'O que é o MEI': Flesch 25.8 (difícil); a meta deste livro é 50
+  aviso  [E8] 'O que é o MEI': nenhum 'você'; escreva conversando com quem lê
+  aviso  [E9] 'O que é o MEI': sem '### Teste-se' (2 ou 3 perguntas para responder sem olhar)
+  aviso  [E1] 'Como abrir': sem fecho ('### Em uma frase' ou '### Resumo')
+  aviso  [E8] 'Como abrir': nenhum 'você'; escreva conversando com quem lê
+  aviso  [E9] 'Como abrir': sem '### Teste-se' (2 ou 3 perguntas para responder sem olhar)
+  aviso  [E1] 'Obrigações': sem fecho ('### Em uma frase' ou '### Resumo')
+  aviso  [E8] 'Obrigações': nenhum 'você'; escreva conversando com quem lê
+  aviso  [E9] 'Obrigações': sem '### Teste-se' (2 ou 3 perguntas para responder sem olhar)
+  aviso  [E11] muletas de texto de máquina: vale ressaltar, no mundo atual, em suma, jornada transformadora
+  aviso  [E12] 1 parágrafo(s) com número, preço ou 'estudo' sem fonte por perto: ponha a fonte ou [CONFERIR]
+  · tipo isca · 3 capítulo(s) · 135 palavras · 0.7 min de leitura · Flesch geral 26.5 (difícil)
+  · 'O que é o MEI': Flesch 25.8 (difícil), 23.7 palavras por frase, 0.4 min de leitura
+  · 'Como abrir': Flesch 5.4 (muito difícil), 46.0 palavras por frase, 0.2 min de leitura
+  · 'Obrigações': Flesch 56.7 (fácil), 18.0 palavras por frase, 0.1 min de leitura

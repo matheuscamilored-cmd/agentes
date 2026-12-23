@@ -1,0 +1,81 @@
+{
+ "titulo": "Abrir MEI sem contador (redesenhado pela ATENA)",
+ "promessa": "Em uma tarde, você abre o seu MEI no site oficial sem pagar ninguém, e sai sabendo o que fazer todo mês e todo ano para não ter multa.",
+ "transformacao": "Antes: medo de errar, de cair em golpe e de ter multa. Depois: CNPJ aberto de graça, DAS do mês pago e o calendário do ano na geladeira.",
+ "duracao_alvo_min": 55,
+ "publico": {"nivel": "iniciante", "quem": "quem vende ou presta serviço sozinho, fatura até R$ 81 mil por ano e tem medo de errar ou cair em golpe"},
+ "objetivos": [
+  {"id": "O1", "texto": "Decidir se o MEI serve para o seu caso pelo teto e pela ocupação"},
+  {"id": "O2", "texto": "Abrir o MEI no Portal do Empreendedor sem pagar ninguém"},
+  {"id": "O3", "texto": "Identificar um site que cobra pela abertura, que é grátis"},
+  {"id": "O4", "texto": "Pagar o DAS do mês até o dia 20"},
+  {"id": "O5", "texto": "Emitir a primeira nota fiscal de serviço"},
+  {"id": "O6", "texto": "Preencher a declaração anual do MEI (DASN-SIMEI)"},
+  {"id": "O7", "texto": "Montar o seu calendário do MEI do ano"}
+ ],
+ "primeira_vitoria": {"aula": "A1", "o_que": "achar e salvar o endereço oficial (e nunca mais cair no site pago)"},
+ "modulos": [
+  {"id": "M1", "titulo": "Antes de abrir", "aulas": [
+    {"id": "A1", "titulo": "O site que cobra R$ 300 por uma coisa grátis", "minutos": 4, "objetivos": ["O3"],
+     "gancho": "Três endereços na tela. Um é do governo e é grátis. Qual?",
+     "conceitos_novos": ["Portal do Empreendedor", "gov.br"],
+     "truques": [{"tipo": "previsao", "liga_ao_conteudo": true, "como": "a pessoa escolhe antes; a resposta vem com o sinal que denuncia o golpe"}],
+     "atividade": {"tipo": "pratica", "o_que": "abrir o endereço oficial e salvar nos favoritos"}},
+    {"id": "A2", "titulo": "O MEI serve para você?", "minutos": 5, "objetivos": ["O1"],
+     "gancho": "Quem fatura R$ 7 mil num mês pode ser MEI?",
+     "conceitos_novos": ["teto de R$ 81 mil por ano", "ocupação permitida"],
+     "truques": [{"tipo": "contraste", "liga_ao_conteudo": true, "como": "dois vizinhos, um cabe e o outro não"}],
+     "atividade": {"tipo": "pratica", "o_que": "passar o próprio caso pela régua de 3 perguntas"}}],
+   "avaliacao": {"tipo": "quiz", "objetivos": ["O1", "O3"], "feedback": "elaborado", "questoes": [
+     {"pergunta": "Abrir o MEI custa quanto no site oficial?", "resposta": "Nada.", "explicacao": "A abertura no Portal do Empreendedor é grátis; site que cobra é intermediário ou golpe.", "objetivo": "O3"},
+     {"pergunta": "Qual é o teto de faturamento do MEI por ano?", "resposta": "R$ 81 mil.", "explicacao": "Passou disso, o MEI pode ser desenquadrado; em 2026 nenhum projeto para subir o teto foi aprovado.", "objetivo": "O1"}]}},
+  {"id": "M2", "titulo": "Abrindo", "pre": ["M1"], "aulas": [
+    {"id": "A3", "titulo": "A conta gov.br que o portal pede", "minutos": 5, "objetivos": ["O2"],
+     "gancho": "Por que o portal recusa a sua senha certa?",
+     "conceitos_novos": ["conta gov.br prata ou ouro", "selo de confiabilidade"],
+     "atividade": {"tipo": "pratica", "o_que": "subir a conta para prata pelo app"}},
+    {"id": "A4", "titulo": "O formulário, campo por campo", "minutos": 6, "objetivos": ["O2"],
+     "gancho": "Eu vou errar um campo de propósito. Você acha?",
+     "conceitos_novos": ["ocupação", "forma de atuação"],
+     "truques": [{"tipo": "erro_plantado", "liga_ao_conteudo": true, "como": "a ocupação errada é o erro mais caro do formulário"}],
+     "atividade": {"tipo": "pratica", "o_que": "preencher junto, pausando a cada campo"}},
+    {"id": "A5", "titulo": "O certificado (CCMEI) e o que guardar", "minutos": 4, "objetivos": ["O2"],
+     "gancho": "Onde está o seu CNPJ agora?", "revisa": ["A1"],
+     "conceitos_novos": ["CCMEI"],
+     "atividade": {"tipo": "explicar_sem_olhar", "o_que": "dizer em voz alta os 3 sinais do site golpista"}}],
+   "avaliacao": {"tipo": "tarefa", "objetivos": ["O2"], "feedback": "elaborado", "revisa": ["A2"], "questoes": [
+     {"pergunta": "Qual nível da conta gov.br o portal pede?", "resposta": "Prata ou ouro.", "explicacao": "Com a conta bronze o portal não deixa abrir; o app sobe o nível pelo banco ou pela biometria.", "objetivo": "O2"},
+     {"pergunta": "Qual é o campo mais caro de errar no formulário?", "resposta": "A ocupação.", "explicacao": "Ela diz o que você pode fazer e a nota que vai emitir; ocupação errada vira problema na nota e na declaração.", "objetivo": "O2"}]}},
+  {"id": "M3", "titulo": "Todo mês", "pre": ["M2"], "aulas": [
+    {"id": "A6", "titulo": "O DAS: quanto e até quando", "minutos": 5, "objetivos": ["O4"],
+     "gancho": "Se você não vender nada este mês, paga o DAS?", "revisa": ["A2"],
+     "conceitos_novos": ["DAS", "vencimento dia 20"],
+     "atividade": {"tipo": "recuperacao", "o_que": "dizer o valor do seu DAS sem olhar a tabela"}},
+    {"id": "A7", "titulo": "Pagar pelo app em 2 minutos", "minutos": 4, "objetivos": ["O4"],
+     "gancho": "Cronômetro na tela: 2 minutos.", "revisa": ["A3"],
+     "conceitos_novos": ["app MEI"],
+     "atividade": {"tipo": "pratica", "o_que": "gerar a guia do mês"}},
+    {"id": "A8", "titulo": "A primeira nota fiscal de serviço", "minutos": 6, "objetivos": ["O5"],
+     "gancho": "Esta é a nota pronta. Agora eu mostro como ela nasceu.",
+     "conceitos_novos": ["emissor nacional", "tomador", "código do serviço"],
+     "truques": [{"tipo": "revelacao_atrasada", "liga_ao_conteudo": true, "como": "o efeito (a nota pronta) antes do método"}],
+     "atividade": {"tipo": "pratica", "o_que": "emitir uma nota de teste"}}],
+   "avaliacao": {"tipo": "quiz", "objetivos": ["O4", "O5"], "feedback": "elaborado", "questoes": [
+     {"pergunta": "Até que dia se paga o DAS?", "resposta": "Dia 20 de cada mês.", "explicacao": "Depois do dia 20 a guia sai com multa e juros.", "objetivo": "O4"},
+     {"pergunta": "Sem venda no mês, o DAS é pago?", "resposta": "Sim.", "explicacao": "O DAS do MEI é fixo por mês, vendendo ou não.", "objetivo": "O4"},
+     {"pergunta": "Na nota, quem é o tomador?", "resposta": "Quem comprou o serviço.", "explicacao": "O tomador é o cliente; você é o prestador.", "objetivo": "O5"}]}},
+  {"id": "M4", "titulo": "Todo ano", "pre": ["M3"], "aulas": [
+    {"id": "A9", "titulo": "A declaração anual sem medo", "minutos": 6, "objetivos": ["O6"],
+     "gancho": "Uma tela, três números. É isso a declaração.", "revisa": ["A6"],
+     "conceitos_novos": ["DASN-SIMEI", "receita bruta do ano"],
+     "atividade": {"tipo": "pratica", "o_que": "preencher com números de exemplo"}},
+    {"id": "A10", "titulo": "O que tira você do MEI", "minutos": 5, "objetivos": ["O1"],
+     "gancho": "O vizinho que faturou demais: o que acontece com ele?", "revisa": ["A2", "A8"],
+     "conceitos_novos": ["desenquadramento"],
+     "atividade": {"tipo": "recuperacao", "o_que": "3 casos, a pessoa diz se continua MEI e por quê"}}],
+   "avaliacao": {"tipo": "quiz", "objetivos": ["O6", "O1"], "feedback": "elaborado", "questoes": [
+     {"pergunta": "Que número a declaração anual pede primeiro?", "resposta": "A receita bruta do ano.", "explicacao": "É a soma do que você vendeu no ano; por isso guardar as notas ajuda.", "objetivo": "O6"}]}}
+ ],
+ "projeto_final": {"titulo": "O seu calendário do MEI de 2027", "objetivos": ["O7", "O4", "O6"],
+   "o_que": "uma folha com os 12 dias 20, o prazo da declaração e onde está cada senha; a pessoa monta e imprime"}
+}
