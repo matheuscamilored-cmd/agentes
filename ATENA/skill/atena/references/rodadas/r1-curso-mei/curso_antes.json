@@ -1,0 +1,25 @@
+{
+ "titulo": "Abrir MEI sem contador (rascunho como a maioria nasce)",
+ "promessa": "Tudo sobre o MEI.",
+ "duracao_alvo_min": 120,
+ "publico": {"nivel": "iniciante", "quem": "quem quer abrir o MEI sozinho e tem medo de errar ou cair em golpe"},
+ "objetivos": [
+  {"id": "O1", "texto": "Entender o que é o MEI"},
+  {"id": "O2", "texto": "Conhecer as obrigações do MEI"},
+  {"id": "O3", "texto": "Saber como abrir o MEI"}
+ ],
+ "modulos": [
+  {"id": "M1", "titulo": "Boas-vindas e história do MEI", "aulas": [
+    {"id": "A1", "titulo": "Quem sou eu e minha história", "minutos": 14, "objetivos": []},
+    {"id": "A2", "titulo": "A história da lei do MEI desde 2008", "minutos": 22, "objetivos": ["O1"],
+     "conceitos_novos": ["Lei Complementar 128", "Simples Nacional", "SIMEI", "CNAE", "faturamento", "DASN"],
+     "truques": [{"tipo": "historia"}]}]},
+  {"id": "M2", "titulo": "Abrindo o MEI", "aulas": [
+    {"id": "A3", "titulo": "Passo a passo no portal (gravação da tela)", "minutos": 35, "objetivos": ["O3"],
+     "conceitos_novos": ["gov.br nível prata", "CNAE", "ocupação", "endereço", "inscrição municipal"]}]},
+  {"id": "M3", "titulo": "Obrigações", "aulas": [
+    {"id": "A4", "titulo": "DAS, nota e declaração", "minutos": 28, "objetivos": ["O2"],
+     "conceitos_novos": ["DAS", "nota fiscal", "DASN-SIMEI", "teto", "desenquadramento"]}],
+   "avaliacao": {"tipo": "quiz", "objetivos": ["O2"], "feedback": "certo_errado"}}
+ ]
+}

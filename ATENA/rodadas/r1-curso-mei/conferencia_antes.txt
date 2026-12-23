@@ -1,0 +1,29 @@
+ATENA · conferir_curso · Abrir MEI sem contador (rascunho como a maioria nasce)
+nota 0/100 · 17 falha(s) · 8 aviso(s) · NÃO GRAVE AINDA
+  FALHA  [C2] O1: 'Entender o que é o MEI' usa 'entender', que não se observa; troque pelo que a pessoa FAZ (ex.: calcular, preencher, decidir)
+  FALHA  [C2] O2: 'Conhecer as obrigações do MEI' usa 'conhecer', que não se observa; troque pelo que a pessoa FAZ (ex.: calcular, preencher, decidir)
+  FALHA  [C2] O3: 'Saber como abrir o MEI' usa 'saber', que não se observa; troque pelo que a pessoa FAZ (ex.: calcular, preencher, decidir)
+  FALHA  [C4] A1: vídeo de 14 min; parta em pedaços de até 6 min
+  FALHA  [C4] A2: vídeo de 22 min; parta em pedaços de até 6 min
+  FALHA  [C5] A2: 6 conceitos novos numa aula; no máximo 3 (divida ou ensine antes os nomes)
+  FALHA  [C10] A2: truque 'historia' sem 'liga_ao_conteudo': true; se não carrega o conteúdo, é detalhe sedutor e atrapalha (corte ou amarre ao objetivo)
+  FALHA  [C6] M1 'Boas-vindas e história do MEI': módulo sem prática de recuperação (quiz, explicar sem olhar, cartões); reler não fixa
+  FALHA  [C4] A3: vídeo de 35 min; parta em pedaços de até 6 min
+  FALHA  [C5] A3: 5 conceitos novos numa aula; no máximo 3 (divida ou ensine antes os nomes)
+  FALHA  [C6] M2 'Abrindo o MEI': módulo sem prática de recuperação (quiz, explicar sem olhar, cartões); reler não fixa
+  FALHA  [C4] A4: vídeo de 28 min; parta em pedaços de até 6 min
+  FALHA  [C5] A4: 5 conceitos novos numa aula; no máximo 3 (divida ou ensine antes os nomes)
+  FALHA  [C3] O1: nenhuma avaliação mede este objetivo (sem medir, não se sabe se aprendeu)
+  FALHA  [C3] O3: nenhuma avaliação mede este objetivo (sem medir, não se sabe se aprendeu)
+  FALHA  [C9] sem primeira vitória: algo que a pessoa consegue fazer nos primeiros 15 minutos
+  FALHA  [C13] o curso é só vídeo: ponha prática feita pela pessoa (tarefa, quiz, projeto)
+  aviso  [C1] sem 'transformacao': antes x depois, do jeito que o comprador diria
+  aviso  [C2] todos os objetivos param em lembrar/entender: curso pago precisa de pelo menos um 'aplicar' ou acima
+  aviso  [C3] A1 'Quem sou eu e minha história': aula sem objetivo (conteúdo sem destino; corte ou ligue)
+  aviso  [C6] M3: retorno só certo/errado; explique por que (o retorno explicado ensina mais)
+  aviso  [C11] sem projeto final ou tarefa real que junte os objetivos (integração, Merrill)
+  aviso  [C7] M1: o que este módulo ensina não volta depois (ponha uma revisão curta num módulo seguinte)
+  aviso  [C7] M2: o que este módulo ensina não volta depois (ponha uma revisão curta num módulo seguinte)
+  aviso  [C11] 4 aula(s) sem gancho: A1, A2, A3, A4
+  · objetivos por nível de Bloom: 
+  · duração somada: 99 min em 4 aulas e 3 módulos

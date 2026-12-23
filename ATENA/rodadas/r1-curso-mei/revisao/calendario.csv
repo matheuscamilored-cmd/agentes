@@ -1,0 +1,21 @@
+data,modulo,acao,titulo
+2027-01-04,M1,liberar,Antes de abrir
+2027-01-06,M2,liberar,Abrindo
+2027-01-08,M3,liberar,Todo mês
+2027-01-10,M4,liberar,Todo ano
+2027-01-14,M1,revisar (+9 d),Antes de abrir
+2027-01-16,M2,revisar (+9 d),Abrindo
+2027-01-18,M3,revisar (+9 d),Todo mês
+2027-01-20,M4,revisar (+9 d),Todo ano
+2027-02-01,M1,revisar (+27 d),Antes de abrir
+2027-02-03,M2,revisar (+27 d),Abrindo
+2027-02-05,M3,revisar (+27 d),Todo mês
+2027-02-07,M4,revisar (+27 d),Todo ano
+2027-03-09,M1,revisar (+63 d),Antes de abrir
+2027-03-11,M2,revisar (+63 d),Abrindo
+2027-03-13,M3,revisar (+63 d),Todo mês
+2027-03-15,M4,revisar (+63 d),Todo ano
+2027-04-05,M1,revisar (+90 d),Antes de abrir
+2027-04-07,M2,revisar (+90 d),Abrindo
+2027-04-09,M3,revisar (+90 d),Todo mês
+2027-04-11,M4,revisar (+90 d),Todo ano

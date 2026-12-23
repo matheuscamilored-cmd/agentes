@@ -1,0 +1,8 @@
+ATENA · conferir_ebook · Os 5 erros de quem abre o MEI sozinho
+nota 100/100 · 0 falha(s) · 0 aviso(s) · PRONTO PARA MONTAR
+  · tipo isca · 5 capítulo(s) · 600 palavras · 3.0 min de leitura · Flesch geral 90.3 (muito fácil)
+  · 'Erro 1: pagar por uma coisa grátis': Flesch 87.1 (muito fácil), 10.2 palavras por frase, 0.6 min de leitura
+  · 'Erro 2: abrir sem ver se o MEI cabe': Flesch 87.0 (muito fácil), 8.0 palavras por frase, 0.5 min de leitura
+  · 'Erro 3: errar a ocupação no formulário': Flesch 80.1 (muito fácil), 10.5 palavras por frase, 0.4 min de leitura
+  · 'Erro 4: achar que sem venda não tem DAS': Flesch 100.0 (muito fácil), 7.9 palavras por frase, 0.4 min de leitura
+  · 'Erro 5: esquecer a declaração do ano': Flesch 92.4 (muito fácil), 9.0 palavras por frase, 0.4 min de leitura

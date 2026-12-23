@@ -1,0 +1,42 @@
+{
+  "titulo": "<nome do curso>",
+  "promessa": "<o que a pessoa consegue fazer no fim, em uma frase, com prazo>",
+  "transformacao": "Antes: <a dor, com as palavras do comprador>. Depois: <o que existe no mundo que não existia>.",
+  "duracao_alvo_min": 12,
+  "publico": {"nivel": "iniciante", "quem": "<quem compra, com a situação>"},
+  "objetivos": [
+    {"id": "O1", "texto": "Montar <a coisa concreta> sem ajuda"},
+    {"id": "O2", "texto": "Identificar <o erro mais caro> antes de cometer"}
+  ],
+  "primeira_vitoria": {"aula": "A1", "o_que": "<algo pequeno e real feito nos primeiros 15 minutos>"},
+  "modulos": [
+    {
+      "id": "M1",
+      "titulo": "<nome do módulo>",
+      "aulas": [
+        {
+          "id": "A1", "titulo": "<título que é uma pergunta ou uma promessa>", "minutos": 5, "objetivos": ["O2"],
+          "gancho": "<a pergunta que a aula responde, dita no primeiro segundo>",
+          "conceitos_novos": ["<conceito 1>", "<conceito 2>"],
+          "truques": [{"tipo": "previsao", "liga_ao_conteudo": true, "como": "<a pessoa aposta antes; a resposta É o conteúdo>"}],
+          "atividade": {"tipo": "pratica", "o_que": "<a primeira vitória>"}
+        },
+        {
+          "id": "A2", "titulo": "<título>", "minutos": 6, "objetivos": ["O1"],
+          "gancho": "<pergunta>",
+          "conceitos_novos": ["<conceito 3>"],
+          "truques": [{"tipo": "erro_plantado", "liga_ao_conteudo": true, "como": "<o erro comum feito na tela; a pessoa acha>"}],
+          "atividade": {"tipo": "explicar_sem_olhar", "o_que": "<explicar em voz alta, sem olhar, por que ...>"}
+        }
+      ],
+      "avaliacao": {
+        "tipo": "quiz", "objetivos": ["O1", "O2"], "feedback": "elaborado",
+        "questoes": [
+          {"pergunta": "<pergunta de aplicar, não de decorar>", "resposta": "<certa>", "explicacao": "<por quê, em uma frase>", "objetivo": "O1"},
+          {"pergunta": "<pergunta>", "resposta": "<certa>", "explicacao": "<por quê>", "objetivo": "O2"}
+        ]
+      }
+    }
+  ],
+  "projeto_final": {"titulo": "<a coisa que a pessoa leva pronta>", "objetivos": ["O1", "O2"], "o_que": "<o que ela monta, com o próprio caso>"}
+}
