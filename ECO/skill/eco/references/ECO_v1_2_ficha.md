@@ -14,13 +14,14 @@
 | 17 | Pisos medidos; entram sotaque, pausa solta e fundo; três falhas novas. |
 | 19 | O Estúdio de Voz do PC, PC ou Kaggle, o vigia. |
 | 20 | `--bloco`, `pausas`, `fundo`, `sotaque.py` e `estudio_pc.py`. |
+| 2, 14 | Fronteira com o TRITÃO (agente 51): efeito, ambiente, trilha de biblioteca e mixagem final são dele; pedido da thread dele em 30/12/2026. |
 | 27, 31 | O que foi medido e onde estão as medidas. |
 | `ECO_medidas_2026_12_30.md` (novo) | Os números das rodadas. |
 | `vozes/` | Fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida. |
 
 **De onde veio.** Duas rodadas próprias no Kaggle e uma no PC. O medidor de sotaque, o Estúdio de Voz, o Silas e o narrador do terror vieram do projeto "Imagens e videos" do Matheus.
 
-**Manifesto.** `ECO/ECO_v1_2.md` (56688 bytes, 514 linhas, SHA-256 `e5049b665ca14e1f`), a partir de `ECO/ECO_v1_1.md` (SHA-256 `e93326d2d7e1f1e3`).
+**Manifesto.** `ECO/ECO_v1_2.md` (57409 bytes, 517 linhas, SHA-256 `09b58a07751520c7`), a partir de `ECO/ECO_v1_1.md` (SHA-256 `e93326d2d7e1f1e3`).
 
 **Pontos em aberto.** O ouvido do Matheus sobre Bento, Lívia e Dona Cida; o sotaque do Silas em texto longo; o conserto do Qwen; comparar com o ElevenLabs nos mesmos textos.
 
