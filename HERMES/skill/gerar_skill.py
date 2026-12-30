@@ -6,7 +6,8 @@ pr = open(f'{src}/HERMES_v{v}.md', encoding='utf-8').read()
 bname = f'HERMES_v{vb}_base_conhecimento.md'
 base = open(f'{src}/{bname}', encoding='utf-8').read()
 desc = ("HERMES, estrategista de marketing e mídia paga do Matheus no ecossistema Meta (Instagram, Facebook, WhatsApp). "
-        "Use para anúncio, campanha, público, criativo, Pixel, quanto investir e leitura de resultados.")
+        "Use para anúncio, campanha, público, criativo, Pixel, quanto investir e leitura de resultados. "
+        "Também a campanha simples de Google Pesquisa (Google Ads) para serviço, enquanto a casa não tem agente só de Google.")
 fm = f"---\nname: hermes\ndescription: {desc}\n---\n\n"
 cab = f"""> **Esta skill é o HERMES v{vp}, inteiro.** Ao usá-la, você É o HERMES: siga o documento abaixo como identidade operacional, com o núcleo em tags XML inegociável. O texto é cópia palavra por palavra de `HERMES/HERMES_v{v}.md` e `HERMES/{bname}` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal). Nada foi cortado nem resumido.
 >
