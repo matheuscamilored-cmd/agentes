@@ -113,3 +113,41 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
 - 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: orçar só as cenas que dão certo -> 3 cenas somavam perto de 10 mil créditos e o gasto foi perto de 15 mil; dar o número com folga e refazer a foto, não o vídeo.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+
+As cinco abaixo são de 15/12/2026, antes de o MORFEU nascer: vídeo realista de um passo de receita (cozinhar frango, só
+mãos, 9:16, 37 s) para a Marmiteca. Ninguém deu nota de 30 àqueles clipes, então entram **sem nota** e foram gravadas à mão
+em 30/12/2026 (o script exige nota). Não contam como calibragem.
+
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: "slicing/cutting chicken with knife" -> o filtro recusa; "uses a kitchen knife to divide it into three portions" passou. Descreva o resultado do corte, não o ato de cortar.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: cenário igual entre tomadas -> uma foto de referência do lugar, depois um quadro inicial por cena feito a partir dela, e só então imagem para vídeo; sem isso a cozinha muda a cada clipe.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · mãos · sem nota
+  LIÇÃO: tomada pedida só com mãos -> às vezes aparece uma cabeça na borda; confira a folha de contato até o último quadro e recorte ou pule o trecho.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: mudança de estado pequena ("desliga o fogo") -> a mão gira o botão e a chama continua; corrija na montagem ou corte antes, não gaste outra geração.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · custo · sem nota
+  LIÇÃO: conta feita antes evita susto -> 1080p custou cerca de 3.054 créditos por 6 s e 3.563 por 7 s, e a foto 409 (dezembro de 2026; peça a estimativa no dia).
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-21 · canva-h3 · imagem2video · nota 0/30 (sem nota de som; 20 de 25 no resto)
+  LIÇÃO: ação pequena em 3 segundos -> não se vê; uma ação por tomada, grande e lenta.
+  PROVA: clipe da casa, 15 s, 4 tomadas (o encaixe da peça não apareceu)
+- 2026-12-21 · canva-h3 · imagem2video · nota 0/30 (sem nota de som; 20 de 25 no resto)
+  LIÇÃO: "sem letras" perto de máquina -> o modelo inventa adesivo; peça a superfície lisa ("plain unbranded smooth black surface, no stickers, no labels, no screen in view").
+  PROVA: clipe da casa, a base da impressora saiu com adesivo falso
+- 2026-12-21 · canva-h3 · som · nota 0/30 (sem nota)
+  LIÇÃO: som gerado saiu a -23,5 LUFS -> baixo no celular; normalizar para -14 LUFS antes de postar.
+  PROVA: medido no arquivo do clipe
+- 2026-12-28 · wan2.2+seedvr2 · realismo · nota 0/30 (aprovado pelo Matheus, sem nota)
+  LIÇÃO: aumento em blocos de 1 quadro -> vulto no rosto; blocos de 33 quadros com emenda de 3, depois cor 26% mais fraca, FILM a 32 qps e grão 0,012.
+  PROVA: visual de celular aprovado em 28/12/2026
+- 2026-12-29 · wan2.2 · video longo · nota 0/30 (sem nota)
+  LIÇÃO: tomada longa perde o rosto -> cenas de 5 s com corte, cada uma da própria foto, do joelho ou da cintura para cima.
+  PROVA: vídeo de 30 s com 6 cenas; 60 s não testado
+- 2026-12-29 · lora · personagem · nota 0/30 (sem nota)
+  LIÇÃO: traço único descrito em texto (pinta) -> se espalha; o traço vem da foto. E não treinar com foto feita pela própria LoRA.
+  PROVA: personagem adulta criada por IA, 2.800 passos

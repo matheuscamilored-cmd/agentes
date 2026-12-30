@@ -1,6 +1,35 @@
-# ECO v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+# ECO v1.2 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.1 (2026-12-30).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.2 (2026-12-30).** É a ficha da v1.1 inteira, com a tabela de ferramentas atualizada, mais esta seção do topo.
+
+## 0. O que mudou da v1.1 para a v1.2 (2026-12-30), manifesto e pontos
+
+**Pedido.** Matheus, 30/12/2026: *"Bom, você pode usar os dois. Pode usar meu computador e o Kaggle, tá?"* e *"Monitorar meu PC quando ele tá, se você perceber que tá deixando o PC muito lento, aí você usa o [Kaggle]... tem uns projetos de vozes que eu tô fazendo. Tá ficando muito bom, você pode integrar isso aqui dentro."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.2 e a nota das duas rodadas no Kaggle. |
+| 8 | Qwen fora da fala; nascer num motor e falar em outro; o narrador do terror. |
+| 10 | Descrição só da voz; cinco amostras; pisos de sotaque e de fundo; conserto de sotaque. |
+| 17 | Pisos medidos; entram sotaque, pausa solta e fundo; três falhas novas. |
+| 19 | O Estúdio de Voz do PC, PC ou Kaggle, o vigia. |
+| 20 | `--bloco`, `pausas`, `fundo`, `sotaque.py` e `estudio_pc.py`. |
+| 2, 14 | Fronteira com o TRITÃO (agente 51): efeito, ambiente, trilha de biblioteca e mixagem final são dele; pedido da thread dele em 30/12/2026. |
+| 27, 31 | O que foi medido e onde estão as medidas. |
+| `ECO_medidas_2026_12_30.md` (novo) | Os números das rodadas. |
+| `vozes/` | Fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida. |
+
+**De onde veio.** Duas rodadas próprias no Kaggle e uma no PC. O medidor de sotaque, o Estúdio de Voz, o Silas e o narrador do terror vieram do projeto "Imagens e videos" do Matheus.
+
+**Manifesto.** `ECO/ECO_v1_2.md` (57409 bytes, 517 linhas, SHA-256 `09b58a07751520c7`), a partir de `ECO/ECO_v1_1.md` (SHA-256 `e93326d2d7e1f1e3`).
+
+**Pontos em aberto.** O ouvido do Matheus sobre Bento, Lívia e Dona Cida; o sotaque do Silas em texto longo; o conserto do Qwen; comparar com o ElevenLabs nos mesmos textos.
+
+- *Hipótese desta versão:* nenhuma voz nova volta por sotaque ou chiado.
+- *Como vamos saber:* nas próximas cinco vozes pedidas.
+- *Resultado:* sem dado ainda.
+
+---
 
 ## 0. O que mudou da v1.0 para a v1.1 (2026-12-30), manifesto e pontos
 
@@ -42,7 +71,7 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 |---|---|---|---|---|
 | VoxCPM2 | usar | Apache-2.0 | fala, voz por descrição, clone | instalar em venv no Kaggle; pesos da OpenBMB |
 | Chatterbox pt-BR | usar | MIT | narração pt-BR, troca de voz | sem conserto desde ago/2026; marca PerTh fica |
-| Qwen3-TTS (+ GGUF) | usar | Apache-2.0 / MIT | fala, VoiceDesign, clone | sotaque às vezes "de leitura" |
+| Qwen3-TTS (+ GGUF) | usar só para criar amostra | Apache-2.0 / MIT | VoiceDesign | **sotaque de Portugal** (medido 0 no narrador e ouvido pelo Matheus em 30/12/2026); fora da fala até ele aprovar o conserto |
 | Libra-TTS | usar | Apache-2.0 | voz rápida no PC | vozes fixas |
 | Pocket TTS | conferir | MIT + CC BY 4.0 com termos | voz no processador | pesos com acesso pedido; ler os termos de uso; crédito CC BY |
 | Kokoro | usar | Apache-2.0 | Voz da casa | vozes fixas |
@@ -59,6 +88,8 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 | Stable Audio Open | conferir | comunitária da Stability | efeito | teto de receita; anúncio |
 | Woosh (Sony) | conferir | não dita na página | efeito | não usar até ler |
 | AudioSeal | usar | MIT | marca d'água | nunca tirar marca de motor |
+| Classificador de sotaque (lgris/portuguese-accent-classifier) | usar | Apache-2.0 | sotaque Brasil x Portugal | só separa os dois; erra mais em trecho curto, sussurro e criança |
+| Estúdio de Voz (da casa, PC) | usar | da casa | falar e guardar vozes no PC | feito no projeto "Imagens e videos": só acrescentar |
 | SpeechMOS (UTMOS) | usar | MIT | nota de naturalidade | nota de modelo, não de ouvido |
 | Voicebox | conferir | MIT | estúdio no PC | ocupa disco; DIÓGENES antes de instalar |
 | ElevenLabs (conector) | usar com OK | termos do plano (Starter comercial) | quando o aberto não chega | crédito: regra de 15/12 |

@@ -20,3 +20,19 @@ Primeira rodada: as oito aulas do Curso, 29 e 30/12/2026 (ECO v1.1, seção 9.1)
 - 30/12/2026 · Supertonic 3 · menino robozinho · pausa igual em todo lugar -> parece leitura · vírgula 0,3 s, entre frases 0,45 a 0,75 s, passo novo 1,1 s ou mais com respiro.
 - 30/12/2026 · Supertonic 3 · menino robozinho · o motor às vezes repete uma palavra -> só aparece na transcrição · mudar um pouco a frase e gerar de novo.
 - 29/12/2026 · Supertonic 3 · quatro candidatas · o Matheus ouviu quatro vozes curtas antes de fechar -> escolha na primeira leva · mostrar amostras curtas antes da série.
+
+Segunda e terceira rodadas: três vozes novas no Kaggle e no PC, 30/12/2026 (ECO v1.2).
+
+- 30/12/2026 · VoxCPM2 e Qwen3 · três vozes · descrição com "gravado no celular" e "perto do fogão" -> chiado na amostra (21 a 35 dB) e em toda tomada · descrição só da voz, com "clean studio recording... no background noise", e piso de 38 dB na amostra.
+- 30/12/2026 · Qwen3-TTS · narrador, Silas · fala com sotaque de Portugal (o Matheus ouviu, o medidor deu 0) · Chatterbox ou VoxCPM2 para falar.
+- 30/12/2026 · Chatterbox · Silas · amostra com sotaque 0 -> texto longo escorrega (37 em 63 s) · amostra com 80 ou mais; 3 a 4 tomadas de cada bloco, escolhidas pelo sotaque.
+- 30/12/2026 · Qwen3-TTS Base com a transcrição · narrador · perde a pessoa (parecença 0,29) enquanto o Chatterbox com a mesma amostra guarda (0,83) · nascer num motor, falar no Chatterbox. Só o timbre (`x_vector_only_mode`) não consertou.
+- 30/12/2026 · Whisper · — · "39,90 reais", "3:17", "WhatsApp" e "pra" contavam como erro de leitura · o `conferir` agora iguala as formas faladas.
+- 30/12/2026 · qualquer · narrador · "três e dezessete" ouvido como "treze e dezessete" · "três horas e dezessete" no `preparar`.
+- 30/12/2026 · UTMOS · amiga, contadora · voz aguda, idosa ou rouca tira nota menor sem defeito · usar só para pegar defeito (piso 2,3).
+- 30/12/2026 · qualquer · — · 14 caracteres por segundo para todas -> duração "estranha" em voz lenta · medir o ritmo na amostra (12 a 20) e passar em `--ritmo`.
+- 15/12/2026 (Marmiteca) · ElevenLabs · Chef calmo · lote de falas curtas · uma geração por receita, com 3 s de pausa entre os passos, cortada pelo ffmpeg: 224 de 226 passos certos; o custo verdadeiro é o `price.credits` de cada geração, nunca o contador da conta.
+- 30/12/2026 (relato de outra thread) · vozes grátis · personagem apresentadora · o Matheus reprovou as grátis e aprovou a Sofia, do ElevenLabs · para rosto que fala em vídeo, mostrar a grátis e a paga lado a lado antes de decidir.
+- 30/12/2026 · VoxCPM2 · narrador do terror · o Matheus trocou o Silas (amostra do Qwen) pelo "homem vilão" criado no VoxCPM2 · voz de personagem nasce no VoxCPM2; o Silas fica na biblioteca.
+- 30/12/2026 · Chatterbox no PC · blocos de ideia · escolher tomada sem conferir as palavras pegou 1 de 9 blocos com palavra comida · conferir as palavras em toda tomada, também no PC, e medir o sotaque da fala já montada.
+- 30/12/2026 · faster-whisper no Python 3.14 do PC · o PyAV novo quebra a leitura do arquivo ("metadata_errors") · entregar o áudio já em 16 kHz (`onda16k`).
