@@ -1,6 +1,6 @@
-# ULISSES · Base viva de 26/11/2026
+# ULISSES · Base viva de 28/12/2026
 
-Base do `ULISSES_v1_3.md` (a de 23/11/2026 inteira, mais a parte F, do modo mesa, e a linha da `mesa.mjs` na parte E). Fatos que mudam: os navegadores de cada lugar onde o Matheus trabalha, a ferramenta de fora que inspirou o agente e por que ela não foi instalada, as portas que já se sabe fechadas e as referências de segurança. Cada item tem a força (**executado**, **lido na fonte**, **de memória**) e a data. **Reconferir até 23/02/2027** (parte F: até 26/02/2027); item vencido se usa marcado como vencido.
+Base do `ULISSES_v1_4.md` (a de 26/11/2026 inteira, mais a parte G, do motor leve, e as linhas dele na parte E). Fatos que mudam: os navegadores de cada lugar onde o Matheus trabalha, a ferramenta de fora que inspirou o agente e por que ela não foi instalada, as portas que já se sabe fechadas e as referências de segurança. Cada item tem a força (**executado**, **lido na fonte**, **de memória**) e a data. **Reconferir até 23/02/2027** (parte F: até 26/02/2027; parte G: até 28/01/2027, porque o Obscura muda a cada duas semanas); item vencido se usa marcado como vencido.
 
 ## A. Os navegadores de cada lugar
 
@@ -48,7 +48,8 @@ Base do `ULISSES_v1_3.md` (a de 23/11/2026 inteira, mais a parte F, do modo mesa
 | :---- | :---- | :---- |
 | Playwright | 1.63.0 (nuvem); 1.56.1 (kit do TESEU) | Parte A |
 | Node | o da nuvem e o do kit do TESEU | |
-| `navegar.mjs` | 1.0 (23/11/2026), 25 conferências no `--testar` | `ULISSES/scripts/` |
+| `navegar.mjs` | 1.1 (28/12/2026), 41 conferências no `--testar` com o Obscura instalado, 30 sem ele | `ULISSES/scripts/` |
+| Obscura (motor leve) | 0.3.0, presa pelo SHA-256 em `scripts/lib/motor_leve.mjs` | Parte G |
 | `mesa.mjs` | 1.0 (26/11/2026), 40 conferências no `--testar` (com um agent-desktop falso) | `ULISSES/scripts/` |
 | agent-desktop | 1.3.1 lida pelo Thomas (commit `ce2ddf0`, 23/11/2026); a instalada no PC do Matheus **a confirmar** (`mesa.mjs estado`) | Parte F |
 
@@ -65,3 +66,17 @@ Base do `ULISSES_v1_3.md` (a de 23/11/2026 inteira, mais a parte F, do modo mesa
 | F7 | Tentar de novo | Só quando o resultado diz `retry: safe` (nada foi entregue). Qualquer outro: ler o estado de novo (retrato) e decidir; repetir pode clicar ou enviar duas vezes | **Lido**, 26/11/2026 |
 | F8 | Ajustes no PC (o Matheus faz) | (1) `agent-desktop version` e mandar a versão; (2) conferir o arquivo (`gh attestation verify` ou o SHA-256 do `checksums.txt`); (3) negar a chamada direta no Claude Code (`Bash(agent-desktop:*)`); (4) sem servidor MCP; (5) sem a skill `jev-desktop` nem as oficiais; (6) apagar `.agent-desktop\sessions` e `.ulisses\mesa` depois de pedido com dado de cliente | **A confirmar** com o Matheus |
 | F9 | Ainda não visto | Nenhum programa de verdade foi lido ou tocado pela mesa; o formato da saída do `find` (`achar`) foi escrito pela documentação, sem rodar | **A conferir** no primeiro uso |
+
+## G. O motor leve: Obscura (desde a v1.4)
+
+| # | Item | Valor | Força e data |
+| :-- | :---- | :---- | :---- |
+| G1 | O que é | Navegador sem tela, em Rust, para agentes (`h4ckf0r0day/obscura`, Apache-2.0). Roda o JavaScript da página e fala o protocolo do Chrome, então o Playwright o comanda. Nasceu em abril de 2026; 36,9 mil estrelas em 22/11/2026 | **Lido na fonte** em 28/12/2026 |
+| G2 | O que o projeto promete | 30 MB de memória e página em 51 a 84 ms, contra 500 a 800 ms do Chrome | **Lido** no README; não se repetiu no nosso uso (G3) |
+| G3 | O que medimos | 12 páginas ao mesmo tempo, duas rodadas: 343 e 363 MB em 12,0 s, contra 1.078 e 949 MB em 8,4 e 8,6 s do Chromium. Uma página: tempo parecido | **Executado** na nuvem em 28/12/2026 |
+| G4 | O retrato | Mesma quantidade de itens do Chromium em 7 páginas públicas (Commons 290, Playwright no GitHub 269, Django no GitHub 210, NumPy 117, requests 99, Node.js 66, Marmiteca 31), depois do contorno da G5 | **Executado** em 28/12/2026 |
+| G5 | Defeito contornado | Link em linha com imagem, ícone ou bloco dentro é medido como 0x0. O retrato usa `checkVisibility` no motor leve, e o clique vai pelo elemento | **Executado** em 28/12/2026, com página de teste |
+| G6 | Onde ele falha | O Linktor (Next.js) quebra depois de carregar: 10 de 10 tentativas. Na página inicial da Igreja, 10 de 35 links não aparecem. O desenho sai errado em fundo com transparência (Marmiteca) | **Executado** em 28/12/2026 |
+| G7 | Instalar no Windows | Baixar `obscura-x86_64-windows.zip` da release v0.3.0 (SHA-256 `953de759aef7839876a03423cd905d64ad79a334be28bce4bc1cec642acea579`) e extrair em `%USERPROFILE%\.ulisses\obscura\`, com as DLLs junto | Arquivo **conferido** em 28/12/2026; não executado no Windows |
+| G8 | Instalar no Linux ou na nuvem | Baixar `obscura-x86_64-linux.tar.gz` da mesma release (SHA-256 `ec768f4ebe0148c32985e62114397a86974691e9f0364d14b24057aab4df1bdd`) e extrair em `~/.ulisses/obscura/`. Outro lugar: variável `ULISSES_OBSCURA` com o caminho do executável | **Executado** em 28/12/2026 |
+| G9 | Veredito do Thomas | Só leitura de página pública, sem conta: `THOMAS/auditorias/obscura/LEITURA_OBSCURA_2026_12_28.md` | **Lido** em 28/12/2026 |
