@@ -80,4 +80,6 @@ Conferência da v6.57 (30/12/2026): documento principal 1560 de 1560 linhas, bib
 
 Conferência da v6.58 (30/12/2026): documento principal 1565 de 1565 linhas, biblioteca 607 de 607, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.57 (aprendizados do projeto Tabelas Dinâmicas: seção 22, mapa da seção 39 e biblioteca 36.1, 36.2 e 36.4).
 
-Conferência da v6.60 (30/12/2026): documento principal 1622 de 1622 linhas, biblioteca 621 de 621, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.58 (lições da Marmiteca).
+Conferência da v6.59 (30/12/2026): documento principal 1571 de 1571 linhas, biblioteca 634 de 634, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.58 (lições do histórico inteiro do LifeFit: seções 12 e 16.1 e biblioteca 35 e 36).
+
+Conferência da v6.60 (30/12/2026): documento principal 1582 de 1582 linhas, biblioteca 642 de 642, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.59 (lições da Central de Lojas de 13/11 a 30/12/2026).

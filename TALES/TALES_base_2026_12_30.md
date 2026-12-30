@@ -1,4 +1,8 @@
-# TALES · Base viva de 03/11/2026
+# TALES · Base viva de 30/12/2026
+
+**Base de 30/12/2026 (TALES v1.7, a partir da `TALES_base_2026_11_03.md` inteira).** Entrou só a parte D (D3 a D8), com o que os arquivos da loja mostraram em novembro e dezembro. **Nenhuma tarifa ou regra foi pesquisada de novo:** as datas de conferência das partes A, B e C e a tabela da parte G continuam as de 03/11/2026, e os prazos que já passaram contam como vencidos na abertura (seção 7 do prompt).
+
+Título da base anterior: TALES · Base viva de 03/11/2026
 
 Arquivo `TALES_base_2026_11_03.md`: a **primeira base** do TALES, feita pelo DÉDALO v1.19 na criação do agente (prompt `TALES_v1_0.md`, seções 7 e 31), com a pesquisa de 03/11/2026 em `pesquisa_2026-11-03/` (dois grupos: `fatos_A_dinheiro.md`, tarifas, envio, Full, repasse, Ads, imposto e devolução; `fatos_B_regras.md`, reputação, anúncio, catálogo, promoções, atendimento, Clips, afiliados e mercado) e a leitura da Central de Lojas v1.63.0 (03/11/2026).
 
@@ -233,8 +237,14 @@ Regra de plataforma: 90 dias (01/02/2027 para tudo desta base) ou a data da pró
 
 | id | Fato | Fonte | Força | Conferido |
 | :- | :- | :- | :- | :- |
-| D1 | Quais lojas o Matheus tem no Mercado Livre, o nome, CPF ou CNPJ, cor do termômetro, MercadoLíder, tipo de anúncio, modalidade de envio, Full e Ads: **não sabido** | — | `[CONFERIR na primeira tarefa]` | 03/11/2026 |
+| D1 | **Respondido em parte em 30/12/2026 por D3 e D4.** Quais lojas o Matheus tem no Mercado Livre, o nome, CPF ou CNPJ, cor do termômetro, MercadoLíder, tipo de anúncio, modalidade de envio, Full e Ads: **não sabido** | — | `[CONFERIR na primeira tarefa]` | 03/11/2026 |
 | D2 | A Central de Lojas já tem lojas do Mercado Livre: tarefa para "só as do Mercado Livre" (v1.37.0), anúncio novo para loja do Mercado Livre com o código MLB lido do link (v1.47.0) e relatórios do Mercado Livre guardados mesmo sem a Central saber ler (v1.61.0, pedido do Matheus em 03/11/2026: "tudo que eu dropar lá dentro tem que ser salvo para poder ser reutilizado") | Código da Central v1.63.0 (`novidades.ts`, `insumos.ts`, `guardarOutro.ts`) | [OFICIAL] (código) | 03/11/2026 |
+| D3 | A conta usada é a da **AGELUX** (anunciante AGELUXDECORACAO). Anúncios Clássico e Premium; usa **Full** na maior parte dos envios e envio pela loja no resto; faz Mercado Ads. Os códigos de produto são os mesmos da Shopee. Reputação (cor do termômetro): `[CONFERIR]` | Excel de vendas e relatório de publicidade, 16 e 17/11/2026 | [OFICIAL] (arquivo da conta) | 17/11/2026 |
+| D4 | **Horário de corte da postagem no mesmo dia: 13h** (dito pelo Matheus). Em novembro/2026, 35% dos envios feitos pela loja levaram 3 dias úteis ou mais até "a caminho" | Matheus em 15/12/2026; Excel de vendas | [OFICIAL] (arquivo da conta) | 15/12/2026 |
+| D5 | **Full vazio parou o campeão:** o porta-controle 10007 tinha 35 kits no centro em 17/11/2026 para cerca de 300 vendidos em 30 dias; de perto de 17 por dia caiu para 6 em 13 dias. Venda perdida estimada em R$ 8 mil `[ESTIMATIVA]` `[CONFERIR o estoque do Full]` | Excel de vendas e estoque de 17/11/2026 | cálculo | 07/12/2026 |
+| D6 | **O envio pesou mais desde março/2026:** de cerca de 5% para cerca de 20% da receita, na mesma época da tabela nova (A1.8, A2.3) | Excel de 12 meses (16/11/2025 a 16/11/2026) | [OFICIAL] (arquivo da conta) | 17/11/2026 |
+| D7 | **Mercado Ads:** ROAS de 5,6 em agosto para 3,4 em novembro/2026 (ACOS de 18% para 29%), com o Ads perto de 17% da receita em novembro. Havia anúncio gastando 90 dias sem venda | Relatório Anúncios patrocinados | [OFICIAL] (arquivo da conta) | 17/11/2026 |
+| D8 | **Onde compram:** 25% das vendas de novembro/2026 foram para o Sul; Santa Catarina foi o segundo estado. Prazo médio do Full no Sul, 3,2 dias; em São Paulo, 1,8 | Excel de vendas | [OFICIAL] (arquivo da conta) | 07/12/2026 |
 
 ---
 

@@ -1,23 +1,31 @@
-# MONETA v1.11 · Ficha, manifesto, mudanças e pontos em aberto
+# MONETA v1.10 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.11 (2026-12-30).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia na v1.9 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.10 (2026-12-30).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia na v1.9 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.9 para a v1.11 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.9 para a v1.10 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.60, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.11 e a nota de 30/12/2026. |
-| 2.5 (contratos) | Parágrafo novo: livro de conceito. |
+| Linha 3 e nota de calibragem | Versão 1.10. |
+| 10.6a (nova) | Ads do mês = gasto menos crédito grátis; recarga é caixa. |
+| 11.4a (nova) | Mês que vende menos e lucra parecido; despesa contada duas vezes. |
+| 12.2a (nova) | Regra de custo de fabricação: por unidade, bandeira amarela, 10% à parte. |
+| Base viva | `MONETA_base_2026_12_30.md`, nova, a partir da de 11/11/2026 inteira (E6 e E7). |
 
-**Manifesto.** `MONETA/MONETA_v1_11.md` (138896 bytes, 1263 linhas, SHA-256 `c7b1a0f5f7351113`), feita a partir de `MONETA/MONETA_v1_9.md` (137882 bytes, 1259 linhas, SHA-256 `e10846ac20ad0589`); nada apagado (só a linha da versão foi trocada).
+**Conferência.** `DEDALO/scripts/conferir_perda.py MONETA/MONETA_v1_9.md MONETA/MONETA_v1_10.md`: só o cabeçalho (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
 
-- *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
-- *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
+**Manifesto.** `MONETA/MONETA_v1_10.md` (141006 bytes, 1274 linhas, SHA-256 `7c363a783fd90b9e`), feita a partir de `MONETA/MONETA_v1_9.md` (137882 bytes, 1259 linhas, SHA-256 `e10846ac20ad0589`); a ficha (esta); a skill regerada. Base nova `MONETA_base_2026_12_30.md`. Bateria sem mudança.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
+
+**Ciclo desta versão (DÉDALO 15.3).**
+- *Hipótese desta versão:* com o Ads líquido e o custo por unidade, a margem do mês fecha com o extrato e nenhum produto fica caro por erro de cadastro.
+- *Como vamos saber:* o fechamento de dezembro/2026.
 - *Resultado:* sem dado ainda (30/12/2026).
 
-**Estado.** Estável, não validada (a bateria não rodou de novo).
+**Pontos novos em aberto.** (1) Medir uma A1 e uma A1 mini na tomada. (2) Conta de luz da fábrica. (3) Se a margem da Central já desconta Ads e filamento da planilha de fixos. (4) Selic e IPCA vencidos.
 
 ---
 

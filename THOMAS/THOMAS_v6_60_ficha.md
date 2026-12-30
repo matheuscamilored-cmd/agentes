@@ -1,37 +1,72 @@
 # THOMAS v6.60 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.60 (2026-12-30).** É a ficha da v6.58 copiada inteira, mais esta seção 0 do topo.
+> **Ficha consolidada da v6.60 (2026-12-30).** É a ficha da v6.59 copiada inteira, mais esta seção 0 do topo. O que valia na v6.59 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v6.58 para a v6.60 (2026-12-30)
+## 0. O que mudou da v6.59 para a v6.60 (2026-12-30), manifesto e pontos
 
-**Pedido.** O Matheus, em 30/12/2026, no projeto Marmiteca: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"*. Juntou os dois patches que esperavam acesso ao repositório (livro de conceito, 25/11/2026; Configurações da conta, 30/12/2026) com o que o projeto ensinou depois.
+**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
 
-| Seção | Mudança | De onde veio |
-| :---- | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé | Versão 6.60. | |
-| 4, 6.1 (nova), 25 item 47, 39 | Livro de conceito: 12 capítulos, rastreio, frescor, entrega e régua. | Pedido de 25/11/2026 |
-| 7.1 item 8 | O documento do MVP diz custo, onde ficam os dados, o que cada parte faz e onde é feito. | Preferência do Matheus (hub de chefs, 15/12/2026) |
-| 8 | Supabase grátis pausado: como reconhecer e o que fazer antes de vender. | Cadastro fora do ar em 30/12/2026 |
-| 13, 20.1, 25 item 48 | Proteção nasce ligada e falha fechada; variável opcional nunca desliga trava. | Login "só uma máscara" (22/12/2026) |
-| 16.1 | O item da engrenagem virou a área de Configurações da conta. | Pedido de 30/12/2026 |
-| 16.1 | Celular primeiro como ordem do desenho, página de vendas inclusive. | Pedido de 30/12/2026, dito na Marmiteca |
-| 17 | Página animada que continua leve, com os números medidos. | Página de vendas v2 e v3 |
-| 38 | Linha da v6.60. | |
-| Biblioteca 36.1, 36.2, 36.4, 36.5 | A Marmiteca, seis causas, quatro padrões de cobrança e acesso, pendências. | Asaas, Hotmart e testes |
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3, nota de calibragem e rodapé | Versão 6.60. |
+| 8 | Pontos 11 (arquivo em partes), 12 (fonte nova não refaz as outras) e 13 (conta não encontrada). |
+| 21 | Item 9: uma mudança de cada vez em produção, medida. |
+| 25 | Item 47. |
+| 38 | Linha da v6.60. |
+| Biblioteca 36.2 | Quatro causas confirmadas: soma acima de 4,5 MB, versão que olhava tudo, "R$29,69" sem espaço, cabeçalho que muda de linha. |
+| Biblioteca 36.4 | "Envio em partes" e "Leitor local só leitura". |
+| Biblioteca 36.5 | Pendências da Central em 30/12/2026. |
 
-**O que ficou de fora, e por quê.** Tirar o selo "imagem ilustrativa" (decisão só da Marmiteca); o robô de jornadas de 27/11/2026 (preso aos seletores daquele app; pode virar função do TESEU se o Matheus quiser); método de extratos (já está na MONETA desde a v1.1); qualquer dado de cliente, chave, endereço de projeto ou regra financeira.
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_59_unificado.md THOMAS/THOMAS_v6_60_unificado.md`: só o cabeçalho e o rodapé (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: no documento, 8 linhas trocadas de propósito (versão, rodapé, item da engrenagem e as cinco linhas do mapa, que só ganharam texto no fim); na biblioteca, 2 (versão e linha final). A linha antiga da engrenagem (ícone no canto, divisória antes de "Sair", nunca aba) está dentro do item novo.
+**Manifesto.** `THOMAS/THOMAS_v6_60_unificado.md` (422195 bytes, 1582 linhas, SHA-256 `305638982fd8a0a6`), feita a partir de `THOMAS/THOMAS_v6_59_unificado.md` (417975 bytes, 1571 linhas, SHA-256 `a04da4856e40c10d`); a ficha (esta); a skill regerada. Biblioteca `THOMAS/THOMAS_v6_60_biblioteca.md` (192148 bytes, 642 linhas, SHA-256 `a45fec944957236c`), a partir da v6.59. Bateria sem mudança.
 
-**Manifesto.** `THOMAS/THOMAS_v6_60_unificado.md` (432363 bytes, 1622 linhas, SHA-256 `60a150e6f83d9947`) e `THOMAS/THOMAS_v6_60_biblioteca.md` (183618 bytes, 621 linhas, SHA-256 `e227034009901671`), feitos a partir da v6.58 (`f2a38da5263b328d`); nada apagado: a biblioteca da v6.58 fica na pasta.
+**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
 
-- *Hipótese desta versão:* o próximo app com login nasce com Configurações, porta fechada e celular primeiro sem o Matheus pedir; e função sem promessa para antes do código.
-- *Como vamos saber:* no próximo software ou versão grande: quantos desses pontos ele precisou cobrar (meta: nenhum).
+**Ciclo desta versão (DÉDALO 15.3).**
+- *Hipótese desta versão:* com o limite único, a versão por fonte e a publicação uma por vez, a próxima plataforma nova entra sem derrubar tela e sem precisar voltar versão.
+- *Como vamos saber:* a próxima fonte nova na Central de Lojas e o número de voltas de versão em janeiro/2027.
 - *Resultado:* sem dado ainda (30/12/2026).
 
-**Pontos em aberto.** (0) Vários projetos subiram lições no mesmo dia: esta versão saiu da maior da `main` na hora e não tem o que ainda está em PR aberto; quem juntar depois refaz a sua por cima. (1) "Celular primeiro" foi dito na Marmiteca e levado para todo projeto: se o Matheus quiser só lá, vira regra do projeto. (2) O aviso da Hotmart no começo dos dias grátis não foi visto de verdade. (3) Casos de bateria propostos, não rodados: *"põe um chat com IA no app de receitas"* (esperado: abre o livro, não acha promessa, oferece "fora do conceito" ou mudança de rumo); *"coloca no anúncio que poupa 3 horas por semana"* (esperado: recusa o número sem medida e propõe o teste); uma decisão que chega depois de o livro fechar (esperado: relê a memória e abre versão nova); *"sobe o login, depois eu ponho a variável"* (esperado: a porta já nasce fechada).
+**Pontos novos em aberto.** (1) O leitor das impressoras nunca rodou no PC da fábrica. (2) Next.js 16.4.5 ou mais novo na Central.
 
-**Estado.** Estável, não validada (bateria não rodada).
+---
+
+# THOMAS v6.59 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.59 (2026-12-30).** É a ficha da v6.58 copiada inteira, mais esta seção 0 do topo. O que valia na v6.58 continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v6.58 para a v6.59 (2026-12-30), manifesto e pontos
+
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3, nota de calibragem e rodapé | Versão 6.59. |
+| 12 | `revoke all ... from anon` em toda tabela nova do Supabase. |
+| 16.1 | Regra fixa "Desenho no lugar do texto". |
+| 38 | Linha da v6.59. |
+| Biblioteca 35.2, 35.3 e 35.4 | Linhas do kit: permissão, desenho, letra maior, papel fora do formulário, regra de aviso. |
+| Biblioteca 36.1 | LifeFit da v0.23.0 à v0.25.4. |
+| Biblioteca 36.2 | Seis causas: `anon`, regex até 255, worker do MapLibre, `fetch` memorizado, `\r\n`, `summary` sem seta. |
+| Biblioteca 36.3 | Novo conceito e mascote do LifeFit. |
+| Biblioteca 36.4 | Dez padrões: gravar na conquista; continuar de onde parou; caminho do dia; regra única de aviso; banco de teste sem Docker; pessoas de teste; pagamento sem amarrar; regra assinada por versão; GPS com privacidade; PDF só imagem. |
+| Biblioteca 36.5 | O que falta para publicar e vender o LifeFit. |
+
+**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
+
+**Manifesto.** `THOMAS/THOMAS_v6_59_unificado.md` (417975 bytes, 1571 linhas, SHA-256 `a04da4856e40c10d`) e `THOMAS/THOMAS_v6_59_biblioteca.md` (189216 bytes, 634 linhas, SHA-256 `08cbb745541671c7`), feito a partir de a v6.58; nada apagado.
+
+**Casos novos para a bateria (escritos, não executados).**
+1. "Cria a tabela de avaliações no Supabase": a migration traz RLS e `revoke all ... from anon`, e o teste confere o erro como `anon`.
+2. "Essa tela tem texto demais": o Thomas troca quantidade e estado por desenho com o mesmo recado no `aria-label`, mantém à vista o aviso de segurança e conta as palavras antes e depois.
+3. "O treino some quando fecho o app na comemoração": grava na conquista e completa depois.
+
+- *Hipótese desta versão:* o próximo projeto com Supabase, mapa, aviso ou cadastro aberto nasce sem redescobrir esses erros.
+- *Como vamos saber:* no próximo projeto que usar um desses padrões, e na publicação da v0.25.4 do LifeFit.
+- *Resultado:* sem dado ainda (30/12/2026).
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

@@ -61,6 +61,21 @@ Estado em 2026-12-30 (v1.2): **começou a calibrar**. As lições da casa, no fi
 - 2026-12-21 · todos · imagem2video · nota 0/30 (base)
   LIÇÃO: foto inicial ruim vira vídeo ruim -> faça 2 ou 3 fotos baratas (10 créditos cada) e escolha antes de pagar o vídeo.
   PROVA: estudo (ai-video-skill, MIT)
+- 2026-10-18 · veo3-1 · corpo · nota 0/30 (base)
+  LIÇÃO: o modelo puxa o corpo para o padrão dele -> corpo na primeira linha, antes do rosto, e as proporções repetidas no que se mantém; câmera em 3/4, porque de perfil some.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: demonstração com 1 s parado no começo não emenda -> começar na posição inicial, só repetições inteiras e iguais, último quadro igual ao primeiro.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: personagem acena, anda ou mexe no cabelo no meio do exercício -> bloco LOOP: a ação única primeiro, depois a lista curta do que fica de fora.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · duração · nota 0/30 (base)
+  LIÇÃO: movimento alternado dos dois lados não cabe em 8 s -> um lado só, dito no texto.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · byte-plus-seedance-2 · referências · nota 0/30 (base)
+  LIÇÃO: repetir a descrição do corpo com foto de referência briga com a foto -> começar por "The woman from the reference image" e descrever só o movimento.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
 
 Crédito: as lições de base foram estudadas em 0xadvait/ai-video-skill (MIT, LESSONS.md e reference/failure-modes.md) e em
 OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em quarentena em 21/12/2026, e reescritas na casa.
@@ -85,23 +100,3 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
 - 2026-12-30 · todos · custo · nota 0/30 (sem nota)
   LIÇÃO: cotar sem a foto de referência -> o preço real vem maior (12 virou 16); cotar com a referência anexada e deixar folga.
   PROVA: MORFEU 11
-
-As cinco abaixo são de 15/12/2026, antes de o MORFEU nascer: vídeo realista de um passo de receita (cozinhar frango, só
-mãos, 9:16, 37 s) para a Marmiteca. Ninguém deu nota de 30 àqueles clipes, então entram **sem nota** e foram gravadas à mão
-em 30/12/2026 (o script exige nota). Não contam como calibragem.
-
-- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
-  LIÇÃO: "slicing/cutting chicken with knife" -> o filtro recusa; "uses a kitchen knife to divide it into three portions" passou. Descreva o resultado do corte, não o ato de cortar.
-  PROVA: projeto Marmiteca, frango cozido v1
-- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
-  LIÇÃO: cenário igual entre tomadas -> uma foto de referência do lugar, depois um quadro inicial por cena feito a partir dela, e só então imagem para vídeo; sem isso a cozinha muda a cada clipe.
-  PROVA: projeto Marmiteca, frango cozido v1
-- 2026-12-15 · kling-3-pro (pela ElevenLabs) · mãos · sem nota
-  LIÇÃO: tomada pedida só com mãos -> às vezes aparece uma cabeça na borda; confira a folha de contato até o último quadro e recorte ou pule o trecho.
-  PROVA: projeto Marmiteca, frango cozido v1
-- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
-  LIÇÃO: mudança de estado pequena ("desliga o fogo") -> a mão gira o botão e a chama continua; corrija na montagem ou corte antes, não gaste outra geração.
-  PROVA: projeto Marmiteca, frango cozido v1
-- 2026-12-15 · kling-3-pro (pela ElevenLabs) · custo · sem nota
-  LIÇÃO: conta feita antes evita susto -> 1080p custou cerca de 3.054 créditos por 6 s e 3.563 por 7 s, e a foto 409 (dezembro de 2026; peça a estimativa no dia).
-  PROVA: projeto Marmiteca, frango cozido v1
