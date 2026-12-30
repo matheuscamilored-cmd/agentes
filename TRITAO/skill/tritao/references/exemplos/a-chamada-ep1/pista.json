@@ -1,0 +1,532 @@
+{
+ "video": "ep01_a_chamada_v1_1.mp4",
+ "voz": "voz.wav",
+ "duracao": 123.166,
+ "pedido": {
+  "ambiente": false,
+  "trilha": false
+ },
+ "cenas": [
+  {
+   "de": 0,
+   "ate": 12.653,
+   "sala": "sala"
+  },
+  {
+   "de": 12.653,
+   "ate": 26.86,
+   "sala": "quarto"
+  },
+  {
+   "de": 26.86,
+   "ate": 58.87,
+   "sala": "sala"
+  },
+  {
+   "de": 58.87,
+   "ate": 61.7,
+   "sala": "quarto"
+  },
+  {
+   "de": 61.7,
+   "ate": 69.2,
+   "sala": "sala"
+  },
+  {
+   "de": 69.2,
+   "ate": 77.93,
+   "sala": "quarto"
+  },
+  {
+   "de": 77.93,
+   "ate": 84.6,
+   "sala": "seca"
+  },
+  {
+   "de": 84.6,
+   "ate": 89.43,
+   "sala": "quarto"
+  },
+  {
+   "de": 89.43,
+   "ate": 92.0,
+   "sala": "corredor"
+  },
+  {
+   "de": 92.0,
+   "ate": 100.7,
+   "sala": "quarto"
+  },
+  {
+   "de": 100.7,
+   "ate": 123.2,
+   "sala": "sala"
+  }
+ ],
+ "silencios": [
+  {
+   "de": 44.45,
+   "ate": 45.1,
+   "motivo": "antes do falso susto"
+  },
+  {
+   "de": 36.0,
+   "ate": 38.1,
+   "motivo": "no tapete de verdade não há nada"
+  },
+  {
+   "de": 76.4,
+   "ate": 77.3,
+   "motivo": "antes da cara no espelho"
+  },
+  {
+   "de": 93.9,
+   "ate": 96.15,
+   "motivo": "antes de ele estar mais perto"
+  }
+ ],
+ "sons": [
+  {
+   "t": 4.008,
+   "acao": "aparece o número 1 (a cabeça 1 no vidro dos óculos)",
+   "arquivo": "sons/235496.wav",
+   "nivel": -6,
+   "de": 0.4,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "tom": 0,
+   "longe": 0.0,
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 4.358,
+   "acao": "aparece o número 2 (a cabeça 2 no vidro dos óculos)",
+   "arquivo": "sons/235496.wav",
+   "nivel": -5,
+   "de": 0.607,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "tom": 0,
+   "longe": 0.0,
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 4.708,
+   "acao": "aparece o número 3 (a cabeça 3 no vidro dos óculos)",
+   "arquivo": "sons/235496.wav",
+   "nivel": -1,
+   "de": 0.8140000000000001,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "tom": -4,
+   "longe": 0.0,
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 4.708,
+   "acao": "a terceira cabeça: a que não devia estar ali",
+   "arquivo": "sons/419089.wav",
+   "nivel": -4,
+   "de": 1.02,
+   "dura": 0.35,
+   "tom": -5,
+   "grupo": "terceira",
+   "frase": "knocking on a glass window"
+  },
+  {
+   "t": 10.664,
+   "acao": "o relógio marca 23:00",
+   "arquivo": "sons/219047.wav",
+   "nivel": -9,
+   "longe": 0.55,
+   "dura": 2.4,
+   "sai": 1.2,
+   "frase": "a single strike of an old clock bell"
+  },
+  {
+   "t": 11.75,
+   "acao": "a vó liga: o celular vibra na mão",
+   "arquivo": "sons/403565.wav",
+   "nivel": -9,
+   "de": 0.23,
+   "dura": 1.0,
+   "agudos_de": 180,
+   "frase": "a mobile phone vibrating"
+  },
+  {
+   "t": 16.288,
+   "acao": "cartão da regra 1 bate na tela",
+   "arquivo": "sons/148997.wav",
+   "nivel": -10,
+   "tom": -6,
+   "graves_ate": 2500,
+   "frase": "a short slap"
+  },
+  {
+   "t": 23.873,
+   "acao": "cartão da regra 2 bate na tela",
+   "arquivo": "sons/148997.wav",
+   "nivel": -10,
+   "tom": -8,
+   "graves_ate": 2500
+  },
+  {
+   "t": 31.95,
+   "acao": "o chinelo aparece no reflexo",
+   "arquivo": "sons/352360.wav",
+   "nivel": -7,
+   "de": 2.4,
+   "dura": 0.45,
+   "longe": 0.3
+  },
+  {
+   "t": 40.45,
+   "acao": "o chinelo some: alguém andou com ele, lá dentro do reflexo",
+   "arquivo": "sons/352360.wav",
+   "nivel": -8,
+   "de": 0.7,
+   "dura": 1.25,
+   "longe": 0.6,
+   "frase": "footsteps"
+  },
+  {
+   "t": 43.455,
+   "acao": "a linha liga a janela à TV: vidro olhando vidro",
+   "arquivo": "sons/148948.wav",
+   "nivel": -9,
+   "de": 0.6,
+   "dura": 0.8,
+   "sai": 0.2,
+   "frase": "a finger squeaking on glass"
+  },
+  {
+   "t": 45.111,
+   "acao": "a Nina pula na tela (falso susto)",
+   "arquivo": "sons/419089.wav",
+   "nivel": 4,
+   "de": 1.02,
+   "dura": 0.32,
+   "papel": "susto",
+   "grupo": "nina",
+   "alinhar": "batida",
+   "frase": "a little girl giggling"
+  },
+  {
+   "t": 45.13,
+   "acao": "a Nina ri",
+   "arquivo": "sons/203230.wav",
+   "nivel": 4,
+   "papel": "susto",
+   "grupo": "nina"
+  },
+  {
+   "t": 46.576,
+   "acao": "a Nina cai sentada no sofá",
+   "arquivo": "sons/346693.wav",
+   "nivel": -7,
+   "dura": 0.6,
+   "frase": "a person falling onto a soft mattress"
+  },
+  {
+   "t": 50.05,
+   "acao": "alguém curvado surge atrás dela, no reflexo",
+   "arquivo": "sons/323554.wav",
+   "nivel": -1,
+   "de": 1.9,
+   "dura": 1.5,
+   "tom": -9,
+   "longe": 0.35,
+   "entra": 0.25,
+   "sai": 0.5,
+   "papel": "presenca",
+   "grupo": "surge",
+   "frase": "a slow creepy wooden creak"
+  },
+  {
+   "t": 51.05,
+   "acao": "ele respira",
+   "arquivo": "sons/414693.wav",
+   "nivel": -6,
+   "dura": 1.3,
+   "tom": -4,
+   "entra": 0.2,
+   "sai": 0.5,
+   "papel": "presenca",
+   "grupo": "surge"
+  },
+  {
+   "t": 55.8,
+   "acao": "ele se curva mais: a imagem treme",
+   "arquivo": "sons/422623.wav",
+   "nivel": -3,
+   "tom": -3,
+   "dura": 1.2,
+   "de": 0.0,
+   "grupo": "curva",
+   "frase": "bones cracking"
+  },
+  {
+   "t": 55.8,
+   "acao": "ele se curva mais: a imagem treme (corpo)",
+   "arquivo": "sons/430977.wav",
+   "nivel": -13,
+   "dura": 0.9,
+   "tom": -3,
+   "sai": 0.6,
+   "graves_ate": 1200,
+   "grupo": "curva"
+  },
+  {
+   "t": 71.25,
+   "acao": "você solta o ar",
+   "arquivo": "sons/351160.wav",
+   "nivel": -2,
+   "de": 1.02,
+   "dura": 0.95,
+   "limpa": true,
+   "sai": 0.3,
+   "frase": "a person sighing with relief"
+  },
+  {
+   "t": 74.25,
+   "acao": "alguém aparece no espelho da vó",
+   "arquivo": "sons/323554.wav",
+   "nivel": -2,
+   "de": 0.25,
+   "dura": 1.0,
+   "tom": -7,
+   "entra": 0.2,
+   "sai": 0.35,
+   "longe": 0.3,
+   "papel": "presenca",
+   "grupo": "espelho",
+   "frase": "a slow creepy wooden creak"
+  },
+  {
+   "t": 77.314,
+   "acao": "o espelho mostra a cara dele",
+   "arquivo": "sons/119506.wav",
+   "nivel": -2,
+   "de": 1.2,
+   "dura": 1.0,
+   "entra": 0.004,
+   "sai": 0.4,
+   "frase": "a violin scraping a harsh dissonant note",
+   "papel": "susto",
+   "grupo": "cara"
+  },
+  {
+   "t": 77.314,
+   "acao": "o espelho mostra a cara dele (corpo)",
+   "arquivo": "sons/430977.wav",
+   "nivel": -9,
+   "dura": 0.9,
+   "sai": 0.6,
+   "graves_ate": 1500,
+   "papel": "susto",
+   "grupo": "cara"
+  },
+  {
+   "t": 78.241,
+   "acao": "aparece a TV no desenho",
+   "arquivo": "sons/235496.wav",
+   "nivel": -9,
+   "de": 0.4,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "sala": "sala",
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 79.321,
+   "acao": "aparece a tela da vó no desenho",
+   "arquivo": "sons/235496.wav",
+   "nivel": -9,
+   "de": 0.607,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "sala": "sala",
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 80.569,
+   "acao": "aparece o espelho no desenho",
+   "arquivo": "sons/235496.wav",
+   "nivel": -9,
+   "de": 0.814,
+   "dura": 0.2,
+   "limpa": true,
+   "agudos_de": 250,
+   "sala": "sala",
+   "frase": "tapping on glass"
+  },
+  {
+   "t": 82.012,
+   "acao": "cartão da regra 2 volta",
+   "arquivo": "sons/148997.wav",
+   "nivel": -9,
+   "tom": -8,
+   "graves_ate": 2500
+  },
+  {
+   "t": 91.4,
+   "acao": "o corredor vazio estala",
+   "arquivo": "sons/248258.wav",
+   "nivel": -3,
+   "de": 0.78,
+   "dura": 0.5,
+   "longe": 0.6,
+   "frase": "a wooden floorboard creaking"
+  },
+  {
+   "t": 96.219,
+   "acao": "ele está mais perto",
+   "arquivo": "sons/32635.wav",
+   "nivel": 3,
+   "tom": -4,
+   "alinhar": "batida",
+   "papel": "susto",
+   "grupo": "perto",
+   "frase": "a single heavy footstep"
+  },
+  {
+   "t": 96.25,
+   "acao": "ele está mais perto (as juntas)",
+   "arquivo": "sons/134025.wav",
+   "nivel": -1,
+   "de": 0.6,
+   "dura": 0.45,
+   "tom": -2,
+   "papel": "susto",
+   "grupo": "perto"
+  },
+  {
+   "t": 97.15,
+   "acao": "a respiração dele na nuca da vó: a friagem",
+   "arquivo": "sons/396048.wav",
+   "nivel": -4,
+   "de": 0.3,
+   "dura": 1.5,
+   "tom": -3,
+   "limpa": true,
+   "entra": 0.15,
+   "sai": 0.5,
+   "frase": "a person breathing out close to you",
+   "papel": "presenca"
+  },
+  {
+   "t": 102.1,
+   "acao": "uma mão bate no vidro da janela",
+   "arquivo": "sons/148997.wav",
+   "nivel": -3,
+   "tom": -3,
+   "grupo": "mao1",
+   "lado": -0.3,
+   "frase": "a hand slapping a glass window"
+  },
+  {
+   "t": 102.1,
+   "acao": "uma mão bate no vidro da janela (o vidro treme)",
+   "arquivo": "sons/193861.wav",
+   "nivel": -3,
+   "dura": 0.4,
+   "grupo": "mao1",
+   "lado": -0.3
+  },
+  {
+   "t": 102.38,
+   "acao": "a outra mão bate",
+   "arquivo": "sons/148997.wav",
+   "nivel": -4,
+   "tom": -5,
+   "grupo": "mao2",
+   "lado": 0.1,
+   "frase": "a hand slapping a glass window"
+  },
+  {
+   "t": 102.38,
+   "acao": "a outra mão bate (o vidro treme)",
+   "arquivo": "sons/193861.wav",
+   "nivel": -4,
+   "dura": 0.4,
+   "tom": 1,
+   "grupo": "mao2",
+   "lado": 0.1
+  },
+  {
+   "t": 104.96,
+   "acao": "o botão vermelho entra",
+   "arquivo": "sons/361153.wav",
+   "nivel": -9,
+   "de": 0.9,
+   "dura": 0.18,
+   "frase": "a click"
+  },
+  {
+   "t": 107.95,
+   "acao": "a chamada cai",
+   "arquivo": "sons/361153.wav",
+   "nivel": -5,
+   "de": 0.66,
+   "dura": 1.3,
+   "frase": "a telephone handset being put down"
+  },
+  {
+   "t": 112.95,
+   "acao": "uma mão surge por dentro da TV",
+   "arquivo": "sons/148997.wav",
+   "nivel": -3,
+   "tom": -7,
+   "grupo": "mao3",
+   "lado": 0.3,
+   "frase": "a hand slapping glass"
+  },
+  {
+   "t": 112.95,
+   "acao": "uma mão surge por dentro da TV (o vidro trinca)",
+   "arquivo": "sons/422633.wav",
+   "nivel": -8,
+   "de": 0.27,
+   "dura": 0.35,
+   "grupo": "mao3",
+   "lado": 0.3
+  },
+  {
+   "t": 116.15,
+   "acao": "voto 1: uma batida na porta",
+   "arquivo": "sons/268500.wav",
+   "nivel": -5,
+   "de": 0.27,
+   "dura": 0.24,
+   "longe": 0.2,
+   "frase": "knocking on a wooden door"
+  },
+  {
+   "t": 116.6,
+   "acao": "voto 2: outra batida na porta",
+   "arquivo": "sons/268500.wav",
+   "nivel": -4,
+   "de": 0.76,
+   "dura": 0.25,
+   "longe": 0.2,
+   "frase": "knocking on a wooden door"
+  },
+  {
+   "t": 122.8,
+   "acao": "os três rostos voltam ao vidro: última batida",
+   "arquivo": "sons/235496.wav",
+   "nivel": -3,
+   "de": 0.814,
+   "dura": 0.25,
+   "limpa": true,
+   "agudos_de": 250,
+   "tom": -4,
+   "frase": "tapping on glass"
+  }
+ ]
+}
