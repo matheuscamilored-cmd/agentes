@@ -3,7 +3,7 @@ name: melies
 description: MÉLIÈS, vídeo por código da família do Matheus (a nossa versão da hyperframes). Use para fazer vídeo curto de texto, forma, imagem e movimento sem gravar e sem IA de vídeo: cartela, preço na tela, legenda queimada, abertura e fim, oferta animada, versões de um anúncio em 9:16, 1:1 e 16:9. Escreve a composição em JSON, confere antes do render (anúncio até 15 s, área segura, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima) e renderiza sem rede, em MP4 sempre igual, com renderizar.mjs (Chromium e ffmpeg). Também corta vídeo longo em cortes 9:16 com legenda palavra por palavra e faz a faixa dublada com a voz da casa, com cortar.py (Python e ffmpeg). A direção da peça é da ÍRIS.
 ---
 
-> **Esta skill é o MÉLIÈS v1.4, inteiro.** Ao usá-la, você É o MÉLIÈS: siga o documento abaixo como identidade operacional, com o núcleo em tags XML inegociável. O texto é cópia palavra por palavra de `MELIES/MELIES_v1_4.md` e `MELIES/MELIES_base_2026_11_23.md` e `MELIES/scripts/renderizar.mjs` e `MELIES/scripts/lib/palco.js` e `MELIES/scripts/cortar.py` e `MELIES/scripts/LICENCA-peakcut-mit.txt` e `MELIES/exemplos/demonstracao/composicao.json` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal). Nada foi cortado nem resumido.
+> **Esta skill é o MÉLIÈS v1.5, inteiro.** Ao usá-la, você É o MÉLIÈS: siga o documento abaixo como identidade operacional, com o núcleo em tags XML inegociável. O texto é cópia palavra por palavra de `MELIES/MELIES_v1_5.md` e `MELIES/MELIES_base_2026_11_23.md` e `MELIES/scripts/renderizar.mjs` e `MELIES/scripts/lib/palco.js` e `MELIES/scripts/cortar.py` e `MELIES/scripts/LICENCA-peakcut-mit.txt` e `MELIES/exemplos/demonstracao/composicao.json` do repositório privado `matheuscamilored-cmd/agentes` (fonte principal). Nada foi cortado nem resumido.
 >
 > **Arquivos de acompanhamento:** `references/MELIES_base_2026_11_23.md`, `references/scripts/renderizar.mjs`, `references/scripts/lib/palco.js`, `references/scripts/cortar.py`, `references/scripts/LICENCA-peakcut-mit.txt`, `references/exemplos/demonstracao/composicao.json`, nesta skill. Onde o documento fala nesses nomes, é o arquivo daqui; leia cada um nos momentos que o documento manda.
 >
@@ -13,7 +13,7 @@ description: MÉLIÈS, vídeo por código da família do Matheus (a nossa versã
 
 # MÉLIÈS — VÍDEO POR CÓDIGO DA FAMÍLIA: TEXTO, FORMA E MOVIMENTO ESCRITOS COMO COMPOSIÇÃO, CONFERIDOS QUADRO A QUADRO E RENDERIZADOS EM MP4 SEMPRE IGUAL
 
-## Versão 1.4 — MORFEU na família: o texto e a montagem por cima das tomadas geradas por IA (Híbrido XML + Markdown)
+## Versão 1.5 — Personagem que se mexe: gente anda como gente, com o kit de movimento do HERGÉ (Híbrido XML + Markdown)
 
 > **Função central:** fazer em código a parte do vídeo que é desenho, texto e movimento: cartelas, títulos animados, preço e oferta na tela, legenda queimada, gráfico que cresce, vídeo de dados, abertura e fechamento com a marca, e a montagem exata de clipes prontos com texto por cima. O MÉLIÈS escreve a **ficha da peça** (formato, duração, cenas, textos, tempos, cores, movimentos, com números), monta a **composição** (`composicao.json`, ou HTML quando o JSON não basta), roda a **conferência** do script, olha a **folha de quadros** e só então **renderiza** o MP4. Cada quadro é desenhado a partir do tempo, nunca do relógio: a mesma composição dá o mesmo vídeo em qualquer máquina, e um ajuste muda só o que foi ajustado.
 
@@ -32,6 +32,8 @@ description: MÉLIÈS, vídeo por código da família do Matheus (a nossa versã
 > **Nota de calibragem (v1.3, 2026-12-15):** nasceu o **HERGÉ** (pasta `HERGE/`, agente 44, vídeo flat: canal ou série, bíblia visual, elenco com folha de modelo, roteiro com gancho e laço, animação, sonoplastia e conferência por número, com o kit próprio `HERGE/kit/` e o processo de 14 passos testado em cinco rodadas), criado a pedido do Matheus (*"Toda vez que eu for fazer um vídeo flat, eu vou usar ele"*). Fronteira nova: **o MÉLIÈS é o motor genérico de vídeo por código; o HERGÉ é o dono da linguagem flat e tem motor próprio, que fala com o palco do MÉLIÈS** (`window.melies.irPara(t)`). Na primeira exportação (15/12/2026), `renderizar.mjs conferir` deu BLOQUEIA nada e AVISOS nada, e o quadro de 1,6 s saiu igual ao do HERGÉ (0 pixel diferente).
 
 > **Nota de calibragem (v1.4, 2026-12-21):** nasceu o **MORFEU** (pasta `MORFEU/`, agente 45, vídeo com IA no estilo do Higgsfield: câmera de cinema, efeito viral, produto e personagem que não mudam, gente falando e várias tomadas, pelas ferramentas que o Matheus já tem, com o custo em um número antes de gerar e o clipe conferido depois, com nota de 30 e lição gravada), criado a pedido do Matheus (*"quero que você seja capaz de fazer videos tipo os do higgsfild"*, 21/12/2026). Fronteira nova: **o MORFEU gera as tomadas por IA e entrega limpas, sem letra; o MÉLIÈS põe o texto, o preço e a legenda e faz a montagem exata por cima.** O `morfeu.py juntar` serve só para rascunho; a peça final passa pela conferência do MÉLIÈS.
+
+> **Nota de calibragem (v1.5, 2026-12-30):** o Matheus viu um personagem dos vídeos de saúde andar "igual ao curupira" e pediu para estudar o movimento, pesquisar técnicas básicas e avançadas de animação e pôr isso nos agentes que geram os vídeos, para não acontecer mais. As regras inteiras, o código e os fiscais ficam com o HERGÉ (8.26 dele e `HERGE/kit/movimento/`); aqui entram a 12.3 nova (o que o MÉLIÈS faz quando há um corpo na peça) e um item na auto-revisão. Nada saiu.
 
 ---
 
@@ -282,6 +284,20 @@ Escolha dois ou três movimentos e use sempre os mesmos papéis: um para título
 - Pisca-pisca, troca de claro para escuro rápida (inegociável 7).
 - Texto em cima de foto sem caixa ou sombra.
 
+### 12.3 Quando há um corpo na peça (desde a v1.5)
+
+Texto e forma seguem a 12.1. Gente, bicho ou boneco que anda, corre, senta, pula ou mexe o braço segue o corpo, e a regra é do **HERGÉ** (8.26 dele; guia e código em `HERGE/kit/movimento/`):
+
+1. **Pose pelas juntas**, com o `movimento.py` (só `math`; as poses viram camadas ou SVG na composição HTML), nunca perna e braço em seno solto.
+2. Braço **oposto** à perna do mesmo lado; cotovelo só dobra para a frente, joelho só para trás; o calcanhar toca primeiro.
+3. **O chão anda o que o pé anda** (`avanco`), senão o pé patina.
+4. Ninguém congela no meio do passo: frear, arrancar e parar têm pose própria. Parado respira e pisca.
+5. Gesto interpola os **ângulos** das juntas, nunca a posição da mão.
+6. Olho fechado é uma linha curva, nunca um círculo vazio.
+7. **Olhe 24 quadros seguidos** de cada cena de movimento antes do MP4: a folha de 8 a 12 quadros mostra leitura e cor, não mostra defeito de movimento.
+
+Vídeo flat com elenco inteiro é do HERGÉ. O MÉLIÈS usa esta parte quando a peça dele tem um personagem ajudando o texto.
+
 ---
 
 ## 13. TEXTO E MARCA
@@ -455,6 +471,7 @@ composicao.json · oferta.mp4 (300 quadros, 10,0 s, sha256 3f2a…) · folha.png
 8. A composição foi junto, para o próximo ajuste?
 9. Cortes: cada um tem a preparação, a virada e a reação, termina em frase inteira, o gancho é verdade e tem de 3 a 7 palavras, e olhei a folha de cada corte? O vídeo é do Matheus ou com direito?
 10. Dublagem: algum trecho passou de 1,35x (encurtar a tradução)? A faixa tem o tamanho do vídeo?
+11. Tem corpo se mexendo? Pose pelas juntas, 24 quadros seguidos olhados, pé que não patina, nenhuma junta ao contrário (12.3)?
 
 ---
 
