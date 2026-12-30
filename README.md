@@ -8,7 +8,7 @@ sozinho: o DÉDALO copia a cada versão nova (`DEDALO/revisao_2026-10-20/espelho
 | Pasta | Agente | Versão atual | Para que serve |
 |---|---|---|---|
 | `DEDALO/` | DÉDALO | v1.46 | Arquiteto de agentes e governanta da casa (modo Jarvis desde 26/11/2026: em todo pedido decide quem faz e, com o MACGYVER, como economizar, por trás e em silêncio; textos para as preferências, o CLAUDE.md global e os projetos em `DEDALO/jarvis/`): cria, revisa e versiona os outros agentes (método da casa; Método Enxuto em `DEDALO/metodo/`, desde 26/11/2026; revisão geral da família na seção 15.2) |
-| `THOMAS/` | Thomas | v6.63 | Engenharia, design e segurança dos softwares (documento unificado e biblioteca com o mesmo número) |
+| `THOMAS/` | Thomas | v6.65 | Engenharia, design e segurança dos softwares (documento unificado e biblioteca com o mesmo número) |
 | `LUDO/` | LUDO | v1.14 | Gamificação e recompensa (som, imagem, vibração, níveis), por constância, nunca por peso |
 | `3D_MAKER/` | 3D MAKER | v1.26 | Peças para impressão 3D nas Bambu Lab P1S e A1 que encaixam na primeira impressão (multicor **com** AMS é da ARACNE; **sem** AMS continua aqui) |
 | `HERMES/` | HERMES | v1.24 | Marketing e anúncios no Meta (Instagram, Facebook, WhatsApp): parametrização, criativo, estratégia e previsão (oferta e preço vêm do brief comercial do MIDAS) |
