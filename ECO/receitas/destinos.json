@@ -1,0 +1,10 @@
+{
+  "_sobre": "Volume e formato final por destino (loudnorm do ffmpeg, I = LUFS integrado, TP = pico verdadeiro, LRA = faixa). Valores de referência das plataformas, conferidos em 30/12/2026; quem publica confere a regra do canal.",
+  "reels":      {"I": -14, "TP": -1.0, "LRA": 11, "formato": "aac 48 kHz 192k", "nota": "Instagram, TikTok, YouTube Shorts"},
+  "youtube":    {"I": -14, "TP": -1.0, "LRA": 11, "formato": "aac 48 kHz 192k", "nota": "vídeo longo"},
+  "anuncio":    {"I": -14, "TP": -1.0, "LRA": 9,  "formato": "aac 48 kHz 192k", "nota": "Meta, Shopee, TikTok Ads; até 15 s (regra do Matheus)"},
+  "podcast":    {"I": -16, "TP": -1.0, "LRA": 11, "formato": "mp3 44,1 kHz 128k mono", "nota": "Spotify e Apple pedem perto de -16"},
+  "audiolivro": {"I": -20, "TP": -3.0, "LRA": 7,  "formato": "mp3 44,1 kHz 192k mono CBR", "nota": "faixa ACX: RMS -18 a -23 dB, pico -3 dB, ruído abaixo de -60 dB; 0,5 a 1 s de silêncio no começo e 1 a 5 s no fim"},
+  "whatsapp":   {"I": -16, "TP": -1.5, "LRA": 9,  "formato": "ogg opus 48 kHz 32k mono", "nota": "áudio de atendimento"},
+  "app":        {"I": -18, "TP": -1.5, "LRA": 9,  "formato": "mp3 44,1 kHz 96k mono", "nota": "voz dentro de app (Marmiteca, LifeFit); arquivo leve"}
+}
