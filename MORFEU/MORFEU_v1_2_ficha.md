@@ -1,25 +1,28 @@
 # MORFEU v1.2 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.2 (2026-12-30).** É a ficha da v1.1 copiada inteira, mais esta seção 0 do topo. O que valia na v1.1 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.2 (2026-12-30).** É a ficha da v1.1 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.1 para a v1.2 (2026-12-30), manifesto e pontos
 
-**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+**Pedido.** O Matheus, em 30/12/2026, no projeto de vídeos: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Foram relidos a memória do projeto, as conversas e os arquivos de 16 a 30/12/2026; aqui entra só o que faltava neste agente.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.2 e a nota de 30/12/2026. |
-| 12.1 (nova) | Demonstração em laço. |
-| 14.1 | Três falhas novas. |
-| `caderno/LICOES.md` | Cinco lições do LifeFit nas de base (sem nota de 30, porque a régua ainda não existia). |
+| 11 | Cotar com a referência anexada. |
+| 14.1 | Duas falhas novas (emenda da transição, coisa flutuando). |
+| 16.1 (nova) | Receitas provadas: transição de roupa, coisa na filmagem real, objeto parado, fala em boca existente; o que está em teste. |
+| 18 | Itens 7 e 8: pedido não é OK de gasto; baixar sem gerar de novo. |
+| 22 | Item 13. |
+| `caderno/LICOES.md` | Seis lições da casa e o estado do caderno. |
 
-**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.1 para a v1.2: só a linha da versão saiu.
 
-**Manifesto.** `MORFEU/MORFEU_v1_2.md` (45217 bytes, 460 linhas, SHA-256 `0301ffe85bfb2fe4`), feito a partir de `MORFEU/MORFEU_v1_1.md`; nada apagado.
+**Manifesto.** `MORFEU/MORFEU_v1_2.md` (45987 bytes, 469 linhas, SHA-256 `ca7218926f0a8cb8`), feita a partir de `MORFEU/MORFEU_v1_1.md` (42112 bytes, SHA-256 `76548218951a4515`); nada apagado.
 
-- *Hipótese desta versão:* o próximo vídeo de demonstração sai emendando na primeira ou na segunda tentativa.
-- *Como vamos saber:* no próximo vídeo de exercício do LifeFit (faltam os seguintes ao 06), com a nota de 30.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Prova.** `kit/morfeu.py --testar` passou depois da mudança do caderno. As receitas A a C vêm de vídeos entregues; o número de créditos é o medido na conta, nas datas ditas.
+
+**Pontos em aberto.** (1) Os clipes de dezembro não receberam a nota de 30 pela ficha da seção 14: as lições dizem "sem nota". (2) Preços de 21/12/2026 vencem em 14 dias. (3) FLUX 3 Klein: licença e uso em vídeo por conferir.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

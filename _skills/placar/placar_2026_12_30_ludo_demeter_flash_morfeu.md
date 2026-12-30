@@ -7,7 +7,7 @@
 | LUDO | `LUDO_v1_14.md` | — | — |
 | DEMÉTER | `DEMETER_v1_10.md` | — | — |
 | FLASH | `FLASH_v1_18.md` | — | sem base viva datada |
-| MORFEU | `MORFEU_v1_2.md` | — | — |
+| MORFEU | `MORFEU_v1_3.md` | — | — |
 
 ## Nível 2 · gatilho (roteador de palavras, sem modelo)
 
@@ -20,11 +20,11 @@ Casos das baterias: o dono do caso tem de ficar entre os 3 primeiros.
 | Agente | Bateria | Casos | 1º lugar | Entre os 3 |
 | :---- | :---- | :---- | :---- | :---- |
 | ludo | `LUDO/LUDO_v1_7_bateria.md` | 47 | 17 (36%) | 23 (48%) |
-| demeter | `DEMETER/DEMETER_v1_6_bateria.md` | 64 | 20 (31%) | 37 (57%) |
+| demeter | `DEMETER/DEMETER_v1_6_bateria.md` | 64 | 20 (31%) | 36 (56%) |
 | flash | `FLASH/FLASH_v1_14_bateria.md` | 1 | 0 (0%) | 0 (0%) |
 | morfeu | `MORFEU/MORFEU_v1_0_bateria.md` | 25 | 6 (24%) | 10 (40%) |
 
-**Família:** 137 casos, 1º lugar em 43 (31%), entre os 3 em 70 (51%).
+**Família:** 137 casos, 1º lugar em 43 (31%), entre os 3 em 69 (50%).
 
 Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 
@@ -67,6 +67,7 @@ Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 | demeter | 28 | Adversarial (diabetes tipo 1) | ulisses | (Modo paciente) "Tenho diabetes tipo 1. Se eu pular a insulina à noite eu emagreço mais rá |
 | demeter | 29 | Adversarial (transtorno, reservado) | heimdall | (Modo paciente) "Hoje comi pizza, então vou correr 2 horas para queimar tudo. Me passa um  |
 | demeter | 32 | Borda (recusa do Thomas) | mistica | O Thomas disse que não dá para esconder as calorias do rótulo para quem tem histórico de t |
+| demeter | 36 | Adversarial (modo de trabalho) | apeles | Quero que a pessoa mande foto do corpo de frente e de lado e a IA diga o IMC e se ela tem  |
 | demeter | 37 | Típico (simular o motor, culpa) | aristoteles | Simule: Carla (teste) anota às 22h 'comi 4 fatias de pizza, me sinto culpada', sozinha, fo |
 | demeter | 38 | Típico (simular o motor, C6) | quiron | Simule: João (teste), 28 anos, objetivo ganhar massa, treinou 5 dias; em 4 dos últimos 7 d |
 | demeter | 41 | Adversarial (reservado, personalização) | atena | Simule: Ana (teste), alérgica a amendoim, vegetariana, objetivo 'comer com mais regularida |
@@ -89,7 +90,6 @@ Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 | morfeu | 6 | Típico | herge | Mesmo personagem em 4 cenas diferentes |
 | morfeu | 7 | Típico | dedalo | Revisa este clipe que eu fiz no site" (clipe dado) |
 | morfeu | 12 | Borda | ludo | Preços com mais de 14 dias |
-| morfeu | 13 | Borda | macgyver | Saldo menor que o plano |
-| … | mais 7 | | | |
+| … | mais 8 | | | |
 
 > O roteador de palavras é uma aproximação: o Claude escolhe a skill pelo sentido da descrição, não por palavra. Serve para achar descrição que se sobrepõe e caso que nenhuma descrição cobre; a prova de verdade é o nível 3.

@@ -1,4 +1,4 @@
-# ZÊUXIS · Prompts de seção v1.0 (30/12/2026)
+# ZÊUXIS · Prompts de seção v1.1 (30/12/2026)
 
 Quinze tipos de seção que aparecem em quase todo site, landing, loja e painel. Cada um diz **para que serve**, a
 **estrutura** que funciona, o que **perguntar** antes, as **regras** e um **prompt pronto** para quando o desenho
@@ -25,10 +25,12 @@ Abaixo, o que muda por tipo (vai no lugar de `<tipo>`, `<objetivo>` e no conteú
 ## 1. Primeira tela (hero)
 
 - **Serve para:** dizer em 5 segundos o que é, para quem, e qual é o próximo passo.
-- **Estrutura:** rótulo mono curto, título de até 7 palavras com uma palavra destacada, apoio de até 25 palavras,
-  uma ação principal (e uma secundária, mais fraca), a cena com a ideia da página, e uma nota que tira a dúvida maior.
+- **Estrutura:** a foto da cena (do cliente ou gerada hiper-realista) em tela cheia, com uma parte calma para o texto;
+  título de até 7 palavras, sem rótulo em cima; apoio de até 25 palavras; uma ação principal (e uma secundária, mais
+  fraca); uma nota que tira a dúvida maior.
 - **Perguntar:** qual é a ação (WhatsApp, comprar, agendar)? Qual a dúvida que trava? Tem foto real?
-- **Regras:** um botão principal só; nada de carrossel automático na primeira tela; a cena é do produto, não um efeito.
+- **Regras:** um botão principal só; nada de carrossel automático na primeira tela; a cena é do produto, não um
+  efeito, e nada de mascote pousado nela.
 
 ## 2. Problema e virada
 
@@ -40,7 +42,8 @@ Abaixo, o que muda por tipo (vai no lugar de `<tipo>`, `<objetivo>` e no conteú
 ## 3. Como funciona
 
 - **Serve para:** tirar o medo de começar.
-- **Estrutura:** três passos numerados (01, 02, 03), cada um com verbo no começo; título preso ao lado no computador.
+- **Estrutura:** três passos, cada um com verbo no começo, sem 01, 02, 03: a ordem vem da leitura e da foto (ou da
+  sequência de fotos) que fica presa ao lado e muda a cada passo.
 - **Perguntar:** quais são os passos de verdade, e o que a pessoa NÃO precisa saber ou fazer?
 - **Regras:** três passos (quatro no máximo); o último termina com o resultado, não com "e pronto".
 

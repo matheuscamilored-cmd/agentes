@@ -20,6 +20,10 @@ na própria página (DOMParser) e contou letras, cores, animações e seções. 
 
 ## O que se repete nos 6 templates da aura
 
+> **Trocado na v1.1 (30/12/2026):** a coluna "o jeito da casa" abaixo é a da v1.0. O Matheus reprovou o que saiu dela. Hoje a
+> cena é **foto do cliente ou imagem gerada hiper-realista** (nunca desenho em SVG), sem rótulo mono numerado, sem palavra
+> colorida no título. Os itens 3 e 4 da identidade, mais abaixo, também saíram. Vale a seção 10.3 do prompt.
+
 | Padrão | Onde aparece | O jeito da casa |
 | :-- | :-- | :-- |
 | Uma cena que muda com a rolagem, em capítulos | todos (Three.js em 5 dos 6) | SVG ou foto em camadas + `animation-timeline: view()`; 3D só se o Thomas pedir e o peso couber |
