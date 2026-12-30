@@ -101,6 +101,19 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
   LIÇÃO: cotar sem a foto de referência -> o preço real vem maior (12 virou 16); cotar com a referência anexada e deixar folga.
   PROVA: MORFEU 11
 
+- 2026-11-24 · minimax-h3-max · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: vela acesa com a tampa fechada na foto-chave -> a chama fica falsa e o vídeo repete o erro; escrever "lids off, resting beside the jars" ou consertar a foto antes de animar.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: texto, preço e logo feitos em código por cima do clipe -> mudar frase ou formato (9:16 e 4:5) sai de graça; nunca regerar vídeo por causa de letra.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · minimax-h3-max · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: prompt de vídeo com "no music" e trilha gerada à parte -> a música atravessa os cortes e as 3 cenas parecem um filme só.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: orçar só as cenas que dão certo -> 3 cenas somavam perto de 10 mil créditos e o gasto foi perto de 15 mil; dar o número com folga e refazer a foto, não o vídeo.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+
 As cinco abaixo são de 15/12/2026, antes de o MORFEU nascer: vídeo realista de um passo de receita (cozinhar frango, só
 mãos, 9:16, 37 s) para a Marmiteca. Ninguém deu nota de 30 àqueles clipes, então entram **sem nota** e foram gravadas à mão
 em 30/12/2026 (o script exige nota). Não contam como calibragem.

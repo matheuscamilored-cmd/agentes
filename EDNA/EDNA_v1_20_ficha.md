@@ -1,23 +1,52 @@
 # EDNA v1.20 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.20 (2026-12-30).** É a ficha da v1.18 copiada inteira, mais esta seção 0 do topo. O que valia na v1.18 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.20 (2026-12-30).** É a ficha da v1.19 copiada inteira, mais esta seção 0 do topo. O que valia na v1.19 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.18 para a v1.20 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.19 para a v1.20 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.61, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.20 e a nota de 30/12/2026. |
 | 2 (contratos) | Parágrafo novo: livro de conceito. |
 
-**Manifesto.** `EDNA/EDNA_v1_20.md` (179126 bytes, 1101 linhas, SHA-256 `6b7d55dc5cdad68e`), feita a partir de `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `EDNA/EDNA_v1_20.md` (181401 bytes, 1107 linhas, SHA-256 `f3199e4da5efa1d9`), feita a partir de `EDNA/EDNA_v1_19.md` (180240 bytes, 1103 linhas, SHA-256 `5d67483179b11d0e`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
 - *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
 - *Resultado:* sem dado ainda (30/12/2026).
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
+# EDNA v1.19 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.19 (2026-12-30).** É a ficha da v1.18 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.18 para a v1.19 (2026-12-30), manifesto e pontos
+
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.19 e a nota de 30/12/2026. |
+| 3 | Ficha da MACAJU: cores, letras, Manguinha, regras fixadas. |
+| 11.4 | A marca em tudo que o cliente recebe. |
+| 17 | Antipadrões 29 e 30. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 1 linha(s) reescrita(s) de propósito: a linha 3; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
+
+**Manifesto.** `EDNA/EDNA_v1_19.md` (180240 bytes, 1103 linhas, SHA-256 `5d67483179b11d0e`), feita a partir de `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`). Nenhum arquivo de versão anterior apagado.
+
+**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+
+- *Hipótese desta versão:* com a ficha da MACAJU dentro do prompt, nenhum agente redesenha a Manguinha nem erra cor.
+- *Como vamos saber:* na próxima peça da MACAJU, conferir as 4 cores e o nome em cada item sem o Matheus lembrar.
+- *Resultado:* sem dado ainda.
+
+**Pontos em aberto.** A MACAJU continua sem assinatura material (o Matheus pede marca por marca).
 
 ---
 

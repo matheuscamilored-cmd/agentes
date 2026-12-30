@@ -1,18 +1,18 @@
-# HERMES v1.22 · Ficha, manifesto, mudanças e pontos em aberto
+# HERMES v1.23 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.22 (2026-12-30).** É a ficha da v1.21 copiada inteira, mais esta seção 0 do topo. O que valia na v1.21 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.23 (2026-12-30).** É a ficha da v1.21 copiada inteira, mais esta seção 0 do topo. O que valia na v1.21 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.21 para a v1.22 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.21 para a v1.23 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.61, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.22 e a nota de 30/12/2026. |
+| Linha 3 e nota de calibragem | Versão 1.23 e a nota de 30/12/2026. |
 | 9.6 (nova) | Rascunho no Gerenciador: o que a Meta liga sozinha e o que trava. |
 | 17 | Item 22 da auto-revisão. |
 
-**Manifesto.** `HERMES/HERMES_v1_22.md` (164923 bytes, 960 linhas, SHA-256 `7e9e19afeaa359f9`), feita a partir de `HERMES/HERMES_v1_21.md` (162497 bytes, 947 linhas, SHA-256 `3bd24cc4bb496e16`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `HERMES/HERMES_v1_23.md` (164923 bytes, 960 linhas, SHA-256 `c86d7226fa3e64a9`), feita a partir de `HERMES/HERMES_v1_21.md` (162497 bytes, 947 linhas, SHA-256 `3bd24cc4bb496e16`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* nenhum anúncio do Matheus sai com texto, botão ou efeito que ele não aprovou.
 - *Como vamos saber:* na primeira campanha publicada, comparando o anúncio no ar com a peça aprovada.

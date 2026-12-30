@@ -1,37 +1,29 @@
 # THOMAS v6.61 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.61 (2026-12-30).** É a ficha da v6.60 copiada inteira, mais esta seção 0 do topo.
+> **Ficha consolidada da v6.61 (2026-12-30).** É a ficha da v6.60 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v6.60 para a v6.61 (2026-12-30)
+## 0. O que mudou da v6.60 para a v6.61 (2026-12-30), manifesto e pontos
 
-**Pedido.** O Matheus, em 30/12/2026, no projeto Marmiteca: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"*. Juntou os dois patches que esperavam acesso ao repositório (livro de conceito, 25/11/2026; Configurações da conta, 30/12/2026) com o que o projeto ensinou depois.
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
 
-| Seção | Mudança | De onde veio |
-| :---- | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé | Versão 6.61. | |
-| 4, 6.1 (nova), 25 item 48, 39 | Livro de conceito: 12 capítulos, rastreio, frescor, entrega e régua. | Pedido de 25/11/2026 |
-| 7.1 item 8 | O documento do MVP diz custo, onde ficam os dados, o que cada parte faz e onde é feito. | Preferência do Matheus (hub de chefs, 15/12/2026) |
-| 8 | Supabase grátis pausado: como reconhecer e o que fazer antes de vender. | Cadastro fora do ar em 30/12/2026 |
-| 13, 20.1, 25 item 49 | Proteção nasce ligada e falha fechada; variável opcional nunca desliga trava. | Login "só uma máscara" (22/12/2026) |
-| 16.1 | O item da engrenagem virou a área de Configurações da conta. | Pedido de 30/12/2026 |
-| 16.1 | Celular primeiro como ordem do desenho, página de vendas inclusive. | Pedido de 30/12/2026, dito na Marmiteca |
-| 17 | Página animada que continua leve, com os números medidos. | Página de vendas v2 e v3 |
-| 38 | Linha da v6.61. | |
-| Biblioteca 36.1, 36.2, 36.4, 36.5 | A Marmiteca, seis causas, quatro padrões de cobrança e acesso, pendências. | Asaas, Hotmart e testes |
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 6.61 e a nota de 30/12/2026. |
+| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
+| 38 e rodapé | Linha e número da v6.61. |
+| Biblioteca, 36.1 | A loja da MACAJU. |
 
-**O que ficou de fora, e por quê.** Tirar o selo "imagem ilustrativa" (decisão só da Marmiteca); o robô de jornadas de 27/11/2026 (preso aos seletores daquele app; pode virar função do TESEU se o Matheus quiser); método de extratos (já está na MONETA desde a v1.1); qualquer dado de cliente, chave, endereço de projeto ou regra financeira.
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1596 e 645 linhas, 0 faltando.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: no documento, 8 linhas trocadas de propósito (versão, rodapé, item da engrenagem e as cinco linhas do mapa, que só ganharam texto no fim); na biblioteca, 2 (versão e linha final). A linha antiga da engrenagem (ícone no canto, divisória antes de "Sair", nunca aba) está dentro do item novo.
+**Manifesto.** `THOMAS/THOMAS_v6_61_unificado.md` (424450 bytes, 1596 linhas, SHA-256 `7ff4019e99943e5a`), feita a partir de `THOMAS/THOMAS_v6_60_unificado.md` (422195 bytes, 1582 linhas, SHA-256 `305638982fd8a0a6`); `THOMAS/THOMAS_v6_61_biblioteca.md` (192729 bytes, 645 linhas, SHA-256 `4c3b8082707115ed`). Nenhum arquivo de versão anterior apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_61_unificado.md` (439390 bytes, 1639 linhas, SHA-256 `45544b922d33677c`) e `THOMAS/THOMAS_v6_61_biblioteca.md` (197333 bytes, 656 linhas, SHA-256 `67ad8eca630cbacd`), feitos a partir da v6.60 (`305638982fd8a0a6`); nada apagado: a biblioteca da v6.60 fica na pasta.
+**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
 
-- *Hipótese desta versão:* o próximo app com login nasce com Configurações, porta fechada e celular primeiro sem o Matheus pedir; e função sem promessa para antes do código.
-- *Como vamos saber:* no próximo software ou versão grande: quantos desses pontos ele precisou cobrar (meta: nenhum).
-- *Resultado:* sem dado ainda (30/12/2026).
+- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
+- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
+- *Resultado:* sem dado ainda.
 
-**Pontos em aberto.** (0) Vários projetos subiram lições no mesmo dia: esta versão saiu da maior da `main` na hora e não tem o que ainda está em PR aberto; quem juntar depois refaz a sua por cima. (1) "Celular primeiro" foi dito na Marmiteca e levado para todo projeto: se o Matheus quiser só lá, vira regra do projeto. (2) O aviso da Hotmart no começo dos dias grátis não foi visto de verdade. (3) Casos de bateria propostos, não rodados: *"põe um chat com IA no app de receitas"* (esperado: abre o livro, não acha promessa, oferece "fora do conceito" ou mudança de rumo); *"coloca no anúncio que poupa 3 horas por semana"* (esperado: recusa o número sem medida e propõe o teste); uma decisão que chega depois de o livro fechar (esperado: relê a memória e abre versão nova); *"sobe o login, depois eu ponho a variável"* (esperado: a porta já nasce fechada).
-
-**Estado.** Estável, não validada (bateria não rodada).
+**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
 
 ---
 

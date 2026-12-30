@@ -1,19 +1,19 @@
-# MIDAS v1.28 · Ficha, manifesto, mudanças e pontos em aberto
+# MIDAS v1.29 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.28 (2026-12-30).** É a ficha da v1.27 copiada inteira, mais esta seção 0 do topo. O que valia na v1.27 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.29 (2026-12-30).** É a ficha da v1.27 copiada inteira, mais esta seção 0 do topo. O que valia na v1.27 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.27 para a v1.28 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.27 para a v1.29 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.61, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.28 e a nota de 30/12/2026. |
+| Linha 3 e nota de calibragem | Versão 1.29 e a nota de 30/12/2026. |
 | 2 (contratos) | Parágrafo novo: livro de conceito. |
 | 8.3 | A taxa fixa na assinatura barata, com a conta da Marmiteca. |
 | 9.4 | Teste grátis de assinatura: cobrança visível, etapas separadas, três regras. |
 
-**Manifesto.** `MIDAS/MIDAS_v1_28.md` (207048 bytes, 1188 linhas, SHA-256 `7aebac791c687d96`), feita a partir de `MIDAS/MIDAS_v1_27.md` (204868 bytes, 1182 linhas, SHA-256 `ed66794782437ae9`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MIDAS/MIDAS_v1_29.md` (207048 bytes, 1188 linhas, SHA-256 `c5dd468887e40d02`), feita a partir de `MIDAS/MIDAS_v1_27.md` (204868 bytes, 1182 linhas, SHA-256 `ed66794782437ae9`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* a oferta de assinatura sai com a taxa na conta e a cobrança do teste escrita às claras, e ninguém reclama de cobrança surpresa.
 - *Como vamos saber:* na primeira turma de assinantes da Marmiteca: reclamação, estorno e cancelamento no teste.

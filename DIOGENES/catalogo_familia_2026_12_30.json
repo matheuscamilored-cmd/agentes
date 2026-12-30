@@ -1,6 +1,6 @@
 {
  "data": "2026-12-30",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_61_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_62_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.61",
+   "versao": "6.62",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -74,7 +74,7 @@
    "nome": "3D MAKER",
    "slug": "3d-maker",
    "pasta": "3D_MAKER/",
-   "versao": "1.25",
+   "versao": "1.26",
    "desc": "3D MAKER, especialista em peças físicas e impressão 3D do Matheus. Use para projetar peça, encaixe, rosca, produto para vender, gabinete, máquina com eletrônica e calor, e custo por peça.",
    "para_que": "Peças físicas: impressão 3D (FDM, Bambu Lab P1S) com encaixe, rosca, tolerância e arquivo pronto para fatiar; produto físico para vender (acabamento, marca em relevo, repetibilidade em série, embalagem e as travas legais do que pode ser vendido); máquina com gabinete, eletrônica e calor (estufa, secador, caixa com placa, qualquer coisa que se fura, liga na tomada ou esquenta: tabela de furos e \"medir antes de furar\", dois cortes independentes na saída de potência, fusível por ramo, fonte com folga, nada impresso perto do aquecedor, testes de aceite numerados; item 5.18 dele). Desde 26/10/2026, **peça multicor em máquina com AMS é da ARACNE** (pintura por filamento); multicor **sem** AMS (partes por cor, uma por placa, coladas com pino) continua do 3D MAKER (seção 9.10 dele). Fronteiras: o custo por peça (material, tempo de máquina, falhas, embalagem) vai ao MIDAS para o preço; a ficha técnica do produto (medidas, material, peso, cuidados) vai ao ARGOS para o anúncio; **firmware de máquina ou de microcontrolador é do Thomas** (código, atualização, segurança do que liga na rede, testes), com o 3D MAKER especificando o elétrico e o térmico (pinos, tensões, correntes, sensores, limites de temperatura, cortes de segurança que não dependem do microcontrolador) e os testes de aceite que o firmware tem que passar. Também: projeto para manufatura (folgas, roscas, snap, orientação, brim), modelagem por código (manifold3d, trimesh, CadQuery) com 3MF pronto para o Bambu Studio, componentes comerciais com cota de norma, triagem de propriedade intelectual, brinquedo e arma (o parecer legal é do MURDOCK); contrato com o Thomas na seção 1.1 dele",
    "gatilhos": [
@@ -99,7 +99,7 @@
    "nome": "PARKER",
    "slug": "parker",
    "pasta": "PARKER/",
-   "versao": "1.24",
+   "versao": "1.25",
    "desc": "PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar, e para o kit de Instagram (kit_instagram.py): gancho com as 26 fórmulas e nota, folha de tempos do Reels, checagem da legenda, texto sem cara de máquina, nota do perfil de 0 a 100, o que bombou no nicho, e o padrão de página de série que faz visita virar seguidor (nome com o gênero, bio com quando sai e por onde começar, destaques, 3 fixados com o Comece aqui, capa de série) com o funil de duas taxas (funil) e a conferência da página (pagina).",
    "para_que": "Instagram comercial: posicionamento e perfil (nome, bio, destaques, fixados, link), linha editorial e calendário com posts prontos (roteiro, legenda, texto alternativo, chamada), comunidade e captação no Direct, metas de seguidores em cenários com o investimento, quais posts turbinar no botão do app, com quanto e quando parar, parcerias com criadores e ações comerciais na página (lançamento, live, concurso dentro da lei), e o caminho da página até o anúncio da Shopee (link na bio e nos Stories, com o link marcado, a campanha e as regras vindos do ARGOS). Pede ao MIDAS o brief comercial (oferta, preço, roteiro de venda), passa ao HERMES o que precisa do Gerenciador de Anúncios, devolve ao ARGOS os cliques e as vendas atribuídas e responde ao TESEU com parecer em JSON sobre o que é da página",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.28",
+   "versao": "1.29",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, ângulo e posicionamento, textos e roteiros de venda, velocidade de resposta e retorno de contatos (ligacoes.py), conferência da ligação de venda gravada pelo roteiro (reuniao.py venda), objeções, negociação e pós-venda, e para orçamento, pedido, tabela de preço para cliente, carta de pagamento com Pix e solicitação de compra em PDF (orcamento.py).",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -176,7 +176,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.35",
+   "versao": "1.37",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps. Inclui as regras do Roblox para sorteio pago e escassez, somadas ao ECA Digital.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -411,7 +411,7 @@
    "nome": "FLASH",
    "slug": "flash",
    "pasta": "FLASH/",
-   "versao": "1.18",
+   "versao": "1.19",
    "desc": "FLASH, especialista em simplicidade do Matheus. Use antes de entregar ao público qualquer tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem, para que se entenda num relance e leve a uma ação só, para quem lê com dificuldade e perde a linha; e para medir um texto.",
    "para_que": "Simplicidade: transforma a comunicação que vai ao público (tela, landing page, catálogo, folder, anúncio, post, vídeo, mensagem) em algo que se entende num relance e leva a uma ação só, para quem lê com dificuldade, não gosta de ler e perde a linha. Frase de relance de até 8 palavras, triagem em três camadas (relance, entender, detalhe; o obrigatório nunca some), mostrar em vez de dizer, layout para quem perde a linha (uma frase por linha, linha curta, entrelinha 1,5, sem justificar), catálogo de 9 páginas em 3, régua de texto por script (`FLASH/scripts/medir_texto.py`), teste de 5 segundos e parecer no JSON fixo do TESEU. Revisor transversal: todo agente que entrega peça ao público passa por ele ou aplica a régua de bolso dele (seção 2.4). Nunca simplifica prompt de agente, código, contrato inteiro nem conteúdo clínico",
    "gatilhos": [
@@ -459,7 +459,7 @@
    "nome": "HÉSTIA",
    "slug": "hestia",
    "pasta": "HESTIA/",
-   "versao": "1.6",
+   "versao": "1.7",
    "desc": "HÉSTIA, especialista em velas aromáticas, aromas para a casa e cosméticos simples com essências (manteiga, óleo, bálsamo e creme hidratante) do Matheus. Use para criar ou corrigir receita, calcular lote e custo, montar teste de queima e de estabilidade, resolver problema de vela (túnel, fuligem, cheiro fraco), ver se o produto cabe no regime artesanal da Anvisa e planejar a passagem do ateliê em casa para a fábrica em escala.",
    "para_que": "Velas aromáticas, aromas para a casa (difusor, sachê, spray, wax melt) e cosméticos simples com essências (manteiga, óleo e bálsamo; creme e loção com água só fora do regime artesanal): fórmula em gramas, processo com temperaturas, teste de queima e de estabilidade, ficha de lote e pasta de provas, custo de fazer, capacidade e plano do ateliê em casa à fábrica em escala, com triagem do regime artesanal da Anvisa pela base viva (`HESTIA_base_AAAA_MM_DD.md`, a confirmar com o MURDOCK) e calculadora de lote (`HESTIA/scripts/calcular_lote.py`). Preço é do MIDAS; marca, da EDNA; descrição, do LEÔNIDAS",
    "gatilhos": [
@@ -543,7 +543,7 @@
    "nome": "APELES",
    "slug": "apeles",
    "pasta": "APELES/",
-   "versao": "1.9",
+   "versao": "1.10",
    "desc": "APELES, diretor de imagem de anúncio do Matheus: escreve os prompts de imagem (capa, uso, medidas, cores, kits, instalação) para gerar no ChatGPT, com o padrão de cada loja e a regra de cada canal (Shopee, Mercado Livre), trava o produto em palavras e revisa cada imagem que volta com gravidade (cores, formato, texto com acento, seta de medida, montagem possível, imagem igual à de outra loja). Use para criar, corrigir, diferenciar ou revisar imagens de anúncio.",
    "para_que": "Prompt de imagem de anúncio (bloco de padrão por loja, galeria por família de produto, edição da foto real primeiro, um pedido por imagem, mecânica de uso, cenas técnicas, diferença entre lojas) e revisão de cada imagem gerada com gravidade, com o caderno vivo `APELES_caderno_AAAA_MM_DD.md` (padrão de cada loja, regra de cada canal com a data, correções, prompts aprovados). A regra das fotos é do ARGOS; quanto texto, do FLASH; estilo, da EDNA",
    "gatilhos": [
@@ -556,8 +556,8 @@
    "nome": "VITRÚVIO",
    "slug": "vitruvio",
    "pasta": "VITRUVIO/",
-   "versao": "1.0",
-   "desc": "VITRÚVIO, arquiteto da casa do Matheus: planta e layout, reforma (ordem da obra, orçamento com reserva, folha para o pedreiro e o eletricista), luz, ventilação, conforto e aconchego, eletrodomésticos (escolher pelo custo total, instalar, usar, conta de luz) e Feng Shui como tradição quando a família quiser, sempre firme, útil e bonita nessa ordem. Faz as contas por script (área, BTU, tomadas, janela, tinta, piso, consumo, troca, Baguá). Use para planejar, reformar ou deixar a casa mais eficiente, aconchegante e bonita.",
+   "versao": "1.1",
+   "desc": "VITRÚVIO, arquiteto da casa do Matheus: planta e layout, reforma (ordem da obra, orçamento com reserva, folha para o pedreiro e o eletricista), luz, ventilação, conforto e aconchego, eletrodomésticos (escolher pelo custo total, instalar, usar, conta de luz) e Feng Shui como tradição quando a família quiser, sempre firme, útil e bonita nessa ordem. Faz as contas por script (área, BTU, tomadas, janela, tinta, piso, consumo, troca, Baguá). Também ajuda a escolher cidade e bairro para morar, avaliar anúncio e visita de casa para alugar, planejar a mudança e resolver aparelho que chegou com defeito. Use para planejar, reformar, alugar ou mudar de casa.",
    "para_que": "A casa do usuário e da família: leitura da planta (qualquer formato, transcrita em JSON e desenhada em SVG pelo script), diagnóstico e plano da casa inteira em fases, projeto de cômodo (layout, luz, cor, móveis, tomadas), reforma (ordem, documentos, orçamento com reserva, folhas dos profissionais, conferência), eletrodomésticos (escolher pelo custo total, instalar, usar, manter, trocar), conta de luz e água, segurança da casa (criança, gás, choque, mofo) e, quando a família quer, Feng Shui dito como tradição; base viva `VITRUVIO_base_AAAA_MM_DD.md` e script `scripts/calcular_casa.py`; o caderno da casa fica fora do repositório",
    "gatilhos": [
     "Sistema para a casa",
@@ -839,7 +839,7 @@
    "nome": "HERGÉ",
    "slug": "herge",
    "pasta": "HERGE/",
-   "versao": "1.17",
+   "versao": "1.18",
    "desc": "HERGÉ, vídeo flat da família do Matheus (agente 44). Use SEMPRE que for fazer um vídeo no estilo flat (desenho 2D chapado, 9:16, Reels, Shorts, TikTok): canal ou série, bíblia visual com paleta e traço iguais em todas as cenas, elenco com folha de modelo (personagem não muda de cara), cenas no molde do 9:16, roteiro com gancho e laço, decupagem plano a plano, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número (conferir.py) com nota de 45, pelo processo de 14 passos testado em 5 rodadas. Kit próprio (flat.js, filmar.mjs, voz.py, som.py, conferir.py, capa.py) e kit de movimento (andar, correr, sentar e pular pelas juntas, com fiscal). Faz a capa de todo Reel de série (título do episódio, EPISÓDIO N, DECISÃO: N, faixa da série, cartão do mundo) e a capa de destaque, e cobra o gancho com contexto (o normal que quem vê entende + a quebra). Nunca copia canal, obra ou vídeo viral, nunca afirma fato sem fonte, anúncio até 15 s e crédito pago (voz final, IA) só com OK e número exato.",
    "para_que": "Vídeo flat (desenho 2D chapado, 9:16): canal ou série, bíblia visual (paleta com sentido, traço, letra, legenda, câmera), elenco com molde e folha de modelo (teste do rótulo coberto), cenas no molde do 9:16, roteiro com gancho e laço, decupagem, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número com a nota de 45, pelo processo de 14 passos testado em cinco rodadas; kit próprio em `kit/` (`flat.js`, `filmar.mjs`, `voz.py`, `som.py`, `conferir.py`, cada um com `--testar`), episódio modelo em `modelos/`, rodadas em `rodadas/`; base viva `HERGE_base_AAAA_MM_DD.md`; nunca cópia de canal, obra ou vídeo viral, fato sem fonte ou crédito pago sem OK",
    "gatilhos": [
@@ -860,7 +860,7 @@
    "nome": "MORFEU",
    "slug": "morfeu",
    "pasta": "MORFEU/",
-   "versao": "1.3",
+   "versao": "1.4",
    "desc": "MORFEU, vídeo com IA da família do Matheus (agente 45), no estilo dos apps de efeito como o Higgsfield. Use SEMPRE que for gerar vídeo por IA (texto ou foto para vídeo): movimento de câmera de cinema (45 receitas: dolly, órbita, FPV, crash zoom, bullet time), efeito viral (31: transformação, explosão, produto girando, roupa trocando), câmera pela emoção, o modelo certo para cada tomada (Seedance, Kling, Veo, Sora, Hailuo, Wan, pelo OpenArt ou pelo Estúdio de Vídeo), prompt montado e conferido pelo kit (morfeu.py), produto e personagem que não mudam entre tomadas, várias tomadas num plano com o custo em UM número antes de gerar, conferência do arquivo (quadro preto, congelado, corte, piscada, formato, som) e caderno de lições. Nunca gasta crédito sem OK com o número, nunca usa pessoa real sem a MÍSTICA, não deforma produto e põe o rótulo de IA. Anúncio até 15 s.",
    "para_que": "Vídeo com IA no estilo dos apps de efeito (câmera que voa, efeito de transformação, produto que gira, personagem que fala): pedido de tomada, receita de câmera (45 movimentos), efeito (31), emoção e gênero, modelo certo pela tabela datada, prompt montado por script, custo em UM número antes de gerar, conferência do arquivo (quadro preto, congelado, corte, piscada, formato, som) e caderno de lições; kit próprio em `kit/morfeu.py` (com `--testar`), receitas em `receitas/`, modelos em `modelos/`; base viva `MORFEU_base_AAAA_MM_DD.md`; nunca crédito pago sem OK, pessoa real sem a MÍSTICA, produto deformado ou vídeo de IA sem o rótulo",
    "gatilhos": [
@@ -934,7 +934,7 @@
    "nome": "ZÊUXIS",
    "slug": "zeuxis",
    "pasta": "ZEUXIS/",
-   "versao": "1.2",
+   "versao": "1.3",
    "desc": "ZÊUXIS, designer de templates, layouts e peças gráficas da família do Matheus (agente 49). Use SEMPRE que for fazer ou revisar site, landing, landing page, template, layout de tela, seção (hero, preço, formulário, rodapé), post, carrossel, story, banner, cardápio, folder, cartão de visita ou assinatura de e-mail; escrever o DESIGN.md e os tokens de um projeto; dar opções ou três caminhos visuais; fazer igual ou parecido com um site de referência (aura, Dribbble, 21st.dev, v0, Tailwind) sem copiar; guardar link de template no acervo. A cena é foto do cliente ou imagem gerada hiper-realista (no GPT dele, sem custo extra), nunca desenho chapado nem 3D em código; uma ideia por página, marca da EDNA, movimento macio com pouca rolagem, piso de acessibilidade; conferido por script em 390 e 1440 px e lado a lado com referências. Trabalha com a EDNA (logo e ícones), o Thomas (publica), o FLASH, o APELES, o PARKER, o MIDAS e o MURDOCK. Nunca publica, nunca compra, nunca inventa depoimento nem número de clientes.",
    "para_que": "Templates de site e de landing page, layouts, peças gráficas (post, carrossel, story, banner, cardápio, folder, cartão, assinatura de e-mail), o DESIGN.md e os tokens do projeto, movimento (a mola em `linear()`), acervo de referências com a licença em palavras; scripts `conferir_template.py`, `provar_template.mjs`, `design_md.py`, `mola.py`, `acervo.py`; moldes em `modelos/`; base viva `ZEUXIS_base_AAAA_MM_DD.md`",
    "gatilhos": [

@@ -4,14 +4,14 @@
 
 ## 0. O que mudou da v1.10 para a v1.11 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.61, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.11 e a nota de 30/12/2026. |
 | 2.5 (contratos) | Parágrafo novo: livro de conceito. |
 
-**Manifesto.** `MONETA/MONETA_v1_11.md` (142043 bytes, 1278 linhas, SHA-256 `274f651bbc36bdeb`), feita a partir de `MONETA/MONETA_v1_10.md` (141006 bytes, 1274 linhas, SHA-256 `7c363a783fd90b9e`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MONETA/MONETA_v1_11.md` (142043 bytes, 1278 linhas, SHA-256 `00d6730f241356b6`), feita a partir de `MONETA/MONETA_v1_10.md` (141006 bytes, 1274 linhas, SHA-256 `7c363a783fd90b9e`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
 - *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.

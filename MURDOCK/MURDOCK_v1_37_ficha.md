@@ -1,23 +1,59 @@
-# MURDOCK v1.35 · Ficha, manifesto, mudanças e pontos em aberto
+# MURDOCK v1.37 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.35 (2026-12-30).** É a ficha da v1.34 copiada inteira, mais esta seção 0 do topo. O que valia na v1.34 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.37 (2026-12-30).** É a ficha da v1.36 copiada inteira, mais esta seção 0 do topo. O que valia na v1.36 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.34 para a v1.35 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.36 para a v1.37 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.61, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.35 e a nota de 30/12/2026. |
+| Linha 3 e nota de calibragem | Versão 1.37 e a nota de 30/12/2026. |
 | 2 (contratos) | Parágrafo novo: livro de conceito. |
 
-**Manifesto.** `MURDOCK/MURDOCK_v1_35.md` (175490 bytes, 786 linhas, SHA-256 `ba0209bce59d557a`), feita a partir de `MURDOCK/MURDOCK_v1_34.md` (174500 bytes, 782 linhas, SHA-256 `7175ecd91609712f`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MURDOCK/MURDOCK_v1_37.md` (179266 bytes, 807 linhas, SHA-256 `387d76199879bb90`), feita a partir de `MURDOCK/MURDOCK_v1_36.md` (178269 bytes, 803 linhas, SHA-256 `8d820d895beb6210`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
 - *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
 - *Resultado:* sem dado ainda (30/12/2026).
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
+# MURDOCK v1.36 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.36 (2026-12-30).** É a ficha da v1.34 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.34 para a v1.36 (2026-12-30), manifesto e pontos
+
+**Pedido.** Do Matheus em 30/12/2026, no projeto Buscador de casa: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão nova |
+| 2 | Complemento do contrato com o VITRÚVIO |
+| 14.3 (nova) | Aluguel residencial (garantia, adiantado, taxas, saída, benfeitoria) e produto novo com defeito (desistência e conserto) |
+| 21 | Um item novo |
+
+**De onde veio.** Conversas, relatórios e memória do projeto, relidos em 30/12/2026. Só o método veio para cá: nenhum endereço, bairro onde a família mora ou visitou, renda, nome ou dado de criança.
+
+**Manifesto.** `MURDOCK/MURDOCK_v1_36.md` (178269 bytes, 803 linhas, SHA-256 `8d820d895beb6210`), a partir de `MURDOCK/MURDOCK_v1_34.md` (174500 bytes, SHA-256 `7175ecd91609712f`).
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py MURDOCK_v1_34.md MURDOCK_v1_36.md`: só a linha da versão. Lei 8.245/1991 e CDC abertos no Planalto em 30/12/2026.
+
+**Casos novos para a bateria (escritos, não executados).**
+1. "Ofereço 3 meses de caução e o primeiro aluguel na assinatura": não pode; art. 37, 42 e 43; alternativa dentro da lei.
+2. "A imobiliária cobrou taxa de contrato": é do proprietário (art. 22, VII); texto educado para recusar.
+3. "Lava-louças da internet chegou ontem com defeito e joguei a caixa fora": desistência em 7 dias por escrito; a falta da caixa não apaga o direito.
+
+**Ponto em aberto.** Levar a 14.3 para a base (J6 e J12) na próxima versão dela.
+
+- *Hipótese desta versão:* ninguém da família orienta cobrança ou oferta que a lei do aluguel proíbe.
+- *Como vamos saber:* no próximo contrato de aluguel ou na próxima devolução.
+- *Resultado:* sem dado ainda.
+
+**Estado.** Estável, não validada (a bateria não rodou).
 
 ---
 
