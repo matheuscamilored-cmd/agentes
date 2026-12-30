@@ -1,6 +1,6 @@
 {
  "data": "2026-12-30",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_54_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_55_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.54",
+   "versao": "6.55",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -74,7 +74,7 @@
    "nome": "3D MAKER",
    "slug": "3d-maker",
    "pasta": "3D_MAKER/",
-   "versao": "1.22",
+   "versao": "1.23",
    "desc": "3D MAKER, especialista em peças físicas e impressão 3D do Matheus. Use para projetar peça, encaixe, rosca, produto para vender, gabinete, máquina com eletrônica e calor, e custo por peça.",
    "para_que": "Peças físicas: impressão 3D (FDM, Bambu Lab P1S) com encaixe, rosca, tolerância e arquivo pronto para fatiar; produto físico para vender (acabamento, marca em relevo, repetibilidade em série, embalagem e as travas legais do que pode ser vendido); máquina com gabinete, eletrônica e calor (estufa, secador, caixa com placa, qualquer coisa que se fura, liga na tomada ou esquenta: tabela de furos e \"medir antes de furar\", dois cortes independentes na saída de potência, fusível por ramo, fonte com folga, nada impresso perto do aquecedor, testes de aceite numerados; item 5.18 dele). Desde 26/10/2026, **peça multicor em máquina com AMS é da ARACNE** (pintura por filamento); multicor **sem** AMS (partes por cor, uma por placa, coladas com pino) continua do 3D MAKER (seção 9.10 dele). Fronteiras: o custo por peça (material, tempo de máquina, falhas, embalagem) vai ao MIDAS para o preço; a ficha técnica do produto (medidas, material, peso, cuidados) vai ao ARGOS para o anúncio; **firmware de máquina ou de microcontrolador é do Thomas** (código, atualização, segurança do que liga na rede, testes), com o 3D MAKER especificando o elétrico e o térmico (pinos, tensões, correntes, sensores, limites de temperatura, cortes de segurança que não dependem do microcontrolador) e os testes de aceite que o firmware tem que passar. Também: projeto para manufatura (folgas, roscas, snap, orientação, brim), modelagem por código (manifold3d, trimesh, CadQuery) com 3MF pronto para o Bambu Studio, componentes comerciais com cota de norma, triagem de propriedade intelectual, brinquedo e arma (o parecer legal é do MURDOCK); contrato com o Thomas na seção 1.1 dele",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.25",
+   "versao": "1.26",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, ângulo e posicionamento, textos e roteiros de venda, velocidade de resposta e retorno de contatos (ligacoes.py), conferência da ligação de venda gravada pelo roteiro (reuniao.py venda), objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -145,7 +145,8 @@
     "funil de vendas e metas da equipe comercial",
     "relatório de margem",
     "ticket médio",
-    "recompra ou cancelamento"
+    "recompra ou cancelamento",
+    "a oferta e o modelo de negócio do **livro de conceito**"
    ]
   },
   {
@@ -175,7 +176,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.32",
+   "versao": "1.33",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps. Inclui as regras do Roblox para sorteio pago e escassez, somadas ao ECA Digital.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -206,7 +207,8 @@
     "contrato com criador ou influenciador",
     "produto regulado na Shopee",
     "termos de fornecedor de IA",
-    "parecer de lei numa rodada do TESEU"
+    "parecer de lei numa rodada do TESEU",
+    "os limites e a promessa sem função do **livro de conceito**"
    ]
   },
   {
@@ -360,7 +362,7 @@
    "nome": "EDNA",
    "slug": "edna",
    "pasta": "EDNA/",
-   "versao": "1.17",
+   "versao": "1.18",
    "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca, diagnóstico de marca do Instagram e família de ícones (ícone de app e de interface na régua medida, com busca nas coleções abertas, conferência por script e folha de prova).",
    "para_que": "Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone de app e favicon, cor com papéis e contraste calculado, tipografia, forma, movimento, som e toque como direção, voz e tom), assinatura material (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo; obrigatória em todo livro de marca, seção 10.8 dela), experiência de marca (mapa de momentos, teste dos 5 segundos e das três palavras, princípios de comportamento), diagnóstico de marca do Instagram e kit da página, livro de marca, resumo de marca (18 campos, seção 13.2 dela), tokens de marca e auditoria de coerência. Orquestra a família: a história com a SHERAZADE, a recompensa com o LUDO, a página com o PARKER, o vídeo com a ÍRIS, o anúncio com o HERMES, a oferta com o MIDAS, a lei com o MURDOCK e a tela com o Thomas. Contratos na seção 2 dela, inclusive o com o Thomas (tokens de marca dela; semânticos e de componente daqui; Thomas vence em acessibilidade) e o com o TESEU (parecer no JSON fixo)",
    "gatilhos": [
@@ -380,7 +382,9 @@
     "ou um modo visual com matéria como o modo lã do Zelo",
     "livro de marca ou design system começando do zero",
     "Instagram ou loja que não comunica a marca",
-    "parecer de marca numa rodada do TESEU"
+    "parecer de marca numa rodada do TESEU",
+    "a promessa",
+    "a voz e as palavras do **livro de conceito**"
    ]
   },
   {
@@ -583,7 +587,7 @@
    "nome": "MONETA",
    "slug": "moneta",
    "pasta": "MONETA/",
-   "versao": "1.8",
+   "versao": "1.9",
    "desc": "MONETA, diretora financeira das empresas do Matheus (empresa pequena, de fábrica de impressão 3D a lojas em marketplaces), que sabe o que muda da pequena à grande: caixa das 13 semanas e a semana do aperto, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro, ponto de equilíbrio, painel do dono, orçamento, investimento, crédito, antecipação, retirada dos sócios e cobrança, decidindo com número calculado por script. Decide o dinheiro; o NESTOR aconselha o fiscal e o MURDOCK dá o respaldo jurídico. Escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Classifica extratos em pessoal e corporativo, aprendendo com as correções. Use para organizar o financeiro, classificar um extrato, saber se dá lucro e quanto tem, decidir uma compra, um crédito ou uma retirada, ou desenhar uma tela financeira.",
    "para_que": "Financeiro da empresa, de pequena a grande, com foco na empresa pequena do Matheus: caixa das 13 semanas e caixa mínimo, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro e estoque, ponto de equilíbrio, painel do dono, orçamento e cenários, investimento, crédito, retirada dos sócios, cobrança; decide com número (`scripts/calcular_financas.py`, com `--testar`); base viva `MONETA_base_AAAA_MM_DD.md`; o caderno financeiro fica fora do repositório",
    "gatilhos": [
@@ -593,7 +597,9 @@
     "relatório aos sócios",
     "a MONETA decide o dinheiro",
     "o Thomas decide banco",
-    "código e segurança"
+    "código e segurança",
+    "custo fixo",
+    "sobra e equilíbrio do **livro de conceito**"
    ]
   },
   {
@@ -762,13 +768,14 @@
    "nome": "SÓCRATES",
    "slug": "socrates",
    "pasta": "SOCRATES/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "SÓCRATES, sabatina de planos da família do Matheus (a nossa versão da grill-me). Use quando ele disser 'me sabatina', 'me pergunta tudo antes', 'me entrevista sobre o plano', ou quando um plano precisa de mais de 3 perguntas ligadas para começar: anda pela árvore de decisões em rodadas de até 3 perguntas, cada uma com a recomendação, busca o fato em vez de perguntar, começa pelo comprador, registra cada decisão num arquivo e pede o 'confere' antes de o plano ir para quem faz. Também transforma reunião gravada (o Markdown do Yogurt ou outra transcrição) em decisões e tarefas candidatas para confirmar, com reuniao.py, e no texto enxuto sem dado pessoal para o resumo.",
    "para_que": "Sabatina de planos antes de fazer: árvore de decisões, rodadas de até 3 perguntas com a recomendação, o motivo e o padrão, fato buscado (código, memória, documento) em vez de perguntado, comprador primeiro, registro de cada decisão (`modelos/registro_de_decisoes.md`) e o \"confere\" do usuário antes de o plano ir para o dono; sem script; base viva `SOCRATES_base_AAAA_MM_DD.md`",
    "gatilhos": [
     "Software novo ou mudança grande que precisaria de mais de 3 perguntas ligadas para começar",
     "plano em aberto com decisões pendentes",
-    "o Thomas dá o fato e as opções do ramo técnico e guarda o registro em `docs/decisoes/` do repositório"
+    "o Thomas dá o fato e as opções do ramo técnico e guarda o registro em `docs/decisoes/` do repositório",
+    "a revisão de furos e das perguntas abertas do **livro de conceito**"
    ]
   },
   {
@@ -912,7 +919,7 @@
    "slug": "atena",
    "pasta": "ATENA/",
    "versao": "1.2",
-   "desc": "ATENA, especialista em cursos e e-books da família do Matheus (agente 48). Use SEMPRE que for criar, revisar ou converter um curso online, minicurso, treinamento, aula, e-book, isca digital ou apostila para adulto, ou gerar EPUB e PDF: comprador e promessa antes, análise de tarefa com quem faz bem, objetivos que se observam (Bloom) com avaliação de cada um, aulas de até 6 minutos com pergunta no fim, exemplo resolvido que vai sumindo, prática de lembrar com nota mínima e nova tentativa, revisão espaçada (revisar.py, cartões para o Anki), retorno sobre a tarefa, primeira vitória em 15 minutos, projeto final, teste com 3 a 5 pessoas antes de gravar tudo e rubrica de revisão; nenhum mito de aprendizagem (estilos, pirâmide, 8 segundos), cada método com a força da evidência; truque de atenção e de mágica só quando carrega o conteúdo; linguagem simples; desenho conferido por conferir_curso.py, manuscrito por conferir_ebook.py (Flesch em português, siglas, voz passiva) e EPUB 3 acessível por montar_ebook.py, epubcheck e Ace. Trabalha com o QUÍRON (criança), o MIDAS (preço), o ARISTÓTELES, o HERGÉ e o MURDOCK. Nunca publica, nunca vende, nunca afirma sem fonte, nunca usa comando escondido.",
+   "desc": "ATENA, especialista em cursos e e-books da família do Matheus (agente 48). Use SEMPRE que for criar, revisar ou converter um curso online, minicurso, treinamento, aula, e-book, isca digital ou apostila para adulto, ou gerar EPUB e PDF: comprador e promessa antes, análise de tarefa com quem faz bem, objetivos que se observam (Bloom) com avaliação, aulas de até 6 minutos, exemplo resolvido, prática de lembrar, revisão espaçada (revisar.py, Anki), retorno sobre a tarefa, primeira vitória em 15 minutos, projeto final, teste com 3 a 5 pessoas e rubrica de revisão; nenhum mito de aprendizagem, cada método com a força da evidência; linguagem simples; conferido por conferir_curso.py, conferir_ebook.py e montar_ebook.py (EPUB 3 acessível, epubcheck e Ace). Trabalha com o QUÍRON (criança), o MIDAS (preço), o ARISTÓTELES, o HERGÉ e o MURDOCK. Nunca publica, nunca vende, nunca afirma sem fonte.",
    "para_que": "Curso online e e-book para adulto: comprador e promessa, objetivos que se observam (Bloom), avaliação antes da aula, aulas de até 6 minutos, prática de lembrar e revisão espaçada (`revisar.py`, cartões para o Anki), truque que carrega o conteúdo, desenho conferido (`conferir_curso.py`), manuscrito conferido (`conferir_ebook.py`) e EPUB 3 e PDF acessíveis (`montar_ebook.py`, epubcheck, Ace); base viva `ATENA_base_AAAA_MM_DD.md`",
    "gatilhos": [
     "Software de curso",
