@@ -1,28 +1,32 @@
 # THOMAS v6.57 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.57 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo.
+> **Ficha consolidada da v6.57 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v6.56 para a v6.57 (2026-12-30)
+## 0. O que mudou da v6.56 para a v6.57 (2026-12-30), manifesto e pontos
 
-**Pedido.** O Matheus, no projeto Tabelas Dinâmicas: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé | Versão 6.57. |
-| 22 | Parágrafo novo: com o MIDAS (`orcamento.py` e a revisão de segurança). |
+| Linha 3 e nota de calibragem | Versão 6.57 e a nota de 30/12/2026. |
+| 8 | Hospedagem para cliente leigo que vai vender pela página; registro.br. |
+| 14 | Venda em plataforma de fora com acesso no site próprio (Hotmart); página-modelo que o cliente edita. |
 | 38 | Linha da v6.57. |
-| 39 | Uma frase na linha do MIDAS. |
-| Biblioteca 36.1 | O projeto Tabelas Dinâmicas. |
-| Biblioteca 36.2 | Grupo novo: documentos, arquivos e tabelas de fornecedor (cinco causas, duas delas erro meu). |
-| Biblioteca 36.4 | Cinco padrões: PDF pela impressão do próprio sistema, tabela de fornecedor que vira dado, cruzamento de códigos, consulta de CNPJ, entrega de PDF. |
+| Biblioteca | Só o número, para acompanhar. |
 
-**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (411165 bytes, 1547 linhas, SHA-256 `cab2cb3ad670d845`) e `THOMAS_v6_57_biblioteca.md` (178259 bytes, 605 linhas, SHA-256 `59576471e8ec3409`), feitos a partir da v6.56; nada apagado.
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
 
-- *Hipótese desta versão:* o próximo documento ou tabela de fornecedor sai pelo caminho já provado, sem redescobrir layout, download nem consulta de CNPJ.
-- *Como vamos saber:* no próximo pedido desses, em qualquer projeto.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_56_unificado.md THOMAS/THOMAS_v6_57_unificado.md`: nada apagado além da linha da versão e do rodapé.
 
-**Estado.** Estável, não validada (biblioteca e fronteira; a bateria não rodou de novo).
+**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (413241 bytes, 1560 linhas, SHA-256 `3bce9c3459be4666`) e `THOMAS/THOMAS_v6_57_biblioteca.md` (173798 bytes, 591 linhas, SHA-256 `30588f45dfa1281e`), a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, SHA-256 `f6837dc793623f8d`).
+
+**Pontos em aberto.** Primeiro aviso de verdade da Hotmart; Cloudflare Drop com conta real e celular de verdade; varredura do HawkScan no site do Curso (sem chave).
+
+- *Hipótese desta versão:* o próximo site que vender por plataforma de fora nasce com a conta pelo aviso de compra e as devoluções tratadas.
+- *Como vamos saber:* na primeira venda de verdade do Curso.
+- *Resultado:* sem dado ainda.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
