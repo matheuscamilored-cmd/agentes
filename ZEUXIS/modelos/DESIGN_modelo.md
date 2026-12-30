@@ -130,7 +130,7 @@ A profundidade vem da foto da cena, não de sombra em cartão. [PREENCHER] Qual 
 
 ## Motion & Micro-interaction
 
-A cena começa com um giro da roda e toca sozinha (`motion.cena`); o que segue a rolagem desliza até o lugar em uns 0,2 s. Botão e entrada usam `motion.padrao` (a mola da casa, `mola.py --css`). Tudo para com prefers-reduced-motion. [PREENCHER] O que se mexe nesta página.
+A cena começa com um toque de rolagem e toca inteira sozinha (`motion.cena`); nenhuma cena segue a rolagem. Botão e entrada usam `motion.padrao` (a mola da casa, `mola.py --css`). Tudo para com prefers-reduced-motion. [PREENCHER] O que se mexe nesta página.
 
 
 ## Voice & Content Strategy

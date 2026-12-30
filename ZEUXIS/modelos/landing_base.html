@@ -266,16 +266,17 @@ details p{padding:0 48px 26px 0;color:var(--sobre-claro-2);max-width:36em}
 (() => {
   const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palco = document.querySelector('.palco'), total = +(palco?.dataset.quadros || 0);
-  let quadros = [], ctx = null, pintado = -1, pedido = false, onde = null, antes = 0;
+  let quadros = [], ctx = null, pintado = -1, pedido = false, x = 0, foi = false, chegaram = 0, antes = 0;
   if (total && !quieto) new IntersectionObserver((e, o) => {
     if (!e[0].isIntersecting) return; o.disconnect();
     const foto = palco.querySelector('img'), tela = document.createElement('canvas');
-    // primeiro um quadro a cada 8, depois o resto: a rolagem já responde com poucos quadros
+    // primeiro um quadro a cada 8, depois o resto; em internet lenta, toca com os que chegaram em 6 s
+    setTimeout(() => { chegaram = total; pedir(); }, 6000);
     [...Array(total).keys()].sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0)).forEach((i) => {
       const im = new Image(); im.decoding = 'async';
       im.onload = () => {
         if (!ctx) { tela.width = im.width; tela.height = im.height; tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', foto.alt); ctx = tela.getContext('2d'); foto.replaceWith(tela); }
-        quadros[i] = im; pintado = -1; pedir();
+        quadros[i] = im; chegaram++; pintado = -1; pedir();
       };
       im.src = palco.dataset.pasta + '/' + String(i).padStart(2, '0') + '.webp';
     });
@@ -283,14 +284,17 @@ details p{padding:0 48px 26px 0;color:var(--sobre-claro-2);max-width:36em}
   const quadro = (agora) => {
     pedido = false; raiz.classList.toggle('rolou', scrollY > 40);
     if (!ctx) return;
-    const m = palco.parentElement.getBoundingClientRect(), alvo = Math.min(1, Math.max(0, (innerHeight * .25 - m.top) / (m.height - innerHeight * .9)));
-    // a roda do mouse anda aos pulos: a sequência desliza até o lugar em uns 0,2 s, nunca colada na rolagem
-    const dt = antes ? Math.min(.25, (agora - antes) / 1000) : 0; onde = onde === null ? alvo : onde + (alvo - onde) * (1 - Math.exp(-dt / .22));
-    if (Math.abs(alvo - onde) < .001) { onde = alvo; antes = 0; } else { antes = agora; pedir(); }
-    const p = onde;
-    const i = Math.round(p * (total - 1)); let k = i;
-    for (let d = 0; d < total && !quadros[k]; d++) k = quadros[i - d] ? i - d : quadros[i + d] ? i + d : k;
-    if (k !== pintado && quadros[k]) { ctx.drawImage(quadros[k], 0, 0); pintado = k; }
+    // Rolou um pouquinho, toca inteira sozinha: começa quando a cena aparece, leva 3,4 s e se arma de novo quando sai por baixo.
+    const topo = palco.getBoundingClientRect().top, dt = antes ? Math.min(.25, (agora - antes) / 1000) : 0;
+    if (topo > innerHeight) { foi = false; x = 0; } else if (topo < innerHeight * (innerWidth > 820 ? .38 : .5)) foi = true;
+    if (foi && x < 1 && chegaram > total * .9) { x = Math.min(1, x + dt / 3.4); antes = agora; pedir(); } else antes = 0;
+    const u = Math.pow(x, .72), p = u * u * (3 - 2 * u) * (total - 1), i = Math.floor(p), parte = Math.round((p - i) * 8) / 8;
+    if (i + parte === pintado) return;
+    let k = i; for (let d = 0; d < total && !quadros[k]; d++) k = quadros[i - d] ? i - d : quadros[i + d] ? i + d : k;
+    if (!quadros[k]) return;
+    // entre um quadro e o próximo os dois se misturam: 47 fotos em 3,4 s sem pular
+    ctx.globalAlpha = 1; ctx.drawImage(quadros[k], 0, 0); if (parte && k === i && quadros[i + 1]) { ctx.globalAlpha = parte; ctx.drawImage(quadros[i + 1], 0, 0); }
+    pintado = i + parte;
   };
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); pedir();
