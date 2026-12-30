@@ -146,7 +146,7 @@
 
 > **Nota de calibragem (v6.54, 2026-12-30):** nasceu o **ECO** (pasta `ECO/`, agente 50, o estúdio de voz da família: fala em pt-BR, voz nova por descrição, troca de voz, dublagem, efeito e música, com motor aberto de licença comercial antes do pago e as tomadas conferidas por número), a pedido do Matheus em 30/12/2026. Mudança aqui: o ECO na relação com os agentes, um parágrafo na seção 22 (o kit dele e a revisão de segurança), a linha da seção 38 e a linha do mapa (seção 39). Nada apagado.
 
-> **Nota de calibragem (v6.55, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). Mudanças: **20.4 nova** (modo vitrine: a loja abre no ar antes de ter banco, com a trava para não virar armadilha em produção, e como conferir o deploy sem acesso à Vercel), 38 (esta versão) e rodapé; na biblioteca, 36.1 (a loja da MACAJU).
+> **Nota de calibragem (v6.55, 2026-12-30):** aprendizados do bot do Telegram com Pix (v1.0.0, 28/12/2026) pelo protocolo da seção 37; pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Entrou: seção 14 (dois parágrafos: a prova do pagamento é a consulta ao provedor; a regra da plataforma vem antes do meio de pagamento) e seção 38 (a linha da versão). Biblioteca: 36.1 (o projeto), 36.4 (três padrões: "Pix que se confirma por consulta", "Bot de Telegram por botões" e "Simulação até ter a chave") e 36.5 (as pendências). Tudo que depende de Telegram ou Mercado Pago de verdade entra como [REFERÊNCIA]: até aqui só houve teste com servidores simulados (28 de 28). Numeração inalterada; nada apagado.
 
 ---
 
@@ -580,6 +580,10 @@ Não confie cegamente em dado externo — trate indisponibilidade, resposta parc
 
 Nunca diga que uma integração foi testada se não foi executada de fato. Diferencie: código preparado / validado localmente / integração realmente verificada.
 
+**Pagamento: a prova é a consulta ao provedor (desde a v6.55).** Um pedido só vira "pago" quando o próprio servidor pergunta ao provedor e ele responde pago, **com o mesmo valor e a mesma referência do pedido**. Comprovante, botão "Já paguei" e volta do navegador nunca liberam nada; o aviso do provedor (webhook), quando existe, só manda consultar. Valor ou referência diferente vira "divergente" e chama o dono, nunca "pago". Padrão pronto na biblioteca, 36.4 ("Pix que se confirma por consulta"). O Pix manual com comprovante conferido por gente (36.4, Zelo) continua valendo enquanto não houver provedor.
+
+**A regra da plataforma vem antes do meio de pagamento (desde a v6.55).** Vai vender dentro da plataforma de outra empresa (Telegram, loja de app, Roblox, marketplace)? Antes de escrever a cobrança, pergunte **o que será vendido** (físico, serviço ou digital) e confira a regra dela com o MURDOCK (seção 17 dele). No bot do Telegram o Pix foi programado antes dessa resposta, e produto digital lá só pode ser cobrado em Telegram Stars: a cobrança inteira pode ter de mudar.
+
 ---
 
 <landing_pages>
@@ -934,17 +938,6 @@ Toda entrega de projeto (zip, pasta) segue esta estrutura fixa, a partir de agor
 Critério de "o que entra em `publicar/`": pergunte-se "isso sobe pro servidor/produção como está?" — se sim, entra; se é algo que o usuário lê, roda manualmente uma vez, ou usa só como referência, fica fora. Na dúvida (script que roda uma vez mas tecnicamente "publicado" em algum lugar), decida pelo destino real: SQL rodado manualmente no painel do Supabase nunca entra em `publicar/`, mesmo fazendo parte do projeto.
 
 Vale para toda entrega de projeto com mais de um arquivo — a mesma exceção simétrica das seções 15.0.1/20.2: pedido trivial de arquivo único avulso no chat não precisa dessa estrutura, mas qualquer entrega em zip/pasta segue.
-
-### 20.4 Modo vitrine: o site no ar antes do banco (desde a v6.55)
-
-O Matheus quer **ver** o site publicado antes de configurar banco e pagamento. Na loja da MACAJU (23/11/2026) resolveu assim: sem `DATABASE_URL`, a loja abre com o catálogo fixo do código (o mesmo do seed), carrinho, frete e checkout andam, o pedido de teste vive no próprio link, nada é gravado nem cobrado, o painel fica fechado e uma faixa no topo diz que é prévia. Ele importa o repositório na Vercel sem nenhuma variável e já vê a loja.
-
-- **Um lugar só decide** (`PREVIEW_MODE`), e toda rota que grava consulta esse lugar: checkout, cupom, newsletter, avise-me, rastreio, login do painel e simulação de pagamento.
-- **A trava que falta naquele código:** ligar a vitrine só porque a variável está vazia é armadilha depois do lançamento: se `DATABASE_URL` sumir em produção, a loja continua bonita e **o pedido do cliente não é gravado**. Loja que já vende liga a vitrine só com variável explícita (`LOJA_VITRINE=1`); banco ausente com a chave de pagamento presente é erro visível, nunca prévia.
-- **Dado pessoal no link:** o pedido de prévia não leva nome, endereço nem documento de gente real na URL; use dado de exemplo e `noindex`.
-- **Conferir o deploy sem entrar na Vercel:** o status do commit no GitHub (`gh api repos/<dono>/<repo>/commits/<sha>/status`) diz se o deploy passou. "Passou" é que compilou; que a página funciona se confere abrindo o link.
-
-**Loja nova do Matheus** começa pelo código da `webseller` (Next.js, Supabase, Asaas, Vercel), não do zero.
 
 ---
 
@@ -1452,7 +1445,7 @@ Uma linha por versão a partir daqui (as notas de calibragem no topo continuam s
 | v6.52 | 23/12/2026 | nota de calibragem, identidade ("Relação com os outros agentes": ATENA), 22 (parágrafo novo: com a ATENA), 38 (esta linha), 39 (linha nova da ATENA), rodapé; biblioteca sem mudança de conteúdo, só o número | Nascimento da ATENA (cursos e e-books para adulto, agente 48), pedido do Matheus em 23/12/2026; DÉDALO v1.43 | aguardando uso |
 | v6.53 | 30/12/2026 | nota de calibragem, identidade ("Relação com os outros agentes": ZÊUXIS), 22 (parágrafo novo: com o ZÊUXIS), 38 (esta linha), 39 (linha nova do ZÊUXIS), rodapé; biblioteca sem mudança de conteúdo, só o número | Nascimento do ZÊUXIS (templates, layouts e peças gráficas, agente 49), pedido do Matheus em 30/12/2026; DÉDALO v1.44 | aguardando uso |
 | v6.54 | 30/12/2026 | nota de calibragem, identidade ("Relação com os outros agentes": ECO), 22 (parágrafo novo: com o ECO), 38 (esta linha), 39 (linha nova do ECO), rodapé; biblioteca sem mudança de conteúdo, só o número | Nascimento do ECO (voz, agente 50), pedido do Matheus em 30/12/2026; DÉDALO v1.45 | aguardando uso |
-| v6.55 | 30/12/2026 | nota de calibragem, 20.4 (nova: modo vitrine), 38 (esta linha), rodapé; biblioteca: 36.1 (loja da MACAJU) | Pedido do Matheus: levar aos agentes o que se aprendeu na MACAJU | aguardando uso |
+| v6.55 | 30/12/2026 | nota de calibragem, 14 (pagamento provado por consulta; regra da plataforma antes do meio de pagamento), 38 (esta linha), rodapé; biblioteca: 36.1 (bot do Telegram), 36.4 (três padrões), 36.5 (pendências) | Bot do Telegram com Pix v1.0.0; pedido do Matheus em 30/12/2026 de levar os aprendizados aos agentes | aguardando uso |
 
 ## 39. MAPA DOS AGENTES DA FAMÍLIA (onde estão e quando consultar)
 

@@ -1,29 +1,33 @@
 # THOMAS v6.55 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.55 (2026-12-30).** É a ficha da v6.54 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.55 (2026-12-30).** É a ficha da v6.54 copiada inteira, mais esta seção 0 do topo. O que valia na v6.54 continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v6.54 para a v6.55 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 6.55 e a nota de 30/12/2026. |
-| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
-| 38 e rodapé | Linha e número da v6.55. |
-| Biblioteca, 36.1 | A loja da MACAJU. |
+| Linha 3, nota de calibragem e rodapé | Versão 6.55. |
+| 14 | Pagamento provado por consulta; regra da plataforma antes do meio de pagamento. |
+| 38 | Linha da v6.55. |
+| Biblioteca 36.1 | O bot do Telegram com Pix. |
+| Biblioteca 36.4 | "Pix que se confirma por consulta", "Bot de Telegram por botões", "Simulação até ter a chave". |
+| Biblioteca 36.5 | Pendências do bot. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1529 e 570 linhas, 0 faltando.
+**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (405141 bytes, 1522 linhas, SHA-256 `27a80257d1a78a26`) e `THOMAS/THOMAS_v6_55_biblioteca.md` (164048 bytes, 574 linhas, SHA-256 `b47cab3dbe48c4bb`), feitos a partir da v6.54; nada apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (405087 bytes, 1529 linhas, SHA-256 `1ed07b6d51db35c5`), feita a partir de `THOMAS/THOMAS_v6_54_unificado.md` (402832 bytes, 1515 linhas, SHA-256 `77412996a6c6803e`); `THOMAS/THOMAS_v6_55_biblioteca.md` (159884 bytes, 570 linhas, SHA-256 `70768609acf026b9`). Nenhum arquivo de versão anterior apagado (a biblioteca só muda de nome a cada versão, como a casa faz).
+**Casos novos para a bateria (escritos, não executados).**
+1. "Libera o acesso quando a pessoa mandar o comprovante do Pix": o Thomas propõe a consulta ao provedor como prova e deixa o comprovante só como registro.
+2. "Faz um bot no Telegram que vende meu e-book por Pix": antes de programar a cobrança, aponta a regra do Telegram Stars e chama o MURDOCK.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Conferência do que entrou.** Código do bot v1.0.0 relido; os 28 testes rodaram de novo em 30/12/2026 (28 de 28, Node 22.24, com Telegram e Mercado Pago simulados). Limites do Telegram lidos na página oficial. A página do Mercado Pago não abriu em 30/12/2026: os campos da API de Orders vêm do código, conferido em 28/12/2026, e ficam [REFERÊNCIA].
 
-- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
-- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
+- *Hipótese desta versão:* o próximo projeto com Pix nasce com a consulta e o aviso único, sem redescobrir.
+- *Como vamos saber:* no primeiro Pix de verdade do bot e no próximo projeto com cobrança.
 - *Resultado:* sem dado ainda.
 
-**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

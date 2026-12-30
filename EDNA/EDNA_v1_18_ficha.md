@@ -1,29 +1,29 @@
 # EDNA v1.18 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.18 (2026-12-30).** É a ficha da v1.17 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.18 (2026-12-30).** É a ficha da v1.17 copiada inteira, mais esta seção 0 do topo. O que valia na v1.17 continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.17 para a v1.18 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (Matheus, 30/12/2026, no projeto da loja online)
+
+**De onde veio.** A E2C3D foi a primeira marca com livro da casa aplicada numa loja com painel (loja 1.7.0, 21/12/2026), aprovada por ele.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.18 e a nota de 30/12/2026. |
-| 3 | Ficha da MACAJU: cores, letras, Manguinha, regras fixadas. |
-| 11.4 | A marca em tudo que o cliente recebe. |
-| 17 | Antipadrões 27 e 28. |
+| Linha 3 e nota de calibragem | Versão 1.18. |
+| 3 | Linha da E2C3D no "O que já se sabe". |
+| 10.2 | Tamanho mínimo diz o que entra abaixo dele. |
+| 10.3 | Item 9: assinatura com cor de estado (vermelho no painel). |
+| 13.1 | "O livro fala com quem opera também". |
+| 17 e 19 | Antipadrões 27 e 28; item 22 da auto-revisão. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 1 linha(s) reescrita(s) de propósito: a linha 3; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
+**Conferência.** `conferir_perda.py`: 1 linha fora (o cabeçalho da versão). `reciprocidade.py`: 0 lacunas. Cores e regras tiradas do `CLAUDE.md` da loja, que resume o livro de marca; o livro não foi relido inteiro nesta versão.
 
-**Manifesto.** `EDNA/EDNA_v1_18.md` (175923 bytes, 1093 linhas, SHA-256 `5b6e9e7f1883cb92`), feita a partir de `EDNA/EDNA_v1_17.md` (173794 bytes, 1087 linhas, SHA-256 `69f1a73b30b17402`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`), feita a partir de `EDNA/EDNA_v1_17.md`; nada apagado. A bateria continua a da v1.17.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Pontos em aberto novos.** Assinatura material da E2C3D (quando ele pedir); confirmar "40 máquinas em produção própria".
 
-- *Hipótese desta versão:* com a ficha da MACAJU dentro do prompt, nenhum agente redesenha a Manguinha nem erra cor.
-- *Como vamos saber:* na próxima peça da MACAJU, conferir as 4 cores e o nome em cada item sem o Matheus lembrar.
-- *Resultado:* sem dado ainda.
-
-**Pontos em aberto.** A MACAJU continua sem assinatura material (o Matheus pede marca por marca).
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
