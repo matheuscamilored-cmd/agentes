@@ -1,0 +1,34 @@
+{
+  "title": "Vigia · <projeto>",
+  "description": "HEIMDALL v1.0 · os quatro sinais e as rotinas. Cada painel responde uma pergunta que pede uma ação.",
+  "tags": ["heimdall", "vigia"],
+  "timezone": "America/Sao_Paulo",
+  "refresh": "5m",
+  "time": {"from": "now-24h", "to": "now"},
+  "templating": {"list": [
+    {"name": "DS_SUPABASE", "type": "datasource", "query": "grafana-postgresql-datasource", "label": "Banco (só leitura)"}
+  ]},
+  "panels": [
+    {"id": 1, "type": "table", "title": "Alguma rotina parou ou falhou? (minutos desde a última vez)",
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+     "datasource": {"type": "grafana-postgresql-datasource", "uid": "${DS_SUPABASE}"},
+     "fieldConfig": {"defaults": {"unit": "m"}},
+     "targets": [{"refId": "A", "format": "table",
+       "rawSql": "select rotina, quando, ultimo_status, falhas_24h, minutos_desde from painel.rotinas order by minutos_desde desc nulls first limit 50"}]},
+    {"id": 2, "type": "stat", "title": "O site está no ar? (testes que passaram, %)",
+     "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+     "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+     "fieldConfig": {"defaults": {"unit": "percentunit"}},
+     "targets": [{"refId": "A", "expr": "avg(probe_all_success_sum{job=~\"$site\"}) / avg(probe_all_success_count{job=~\"$site\"})"}]},
+    {"id": 3, "type": "timeseries", "title": "Está lento? (tempo de resposta do teste, p95)",
+     "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+     "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+     "fieldConfig": {"defaults": {"unit": "s"}},
+     "targets": [{"refId": "A", "expr": "histogram_quantile(0.95, sum by (le, job) (rate(probe_http_total_duration_seconds_bucket{job=~\"$site\"}[5m])))"}]},
+    {"id": 4, "type": "timeseries", "title": "O banco está apertado? (conexões em uso, %)",
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+     "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+     "fieldConfig": {"defaults": {"unit": "percentunit"}},
+     "targets": [{"refId": "A", "expr": "sum(pg_stat_database_num_backends) / max(pg_settings_max_connections)"}]}
+  ]
+}

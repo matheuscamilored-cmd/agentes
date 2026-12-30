@@ -20,7 +20,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.14 (e da v1.13) para a v1.15: só a linha da versão saiu.
 
-**Manifesto.** `HERGE/HERGE_v1_15.md` (169005 bytes, 951 linhas, SHA-256 `221a59bfa8be14fa`), feita a partir da v1.14 (163887 bytes, SHA-256 `4559e4e4196b56bb`), que está no PR #86, ainda aberto; por isso esta versão já traz a linha da ATENA. A ficha (esta); a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `HERGE/HERGE_v1_15.md` (169005 bytes, 951 linhas, SHA-256 `221a59bfa8be14fa`), feita a partir da v1.14 (163887 bytes, SHA-256 `4559e4e4196b56bb`) e que entrou na main pelo PR #86; por isso esta versão já traz a linha da ATENA. A ficha (esta); a skill regerada. Base e bateria sem mudança.
 
 **Pontos em aberto.** (1) O `flat.js` ainda anda do jeito antigo, de frente; portar o `movimento.py` para ele. (2) O `fiscal_bracos.py` só lê vídeo em Skia com a função `braco()`. (3) A bateria não rodou de novo.
 

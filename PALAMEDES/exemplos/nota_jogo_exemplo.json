@@ -1,0 +1,21 @@
+{
+  "jogo": "Exemplo: corrida de carros com coleção de peças (números ilustrativos, não é uma avaliação real)",
+  "notas": {
+    "procura":         {"nota": 7, "prova": "exemplo: jogos de corrida e de coleção com milhares de pessoas online (ler pelo SELDON, roblox_mercado.py)"},
+    "espaco":          {"nota": 4, "prova": "exemplo: muitas cópias criadas depois do maior sucesso, poucas com 100 online"},
+    "primeiros_2_min": {"nota": 6, "prova": "exemplo: roteiro de 10 s / 30 s / 60 s / 2 min escrito; acelera em 10 s, primeira peça em 90 s"},
+    "volta_dia_2":     {"nota": 3, "prova": ""},
+    "poucos_online":   {"nota": 8, "prova": "exemplo: corrida contra robôs funciona sozinha"},
+    "profundidade":    {"nota": 5, "prova": "exemplo: pistas que mudam e coleção de peças"},
+    "escopo":          {"nota": 5, "prova": "exemplo: física de carro é o sistema difícil"},
+    "ser_achado":      {"nota": 6, "prova": "exemplo: carro preto com neon e o espírito numa imagem só"},
+    "venda":           {"nota": 4, "prova": "exemplo: visual direto à venda; nada pago vira sorteio (MURDOCK e LUDO)"},
+    "risco":           {"nota": 6, "prova": "exemplo: público com crianças, sem sorteio pago, nome próprio"}
+  },
+  "tetos": ["sem_motivo_de_voltar"],
+  "mudancas": [
+    {"nome": "Garagem que cresce enquanto a pessoa está fora, mostrada na 1ª sessão com 'volte amanhã'",
+     "sobe": {"volta_dia_2": 7}, "tira_tetos": ["sem_motivo_de_voltar"], "custo": "M"},
+    {"nome": "Primeira peça garantida antes de 60 s", "sobe": {"primeiros_2_min": 8}, "custo": "P"}
+  ]
+}
