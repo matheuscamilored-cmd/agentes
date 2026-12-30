@@ -831,7 +831,7 @@ Uma aventura pronta é um produto de jogo: tem público, regra, componente, arte
 - Estrutura de aventura pronta (pano de fundo, atos, lugares numerados, personagens, apêndices), com sistema tão leve quanto o grupo quer. "Só um d20" foi a escolha dele.
 - **Uma página de regras e um caminho essencial:** o que precisa acontecer mesmo se o grupo pular metade.
 - **Sempre tem algo acontecendo.** Relógio à vista, tabela curta de acontecimentos e gente com objetivo próprio, para a cena andar quando os jogadores param.
-- Ameaça sobrenatural com **pouca** influência é mais assustadora e mais fácil de mestrar que poder sem limite.
+- Adversário com **limite claro** é mais fácil de mestrar e assusta mais que o de poder sem fim.
 - Reviravolta boa muda o sentido do que já foi visto, e cada uma tem pista antes.
 - **O que foi jogado vence o que está escrito.** Se a mesa mudou um fato, a versão seguinte do livro segue a mesa.
 
@@ -846,7 +846,7 @@ Uma aventura pronta é um produto de jogo: tem público, regra, componente, arte
 - Tem cara do mundo do jogo, som e movimento. O primeiro, genérico, foi chamado de amador.
 - **Três telas:** a do Mestre com senha lembrada no aparelho, a **ficha de cada jogador no celular** e o **telão** para a TV. O jogador controla a própria ficha.
 - **Sigilo por construção:** o conteúdo do Mestre vai cifrado, e o programa que monta o site **para** se uma palavra secreta aparecer na ficha, no telão ou na parte aberta. Título de PR e nome de arquivo também contam segredo.
-- O poder escondido só aparece na ficha quando o Mestre libera.
+- A ficha do jogador só mostra o que o Mestre já liberou.
 - Sem internet a sessão continua: estado salvo no aparelho e as folhas impressas.
 
 **Antes da mesa:** uma leitura fria de alguém que não escreveu, marcando onde o Mestre teria de inventar.

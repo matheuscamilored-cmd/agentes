@@ -11,7 +11,7 @@
 | Linha 3 e nota de calibragem | Versão 1.3 e a nota de 30/12/2026. |
 | 22.2 | Seção nova: Aventura de mesa, folhas e painel do Mestre (desde a v1.3). |
 
-**Manifesto.** `PALAMEDES/PALAMEDES_v1_3.md` (109079 bytes, 993 linhas, SHA-256 `47bed6d5877e6c3d`), feita a partir de `PALAMEDES/PALAMEDES_v1_2.md` (106186 bytes, SHA-256 `b55b009d1b2076b4`). Nada apagado.
+**Manifesto.** `PALAMEDES/PALAMEDES_v1_3.md` (109058 bytes, 993 linhas, SHA-256 `915b4f77fa28cc1a`), feita a partir de `PALAMEDES/PALAMEDES_v1_2.md` (106186 bytes, SHA-256 `b55b009d1b2076b4`). Nada apagado.
 
 - *Hipótese desta versão:* aventura nova sai com puzzle, kit e painel coerentes na primeira versão.
 - *Como vamos saber:* a primeira sessão jogada e o que o Mestre precisou inventar.
