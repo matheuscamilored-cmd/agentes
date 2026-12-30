@@ -5,3 +5,5 @@ Fontes deste kit (baixadas de fonts.gstatic.com em 15/12/2026, recorte latino):
   para o capa.py (HERGÉ v1.8), dos arquivos TTF já usados nas capas do projeto (origem: Google Fonts).
 A OFL deixa usar, embutir em vídeo e redistribuir junto do kit; não deixa vender a fonte sozinha.
 Texto da licença: https://openfontlicense.org
+- Lilita One, de Juan Montoreano (nome reservado "Lilita"). Licença SIL Open Font License 1.1. Baixada em 30/12/2026 do
+  repositório google/fonts (ofl/lilitaone) para o palco 2D (HERGÉ v1.17).
