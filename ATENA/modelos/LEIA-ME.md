@@ -1,4 +1,7 @@
-# Moldes da ATENA
+# Moldes da ATENA (v1.1, 30/12/2026)
 
-- `curso_modelo.json`: o desenho do curso que o `conferir_curso.py` lê (passa com nota 100 do jeito que está; troque os `<...>`). O campo `revisa` de uma aula leva o id de uma aula de um módulo ANTERIOR (é o que faz o espaçamento).
-- `ebook_modelo.md`: o manuscrito que o `conferir_ebook.py` confere e o `montar_ebook.py` transforma em EPUB e PDF. Cabeçalho entre `---`, título com `#`, capítulo com `##`, e as partes "Faça agora", "Teste-se" e "Em uma frase" com `###`.
+- `curso_modelo.json`: o desenho do curso que o `conferir_curso.py` lê. Do jeito que está dá 94, com 0 falhas e 2 avisos de propósito: a análise de tarefa está em `rascunho` (C18) e o teste com gente está `planejado` (C19). Os dois só somem com gente de verdade (veja os dois moldes abaixo). Troque os `<...>`. O campo `revisa` de uma aula leva o id de uma aula de um módulo ANTERIOR (é o que faz o espaçamento). Campos novos da v1.1: `analise_tarefa`, `teste_piloto`, e na aula `exemplo_resolvido` e `pergunta_fim`; no quiz, `minimo` (0,8) e `nova_tentativa`.
+- `ebook_modelo.md`: o manuscrito que o `conferir_ebook.py` confere e o `montar_ebook.py` transforma em EPUB e PDF. Cabeçalho entre `---`, título com `#`, capítulo com `##`, e as partes "Faça agora", "Teste-se" e "Em uma frase" com `###`. Desde a v1.1, o cabeçalho aceita `siglas: MEI, DAS` para as siglas que o leitor já conhece (sem isso, a primeira aparição precisa do nome por extenso).
+- `entrevista_especialista.md` (v1.1): o roteiro da análise de tarefa com 2 ou 3 pessoas que fazem bem (ver fazer, linha do tempo, as decisões de cada passo, o erro do iniciante) e como cada resposta vira parte do curso.
+- `teste_piloto.md` (v1.1): o teste com 3 a 5 pessoas do público antes de gravar o resto (a aula 1 e o quiz, falando em voz alta, cronometrado) e o que conta como achado.
+- `rubrica_revisao.md` (v1.1): a rubrica da casa em 6 blocos (adaptada do OSCQR, CC BY 4.0, com o alinhamento do Quality Matters), com o que o script confere e o que precisa de gente; aprovado = todos os essenciais e 85% do resto.

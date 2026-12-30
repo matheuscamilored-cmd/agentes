@@ -1,0 +1,9 @@
+ATENA · conferir_curso · Abrir MEI sem contador (redesenhado pela ATENA)
+nota 85/100 · 0 falha(s) · 5 aviso(s) · PRONTO PARA GRAVAR
+  aviso  [C15] quiz sem nota mínima ou sem nova tentativa com outras perguntas em M1, M3, M4: peça ~80% para seguir e dê outra chance com perguntas novas (domínio antes de seguir)
+  aviso  [C16] prática sem exemplo resolvido antes em A2, A3, A4, A7, A8, A9: mostre um caso feito passo a passo e depois peça um parecido
+  aviso  [C17] aula de vídeo sem pergunta sem olhar no fim (A1, A2, A3, A4, A7, A8, A9): a pergunta entre os pedaços segura a atenção e o que vem depois
+  aviso  [C18] sem análise de tarefa: entreviste quem faz bem (modelos/entrevista_especialista.md); quem sabe esquece a maior parte das decisões quando explica
+  aviso  [C19] sem teste com gente: antes de gravar o resto, passe a aula 1 e o quiz por 3 a 5 pessoas do público (modelos/teste_piloto.md)
+  · objetivos por nível de Bloom: lembrar 1, aplicar 5, avaliar 1
+  · duração somada: 50 min em 10 aulas e 4 módulos
