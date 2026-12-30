@@ -50,9 +50,8 @@ A comparação usa a frase da ação na tela. Os efeitos antigos não tentavam s
 3. Ler o CSV do projeto "Imagens e videos" quando ele existir (o kit já lê com `--indice`; testado só com o formato combinado).
 4. A nota da máquina ainda não foi comparada com o gosto dele: guardar os "gostei" e "não gostei" no caderno.
 5. Bateria de comportamento não executada.
-6. **Mapa do Thomas:** a linha do TRITÃO entra na v6.66, feita a partir da v6.65 (PR #110). A v6.64, que estava reservada para isto, fica sem uso.
 
-**Vizinhos com o lado recíproco (30/12/2026).** DÉDALO v1.47, HERGÉ v1.19, MÉLIÈS v1.8, ÍRIS v1.14, NYX v1.13, MORFEU v1.6, MURDOCK v1.39, LUDO v1.15 e aviso v1.34 nesta entrega; ECO v1.2 no PR #111.
+**Vizinhos com o lado recíproco (30/12/2026).** DÉDALO v1.47, HERGÉ v1.19, MÉLIÈS v1.8, ÍRIS v1.14, NYX v1.13, MORFEU v1.6, MURDOCK v1.39, LUDO v1.15, Thomas v6.66 e aviso v1.34 nesta entrega; ECO v1.2 no PR #111.
 
 **Manifesto.** `TRITAO/TRITAO_v1_0.md` (34185 bytes, 456 linhas, SHA-256 `e333fa06564e27b7`).
 

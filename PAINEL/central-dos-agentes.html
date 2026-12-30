@@ -441,14 +441,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.63", data:"30/12/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.66", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"443.607 bytes · 1.661 linhas · 39 seções", hash:"1209afd30b7c38f0", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"454.516 bytes · 1.710 linhas · 39 seções", hash:"396224919d9854b8", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -527,7 +527,9 @@ const AGENTS = [
     {v:"v6.60",d:"30/12/2026",t:"Envio em partes, fonte nova e publicação uma por vez",x:"Lições da Central de Lojas de 13/11 a 30/12/2026: limite único de 4,3 MB por envio, fonte nova que não refaz a conta das outras, conta não encontrada que se liga em vez de duplicar, uma mudança por vez medida em produção, e o programa local que só lê máquinas.",s:"substituída"},
     {v:"v6.61",d:"30/12/2026",t:"Modo vitrine",x:"A loja abre no ar antes do banco, com a trava para não perder pedido em produção; a loja da MACAJU na biblioteca.",s:"substituída"},
     {v:"v6.62",d:"30/12/2026",t:"Livro de conceito, Configurações da conta e as lições da Marmiteca",x:"Pedido do Matheus em 30/12/2026: subir para os agentes o que o projeto Marmiteca ensinou. Seção 6.1 nova (livro de conceito: o que o software vende e que função cumpre cada promessa); todo app com login nasce com Configurações da conta; celular primeiro como ordem do desenho; proteção nasce ligada e falha fechada; Supabase grátis pausado, como reconhecer; página animada que continua leve; documento de MVP com custo, dado e arquitetura. Biblioteca: Asaas, Hotmart e a Marmiteca.",s:"substituída"},
-    {v:"v6.63",d:"30/12/2026",t:"Lições dos projetos na biblioteca",x:"Varredura dos projetos pedida em 30/12/2026. Biblioteca 36.6: o Claude do plano dentro de um app, vários ramos no mesmo app, página com parte secreta, tempo real grátis, medição sem cookie, segurança e testes. Ronda dos repositórios na 13.",s:"atual"}
+    {v:"v6.63",d:"30/12/2026",t:"Lições dos projetos na biblioteca",x:"Varredura dos projetos pedida em 30/12/2026. Biblioteca 36.6: o Claude do plano dentro de um app, vários ramos no mesmo app, página com parte secreta, tempo real grátis, medição sem cookie, segurança e testes. Ronda dos repositórios na 13.",s:"substituída"},
+    {v:"v6.65",d:"30/12/2026",t:"Ataques e defesas",x:"Pesquisa pedida pelo Matheus. Seção 13.1: catorze ataques de hoje (SQL Injection, ver dado do outro, XSS, Supabase aberto, pacote npm envenenado e outros) e a trava de cada um; seis conferências novas na auditoria de rotina; prazo da ANPD no incidente. Pasta auditoria: catálogo com fontes e a varredura varrer_ataques.py.",s:"substituída"},
+    {v:"v6.66",d:"30/12/2026",t:"TRITÃO no mapa",x:"O agente de sonoplastia entra na relação com os agentes, na seção 22 e no mapa da 39.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -2914,7 +2916,7 @@ const AGENTS = [
   pontos:[
     ["Primeira cena", "Níveis e receitas vêm de uma cena só", "Matheus", "Ouvir o antes e depois e dizer o que trocar", "aberto"],
     ["Buracos do catálogo", "Tecido, chinelo, papelão e mão no vidro quase não existem no CC0 do FSD50K", "TRITÃO", "BigSoundBank e Sonniss pelo PC", "aberto"],
-    ["Mapa do Thomas", "A linha entra na v6.66, depois do PR da v6.65", "DÉDALO", "Subir quando o PR 110 juntar", "aberto"]
+    ["Mapa do Thomas", "Linha na v6.66, a partir da v6.65", "DÉDALO", "Feito em 30/12/2026", "fechado"]
   ]
 }];
 /* Teste sem a lista de casos (só o resumo) conta como lista vazia: a falta de "casos" derrubava a página inteira (21/12/2026). */

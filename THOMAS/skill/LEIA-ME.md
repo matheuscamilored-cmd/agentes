@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.63 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_62_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.65 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_65_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, e, desde a v6.65, o catálogo e a varredura da casa; cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_62_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** claude.ai/plugins > Adicionar > Enviar plugin, e escolha o `thomas_v6_65_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -89,3 +89,7 @@ Conferência da v6.61 (30/12/2026): documento principal 1596 de 1596 linhas, bib
 Conferência da v6.62 (30/12/2026): documento principal 1653 de 1653 linhas, biblioteca 659 de 659, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.61 (lições da Marmiteca).
 
 Conferência da v6.63 (30/12/2026): documento principal 1660 de 1660 linhas, biblioteca 729 de 729, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.62 (lições dos projetos na biblioteca 36.6, ronda dos repositórios na 13 e o Claude do plano na 14).
+
+Conferência da v6.65 (30/12/2026): documento principal 1703 de 1703 linhas, biblioteca 731 de 731, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.63 (ataques e defesas: 13.1, conferências 12 a 17 e os dois arquivos novos da `auditoria/`).
+
+Conferência da v6.66 (30/12/2026): documento principal 1709 de 1709 linhas, biblioteca 733 de 733, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.65 (TRITÃO, sonoplastia, no mapa da seção 39, na relação com os agentes e na seção 22).
