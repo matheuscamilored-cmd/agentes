@@ -1,24 +1,29 @@
 # FLASH v1.17 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.17 (2026-12-30).** É a ficha da v1.16 copiada inteira, mais esta seção 0 do topo. O que valia na v1.16 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.17 (2026-12-30).** É a ficha da v1.16 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.16 para a v1.17 (2026-12-30), manifesto e pontos
 
-**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.17 e a nota de 30/12/2026. |
-| 10 | Três linhas na tabela: copos, medidor e trilha. |
-| 13.4 | Receita para tela que já existe e está cheia de texto, com o caso medido. |
+| 3 | O aluno do Curso. |
+| 13.4 | Público que mal usa o celular; porta de entrada de quem já pagou. |
+| 19 | Item 19. |
 
-**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
 
-**Manifesto.** `FLASH/FLASH_v1_17.md` (118732 bytes, 931 linhas, SHA-256 `cecfa95bece12235`), feito a partir de `FLASH/FLASH_v1_16.md`; nada apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py FLASH/FLASH_v1_16.md FLASH/FLASH_v1_17.md`: nada apagado além da linha da versão.
 
-- *Hipótese desta versão:* a próxima tela cheia de texto é refeita com a contagem antes e depois, sem esconder aviso obrigatório.
-- *Como vamos saber:* na próxima tela que passar pelo FLASH.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `FLASH/FLASH_v1_17.md` (118579 bytes, 925 linhas, SHA-256 `3335ab7ae852956b`), a partir de `FLASH/FLASH_v1_16.md` (116589 bytes, SHA-256 `1d33ee9833f825c5`).
+
+**Pontos em aberto.** Falta o Matheus dizer o que achou da entrada nova (site 0.7.1) e o teste de 5 segundos com gente de verdade.
+
+- *Hipótese desta versão:* a próxima tela de entrada sai curta na primeira versão.
+- *Como vamos saber:* na resposta do Matheus sobre a entrada nova e nos primeiros alunos do Curso.
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

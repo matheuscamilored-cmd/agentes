@@ -6,7 +6,7 @@
 | :---- | :---- | :---- | :---- |
 | LUDO | `LUDO_v1_14.md` | — | — |
 | DEMÉTER | `DEMETER_v1_10.md` | — | — |
-| FLASH | `FLASH_v1_17.md` | — | sem base viva datada |
+| FLASH | `FLASH_v1_18.md` | — | sem base viva datada |
 | MORFEU | `MORFEU_v1_2.md` | — | — |
 
 ## Nível 2 · gatilho (roteador de palavras, sem modelo)

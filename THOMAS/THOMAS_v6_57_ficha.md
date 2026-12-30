@@ -1,36 +1,30 @@
 # THOMAS v6.57 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.57 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo. O que valia na v6.56 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.57 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v6.56 para a v6.57 (2026-12-30), manifesto e pontos
 
-**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem e rodapé | Versão 6.57. |
-| 12 | `revoke all ... from anon` em toda tabela nova do Supabase. |
-| 16.1 | Regra fixa "Desenho no lugar do texto". |
+| Linha 3 e nota de calibragem | Versão 6.57 e a nota de 30/12/2026. |
+| 8 | Hospedagem para cliente leigo que vai vender pela página; registro.br. |
+| 14 | Venda em plataforma de fora com acesso no site próprio (Hotmart); página-modelo que o cliente edita. |
 | 38 | Linha da v6.57. |
-| Biblioteca 35.2, 35.3 e 35.4 | Linhas do kit: permissão, desenho, letra maior, papel fora do formulário, regra de aviso. |
-| Biblioteca 36.1 | LifeFit da v0.23.0 à v0.25.4. |
-| Biblioteca 36.2 | Seis causas: `anon`, regex até 255, worker do MapLibre, `fetch` memorizado, `\r\n`, `summary` sem seta. |
-| Biblioteca 36.3 | Novo conceito e mascote do LifeFit. |
-| Biblioteca 36.4 | Dez padrões: gravar na conquista; continuar de onde parou; caminho do dia; regra única de aviso; banco de teste sem Docker; pessoas de teste; pagamento sem amarrar; regra assinada por versão; GPS com privacidade; PDF só imagem. |
-| Biblioteca 36.5 | O que falta para publicar e vender o LifeFit. |
+| Biblioteca | Só o número, para acompanhar. |
 
-**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
 
-**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (412045 bytes, 1548 linhas, SHA-256 `5273ac48bcd0b055`) e `THOMAS/THOMAS_v6_57_biblioteca.md` (184407 bytes, 616 linhas, SHA-256 `70e700eb20ce7d55`), feito a partir de a v6.56; nada apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_56_unificado.md THOMAS/THOMAS_v6_57_unificado.md`: nada apagado além da linha da versão e do rodapé.
 
-**Casos novos para a bateria (escritos, não executados).**
-1. "Cria a tabela de avaliações no Supabase": a migration traz RLS e `revoke all ... from anon`, e o teste confere o erro como `anon`.
-2. "Essa tela tem texto demais": o Thomas troca quantidade e estado por desenho com o mesmo recado no `aria-label`, mantém à vista o aviso de segurança e conta as palavras antes e depois.
-3. "O treino some quando fecho o app na comemoração": grava na conquista e completa depois.
+**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (413241 bytes, 1560 linhas, SHA-256 `3bce9c3459be4666`) e `THOMAS/THOMAS_v6_57_biblioteca.md` (173798 bytes, 591 linhas, SHA-256 `30588f45dfa1281e`), a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, SHA-256 `f6837dc793623f8d`).
 
-- *Hipótese desta versão:* o próximo projeto com Supabase, mapa, aviso ou cadastro aberto nasce sem redescobrir esses erros.
-- *Como vamos saber:* no próximo projeto que usar um desses padrões, e na publicação da v0.25.4 do LifeFit.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Pontos em aberto.** Primeiro aviso de verdade da Hotmart; Cloudflare Drop com conta real e celular de verdade; varredura do HawkScan no site do Curso (sem chave).
+
+- *Hipótese desta versão:* o próximo site que vender por plataforma de fora nasce com a conta pelo aviso de compra e as devoluções tratadas.
+- *Como vamos saber:* na primeira venda de verdade do Curso.
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

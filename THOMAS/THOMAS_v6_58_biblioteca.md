@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.57 — acompanha `THOMAS_v6_57_unificado.md` (mesmo número)
+## Versão 6.58 — acompanha `THOMAS_v6_58_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -106,8 +106,10 @@
 > **Nota de calibragem (v6.55, 2026-12-30):** aprendizados do bot do Telegram com Pix (v1.0.0, 28/12/2026). Entraram: 36.1 (o projeto), 36.4 (padrões "Pix que se confirma por consulta", "Bot de Telegram por botões" e "Simulação até ter a chave") e 36.5 (pendências). Limites do Telegram lidos na página oficial em 30/12/2026.
 
 > **Nota de calibragem (v6.56, 2026-12-30):** aprendizados da loja online E2C3D (antes "Vértice") das versões 1.3.0 e 1.5.0 a 1.7.0, pedidos pelo Matheus em 30/12/2026 (documento principal, nota da v6.56). Entrou: 35.2 (contador de abuso e de tentativa no banco), 35.5 (a loja vazia e os dados da empresa por preencher), 36.1 (a loja, atualizada), 36.2 (seis itens, um deles "(erro meu)"), 36.4 (quatro padrões: usuários do painel pelo próprio painel, ficha técnica e preço, banco inteiro num SQL só, troca de marca) e 36.5 (pendências da loja 1.7.0; as da 1.4.0 ficam, com o que mudou ao lado). A linha final do arquivo, que tinha ficado em v6.37, passou a dizer o número certo.
+>
+> **Nota de calibragem (v6.57, 2026-12-30):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (lições do projeto Curso, seções 8 e 14).
 
-> **Nota de calibragem (v6.57, 2026-12-30):** revisão do histórico inteiro do LifeFit (v0.10.0 a v0.25.4). Entraram: 35.2, 35.3 e 35.4 (linhas do kit), 36.1 (LifeFit), 36.2 (seis causas), 36.3 (decisões), 36.4 (dez padrões com nome) e 36.5 (pendências). Conferido no `CLAUDE.md` e no código do ramo `claude/revisao-geral` (commit `414c437`) em 30/12/2026.
+> **Nota de calibragem (v6.58, 2026-12-30):** revisão do histórico inteiro do LifeFit (v0.10.0 a v0.25.4). Entraram: 35.2, 35.3 e 35.4 (linhas do kit), 36.1 (LifeFit), 36.2 (seis causas), 36.3 (decisões), 36.4 (dez padrões com nome) e 36.5 (pendências). Conferido no `CLAUDE.md` e no código do ramo `claude/revisao-geral` (commit `414c437`) em 30/12/2026.
 
 ---
 
@@ -319,7 +321,7 @@
 - Tela que mostra conta nasce lendo pronto (documento principal, seção 8, pontos 9 e 10): uma linha guardada por bloco, com versão, e dois conjuntos de conexões ao banco desde o primeiro dia, o da tela e o de segundo plano, onde rodam todas as montagens (v6.36).
 - **Dados de exemplo marcados desde o seed** (loja Vértice 1.4.0, `src/lib/dados-exemplo.ts`): cada coisa de exemplo tem uma marca que a identifica sem dúvida (produto pelo endereço, numa lista fixa do catálogo de exemplo; cliente pelo e-mail `@exemplo.com`), e o painel nasce com o botão que apaga **só isso**: mostra a lista do que vai sair, pede `APAGAR` digitado, apaga numa transação (pedidos dos clientes de exemplo, esses clientes quando não têm outro pedido, os produtos; as avaliações saem em cascata) e registra na auditoria. Um SQL de limpeza faz o mesmo, reexecutável, e termina contando o que sobrou. Sem a marca, "limpar o exemplo" vira apagar tudo ou apagar à mão. Aviso no topo do painel enquanto houver exemplo.
 - **Contador que protege fica no banco, nunca só na memória da função** (loja, 1.3.0): tentativa de login, cupom, frete, checkout, rastreio, newsletter. Na Vercel cada servidor tem a memória dele, então quem insiste passa do limite só por cair em outro. Uma tabela para as tentativas de login e uma de contagem por ação, endereço e janela de tempo; se o banco não responder, a contagem comum cai para a memória e o site continua.
-- **Permissão de tabela nova fechada na própria migration:** RLS ligada **e** `revoke all ... from anon` (documento principal, seção 12, desde a v6.57; LifeFit v0.25.0).
+- **Permissão de tabela nova fechada na própria migration:** RLS ligada **e** `revoke all ... from anon` (documento principal, seção 12, desde a v6.58; LifeFit v0.25.0).
 
 ### 35.3 Interface (16.1 em forma de checklist)
 
@@ -339,7 +341,7 @@
 - Janela com campo no celular (`pointer: coarse`): foco na **janela**, não no campo, para o teclado não subir sozinho cobrindo tudo (36.2).
 - **Tela que pensa por você** (16.1, v6.16): uma pergunta com a sugestão pronta e um botão principal, o resto recolhido; o que o app sabe vem preenchido; toque em vez de digitação; objeto desenhado + palavra visível por função; o objeto muda de estado ao concluir; uma animação contínua por tela; vazio ilustrado; prints no celular e no computador com o teste dos 5 segundos antes de mostrar.
 - **Tela de usuário final e painel da equipe trazem resposta e caminho** (16.1, v6.34 e v6.35; só o back-office fica de fora): cada número, gráfico, lista ou estado com a frase do que quer dizer para aquela pessoa e um botão com o próximo passo (ou "tudo em dia"); ordem resposta, botão, dado; consulta abre com a conclusão; vazio, erro e bloqueio com caminho; frase por regra escrita e testada, que diz o que falta quando não há dado e segue o agente dono do assunto; teste dos 5 segundos com "o que está dizendo?" e "o que você faria agora?". No painel da equipe: quem precisa de atenção, por quê e o que fazer agora, com o dado completo recolhido; a decisão continua do profissional.
-- **Desenho no lugar do texto** (16.1, v6.57): quantidade e estado em objeto contável ou medidor, título até 5 palavras, botão de 1 a 3, mesmo recado no `aria-label`; aviso de segurança e de privacidade nunca recolhido; palavras à vista contadas antes e depois.
+- **Desenho no lugar do texto** (16.1, v6.58): quantidade e estado em objeto contável ou medidor, título até 5 palavras, botão de 1 a 3, mesmo recado no `aria-label`; aviso de segurança e de privacidade nunca recolhido; palavras à vista contadas antes e depois.
 - **Letra maior pela própria pessoa**, guardada só no aparelho (100%, 112,5% e 125%, atributo no `<html>`): só acompanha o que está em `rem`; tamanho em `px` não cresce. Com a letra maior, grade de três vira de duas no celular (LifeFit v0.25.1 e v0.25.2, `src/lib/prefs.ts`).
 
 ### 35.4 Autenticação, sessão e notificações
@@ -613,4 +615,4 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 
 ---
 
-*Fim da biblioteca do THOMAS v6.57.*
+*Fim da biblioteca do THOMAS v6.58.*
