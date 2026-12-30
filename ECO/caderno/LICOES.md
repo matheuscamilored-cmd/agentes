@@ -34,3 +34,5 @@ Segunda e terceira rodadas: três vozes novas no Kaggle e no PC, 30/12/2026 (ECO
 - 15/12/2026 (Marmiteca) · ElevenLabs · Chef calmo · lote de falas curtas · uma geração por receita, com 3 s de pausa entre os passos, cortada pelo ffmpeg: 224 de 226 passos certos; o custo verdadeiro é o `price.credits` de cada geração, nunca o contador da conta.
 - 30/12/2026 (relato de outra thread) · vozes grátis · personagem apresentadora · o Matheus reprovou as grátis e aprovou a Sofia, do ElevenLabs · para rosto que fala em vídeo, mostrar a grátis e a paga lado a lado antes de decidir.
 - 30/12/2026 · VoxCPM2 · narrador do terror · o Matheus trocou o Silas (amostra do Qwen) pelo "homem vilão" criado no VoxCPM2 · voz de personagem nasce no VoxCPM2; o Silas fica na biblioteca.
+- 30/12/2026 · Chatterbox no PC · blocos de ideia · escolher tomada sem conferir as palavras pegou 1 de 9 blocos com palavra comida · conferir as palavras em toda tomada, também no PC, e medir o sotaque da fala já montada.
+- 30/12/2026 · faster-whisper no Python 3.14 do PC · o PyAV novo quebra a leitura do arquivo ("metadata_errors") · entregar o áudio já em 16 kHz (`onda16k`).

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""ECO no PC (v1.1, 30/12/2026): fala pelo Estúdio de Voz do Matheus (D:\\Estudio de Voz, painel em 127.0.0.1:8897).
+"""ECO no PC (v1.2, 30/12/2026): fala pelo Estúdio de Voz do Matheus (D:\\Estudio de Voz, painel em 127.0.0.1:8897).
 Só biblioteca padrão, sem rede para fora e sem mexer no programa dele: usa a mesma porta que a tela usa.
 
   python estudio_pc.py vozes
   python estudio_pc.py guardar <id> <ref.wav> <ficha.json>          põe uma voz inventada na lista do Estúdio
   python estudio_pc.py vigia                                        mede o PC: folgado ou lento
   python estudio_pc.py falar <id> <roteiro.txt> [--motor chatterbox|qwen] [--tomadas 2] [--saida pasta] [--emocao 0.5]
-        prepara o roteiro com o eco.py (número, moeda, sigla, pausa, blocos de ideia), pede cada fala, mede o sotaque e grava tomadas.json e escolhas.json.
+        prepara o roteiro com o eco.py (número, moeda, sigla, pausa, blocos de ideia), pede cada fala, confere as palavras, mede o sotaque e grava tomadas.json e escolhas.json.
         Antes de cada fala olha o PC. Lento em duas medidas seguidas: para e deixa o resto em falta_kaggle.json.
+  python estudio_pc.py medir <pasta>                                confere e escolhe de novo as tomadas de uma pasta já gravada
 """
 import ctypes, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
@@ -107,16 +108,46 @@ def falar(ident, roteiro, motor='chatterbox', tomadas=2, saida='.', emocao=None)
     grava('tomadas.json', T)
     if falta:
         grava('falta_kaggle.json', falta)
-    aqui = Path(__file__).resolve().parent
-    if T and (aqui.parent / 'modelos' / 'sotaque' / 'model.safetensors').exists():
+    if T:
+        medir(saida)
+
+
+def onda16k(arquivo):
+    """O .wav de 16 bits do Estúdio em 16 kHz, sem passar pelo PyAV (versão nova dele quebra o faster-whisper: "metadata_errors")."""
+    import numpy as np, wave
+    with wave.open(str(arquivo), 'rb') as w:
+        sr, c, b = w.getframerate(), w.getnchannels(), w.getsampwidth(); x = w.readframes(w.getnframes())
+    if b != 2:
+        raise ValueError('esperava .wav de 16 bits: %s' % arquivo)
+    x = np.frombuffer(x, '<i2').astype('float32').reshape(-1, c).mean(1) / 32768
+    if sr > 16000:                                                       # tira o que passa de 8 kHz antes de reduzir
+        k = np.sinc(np.arange(-32, 33) * 16000 / sr) * np.hamming(65); x = np.convolve(x, k / k.sum(), 'same')
+    n = int(len(x) * 16000 / sr); return np.interp(np.arange(n) * sr / 16000, np.arange(len(x)), x).astype('float32')
+
+
+def medir(saida):
+    """Palavras (faster-whisper small, no processador), sotaque e escolha. O que faltar instalado é avisado, não inventado."""
+    aqui = Path(__file__).resolve().parent; sys.path.insert(0, str(aqui)); import eco
+    saida = Path(saida); J = saida / 'tomadas.json'; T = json.loads(J.read_text(encoding='utf-8'))
+    try:
+        if os.name == 'nt' and lento()['lento']:
+            raise RuntimeError('PC lento agora; rode "medir" nesta pasta quando ele folgar')
+        from faster_whisper import WhisperModel
+        M = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3); D = eco._carregar('pronuncia.json')
+        for t in T:
+            t['ouvido'] = ' '.join(x.text.strip() for x in M.transcribe(onda16k(t['arquivo']), language='pt', beam_size=5)[0]); t.update(eco.conferir(t['texto'], t['ouvido'], D))
+        J.write_text(json.dumps(T, ensure_ascii=False, indent=1), encoding='utf-8'); print('palavras conferidas')
+    except Exception as e:
+        print('palavras NÃO conferidas:', str(e)[:200])
+    if (aqui.parent / 'modelos' / 'sotaque' / 'model.safetensors').exists() and any(t.get('sotaque') is None for t in T):
         py = json.loads((RAIZ / 'programa' / 'caminhos.json').read_text(encoding='utf-8'))['python']
-        r = subprocess.run([py, str(aqui / 'sotaque.py'), '--json', str(saida / 'tomadas.json')], capture_output=True, text=True)
+        r = subprocess.run([py, str(aqui / 'sotaque.py'), '--json', str(J)], capture_output=True, text=True)
         print('sotaque medido' if r.returncode == 0 else 'sotaque não medido: ' + r.stderr[-300:])
-        T = json.loads((saida / 'tomadas.json').read_text(encoding='utf-8'))
-    E = eco.escolher(T); grava('escolhas.json', E)
+        T = json.loads(J.read_text(encoding='utf-8'))
+    E = eco.escolher(T); (saida / 'escolhas.json').write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding='utf-8')
     for e in E:
-        s = next(t.get('sotaque') for t in T if t['arquivo'] == e['arquivo'])
-        print('fala %d: %s, nota %d, sotaque %s%s' % (e['frase'], Path(e['arquivo']).name, e['nota'], s, '' if e['passou'] else ' REFAZER: ' + '; '.join(e['motivos'])))
+        t = next(t for t in T if t['arquivo'] == e['arquivo'])
+        print('fala %d: %s, nota %d, palavras erradas %s, sotaque %s%s' % (e['frase'], Path(e['arquivo']).name, e['nota'], '%.0f%%' % (100 * t['wer']) if 'wer' in t else '?', t.get('sotaque'), '' if e['passou'] else ' REFAZER: ' + '; '.join(e['motivos'])))
 
 
 if __name__ == '__main__':
@@ -135,5 +166,7 @@ if __name__ == '__main__':
         guardar(*a[1:])
     elif a[:1] == ['falar'] and len(a) == 3:
         falar(a[1], a[2], motor, tomadas, saida, None if emocao is None else float(emocao))
+    elif a[:1] == ['medir'] and len(a) == 2:
+        medir(a[1])
     else:
         print(__doc__)

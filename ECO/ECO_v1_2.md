@@ -359,7 +359,7 @@ Neste servidor dá para medir (sotaque, volume, ruído) e baixar modelo pequeno 
 | `fundo amostra.wav` | quantos dB a voz fica acima do silêncio (WAV de 16 bits) |
 | `--testar` | 155 conferências internas, sem rede |
 | `sotaque.py a.wav b.wav` ou `--json tomadas.json` | sotaque de 0 a 100 (pede torch, transformers e librosa; modelo em `modelos/sotaque`, fora do repositório) |
-| `estudio_pc.py vozes`, `vigia`, `guardar`, `falar` | fala pelo Estúdio de Voz do PC, com o vigia, o sotaque e a escolha da tomada (roda no PC dele) |
+| `estudio_pc.py vozes`, `vigia`, `guardar`, `falar`, `medir` | fala pelo Estúdio de Voz do PC, com o vigia, as palavras conferidas (faster-whisper small), o sotaque e a escolha da tomada (roda no PC dele) |
 
 O `eco.py` não gera voz nem ouve: ele prepara, mede e monta comandos. A geração roda nas rotas da seção 19.
 

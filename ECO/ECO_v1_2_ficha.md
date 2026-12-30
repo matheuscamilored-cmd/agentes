@@ -20,7 +20,7 @@
 
 **De onde veio.** Duas rodadas próprias no Kaggle e uma no PC. O medidor de sotaque, o Estúdio de Voz, o Silas e o narrador do terror vieram do projeto "Imagens e videos" do Matheus.
 
-**Manifesto.** `ECO/ECO_v1_2.md` (56615 bytes, 515 linhas, SHA-256 `fd2df4f02aa7529c`), a partir de `ECO/ECO_v1_1.md` (SHA-256 `e93326d2d7e1f1e3`).
+**Manifesto.** `ECO/ECO_v1_2.md` (56688 bytes, 514 linhas, SHA-256 `e5049b665ca14e1f`), a partir de `ECO/ECO_v1_1.md` (SHA-256 `e93326d2d7e1f1e3`).
 
 **Pontos em aberto.** O ouvido do Matheus sobre Bento, Lívia e Dona Cida; o sotaque do Silas em texto longo; o conserto do Qwen; comparar com o ElevenLabs nos mesmos textos.
 
