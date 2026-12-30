@@ -1,11 +1,15 @@
-# Rodadas do ZÊUXIS v1.0 (30/12/2026)
+# Rodadas do ZÊUXIS v1.1 (30/12/2026)
 
-| Rodada | Material | Antes | Depois |
+| Rodada | Material | O que o Matheus achou | O que ficou |
 | :-- | :-- | :-- | :-- |
-| r1 landing | Landing da Digital Owl (sites e landing pages sob encomenda), com a marca e o conceito "Vitrine apagada" da memória | Versão genérica de IA: `conferir_template.py` 0 (10 falhas), `provar_template.mjs` 0 (7 falhas) | 100 e 100; vitrine em SVG que acende com a rolagem, faixa de comparar acessível, 35 KB, sem depoimento nem número inventado |
-| r2 carrossel | 5 slides 4:5 da Digital Owl para o Instagram, com a legenda | — | 100 e 100; 5 PNG de 412 a 462 KB; toda linha com o emoji do FLASH 13.14 |
-| r3 DESIGN.md | O sistema visual do Holofote, tirado do `estilo.css` dele (só leitura) | Montado pelo script: 41 tokens e 29 `[PREENCHER]` | 115 tokens; 1 aviso nas duas conferências (o de propósito: a `tinta-3` com 4,25:1) e 4 achados para o Holofote |
-| r4 raio-x | Os 6 templates da aura, a página de componentes, Dribbble, 21st.dev, v0 e Behance (pedido dele de 30/12) | — | 32 fichas no acervo com a licença em palavras; os padrões que viraram identidade da casa |
+| r1 landing | Landing da Digital Owl com a vitrine desenhada em SVG; de 0 para 100 nas duas conferências | **Reprovada**: "ficou uma bosta" | Serve de exemplo de piso (acessibilidade, peso, texto sem número inventado), **não de visual** |
+| r2 carrossel | 5 slides 4:5 com desenho chapado; 100 e 100 | **Reprovado** junto com a r1 | Serve de exemplo de texto e emoji (FLASH 13.14), não de visual |
+| r3 DESIGN.md | O sistema visual do Holofote, tirado do `estilo.css` dele (só leitura): 115 tokens e 4 achados | Sem opinião ainda | O exemplo de DESIGN.md |
+| r4 raio-x | Os 6 templates da aura, a página de componentes, Dribbble, 21st.dev, v0 e Behance: 32 fichas no acervo | Pedido dele | Os padrões; a tradução deles em desenho chapado foi o erro da v1.0 (nota no próprio arquivo) |
+| r5 landing em 3D | A mesma landing com a loja em 3D no código | "Melhorou bastante, mas evita esse 3D... é bem feio" | Contada na pasta da r7 |
+| r6 fotos com a coruja | Sete fotos hiper-realistas do GPT dele | "Ficou muito melhor... essas corujinhas em cima do negócio, nada a ver" | Contada na pasta da r7 |
+| **r7 fotos sem coruja** | Onze fotos, a câmera que anda dentro da foto, landing e 5 slides | "Deixa esses efeitos de zoom um pouco mais suaves, porque rodar muito para baixo... fica esquisito" (feito) | **O exemplo a seguir** |
 
-As rodadas acharam 11 defeitos nos próprios scripts, todos corrigidos com teste novo (estão em cada LEIA-ME). Nada
-foi publicado: landing e carrossel esperam preço, prazo e região da Digital Owl e o OK do Matheus.
+Nota 100 nos scripts não é aprovação: a r1 e a r2 tinham 100. O script guarda o piso; quem aprova o visual é o olho dele.
+As rodadas também acharam defeitos nos próprios scripts, todos corrigidos com teste novo (estão em cada LEIA-ME). Nada foi
+publicado: landing e carrossel esperam preço, prazo e região da Digital Owl e o OK do Matheus.
