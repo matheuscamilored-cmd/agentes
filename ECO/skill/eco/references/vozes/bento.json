@@ -1,0 +1,18 @@
+{
+ "nome": "Bento",
+ "tipo": "inventada",
+ "uso": "mistério e documentário",
+ "descricao_en": "A Brazilian man in his late forties with a deep, calm and slightly husky voice. Slow, confident pace, like a documentary narrator telling a mystery at night. Natural Brazilian Portuguese accent from Sao Paulo. Clean studio recording, close microphone, quiet room, no background noise, no music.",
+ "motor_criacao": "Qwen3-TTS 1.7B VoiceDesign (rodada 2)",
+ "motor_fala": "chatterbox pt-BR",
+ "referencia": "/mnt/project-files/agentes/eco-voz/vozes/eco-bento.wav (FORA do repositório)",
+ "transcricao_referencia": "Existe um som que você ouve todo dia e nunca presta atenção. São três horas e dezessete da manhã, e o relógio da sala continua batendo, mesmo sem pilha.",
+ "origem_referencia": "tomadas do Chatterbox com sotaque 100: chatterbox_narrador_f01_t1.wav, chatterbox_narrador_f02_t2.wav",
+ "sotaque_referencia": 100,
+ "nota_media": 90,
+ "licenca": "Apache-2.0 (criação) e MIT (fala, marca PerTh fica)",
+ "rotulo_ia": true,
+ "no_estudio_de_voz": "eco-bento",
+ "aprovada_de_ouvido": false,
+ "criada": "2026-12-30"
+}
