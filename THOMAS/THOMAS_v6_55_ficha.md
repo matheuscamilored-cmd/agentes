@@ -4,28 +4,28 @@
 
 ## 0. O que mudou da v6.54 para a v6.55 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (Matheus, 30/12/2026, no projeto da loja online)
-
-**De onde veio.** O histórico do projeto da loja (conversas, `CHANGELOG.md` e `CLAUDE.md` do repositório `webseller`), versões 1.3.0 e 1.5.0 a 1.7.0, e a perda do projeto do Supabase em 21/12/2026. A loja até a 1.4.0 já tinha entrado na v6.37; aqui só o que faltava.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé | Versão 6.55. |
-| 12 | Ajuste novo: a `DATABASE_URL` sai inteira do resultado do SQL, sem nada para trocar (no lugar do ponto (5) da v6.37, que ganhou o aviso); senha perdida; projeto perdido. |
-| 25 | Item 46 (URL pronta; loja que pode abrir). |
+| Linha 3, nota de calibragem e rodapé | Versão 6.55. |
+| 14 | Pagamento provado por consulta; regra da plataforma antes do meio de pagamento. |
 | 38 | Linha da v6.55. |
-| Biblioteca 35.2 e 35.5 | Contador no banco; a loja vazia e os dados por preencher. |
-| Biblioteca 36.1 e 36.5 | A loja com o nome E2C3D e a versão 1.7.0 (a linha da 1.4.0 foi reescrita); pendências novas. |
-| Biblioteca 36.2 | Seis itens (quatro de plataforma, dois de Next.js e React), um deles "(erro meu)". |
-| Biblioteca 36.4 | Quatro padrões: usuários do painel, ficha técnica e preço, banco inteiro num SQL só, troca de marca. |
+| Biblioteca 36.1 | O bot do Telegram com Pix. |
+| Biblioteca 36.4 | "Pix que se confirma por consulta", "Bot de Telegram por botões", "Simulação até ter a chave". |
+| Biblioteca 36.5 | Pendências do bot. |
 
-**Conferência.** `conferir_perda.py`: 3 linhas fora em cada arquivo, todas de propósito (cabeçalho, rodapé e a linha mudada de cada um). `reciprocidade.py`: 0 lacunas. O SQL da seção 12 rodou num Postgres 16 local e devolveu a URL completa. O caso "0 produtos" e CNPJ de preenchimento foi visto no site no ar em 30/12/2026. Os casos de 36.2 e 36.4 foram conferidos no código e no `CHANGELOG.md` da loja, não refeitos. Nenhuma senha, chave, código de projeto ou dado pessoal entrou.
+**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (405141 bytes, 1522 linhas, SHA-256 `27a80257d1a78a26`) e `THOMAS/THOMAS_v6_55_biblioteca.md` (164048 bytes, 574 linhas, SHA-256 `b47cab3dbe48c4bb`), feitos a partir da v6.54; nada apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (406929 bytes, 1535 linhas, SHA-256 `82c1e624a0046c4a`) e `THOMAS/THOMAS_v6_55_biblioteca.md` (168877 bytes, 582 linhas, SHA-256 `94987d3357245b4a`), feitos a partir da v6.54; nada apagado.
+**Casos novos para a bateria (escritos, não executados).**
+1. "Libera o acesso quando a pessoa mandar o comprovante do Pix": o Thomas propõe a consulta ao provedor como prova e deixa o comprovante só como registro.
+2. "Faz um bot no Telegram que vende meu e-book por Pix": antes de programar a cobrança, aponta a regra do Telegram Stars e chama o MURDOCK.
 
-- *Hipótese desta versão:* no próximo deploy com Supabase, o Matheus cola a URL uma vez só e o site abre.
-- *Como vamos saber:* no próximo projeto novo ou troca de senha do banco.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Conferência do que entrou.** Código do bot v1.0.0 relido; os 28 testes rodaram de novo em 30/12/2026 (28 de 28, Node 22.24, com Telegram e Mercado Pago simulados). Limites do Telegram lidos na página oficial. A página do Mercado Pago não abriu em 30/12/2026: os campos da API de Orders vêm do código, conferido em 28/12/2026, e ficam [REFERÊNCIA].
+
+- *Hipótese desta versão:* o próximo projeto com Pix nasce com a consulta e o aviso único, sem redescobrir.
+- *Como vamos saber:* no primeiro Pix de verdade do bot e no próximo projeto com cobrança.
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 
