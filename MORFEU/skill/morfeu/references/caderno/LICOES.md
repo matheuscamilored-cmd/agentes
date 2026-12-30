@@ -100,3 +100,21 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
 - 2026-12-30 · todos · custo · nota 0/30 (sem nota)
   LIÇÃO: cotar sem a foto de referência -> o preço real vem maior (12 virou 16); cotar com a referência anexada e deixar folga.
   PROVA: MORFEU 11
+- 2026-12-21 · canva-h3 · imagem2video · nota 0/30 (sem nota de som; 20 de 25 no resto)
+  LIÇÃO: ação pequena em 3 segundos -> não se vê; uma ação por tomada, grande e lenta.
+  PROVA: clipe da casa, 15 s, 4 tomadas (o encaixe da peça não apareceu)
+- 2026-12-21 · canva-h3 · imagem2video · nota 0/30 (sem nota de som; 20 de 25 no resto)
+  LIÇÃO: "sem letras" perto de máquina -> o modelo inventa adesivo; peça a superfície lisa ("plain unbranded smooth black surface, no stickers, no labels, no screen in view").
+  PROVA: clipe da casa, a base da impressora saiu com adesivo falso
+- 2026-12-21 · canva-h3 · som · nota 0/30 (sem nota)
+  LIÇÃO: som gerado saiu a -23,5 LUFS -> baixo no celular; normalizar para -14 LUFS antes de postar.
+  PROVA: medido no arquivo do clipe
+- 2026-12-28 · wan2.2+seedvr2 · realismo · nota 0/30 (aprovado pelo Matheus, sem nota)
+  LIÇÃO: aumento em blocos de 1 quadro -> vulto no rosto; blocos de 33 quadros com emenda de 3, depois cor 26% mais fraca, FILM a 32 qps e grão 0,012.
+  PROVA: visual de celular aprovado em 28/12/2026
+- 2026-12-29 · wan2.2 · video longo · nota 0/30 (sem nota)
+  LIÇÃO: tomada longa perde o rosto -> cenas de 5 s com corte, cada uma da própria foto, do joelho ou da cintura para cima.
+  PROVA: vídeo de 30 s com 6 cenas; 60 s não testado
+- 2026-12-29 · lora · personagem · nota 0/30 (sem nota)
+  LIÇÃO: traço único descrito em texto (pinta) -> se espalha; o traço vem da foto. E não treinar com foto feita pela própria LoRA.
+  PROVA: personagem adulta criada por IA, 2.800 passos
