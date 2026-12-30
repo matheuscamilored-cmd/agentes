@@ -1,4 +1,6 @@
-# APELES · Caderno vivo de 09/11/2026
+# APELES · Caderno vivo de 30/12/2026
+
+> **O que mudou neste (30/12/2026, APELES v1.10):** é o caderno de 09/11/2026 inteiro, mais o padrão da MACAJU (A4), o que se viu no Canva (C2) e as correções D8 a D10.
 
 Caderno do `APELES_v1_1.md`. Não faz parte do prompt e não muda o número dele. Registro novo vira arquivo novo com a data no nome (`APELES_caderno_AAAA_MM_DD.md`), nunca por cima deste. Escrito pelo DÉDALO v1.22 em 09/11/2026, a partir de `anuncios/caderno-prompts-imagem.md` e `anuncios/rig/10055-puxador-alca-192.md` do projeto Central de Lojas (os dois começados no anúncio 10055 da loja Rig, nesse dia), das bases do ARGOS (24/10/2026) e do TALES (03/11/2026) e da base do PROMETEU de 09/11/2026.
 
@@ -40,6 +42,14 @@ Sem padrão registrado. As fotos atuais (vistas em 09/11/2026 no 10055) são de 
 ### A3. Escudero 3D (Shopee, usuário ageluxiluminacao) · padrão `[CONFERIR]`
 
 Sem padrão registrado. 26 dos 47 anúncios ativos tinham título idêntico ao da AGELUX (Central, 04/11/2026); as fotos provavelmente também são as mesmas `[CONFERIR]`. Quando a Escudero for diferenciada, a galeria ganha padrão próprio, diferente da AGELUX e da Rig.
+
+### A4. MACAJU (loja própria e Instagram; não é marketplace) · preferências do Matheus de 25/10 e 18/11/2026
+
+- Foto real primeiro; sem ela, hiper-realista. **Nenhuma imagem de vela em 3D.**
+- Vidro transparente, tampa de madeira ou bambu fora do pote quando a vela está acesa, luz quente de casa brasileira.
+- Rótulo de verdade como referência em todo pedido (sai do editor de etiquetas da marca); cores, letras e a Manguinha de 4 cores pelo livro de marca (EDNA, seção 3).
+- O peso do rótulo acompanha o tamanho: 50, 110 ou 180 g. Nas primeiras maquetes os três diziam 180 g: erro.
+- Depois dos 8 posts de lançamento, o feed é só de foto real; a IA entra na edição.
 
 ---
 
@@ -95,6 +105,11 @@ Sem padrão registrado. 26 dos 47 anúncios ativos tinham título idêntico ao d
 
 Gemini, a ferramenta da Shopee (B1.6) e outras: `[CONFERIR]`. Nada foi visto. Não afirmar o que fazem.
 
+| # | Observação | Estado |
+| :---- | :---- | :---- |
+| C2.1 | **Canva, geração de imagem com imagens de referência** (a foto original + a arte da marca): o rótulo acompanha o pote e a luz; foi o que resolveu o "colado" da MACAJU | observado no uso (25/10/2026) |
+| C2.2 | **GPT Image 2** (pela ElevenLabs): foto-chave realista em 9:16 com o rótulo descrito em texto; serve para vídeo, não para ler letra miúda | observado no uso (24/11/2026) |
+
 ---
 
 ## D. Correções com data (todas; a mais nova embaixo)
@@ -108,6 +123,9 @@ Gemini, a ferramenta da Shopee (B1.6) e outras: `[CONFERIR]`. Nada foi visto. N�
 | D5 | 09/11/2026 | Rig, 10055 capa v1 | A faixa dizia "5 cores" e mostrava 5 puxadores; o produto tem 4 (branco, preto, cinza, grafite) | Contar as cores na foto real de cada cor antes de escrever; a quantidade da capa é a do anúncio | Todas |
 | D6 | 09/11/2026 | Rig, 10055 foto 3 | O U ficou "de pé": desenhado deitado no plano da frente da gaveta | Ângulo de três quartos para mostrar o U no móvel; descrever a mecânica (pernas saindo da madeira em 90°, parafuso por dentro) | Puxador 2 furos |
 | D7 | 09/11/2026 | Rig, 10055 foto 3 (corte) | Três ideias numa imagem (medida, camadas da madeira, caminho do parafuso): confuso; e a IA inventou uma base na alça | **Uma ideia por imagem.** Foto que parece real vence render técnico. Em todo pedido, anexar a foto de estúdio e repetir "é só uma alça: barra e duas pernas, mais nada; não tem base, pé, aba nem outra parte" | Todas |
+| D8 | 25/10/2026 | MACAJU, maquetes de embalagem | Rótulo colado por programa em cima da foto: *"Parece que literalmente alguém pegou isso no Canva e colou por cima. Ficou horrível"* | Foto e arte do rótulo juntas como referência; pedir curva, luz e textura; colagem nunca é entrega (prompt, 10.5) | Todas com rótulo |
+| D9 | 25/10/2026 | MACAJU, mascote | Manga genérica de IA no lugar da Manguinha | Arquivo oficial do mascote como referência, com as 4 cores ditas uma a uma | Todas com mascote |
+| D10 | 18/11/2026 | MACAJU, loja | Fotos e vídeos de vela feitos em 3D: *"Para nenhuma foto de vela, nenhuma foto de produto que seja de 3D"* | Foto real ou hiper-realista; render só como rascunho | Vela e produto artesanal |
 
 **Correções que já se repetem em duas famílias ou mais e sobem ao prompt na próxima versão:** nenhuma ainda (todas vieram do 10055). D2, D4, D5 e D7 já entraram como regra geral na v1.1 porque valem para qualquer produto.
 
@@ -133,3 +151,4 @@ Gemini, a ferramenta da Shopee (B1.6) e outras: `[CONFERIR]`. Nada foi visto. N�
 | Data | O que entrou | Quem |
 | :---- | :---- | :---- |
 | 09/11/2026 | Nascimento do caderno, junto com o APELES v1.1: padrão da Rig, regras da Shopee e do Mercado Livre copiadas com a data, 11 observações do ChatGPT, 7 correções do 10055, 4 prompts em uso | DÉDALO v1.22 |
+| 30/12/2026 | A4, C2.1, C2.2 e D8 a D10, do projeto Macaju | APELES v1.10 |

@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.60 — acompanha `THOMAS_v6_60_unificado.md` (mesmo número)
+## Versão 6.61 — acompanha `THOMAS_v6_61_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -112,6 +112,8 @@
 > **Nota de calibragem (v6.58, 2026-12-30):** aprendizados do projeto Tabelas Dinâmicas: a linha dele na 36.1, o grupo "Documentos, arquivos e tabelas de fornecedor" na 36.2 e cinco padrões no fim da 36.4. Nada apagado.
 
 > **Nota de calibragem (v6.59, 2026-12-30):** revisão do histórico inteiro do LifeFit (v0.10.0 a v0.25.4). Entraram: 35.2, 35.3 e 35.4 (linhas do kit), 36.1 (LifeFit), 36.2 (seis causas), 36.3 (decisões), 36.4 (dez padrões com nome) e 36.5 (pendências). Conferido no `CLAUDE.md` e no código do ramo `claude/revisao-geral` (commit `414c437`) em 30/12/2026.
+
+> **Nota de calibragem (v6.61, 2026-12-30):** 36.1, linha nova: a loja da MACAJU.
 
 ---
 
@@ -399,6 +401,7 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 - **Loja E2C3D** (v1.7.0, 21/12/2026; repositório `webseller`; chamou-se "Vértice", nome provisório, até a 1.6.0): loja online própria da E2C3D, empresa do Matheus ("Fabricação e importação"), que vende "de tudo", começando por peças feitas em impressão 3D, com painel de pedidos, CRM, venda direta, ficha técnica com preço sugerido e usuários com papel (Administrador e Equipe); Next.js 16 + React 19 + Prisma 6 + Postgres no Supabase em São Paulo (só `DATABASE_URL` pelo pooler, papel `loja` com `BYPASSRLS`, RLS sem política em todas as tabelas) + Vercel `gru1`; pagamento Asaas e frete SuperFrete ainda em modo demonstração (só quem está logado no painel simula pagamento); login do painel próprio, em tabela (bcrypt, sessão no banco, travas por tentativa, auditoria); fotos no Supabase Storage pela chave secreta; marca pelo livro de marca (EDNA, seção 3); `CLAUDE.md` com decisões, "não redescobrir" e pendências. O projeto do Supabase se perdeu em 12/2026 e o banco foi refeito num projeto novo (36.4, "Banco inteiro num SQL só").
 - **Bot do Telegram com Pix** (v1.0.0, 28/12/2026; sem repositório, só o zip no projeto "telegram"): bot de botões, sem IA e sem site, que manda foto, vídeo e texto, gera o Pix com valor fixo pelo Mercado Pago, percebe o pagamento sozinho e leva o comprovante ao dono com Aprovar e Recusar; Node 22.13+ (`node:sqlite`, uma dependência só, a do QR Code), `iniciar.bat` e `configurar.bat` para quem não programa, conteúdo todo em `meu-bot.js`. 28 de 28 testes com Telegram e Mercado Pago simulados; ainda não rodou com os de verdade.  
 - **Tabelas Dinâmicas** (v0.1.0, 19/10/2026; sem repositório, pasta do projeto e cópia instalada no computador do Matheus): catálogo local das tabelas de preço dos fornecedores; HTML + JS puro aberto por `file://` no Edge em modo app, sem servidor, sem build e sem dependência; IndexedDB com fornecedores, lotes, produtos e negociações; preço em centavos inteiros; entrada só por CSV no modelo padrão, convertido fora do app. O mesmo projeto fez os orçamentos, pedidos e cartas do Matheus (MIDAS, seção 14.5).
+- **Loja Macaju** (repositório `loja_macaju`, conferido em 30/12/2026; nasceu em 17/11/2026 do código da `webseller`): loja própria de velas aromáticas; Next.js, Supabase, Asaas e Vercel; cada aroma é categoria e cada aroma × tamanho é produto (9 velas). Desde 23/11/2026 abre em **modo vitrine** sem banco (documento principal, 20.4). Faltavam em 30/12/2026: ligar o Supabase (dois SQL em `supabase/`), a chave do Asaas, CNPJ, WhatsApp e CEP de origem, e trocar as fotos em 3D pelas reais.
 - **Capsuli / placas luminosas:** produtos físicos e marketing do usuário; o lado 3D está no documento **3D MAKER**.
 
 ### 36.2 Causas confirmadas que se repetiram entre projetos (checar antes de teorizar)
