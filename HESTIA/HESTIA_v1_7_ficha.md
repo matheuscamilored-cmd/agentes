@@ -12,13 +12,14 @@
 | 3 | Nome público de quem faz (Mia), três tamanhos, o que o Matheus já decidiu; saem os `[CONFERIR]` respondidos. |
 | 10.6 | Mini aroma de 5 ml: rodízio, etiqueta e aviso. |
 | 10.7 (nova) | Receita de partida: pote, cera, essência, pavio e o lote de teste de 6 velas. |
+| 12.1 | Nada impresso em 3D perto da chama. |
 | 14 | Texto obrigatório na lateral, com as medidas por tamanho. |
 | 15 | Custo de partida por vela e o que nele é chute. |
 | 28 | Aponta a base de 30/12/2026. |
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py`: 6 linha(s) reescrita(s) de propósito: a linha 3; as quatro linhas da seção 3 em que a resposta entrou no lugar do `[CONFERIR]` ou em que a frase cresceu; e a linha da base na 28; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
 
-**Manifesto.** `HESTIA/HESTIA_v1_7.md` (99716 bytes, 768 linhas, SHA-256 `bd3c509a7b61473a`), feita a partir de `HESTIA/HESTIA_v1_6.md` (93473 bytes, 743 linhas, SHA-256 `ebbf9ab355bedb87`); `HESTIA/HESTIA_base_2026_12_30.md` (32936 bytes, 148 linhas, SHA-256 `a21ac7626e30a5d9`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `HESTIA/HESTIA_v1_7.md` (100014 bytes, 770 linhas, SHA-256 `859aceb45cddf72f`), feita a partir de `HESTIA/HESTIA_v1_6.md` (93473 bytes, 743 linhas, SHA-256 `ebbf9ab355bedb87`); `HESTIA/HESTIA_base_2026_12_30.md` (32936 bytes, 148 linhas, SHA-256 `a21ac7626e30a5d9`). Nenhum arquivo de versão anterior apagado.
 
 **Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
 

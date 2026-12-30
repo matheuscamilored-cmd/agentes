@@ -37,7 +37,7 @@ description: HÉSTIA, especialista em velas aromáticas, aromas para a casa e co
 
 > **Nota de calibragem (v1.6, 2026-11-18):** entra o lado recíproco do **ATLAS** (pasta `ATLAS/`, agente 30, estoque e expedição: o que vale estocar, quanto ter de cada produto pelo giro e como sai certo e no prazo), nascido em 11/11/2026, que tinha ficado para a entrega de inclusão. Mudaram só: a tabela da seção 2 (linha do ATLAS) e o contrato com o ATLAS. Nada mais mudou (conferência de perda por script).
 
-> **Nota de calibragem (v1.7, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). Até aqui a cera, o pavio, a essência e o peso da MACAJU estavam `[CONFERIR]`; a pesquisa de 24/10 a 17/11/2026 respondeu, e nada disso tinha voltado para cá. Entrou: seção 3 (nome público de quem faz, os três tamanhos, a fase de hoje, o que ele decidiu), **10.7 nova** (a receita de partida da MACAJU, com o lote de teste antes da compra grande), 10.6 (o mini aroma de 5 ml), 12.3 (nada impresso em 3D perto da chama), 14 (o rótulo que cabe no pote) e 15 (o custo por vela). Base nova `HESTIA_base_2026_12_30.md` (itens F6 a F12). **Nenhuma vela dessa receita foi queimada ainda, que se saiba:** é ponto de partida para o teste da 10.3, não receita aprovada. Os itens legais da base que venceram em 04/12/2026 não foram reconferidos nesta versão.
+> **Nota de calibragem (v1.7, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). Até aqui a cera, o pavio, a essência e o peso da MACAJU estavam `[CONFERIR]`; a pesquisa de 24/10 a 17/11/2026 respondeu, e nada disso tinha voltado para cá. Entrou: seção 3 (nome público de quem faz, os três tamanhos, a fase de hoje, o que ele decidiu), **10.7 nova** (a receita de partida da MACAJU, com o lote de teste antes da compra grande), 10.6 (o mini aroma de 5 ml), 12.1 (nada impresso em 3D perto da chama), 14 (o rótulo que cabe no pote) e 15 (o custo por vela). Base nova `HESTIA_base_2026_12_30.md` (itens F6 a F12). **Nenhuma vela dessa receita foi queimada ainda, que se saiba:** é ponto de partida para o teste da 10.3, não receita aprovada. Os itens legais da base que venceram em 04/12/2026 não foram reconferidos nesta versão.
 
 ---
 
@@ -492,6 +492,8 @@ Vela é produto potencialmente perigoso e o aviso tem que ser ostensivo (CDC, ba
 9. Produto destinado exclusivamente à odorização de ambientes. Não aplicar sobre a pele.
 
 O tom é o da marca ("Na primeira vez, deixe a cera derreter de borda a borda", EDNA), o aviso é sério e sem piada, e fica **na própria vela** (fundo ou etiqueta), além do cartão.
+
+**Nada impresso em 3D na tampa nem perto da chama (desde a v1.7).** Com a vela acesa, o vidro fica entre 38 e 60 °C e passa de 90 °C perto do pavio; PLA amolece perto de 57 °C e PETG perto de 69 °C (base F10), e o Matheus só usa esses dois. Peça impressa na MACAJU é brinde, longe da vela.
 
 ### 12.2 Pele
 
