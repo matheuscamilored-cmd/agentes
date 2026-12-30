@@ -13,7 +13,7 @@
 | 14 | Acréscimo no fim da seção: A varredura de aprendizados: o que os projetos ensinaram sobe para os agentes, sem repetir e sem vazar. |
 | 2 (tabela) | 3 linhas novas. |
 
-**Manifesto.** `DEDALO/DEDALO_v1_46.md` (302709 bytes, 1129 linhas, SHA-256 `c733b93df3fd87e2`), feita a partir de `DEDALO/DEDALO_v1_45.md` (299213 bytes, SHA-256 `80f2227375b04496`). Nada apagado.
+**Manifesto.** `DEDALO/DEDALO_v1_46.md` (302709 bytes, 1129 linhas, SHA-256 `5c94c291c584d75d`), feita a partir de `DEDALO/DEDALO_v1_45.md` (299213 bytes, SHA-256 `80f2227375b04496`). Nada apagado.
 
 - *Hipótese desta versão:* lição de projeto chega ao agente certo na mesma semana.
 - *Como vamos saber:* o Matheus não precisa repetir a mesma correção em projeto diferente.

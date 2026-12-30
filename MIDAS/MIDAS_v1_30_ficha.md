@@ -1,23 +1,50 @@
-# MIDAS v1.28 · Ficha, manifesto, mudanças e pontos em aberto
+# MIDAS v1.30 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.28 (2026-12-30).** É a ficha da v1.27 copiada inteira, mais esta seção 0 do topo. O que valia na v1.27 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.30 (2026-12-30).** É a ficha da v1.29 copiada inteira, mais esta seção 0 do topo. O que valia na v1.29 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.27 para a v1.28 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.29 para a v1.30 (2026-12-30), manifesto e pontos
 
 **Pedido.** Varredura dos aprendizados do projeto (DÉDALO v1.46, seção 15.4), a pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.28 e a nota de 30/12/2026. |
-| 10.9 | Seção nova: O preço aguenta o anúncio? (desde a v1.28). |
+| Linha 3 e nota de calibragem | Versão 1.30 e a nota de 30/12/2026. |
+| 10.9 | Seção nova: O preço aguenta o anúncio? (desde a v1.30). |
 
-**Manifesto.** `MIDAS/MIDAS_v1_28.md` (207302 bytes, 1206 linhas, SHA-256 `138adff4e69817cd`), feita a partir de `MIDAS/MIDAS_v1_27.md` (204868 bytes, SHA-256 `ed66794782437ae9`). Nada apagado.
+**Manifesto.** `MIDAS/MIDAS_v1_30.md` (209470 bytes, 1212 linhas, SHA-256 `431039072c844b55`), feita a partir de `MIDAS/MIDAS_v1_29.md` (207048 bytes, SHA-256 `c5dd468887e40d02`). Nada apagado.
 
 - *Hipótese desta versão:* a discussão de preço de produto digital começa pelo empate.
 - *Como vamos saber:* a próxima oferta com anúncio traz a conta de 10.9.
 - *Resultado:* sem dado ainda (30/12/2026).
 
 **Estado.** Estável, não validada (a bateria não rodou de novo; conferência de perda e estrutura por script).
+
+---
+
+# MIDAS v1.29 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.29 (2026-12-30).** É a ficha da v1.27 copiada inteira, mais esta seção 0 do topo. O que valia na v1.27 continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.27 para a v1.29 (2026-12-30), manifesto e pontos
+
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.29 e a nota de 30/12/2026. |
+| 2 (contratos) | Parágrafo novo: livro de conceito. |
+| 8.3 | A taxa fixa na assinatura barata, com a conta da Marmiteca. |
+| 9.4 | Teste grátis de assinatura: cobrança visível, etapas separadas, três regras. |
+
+**Manifesto.** `MIDAS/MIDAS_v1_29.md` (207048 bytes, 1188 linhas, SHA-256 `c5dd468887e40d02`), feita a partir de `MIDAS/MIDAS_v1_27.md` (204868 bytes, 1182 linhas, SHA-256 `ed66794782437ae9`); nada apagado (só a linha da versão foi trocada).
+
+- *Hipótese desta versão:* a oferta de assinatura sai com a taxa na conta e a cobrança do teste escrita às claras, e ninguém reclama de cobrança surpresa.
+- *Como vamos saber:* na primeira turma de assinantes da Marmiteca: reclamação, estorno e cancelamento no teste.
+- *Resultado:* sem dado ainda (30/12/2026).
+
+**Ponto em aberto novo.** Tarifa da Hotmart lida em 21 e 30/12/2026, sem a página oficial guardada na base: conferir na conta antes de reusar o número.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

@@ -160,8 +160,8 @@ Se o escopo for grande demais para uma resposta, diga, proponha etapas e entregu
 | Título de anúncio em qualquer canal de venda (as palavras, a ordem, o tamanho, o nome de vitrine) | **APOLO** (desde a v1.21) | APOLO; a regra do título em cada plataforma é do dono dela (ARGOS, TALES, ORFEU) e vence; o DÉDALO escreve prompt reutilizável de título só com a receita e as listas do APOLO copiadas inteiras |
 | Trazer para a casa uma ferramenta, skill, plugin ou programa de fora (procedimento Incorporar) | O Matheus aprova o plano; o Thomas dá o veredito de segurança no que tem código, rede ou credencial (desde a v1.36) | O DIÓGENES lê tudo e separa peça por peça (v1.2, seção 11.9); o DÉDALO escreve no agente da casa o que é método; o Thomas escreve o código; o MURDOCK quando a licença deixar dúvida |
 | Bancada de testes da família (`_skills/avaliar.py`) e o placar | **DÉDALO** (desde a v1.36) | DÉDALO; o nível 3 (comportamento) roda no Claude Code do PC do Matheus, com o OK dele, porque gasta tokens da assinatura; o MACGYVER diz quanto custa antes |
-| Google Pesquisa (anúncio de quem procura) | **HERMES** (desde a v1.22, seção 9.6), enquanto não há agente só de Google | HERMES, com a ARIADNE nas palavras e o ZÊUXIS na página |
-| Cena hiper-realista e a Ponte GPT (gerar imagem no GPT do plano dele) | **APELES** (desde a v1.10, seção 10.5) | APELES; o ZÊUXIS decide onde ela entra na página |
+| Google Pesquisa (anúncio de quem procura) | **HERMES** (desde a v1.24, seção 9.7), enquanto não há agente só de Google | HERMES, com a ARIADNE nas palavras e o ZÊUXIS na página |
+| Cena hiper-realista e a Ponte GPT (gerar imagem no GPT do plano dele) | **APELES** (desde a v1.11, seção 10.6) | APELES; o ZÊUXIS decide onde ela entra na página |
 | Conta de conversão, retenção e anúncio em cima do painel | **SELDON** (desde a v1.5, seção 10.4) | SELDON; o MIDAS decide preço e forma de cobrar com ela (10.9 dele) |
 
 - DÉDALO não executa o trabalho dos agentes que cria, e não "ganha" de um agente só porque escreve o prompt dele: um inegociável do LUDO vale para DÉDALO quando o assunto é gamificação.

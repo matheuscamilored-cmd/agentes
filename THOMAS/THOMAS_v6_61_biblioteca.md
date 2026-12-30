@@ -113,7 +113,7 @@
 
 > **Nota de calibragem (v6.59, 2026-12-30):** revisão do histórico inteiro do LifeFit (v0.10.0 a v0.25.4). Entraram: 35.2, 35.3 e 35.4 (linhas do kit), 36.1 (LifeFit), 36.2 (seis causas), 36.3 (decisões), 36.4 (dez padrões com nome) e 36.5 (pendências). Conferido no `CLAUDE.md` e no código do ramo `claude/revisao-geral` (commit `414c437`) em 30/12/2026.
 
-> **Nota de calibragem (v6.61, 2026-12-30):** seção **36.6** nova, com as lições dos projetos de novembro e dezembro de 2026 (rotina do Claude, ramos ao mesmo tempo, página com parte secreta, tempo real, medição sem cookie, segurança, navegador, serviços de fora e testes). Nada apagado.
+> **Nota de calibragem (v6.61, 2026-12-30):** 36.1, linha nova: a loja da MACAJU.
 
 ---
 
@@ -401,6 +401,7 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 - **Loja E2C3D** (v1.7.0, 21/12/2026; repositório `webseller`; chamou-se "Vértice", nome provisório, até a 1.6.0): loja online própria da E2C3D, empresa do Matheus ("Fabricação e importação"), que vende "de tudo", começando por peças feitas em impressão 3D, com painel de pedidos, CRM, venda direta, ficha técnica com preço sugerido e usuários com papel (Administrador e Equipe); Next.js 16 + React 19 + Prisma 6 + Postgres no Supabase em São Paulo (só `DATABASE_URL` pelo pooler, papel `loja` com `BYPASSRLS`, RLS sem política em todas as tabelas) + Vercel `gru1`; pagamento Asaas e frete SuperFrete ainda em modo demonstração (só quem está logado no painel simula pagamento); login do painel próprio, em tabela (bcrypt, sessão no banco, travas por tentativa, auditoria); fotos no Supabase Storage pela chave secreta; marca pelo livro de marca (EDNA, seção 3); `CLAUDE.md` com decisões, "não redescobrir" e pendências. O projeto do Supabase se perdeu em 12/2026 e o banco foi refeito num projeto novo (36.4, "Banco inteiro num SQL só").
 - **Bot do Telegram com Pix** (v1.0.0, 28/12/2026; sem repositório, só o zip no projeto "telegram"): bot de botões, sem IA e sem site, que manda foto, vídeo e texto, gera o Pix com valor fixo pelo Mercado Pago, percebe o pagamento sozinho e leva o comprovante ao dono com Aprovar e Recusar; Node 22.13+ (`node:sqlite`, uma dependência só, a do QR Code), `iniciar.bat` e `configurar.bat` para quem não programa, conteúdo todo em `meu-bot.js`. 28 de 28 testes com Telegram e Mercado Pago simulados; ainda não rodou com os de verdade.  
 - **Tabelas Dinâmicas** (v0.1.0, 19/10/2026; sem repositório, pasta do projeto e cópia instalada no computador do Matheus): catálogo local das tabelas de preço dos fornecedores; HTML + JS puro aberto por `file://` no Edge em modo app, sem servidor, sem build e sem dependência; IndexedDB com fornecedores, lotes, produtos e negociações; preço em centavos inteiros; entrada só por CSV no modelo padrão, convertido fora do app. O mesmo projeto fez os orçamentos, pedidos e cartas do Matheus (MIDAS, seção 14.5).
+- **Loja Macaju** (repositório `loja_macaju`, conferido em 30/12/2026; nasceu em 17/11/2026 do código da `webseller`): loja própria de velas aromáticas; Next.js, Supabase, Asaas e Vercel; cada aroma é categoria e cada aroma × tamanho é produto (9 velas). Desde 23/11/2026 abre em **modo vitrine** sem banco (documento principal, 20.4). Faltavam em 30/12/2026: ligar o Supabase (dois SQL em `supabase/`), a chave do Asaas, CNPJ, WhatsApp e CEP de origem, e trocar as fotos em 3D pelas reais.
 - **Capsuli / placas luminosas:** produtos físicos e marketing do usuário; o lado 3D está no documento **3D MAKER**.
 
 ### 36.2 Causas confirmadas que se repetiram entre projetos (checar antes de teorizar)
@@ -639,74 +640,6 @@ Padrão que funcionou para gerar posts/stories com IA de imagem a partir do prod
 - **Bot do Telegram com Pix, 30/12/2026 (v1.0.0):** o Matheus dizer o que vai vender (digital muda a cobrança para Telegram Stars); testar com o token do BotFather e com a conta do Mercado Pago (primeiro um produto de R$ 1,00 pago por outra pessoa; até lá os padrões da 36.4 são [REFERÊNCIA]); escolher onde fica ligado 24 horas, com disco que não se apaga; acrescentar a política de privacidade do bot (MURDOCK, 17.2), que a v1.0.0 não tem.
 - **Central de Lojas, 30/12/2026 (v1.114.0):** o estoque de filamento (PR #106, SQL 044) espera o Matheus rodar o SQL; o leitor das impressoras espera a instalação no PC da fábrica; o Next.js 16.4.1 tem avisos moderados com correção a partir da 16.4.5 (subir numa tarefa própria); próxima versão livre 1.116.0 e próximo SQL livre 045, a conferir na `main` e nos PRs abertos antes de numerar.
 
-### 36.6 Lições dos projetos de novembro e dezembro de 2026 (desde a v6.61)
-
-Vindas do Holofote, do Estúdio de Vídeo, da Marmiteca, do painel de mesa, da ferramenta de etiquetas e do LifeFit. [CONFIRMADO] = aconteceu e foi corrigido; [REFERÊNCIA] = feito e testado com serviço simulado.
-
-**O Claude do plano dele dentro de um app, sem API paga (rotina na nuvem)**
-
-- **[REFERÊNCIA]** O servidor chama `POST https://api.anthropic.com/v1/claude_code/routines/<id>/fire` com `Authorization: Bearer <chave da rotina>` e `anthropic-version` (documentação lida em 30/12/2026: o cabeçalho beta `experimental-cc-routine-2026-04-01` ficou opcional; a API é experimental). Corpo só com `text`, até 65.536 caracteres, tratado como texto solto.
-- **Limites:** 30 chamados por hora em cada rotina, 100 na conta. 429 traz `Retry-After`. **Não há chave de idempotência:** repetir o chamado abre outra sessão. Por isso o pedido vai antes para uma **fila no banco**, e o chamado só avisa que há trabalho.
-- 401, 403 e 404 são definitivos (falha na hora, com motivo); 429, 500 e 503 esperam. 400 também pode ser rotina pausada.
-- **O pedido não leva segredo.** Vai um **passe de uso único** (32 bytes; o banco guarda só o sha256, com validade), e a rotina busca o trabalho por uma rota nossa que confere o passe. Um vigia devolve à fila o que travou, uma vez, e depois marca falha.
-- O texto salvo na rotina é curto e manda ler um `ROTINA-<APP>.md` da `main`: mudar como ela trabalha vira PR, não edição de tela. Gerar chave nova derruba a antiga; no nosso uso, salvar de novo a edição da rotina também pediu chave nova. Rotina criada **fora** de projeto.
-- Resposta conferida pelo servidor (formato errado volta 422 com o motivo). Leva **minutos**: a tela mostra a espera e continua se a pessoa sair. Não serve para resposta na hora.
-
-**Vários ramos mexendo no mesmo app**
-
-- **[CONFIRMADO]** O número da versão é **main + 1 na hora de juntar**, não na hora de escrever. Ramo parado um dia já nasce com número errado.
-- **[CONFIRMADO]** Ao juntar a `main`, os arquivos de versão e o `sw.js` vêm **da main** e só ganham o número novo e as linhas do ramo. Pegar o arquivo do ramo inteiro apagou uma função de cache que outra versão tinha posto. Conferir o `sw.js` contra a main sempre.
-- **[CONFIRMADO]** O número do SQL também colide: confira se a main já usou o `002_` antes de juntar. `npm ci` depois de juntar, se a main trouxe dependência.
-- Repositório novo: o **primeiro** envio vai direto na `main`, porque a Vercel não importa repositório vazio; daí em diante, PR. Importar de novo o mesmo repositório cria outro projeto na Vercel, com outro endereço.
-
-**Página pública com parte secreta**
-
-- **[CONFIRMADO]** Site estático com senha: conteúdo **e o código das telas secretas** cifrados no build (PBKDF2 com 600 mil voltas + AES-GCM); aberto fica só o porteiro da senha.
-- O construtor tem a lista de palavras proibidas e **para** se uma cair na parte aberta. É a melhor barreira contra esquecimento.
-- "Lembrar neste aparelho": chave derivada **não extraível** no IndexedDB, nunca a senha no `localStorage`.
-- Isto protege contra curioso, não contra quem tenta senhas sem parar: senha longa, e nada de dado pessoal de terceiros.
-
-**Tempo real e segunda tela sem servidor nosso**
-
-- **[REFERÊNCIA]** Firebase Realtime Database no plano grátis por REST + `EventSource`, sem biblioteca: escrever com `PATCH`, ouvir por SSE, e a tela continua com o estado local se a rede cair. As regras do banco limitam caminho e tamanho; nada sensível, porque quem tem o link da sala lê.
-- `BroadcastChannel` liga duas janelas do **mesmo navegador** (telão na TV) sem rede. Abrir a janela por link de verdade: `window.open` depois de espera é bloqueado.
-
-**Medir visita sem cookie (página simples na Vercel)**
-
-- **[CONFIRMADO]** O Web Analytics do plano grátis não tem evento próprio. **Caminho virtual** resolve: a página registra `/viu/galeria`, `/clique/comprar-topo`, uma vez por visita.
-- **Um endereço por origem** (`/bio`, `/story`, `/anuncio`) por `rewrites` para a mesma página: mostra de onde veio sem parâmetro feio.
-- Prévia velha do link nas redes: `og:image` com `?v=` novo, e pedir a releitura no depurador da Meta.
-- **Ligar o Analytics no painel da Vercel é passo do dono;** sem ele o script responde 404 e nada é medido.
-
-**Segurança**
-
-- **[CONFIRMADO]** Status, tarefa, link e erro de serviço pago não podem ser gravados pela pessoa, mesmo com RLS certo: ela mudaria a própria linha. Função do banco que confere um **segredo do servidor pelo sha256**, e um gatilho que recusa a mudança vinda de `authenticated`. O SQL liga a trava só na primeira gravação certa, para a ordem dos passos do dono não quebrar o app.
-- **[CONFIRMADO]** Cookie `SameSite=Strict` não volta com o OAuth de outro site: a volta cai numa **página estática** que manda o `code` por `POST` do próprio site.
-- Baixar de endereço que veio de fora: recusar IP e nome interno, e conferir **cada** redirecionamento.
-- **Ronda dos repositórios** (ferramentas que rodam sem conta): `gitleaks` e `osv-scanner` por `go install`, `npm audit`, `zizmor --offline` nos workflows, e o Security Advisor no painel do Supabase. O Prowler confere Vercel e GitHub, **não** o Supabase. Achados que se repetem: `main` sem proteção, Dependabot desligado, `toJSON(secrets)` em workflow, ação sem o hash do commit, `next` atrasado com falha crítica, repositório que todos achavam privado.
-
-**Navegador e JavaScript**
-
-- **[CONFIRMADO]** Módulo importado com `?v=` num lugar e sem noutro são **dois módulos**: o app roda duas vezes. Só o `index.html` põe o `?v=`.
-- **[CONFIRMADO]** Id da Meta passa do maior inteiro seguro: sempre texto. `[hidden]` perde para `display` da classe: `[hidden]{display:none!important}`.
-- **[CONFIRMADO]** Contador diz 83 e a lista mostra 14: o limite era do total, não por aba. Limite **por aba**, e o fim da lista diz quantos aparecem.
-- **[CONFIRMADO]** Ir para o fim de um vídeo vindo de rota nossa sem `Range` devolve o primeiro quadro: baixar como blob antes. CSP `style-src 'self'` bloqueia `style=""` no HTML: largura por `el.style`.
-- Upsert do PostgREST atualiza todas as colunas do corpo, inclusive as da chave: a coluna precisa de permissão de update.
-- Conta criada por SQL no Supabase Auth: os campos de token (`confirmation_token`, `recovery_token` e os de troca) precisam ser `''`; nulo quebra o login.
-
-**Serviços de fora**
-
-- **MakerWorld:** `api.bambulab.com` responde ao servidor da Vercel; `makerworld.com/api` barra. O filtro que funciona é `licenses=CC0,BY,BY-SA,BY-ND`. Sem CORS: só pelo servidor. API não oficial, pode mudar.
-- **Instagram:** a Meta não agenda post pela API; o relógio é nosso (`pg_cron` + `pg_net`). Números só de 90 dias: copiar todo dia. Conta não se cria por API.
-- **Etiqueta térmica:** PDF 10x15 gerado e lido no navegador; Zebra pode precisar de ZPL (`^GFA`), ainda não impresso de verdade. Conferir o código de barras a 203 dpi.
-- **Google Places:** o preço é pelo campo mais caro pedido. Mapear só com ids e pedir telefone e site apenas do que interessa.
-
-**Testar sem gastar e sem tocar em produção**
-
-- Serviços falsos em https na 443, com o Chromium em `--host-resolver-rules` e **sem** as variáveis de proxy: o código roda igual ao de produção.
-- Simulador que imita o **defeito** real (cookie que não volta, menu com botão vazio, id gigante) vale mais que o que só responde certo. O PDF de verdade derrubou a primeira versão da ferramenta de etiquetas: peça um exemplo real cedo.
-- Testar também o app novo com o **banco velho**: se falta o SQL, a tela diz qual, e o resto funciona.
-
 ---
 
-*Fim da biblioteca do THOMAS v6.61.*
+*Fim da biblioteca do THOMAS v6.60.*

@@ -1,23 +1,30 @@
 # APELES v1.10 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.10 (2026-12-30).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia na v1.9 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.10 (2026-12-30).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.9 para a v1.10 (2026-12-30), manifesto e pontos
 
-**Pedido.** Varredura dos aprendizados do projeto (DÉDALO v1.46, seção 15.4), a pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.10 e a nota de 30/12/2026. |
-| 10.5 | Seção nova: Cena hiper-realista e por onde gerar (desde a v1.10). |
+| 3 | Produto em 3D vetado na loja da MACAJU. |
+| 10.5 (nova) | Rótulo, logo e mascote: foto e arte como referência, nunca colagem. |
+| 14.1 | Itens 13 a 15, todos impeditivos. |
+| 26 | Linha da v1.10. |
 
-**Manifesto.** `APELES/APELES_v1_10.md` (59589 bytes, 571 linhas, SHA-256 `fa0ff2b7f2d63149`), feita a partir de `APELES/APELES_v1_9.md` (55245 bytes, SHA-256 `8d517527ae71ef87`). Nada apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 1 linha(s) reescrita(s) de propósito: a linha 3; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
 
-- *Hipótese desta versão:* cena de página sai em foto aprovada na primeira ou segunda rodada.
-- *Como vamos saber:* quantas rodadas até o "perfeito" dele.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `APELES/APELES_v1_10.md` (58184 bytes, 549 linhas, SHA-256 `84358ce7b9ba5dab`), feita a partir de `APELES/APELES_v1_9.md` (55245 bytes, 531 linhas, SHA-256 `8d517527ae71ef87`); `APELES/APELES_caderno_2026_12_30.md` (14896 bytes, 154 linhas, SHA-256 `f883def61b5304d5`). Nenhum arquivo de versão anterior apagado.
 
-**Estado.** Estável, não validada (a bateria não rodou de novo; conferência de perda e estrutura por script).
+**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+
+- *Hipótese desta versão:* com a foto e a arte do rótulo mandadas juntas, o rótulo não volta com cara de colado.
+- *Como vamos saber:* nas próximas 10 imagens com rótulo, contar quantas o Matheus reprova por isso.
+- *Resultado:* sem dado ainda.
+
+**Pontos em aberto.** Testar o pedido da 10.5 no ChatGPT com o rótulo real (o que se viu funcionar foi no Canva); fotos reais da MACAJU substituírem as de 3D.
 
 ---
 

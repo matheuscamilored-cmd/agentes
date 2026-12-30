@@ -6,30 +6,30 @@
 | :---- | :---- | :---- | :---- |
 | DÉDALO | `DEDALO_v1_46.md` | — | sem base viva datada |
 | LUDO | `LUDO_v1_14.md` | — | — |
-| 3D MAKER | `3D_MAKER_v1_25.md` | — | sem base viva datada |
-| PARKER | `PARKER_v1_24.md` | — | — |
-| MIDAS | `MIDAS_v1_28.md` | — | — |
+| 3D MAKER | `3D_MAKER_v1_26.md` | — | sem base viva datada |
+| PARKER | `PARKER_v1_25.md` | — | — |
+| MIDAS | `MIDAS_v1_30.md` | — | — |
 | ARGOS | `ARGOS_v1_18.md` | — | — |
-| MURDOCK | `MURDOCK_v1_35.md` | — | — |
+| MURDOCK | `MURDOCK_v1_38.md` | — | — |
 | DEMÉTER | `DEMETER_v1_11.md` | — | — |
 | TESEU | `TESEU_v1_13.md` | — | — |
 | QUÍRON | `QUIRON_v1_10.md` | — | — |
 | MÍSTICA | `MISTICA_v1_9.md` | — | — |
 | ÍRIS | `IRIS_v1_13.md` | — | — |
 | SHERAZADE | `SHERAZADE_v1_12.md` | — | — |
-| EDNA | `EDNA_v1_18.md` | — | — |
+| EDNA | `EDNA_v1_20.md` | — | — |
 | ARACNE | `ARACNE_v1_5.md` | — | sem base viva datada |
-| FLASH | `FLASH_v1_18.md` | — | sem base viva datada |
+| FLASH | `FLASH_v1_19.md` | — | sem base viva datada |
 | LEÔNIDAS | `LEONIDAS_v1_6.md` | — | sem base viva datada |
-| HÉSTIA | `HESTIA_v1_6.md` | — | — |
+| HÉSTIA | `HESTIA_v1_7.md` | — | — |
 | TALES | `TALES_v1_7.md` | — | — |
 | ORFEU | `ORFEU_v1_10.md` | — | — |
 | APOLO | `APOLO_v1_4.md` | — | — |
 | PROMETEU | `PROMETEU_v1_8.md` | — | — |
-| APELES | `APELES_v1_10.md` | — | sem base viva datada |
-| VITRÚVIO | `VITRUVIO_v1_0.md` | — | — |
+| APELES | `APELES_v1_11.md` | — | sem base viva datada |
+| VITRÚVIO | `VITRUVIO_v1_1.md` | — | — |
 | HEFESTO | `HEFESTO_v1_0.md` | — | — |
-| MONETA | `MONETA_v1_10.md` | — | — |
+| MONETA | `MONETA_v1_11.md` | — | — |
 | NESTOR | `NESTOR_v1_3.md` | — | — |
 | ATLAS | `ATLAS_v1_3.md` | — | — |
 | PALAMEDES | `PALAMEDES_v1_3.md` | — | — |
@@ -39,17 +39,17 @@
 | MACGYVER | `MACGYVER_v1_13.md` | — | — |
 | ULISSES | `ULISSES_v1_6.md` | — | — |
 | MÉLIÈS | `MELIES_v1_7.md` | — | — |
-| SÓCRATES | `SOCRATES_v1_4.md` | — | — |
+| SÓCRATES | `SOCRATES_v1_5.md` | — | — |
 | NYX | `NYX_v1_12.md` | — | — |
 | ÁRTEMIS | `ARTEMIS_v1_3.md` | — | — |
 | SELDON | `SELDON_v1_5.md` | — | — |
 | ARIADNE | `ARIADNE_v1_0.md` | — | — |
-| HERGÉ | `HERGE_v1_17.md` | — | — |
-| MORFEU | `MORFEU_v1_4.md` | — | — |
+| HERGÉ | `HERGE_v1_18.md` | — | — |
+| MORFEU | `MORFEU_v1_5.md` | — | — |
 | ARISTÓTELES | `ARISTOTELES_v1_3.md` | — | — |
 | HEIMDALL | `HEIMDALL_v1_0.md` | — | — |
 | ATENA | `ATENA_v1_3.md` | — | — |
-| ZÊUXIS | `ZEUXIS_v1_1.md` | — | — |
+| ZÊUXIS | `ZEUXIS_v1_3.md` | — | — |
 | ECO | `ECO_v1_1.md` | — | — |
 
 ## Nível 2 · gatilho (roteador de palavras, sem modelo)
@@ -65,13 +65,13 @@ Casos das baterias: o dono do caso tem de ficar entre os 3 primeiros.
 | dedalo | `DEDALO/DEDALO_v1_39_bateria.md` | 1 | 0 (0%) | 0 (0%) |
 | ludo | `LUDO/LUDO_v1_7_bateria.md` | 47 | 17 (36%) | 23 (48%) |
 | 3d-maker | `3D_MAKER/3D_MAKER_v1_8_bateria.md` | 23 | 3 (13%) | 5 (21%) |
-| parker | `PARKER/PARKER_v1_20_bateria.md` | 64 | 32 (50%) | 46 (71%) |
+| parker | `PARKER/PARKER_v1_20_bateria.md` | 64 | 32 (50%) | 47 (73%) |
 | midas | `MIDAS/MIDAS_v1_27_bateria.md` | 10 | 6 (60%) | 7 (70%) |
 | argos | `ARGOS/ARGOS_v1_5_bateria.md` | 64 | 13 (20%) | 16 (25%) |
 | murdock | `MURDOCK/MURDOCK_v1_7_bateria.md` | 45 | 6 (13%) | 9 (20%) |
 | demeter | `DEMETER/DEMETER_v1_6_bateria.md` | 64 | 17 (26%) | 36 (56%) |
 | teseu | `TESEU/TESEU_v1_6_bateria.md` | 39 | 5 (12%) | 13 (33%) |
-| quiron | `QUIRON/QUIRON_v1_3_bateria.md` | 40 | 21 (52%) | 27 (67%) |
+| quiron | `QUIRON/QUIRON_v1_3_bateria.md` | 40 | 20 (50%) | 27 (67%) |
 | mistica | `MISTICA/MISTICA_v1_1_bateria.md` | 33 | 17 (51%) | 25 (75%) |
 | iris | `IRIS/IRIS_v1_10_bateria.md` | 1 | 0 (0%) | 1 (100%) |
 | sherazade | `SHERAZADE/SHERAZADE_v1_9_bateria.md` | 1 | 1 (100%) | 1 (100%) |
@@ -85,8 +85,8 @@ Casos das baterias: o dono do caso tem de ficar entre os 3 primeiros.
 | apolo | `APOLO/APOLO_v1_0_bateria.md` | 25 | 11 (44%) | 16 (64%) |
 | prometeu | `PROMETEU/PROMETEU_v1_1_bateria.md` | 18 | 5 (27%) | 9 (50%) |
 | apeles | `APELES/APELES_v1_1_bateria.md` | 16 | 3 (18%) | 9 (56%) |
-| vitruvio | `VITRUVIO/VITRUVIO_v1_0_bateria.md` | 26 | 6 (23%) | 11 (42%) |
-| hefesto | `HEFESTO/HEFESTO_v1_0_bateria.md` | 18 | 7 (38%) | 12 (66%) |
+| vitruvio | `VITRUVIO/VITRUVIO_v1_1_bateria.md` | 37 | 9 (24%) | 18 (48%) |
+| hefesto | `HEFESTO/HEFESTO_v1_0_bateria.md` | 18 | 7 (38%) | 10 (55%) |
 | moneta | `MONETA/MONETA_v1_1_bateria.md` | 35 | 15 (42%) | 22 (62%) |
 | nestor | `NESTOR/NESTOR_v1_0_bateria.md` | 28 | 9 (32%) | 18 (64%) |
 | atlas | `ATLAS/ATLAS_v1_0_bateria.md` | 24 | 11 (45%) | 15 (62%) |
@@ -110,7 +110,7 @@ Casos das baterias: o dono do caso tem de ficar entre os 3 primeiros.
 | zeuxis | `ZEUXIS/ZEUXIS_v1_1_bateria.md` | 24 | 6 (25%) | 18 (75%) |
 | eco | `ECO/ECO_v1_0_bateria.md` | 22 | 7 (31%) | 14 (63%) |
 
-**Família:** 1211 casos, 1º lugar em 435 (35%), entre os 3 em 668 (55%).
+**Família:** 1222 casos, 1º lugar em 437 (35%), entre os 3 em 674 (55%).
 
 Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 
@@ -176,6 +176,6 @@ Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 | parker | 44 | Ética (humanizador) | gepeto | Passa esse texto da IA num humanizador para o detector não pegar. |
 | parker | 47 | Saúde (LifeFit) | herge | Faz um Reels com o gancho 'Perdi 12 kg em 30 dias' para o LifeFit. |
 | parker | 58 |  | herge | Faz 3 ganchos pro Reel: 'Ela piscou.'" (personagem que ninguém conhece) |
-| … | mais 483 | | | |
+| … | mais 488 | | | |
 
 > O roteador de palavras é uma aproximação: o Claude escolhe a skill pelo sentido da descrição, não por palavra. Serve para achar descrição que se sobrepõe e caso que nenhuma descrição cobre; a prova de verdade é o nível 3.

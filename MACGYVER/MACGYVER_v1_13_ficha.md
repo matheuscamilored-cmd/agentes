@@ -11,7 +11,7 @@
 | Linha 3 e nota de calibragem | Versão 1.13 e a nota de 30/12/2026. |
 | 13.1 | Seção nova: O que já está pago vem antes (desde a v1.13). |
 
-**Manifesto.** `MACGYVER/MACGYVER_v1_13.md` (81418 bytes, 628 linhas, SHA-256 `4d41d24b16884374`), feita a partir de `MACGYVER/MACGYVER_v1_12.md` (79570 bytes, SHA-256 `267ace0c12e98ab0`). Nada apagado.
+**Manifesto.** `MACGYVER/MACGYVER_v1_13.md` (81418 bytes, 628 linhas, SHA-256 `e523c8b93a058559`), feita a partir de `MACGYVER/MACGYVER_v1_12.md` (79570 bytes, SHA-256 `267ace0c12e98ab0`). Nada apagado.
 
 - *Hipótese desta versão:* pedido de IA nova começa pelo que já é pago.
 - *Como vamos saber:* nenhuma chave paga criada quando o passo 2, 3 ou 4 servia.

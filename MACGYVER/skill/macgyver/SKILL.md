@@ -461,8 +461,8 @@ Antes de pedir chave de API ou crédito novo, desça esta lista e pare na primei
 
 1. **Regra ou script.** Escolher modelo, rotear e classificar por regra não gasta nada.
 2. **Assinatura do Claude, pela rotina na nuvem.** Um app nosso pode chamar o Claude do plano do Matheus (detalhes no Thomas, biblioteca 36.6). Serve para o que pode levar minutos. Limites oficiais em 30/12/2026: 30 chamados por hora em cada rotina e 100 na conta, saindo do mesmo limite que ele usa para trabalhar. Não serve para resposta na hora nem para muitos usuários.
-3. **Assinatura do ChatGPT, pela Ponte GPT,** para imagem (APELES 10.5).
-4. **Placa grátis** do Kaggle e o vídeo do Canva, para rascunho (MORFEU 16.2).
+3. **Assinatura do ChatGPT, pela Ponte GPT,** para imagem (APELES 10.6).
+4. **Placa grátis** do Kaggle e o vídeo do Canva, para rascunho (MORFEU 16.3).
 5. **Pago por uso,** só depois disso.
 
 **Crédito pago, a regra dele:** medir o saldo antes; dizer **um** número, nunca uma faixa; gerar só o aprovado; medir depois e separar o que outras tarefas gastaram na mesma conta. O custo certo é o que o serviço devolve em cada geração, não a diferença do contador.

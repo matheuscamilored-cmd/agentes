@@ -1,27 +1,29 @@
 # THOMAS v6.61 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.61 (2026-12-30).** É a ficha da v6.60 copiada inteira, mais esta seção 0 do topo. O que valia na v6.60 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.61 (2026-12-30).** É a ficha da v6.60 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v6.60 para a v6.61 (2026-12-30), manifesto e pontos
 
-**Pedido.** Varredura dos aprendizados do projeto (DÉDALO v1.46, seção 15.4), a pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé (os dois arquivos) | Versão 6.61. |
-| 13 | Parágrafo novo: a ronda dos repositórios. |
-| 14 | Parágrafo novo: o Claude do plano dentro de um app. |
-| 36 | O índice cita a 36.6. |
-| 38 | Linha da v6.61. |
-| Biblioteca 36.6 | Seção nova: lições dos projetos de novembro e dezembro de 2026. |
+| Linha 3 e nota de calibragem | Versão 6.61 e a nota de 30/12/2026. |
+| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
+| 38 e rodapé | Linha e número da v6.61. |
+| Biblioteca, 36.1 | A loja da MACAJU. |
 
-**Manifesto.** `THOMAS/THOMAS_v6_61_unificado.md` (424157 bytes, 1589 linhas, SHA-256 `9932f50eb9f6b7ea`) e `THOMAS_v6_61_biblioteca.md` (200202 bytes, 712 linhas, SHA-256 `7b0ac30add7eb5cb`), feitos a partir da v6.60 (`305638982fd8a0a6` e `a45fec944957236c`). Reescritas de propósito: linha 3 e rodapé dos dois arquivos, e a linha do índice da seção 36, que ganhou a 36.6. Nada apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1596 e 645 linhas, 0 faltando.
 
-- *Hipótese desta versão:* erro já resolvido num projeto não volta em outro.
-- *Como vamos saber:* a próxima rotina, página secreta ou junção de ramos sai sem repetir os erros da 36.6.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `THOMAS/THOMAS_v6_61_unificado.md` (424450 bytes, 1596 linhas, SHA-256 `7ff4019e99943e5a`), feita a partir de `THOMAS/THOMAS_v6_60_unificado.md` (422195 bytes, 1582 linhas, SHA-256 `305638982fd8a0a6`); `THOMAS/THOMAS_v6_61_biblioteca.md` (192729 bytes, 645 linhas, SHA-256 `4c3b8082707115ed`). Nenhum arquivo de versão anterior apagado.
 
-**Estado.** Estável, não validada (a bateria não rodou de novo; conferência de perda e estrutura por script).
+**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+
+- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
+- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
+- *Resultado:* sem dado ainda.
+
+**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
 
 ---
 

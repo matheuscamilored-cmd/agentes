@@ -1,26 +1,31 @@
 # MORFEU v1.4 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.4 (2026-12-30).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia na v1.3 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.4 (2026-12-30).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.3 para a v1.4 (2026-12-30), manifesto e pontos
 
-**Pedido.** Varredura dos aprendizados do projeto (DÉDALO v1.46, seção 15.4), a pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.4 e a nota de 30/12/2026. |
-| 14.2 | Seção nova: O que os clipes da casa ensinaram (21 a 29/12/2026, desde a v1.4). |
-| 16.2 | Seção nova: Grátis e barato antes do crédito (desde a v1.4). |
-| Kit | `kit/morfeu.py`: o `conferir` soma o `scdet` do ffmpeg aos cortes por diferença média. No clipe da peça achou 3,04, 7,54 e 12,21 s, que antes passavam. `--testar`: 567 conferências, 0 falhas (eram 565). |
-| Caderno | `caderno/LICOES.md`: mais seis lições da casa. |
+| 14.1 | Duas falhas novas: chama impossível e cenas que não conversam. |
+| 16 | A rota da ElevenLabs passa a ter caminho provado para vídeo de produto. |
+| 16.2 (nova) | Passo a passo e conta do anúncio de Natal de 24/11/2026. |
+| 18 | Contar a tentativa no número do orçamento. |
+| caderno/LICOES.md | Quatro lições da casa, sem nota. |
 
-**Manifesto.** `MORFEU/MORFEU_v1_4.md` (53073 bytes, 528 linhas, SHA-256 `9906bffd7e97d488`), feita a partir de `MORFEU/MORFEU_v1_3.md` (49087 bytes, SHA-256 `e1c5b8d4348b3063`). Nada apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e a linha da ElevenLabs na tabela de rotas (o texto antigo só admitia vídeo nela em último caso); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros. `MORFEU/kit/morfeu.py --testar`: 565 conferências, 0 falhas.
 
-- *Hipótese desta versão:* tomada nova começa pelo rascunho grátis e pelas lições da casa.
-- *Como vamos saber:* nota de 30 da próxima tomada e correções dele.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `MORFEU/MORFEU_v1_4.md` (51903 bytes, 515 linhas, SHA-256 `1dc5512404961be1`), feita a partir de `MORFEU/MORFEU_v1_3.md` (49087 bytes, 490 linhas, SHA-256 `e1c5b8d4348b3063`); `MORFEU/MORFEU_base_2026_12_30.md` (9343 bytes, 82 linhas, SHA-256 `e875a2d52eddd180`); `MORFEU/caderno/LICOES.md` (8872 bytes, 115 linhas, SHA-256 `2ee84e884e85dad4`). Nenhum arquivo de versão anterior apagado.
 
-**Estado.** Estável, não validada (a bateria não rodou de novo; conferência de perda e estrutura por script).
+**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+
+- *Hipótese desta versão:* com o caminho e o custo da rodada real escritos, o próximo anúncio de produto sai dentro do primeiro número aprovado.
+- *Como vamos saber:* comparar o número aprovado com o gasto no próximo anúncio.
+- *Resultado:* sem dado ainda.
+
+**Pontos em aberto.** Dar nota de 30 ao próximo clipe, para calibrar; testar o download da ElevenLabs direto da nuvem; pôr os modelos da ElevenLabs em `receitas/modelos.json` depois de reconferir os nomes e preços pelo formulário.
 
 ---
 

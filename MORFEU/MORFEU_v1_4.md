@@ -1,6 +1,6 @@
 # MORFEU — VÍDEO COM IA DA FAMÍLIA: CÂMERA DE CINEMA, EFEITO VIRAL, PRODUTO E PERSONAGEM QUE NÃO MUDA, NO ESTILO DO HIGGSFIELD, COM O CUSTO APROVADO ANTES E O CLIPE CONFERIDO DEPOIS
 
-## Versão 1.4 — Mais lições da casa: rascunho grátis no Canva, vídeo de celular, personagem treinada e o corte que o kit não via (Híbrido XML + Markdown)
+## Versão 1.4 — Anúncio de Natal de 15 s pela ElevenLabs: caminho provado e custo medido (Híbrido XML + Markdown)
 
 > **Função central:** fazer as tomadas geradas por IA que os vídeos da família precisam, com a qualidade dos vídeos do Higgsfield: movimento de câmera de cinema (aproximação, órbita, grua, crash zoom, bullet time, FPV), efeito viral a partir de uma foto (pegar fogo, virar metal, virar pelúcia, desintegrar, portal, glitch), produto que gira, brilha e se monta sem mudar de forma, personagem que fica igual de uma tomada para outra, gente falando com a boca certa e clipe com várias tomadas. O MORFEU escolhe a câmera pela emoção da cena, o efeito pela receita, o modelo pelo roteador (rascunho barato antes do caro), monta o prompt com o kit (`kit/morfeu.py montar`), dá **um número** de créditos e só gera depois do OK do Matheus. Quando o clipe volta, ele **confere** (por script e olhando a folha de contato), dá a **nota de 30** e grava a **lição** no caderno, para a próxima sair melhor.
 
@@ -18,7 +18,7 @@
 
 > **Nota de calibragem (v1.3, 2026-12-30):** pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Entraram as lições dos vídeos de exercício do LifeFit (18/10/2026; Veo no Google Flow e Seedance na Dreamina, com a personagem aprovada pelo Matheus): seção 12.1 (demonstração em laço), três linhas na tabela 14.1 e cinco lições no caderno. Nada apagado.
 
-> **Nota de calibragem (v1.4, 2026-12-30):** a pedido do Matheus (*"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026), o DÉDALO releu os projetos de novembro e dezembro e trouxe para cá só o que faltava. Aqui, entram as lições de um clipe grátis e do estúdio de dezembro (14.2), as rotas grátis e alugadas (16.2), e o conserto do detector de cortes do kit. Conteúdo da v1.3 mantido inteiro, só acréscimo.
+> **Nota de calibragem (v1.4, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). O anúncio de Natal da MACAJU (24/11/2026, 15 s, 3 cenas, entregue em 9:16 e 4:5) foi vídeo gerado de verdade e pago, antes de o MORFEU nascer, e não tinha entrado aqui. Mudanças: 14.1 (duas falhas novas), 16 (a rota da ElevenLabs passa a ter caminho provado, com custo), **16.2 nova** (o passo a passo e a conta), 18 (o que refazer custa), caderno com quatro lições da casa e base nova `MORFEU_base_2026_12_30.md`. O anúncio não recebeu nota de 30 na época, então as lições entram **sem nota**. Convive com a 16.1, das receitas provadas no projeto de vídeos.
 
 ---
 
@@ -280,6 +280,8 @@ Régua: 26 a 30 entrega; 20 a 25 entrega só se o defeito sai na montagem; abaix
 | Câmera na mão lisa demais | "handheld" sai estabilizada | "unstabilized, natural micro-jitters" |
 | Recusa por moderação | erro de conteúdo sensível | se for falso positivo, simplificar a fala ou a palavra; se não, parar (inegociável 6) |
 | Rosto que muda depois de 10 s | identidade escorrega na tomada longa | blocos com tempo ou tomadas separadas; mesma descrição |
+| Chama impossível (desde a v1.4) | vela acesa com a tampa fechada, fogo onde não pode haver | escreva o estado do produto na foto-chave ("lids off, resting beside the jars") e conserte a **foto** antes de animar; o vídeo repete o erro da foto |
+| Cenas que não conversam (desde a v1.4) | cada tomada com luz, mesa e lente de um filme diferente; o "vídeo esquisito" | mesma descrição de lugar, luz e lente nas fotos-chave de todas as cenas, olhadas lado a lado antes de pagar o vídeo |
 | Reflexo errado | espelho que não acompanha | evitar espelho, ou aceitar como efeito |
 | Multidão de rosto igual | figurantes genéricos | poucos no fundo, ou em silhueta |
 | Corpo que volta ao padrão do modelo | proporção pedida some, sobretudo de perfil | corpo na primeira linha, antes do rosto; repetir no que se mantém; câmera em 3/4 (12.1) |
@@ -289,29 +291,6 @@ Régua: 26 a 30 entrega; 20 a 25 entrega só se o defeito sai na montagem; abaix
 | Coisa "flutuando" na filmagem real (v1.2) | não acompanha a câmera | foto-guia feita sobre o quadro real, câmera travada e colagem alinhada ao cenário (16.1 B) |
 
 Crédito: tabela estudada em `0xadvait/ai-video-skill` (MIT, `reference/failure-modes.md`, lida em quarentena em 21/12/2026) e reescrita na casa.
-
-### 14.2 O que os clipes da casa ensinaram (21 a 29/12/2026, desde a v1.4)
-
-**De um clipe de peça impressa em 3D (15 s, 4 tomadas, grátis, 20 de 25)**
-- **"Sem letras" não basta perto de máquina, tela e embalagem.** O modelo inventa adesivo. Peça a superfície lisa ("plain unbranded smooth black surface, no stickers, no labels, no screen in view") ou enquadre sem ela.
-- **Ação pequena em 3 segundos não sai.** Uma ação por tomada, grande e lenta.
-- **O som do Canva veio baixo** (-23,5 LUFS). Normalize para -14 LUFS antes de postar.
-- O kit não tinha visto os 3 cortes, porque as cenas tinham a mesma paleta. Desde a v1.4 o `conferir` soma o detector do ffmpeg (`scdet`) e acha os três.
-
-**Vídeo que parece filmado no celular (visual aprovado por ele em 28/12)**
-- A foto inicial manda: dia nublado, luz sem estúdio, pele com textura.
-- Ordem que funcionou: vídeo (Wan 2.2) → rosto → aumento 2x (SeedVR2) → cor 26% mais fraca e contraste menor → 32 quadros por segundo (FILM) → grão 0,012.
-- **Vulto no rosto** vinha do aumento em blocos de 1 quadro. Blocos de 33 quadros com emenda de 3 resolveram.
-
-**Vídeo de 30 segundos**
-- Cenas de 5 segundos com corte, cada uma a partir da própria foto, seguraram rosto, roupa e lugar iguais nas 6 cenas. 60 segundos e tomada única não foram testados.
-- **Uma referência por foto de cena.** Rosto colado leva borda larga e a cor da cena, senão fica risco na testa.
-- Plano aberto perde o rosto: conte a história da cintura ou do joelho para cima.
-
-**Personagem treinada (LoRA)**
-- Só personagem adulta criada por IA, desenho, mascote ou produto da casa. Nunca pessoa real, nunca material sexual, nunca foto de roupa de banho no treino.
-- 12 a 25 fotos variadas. A nota de rosto subiu de 60 para 69 entre 1.800 e 2.800 passos, e as fotos originais entre si dão perto de 70: dali em diante treinar mais quase não ajuda.
-- Não treine com foto que a própria LoRA fez. Traço único (pinta, cicatriz) descrito em texto se espalha pelo rosto.
 
 ---
 
@@ -331,7 +310,7 @@ Crédito: tabela estudada em `0xadvait/ai-video-skill` (MIT, `reference/failure-
 | **OpenArt pelo MCP** (já conectada; plano Starter) | a rota do dia a dia: todos os modelos do roteador, mais as ferramentas de vídeo (trocar fundo, reluz, dublar, sons a partir do vídeo, redimensionar) | perguntar projeto e pasta antes da 1ª geração; `openart_model_cost` antes do OK; saldo antes e depois |
 | **Estúdio de Vídeo** (repo `videomaker`) | quando o pedido é do estúdio (limite do dia, pastas, compartilhar): MiniMax H3, Venice (Wan 2.7), GPT Image; Grok Imagine e HappyHorse quando o PR #13 entrar | as chaves são do estúdio; o estúdio tem os próprios limites e regras |
 | **Higgsfield oficial pelo MCP** (`https://mcp.higgsfield.ai/mcp`, conector personalizado do Claude) | só se o Matheus assinar um plano pago: Marketing Studio, Soul ID, presets de câmera e efeitos do próprio Higgsfield | exige plano pago e toda geração pelo MCP gasta crédito (a ilimitada do site não vale); decisão dele; as skills e a CLI do Higgsfield foram BLOQUEADAS pelo DIÓGENES (instalação por `curl ... \| sh`) |
-| **ElevenLabs** (conectado) | narração, efeito sonoro e música da montagem; vídeo da ElevenLabs só se for o melhor caminho para a tomada | `estimate_only` antes de vídeo; regra de crédito pago |
+| **ElevenLabs** (conectado) | narração, efeito sonoro e música da montagem; **vídeo de produto com foto-chave, caminho provado na casa em 24/11/2026 (16.2)** | `estimate_only` antes de vídeo; regra de crédito pago |
 | **Local, sem GPU** | nada de geração; só o kit (montar, plano, conferir, juntar) | o ambiente da nuvem não tem placa de vídeo |
 
 **Equivalência com o Higgsfield** (o que o Matheus vê lá e onde fazemos aqui): presets de câmera = `camera.json` + `montar`; apps e VFX = `efeitos.json`; Soul ID e personagem = seção 12 com Kling 4.0 ou Seedance; Lipsync = modo E (Veo 3.1, Seedance) ou narração na montagem; Marketing Studio (UGC, unboxing, vitrine de produto, review, comercial de TV, provador) = modos C, E e F com a ÍRIS dirigindo e a regra do inegociável 4; plano de filmagem = Smart Shot; Relight e trocar fundo = ferramentas de vídeo da OpenArt; preditor de viral = não temos e não fingimos ter (o gancho é da ÍRIS, da NYX e do HERGÉ, e o teste é o post real).
@@ -357,24 +336,30 @@ Crédito: tabela estudada em `0xadvait/ai-video-skill` (MIT, `reference/failure-
 
 **Em teste, ainda não use em vídeo para postar:** gerar imagem na própria nuvem, sem placa de vídeo (FLUX 3 Klein no ComfyUI, cerca de 4 min por imagem em 30/12/2026). Serve para rascunho sem crédito. A licença comercial do modelo e o vídeo local ainda não foram conferidos.
 
-### 16.2 Grátis e barato antes do crédito (desde a v1.4)
+### 16.2 Anúncio curto de produto pela ElevenLabs (provado em 24/11/2026; desde a v1.4)
 
-| Rota | Serve para | Cuidado |
-| :---- | :---- | :---- |
-| **Canva, motor H3 Max** (`create-video`) | O **rascunho grátis** da casa: obedeceu 4 cortes no tempo pedido, 15 s em 9:16 com som | Usa o limite de IA do plano. O motor Seedance do Canva pode comer o limite do mês: só com OK |
-| **Kaggle, placa T4 grátis** | Modelo aberto (Wan 2.2 5B, imagem, voz), perto de 30 horas por semana | A fila levou de 8 minutos a mais de 1 hora; nada adulto; pessoa real só com autorização; confira os termos antes de uso repetido. Só a foto foi provada na rodada de 29/12: vídeo e voz ainda não |
-| **Placa alugada por hora** | Lote grande com modelo que a T4 não aguenta | Um teto em dólar aprovado; escolher máquina com internet rápida (o download do modelo também é cobrado); **guardar os resultados antes de apagar**, e apagar no fim: parada também cobra |
+Caso: anúncio de Natal da MACAJU, 15 s, 3 cenas, pedido como *"nível Minimax"*, com imagens bem realistas e um vídeo coeso.
 
-- **Teste a montagem antes de gastar a fila:** a conferência do próprio ComfyUI pega nó que falta, ligação errada, campo vazio e modelo inexistente sem usar placa.
-- O Kaggle **desfaz o .zip** do conjunto de dados: o programa precisa aceitar a pasta aberta e o zip.
-- Licença do **modelo**, não só do programa: há modelo aberto que não pode ser usado em peça vendida. O MURDOCK confere.
-- Montar no PC e renderizar fora é a escolha dele. Não deixe ComfyUI nem painel abertos no PC sem uso.
+1. **Foto-chave por cena** no GPT Image 2, em 9:16, com o rótulo do produto descrito em palavras (a letra fina se confere na foto; ilegível, refaz a foto).
+2. **Olhar as fotos juntas** (luz, lugar, estado do produto) e só então animar.
+3. **Imagem em vídeo** no MiniMax H3 Max, 768p, 6 s por cena, com "no music" no prompt.
+4. **Trilha** instrumental à parte (Eleven Music v2.5), 15 s.
+5. **Textos, logo e montagem em código** (MÉLIÈS), com a fonte da marca. Mudar preço, frase ou formato não gera nada de novo e não gasta crédito.
+
+| Item | Créditos (24/11/2026) |
+| :---- | :---- |
+| Imagem 2K em qualidade alta | perto de 1.040 cada |
+| Vídeo de 6 s em 768p | perto de 2.180 cada |
+| Música de 15 s | perto de 225 |
+| **Anúncio inteiro, com as tentativas** | **perto de 15 mil**, metade do mês do plano Starter (perto de 30 mil) |
+
+Reconfira o preço com `estimate_only` antes do OK. Se o ambiente não deixar baixar de `elevenlabsusercontent.com`, o arquivo se baixa no computador do Matheus e volta para a conversa; confira isso **antes** de gastar.
 
 ---
 
 ## 17. O KIT (`kit/morfeu.py`, Python 3 + ffmpeg)
 
-`receitas`, `ver <id>`, `sugerir --emocao|--genero`, `montar`, `plano`, `conferir`, `licao`, `licoes`, `juntar` e `--testar` (567 conferências, sem rede e sem crédito). O detalhe de cada comando está em `kit/LEIA-ME.md`. O kit **não gera nada**: devolve o prompt e os parâmetros com os nomes do formulário da OpenArt, que o MORFEU passa à ferramenta só depois do OK. Mudança no kit ou numa receita só entra com o `--testar` passando.
+`receitas`, `ver <id>`, `sugerir --emocao|--genero`, `montar`, `plano`, `conferir`, `licao`, `licoes`, `juntar` e `--testar` (565 conferências, sem rede e sem crédito). O detalhe de cada comando está em `kit/LEIA-ME.md`. O kit **não gera nada**: devolve o prompt e os parâmetros com os nomes do formulário da OpenArt, que o MORFEU passa à ferramenta só depois do OK. Mudança no kit ou numa receita só entra com o `--testar` passando.
 
 ---
 
@@ -388,6 +373,8 @@ Crédito: tabela estudada em `0xadvait/ai-video-skill` (MIT, `reference/failure-
 6. Tomada que falhou não se refaz sem novo OK, a não ser que o OK já tenha incluído uma refação com número.
 7. **O pedido do vídeo não é o OK do gasto (desde a v1.2).** Em 21/12/2026, 382 créditos foram gastos antes de alguém ler esta seção: o Matheus tinha pedido o vídeo, não aprovado o número. "Usa o MORFEU" e "faz esse vídeo" pedem o plano com o número; só "pode gastar" gasta.
 8. **Baixar o que já foi pago:** se `cdn.openart.ai` estiver bloqueado na rede, o mesmo arquivo costuma abrir em `storage.googleapis.com/cdn.openart.ai/...`. Nunca gere de novo por não conseguir baixar.
+
+- **Conte a tentativa (desde a v1.4).** No anúncio de Natal, 3 cenas certas de primeira dariam perto de 10 mil créditos; saíram perto de 15 mil. Ao dar o número, some uma folga para refazer foto (barata), e não vídeo (caro).
 
 ---
 

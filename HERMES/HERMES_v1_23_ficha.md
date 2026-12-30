@@ -1,25 +1,24 @@
-# HERMES v1.22 · Ficha, manifesto, mudanças e pontos em aberto
+# HERMES v1.23 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.22 (2026-12-30).** É a ficha da v1.21 copiada inteira, mais esta seção 0 do topo. O que valia na v1.21 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.23 (2026-12-30).** É a ficha da v1.21 copiada inteira, mais esta seção 0 do topo. O que valia na v1.21 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.21 para a v1.22 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.21 para a v1.23 (2026-12-30), manifesto e pontos
 
-**Pedido.** Varredura dos aprendizados do projeto (DÉDALO v1.46, seção 15.4), a pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.62, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.22 e a nota de 30/12/2026. |
-| 9.6 | Seção nova: Google Pesquisa para serviço (desde a v1.22). |
-| 13.4 | Seção nova: SaaS pequeno que "não dá resultado": olhar o sinal antes do criativo (desde a v1.22). |
+| Linha 3 e nota de calibragem | Versão 1.23 e a nota de 30/12/2026. |
+| 9.6 (nova) | Rascunho no Gerenciador: o que a Meta liga sozinha e o que trava. |
+| 17 | Item 22 da auto-revisão. |
 
-**Manifesto.** `HERMES/HERMES_v1_22.md` (167669 bytes, 993 linhas, SHA-256 `3f22deb8fcc770c7`), feita a partir de `HERMES/HERMES_v1_21.md` (162497 bytes, SHA-256 `3bd24cc4bb496e16`). Nada apagado.
+**Manifesto.** `HERMES/HERMES_v1_23.md` (164923 bytes, 960 linhas, SHA-256 `c86d7226fa3e64a9`), feita a partir de `HERMES/HERMES_v1_21.md` (162497 bytes, 947 linhas, SHA-256 `3bd24cc4bb496e16`); nada apagado (só a linha da versão foi trocada).
 
-- *Hipótese desta versão:* campanha de Google sai com conta, negativas e regra de parada sem o DÉDALO montar do zero.
-- *Como vamos saber:* a primeira campanha de Pesquisa no ar: custo por conversa contra o máximo calculado.
+- *Hipótese desta versão:* nenhum anúncio do Matheus sai com texto, botão ou efeito que ele não aprovou.
+- *Como vamos saber:* na primeira campanha publicada, comparando o anúncio no ar com a peça aprovada.
 - *Resultado:* sem dado ainda (30/12/2026).
-- *Quando rever:* se em 60 dias houver duas campanhas de Google rodando, avaliar um agente próprio.
 
-**Estado.** Estável, não validada (a bateria não rodou de novo; conferência de perda e estrutura por script).
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
