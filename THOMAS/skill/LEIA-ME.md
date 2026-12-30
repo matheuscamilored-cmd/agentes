@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.56 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_56_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.58 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_58_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_56_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_58_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -75,3 +75,5 @@ Conferência da v6.54 (30/12/2026): documento principal 1515 de 1515 linhas, bib
 Conferência da v6.55 (30/12/2026): documento principal 1522 de 1522 linhas, biblioteca 574 de 574, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.54 (lições do bot do Telegram com Pix: seção 14 e biblioteca 36.1, 36.4 e 36.5).
 
 Conferência da v6.56 (30/12/2026): documento principal 1542 de 1542 linhas, biblioteca 589 de 589, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.55 (o que a loja E2C3D ensinou: seção 12, item 46 da 25 e biblioteca).
+
+Conferência da v6.58 (30/12/2026): documento principal 1553 de 1553 linhas, biblioteca 597 de 597, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.56 (lições da Central de Lojas de 13/11 a 30/12/2026).

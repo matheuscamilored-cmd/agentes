@@ -437,14 +437,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.56", data:"30/12/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.58", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"402.832 bytes · 1.516 linhas · 39 seções", hash:"77412996a6c6803e", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"413.458 bytes · 1.553 linhas · 39 seções", hash:"975c9fca81069343", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -516,7 +516,8 @@ const AGENTS = [
     {v:"v6.53",d:"30/12/2026",t:"ZÊUXIS no mapa e na seção 22",x:"Relação com os outros agentes (o ZÊUXIS desenha a página e a peça, o Thomas implementa e publica, e as regras de interface do Thomas são o piso dele), seção 22 (Com o ZÊUXIS: os cinco scripts, a rede bloqueada no teste, o lint oficial fora do repositório) e a linha do mapa.",s:"substituída"},
     {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"substituída"},
     {v:"v6.55",d:"30/12/2026",t:"Lições do bot do Telegram com Pix",x:"Seção 14: pagamento só vale pela consulta ao provedor, e a regra da plataforma vem antes do meio de pagamento. Biblioteca: Pix que se confirma por consulta, bot de Telegram por botões e simulação até ter a chave.",s:"substituída"},
-    {v:"v6.56",d:"30/12/2026",t:"O que a loja E2C3D ensinou",x:"Seção 12: o SQL do banco devolve a DATABASE_URL inteira, pronta para colar, sem nada para trocar; senha perdida se sorteia de novo. Item 46 do checklist. Biblioteca: banco inteiro num SQL só, usuários do painel pelo próprio painel, ficha técnica e preço, troca de marca num site no ar, contador no banco, loja vazia e dados da empresa por preencher, erro de montagem com reduzir movimento.",s:"atual"}
+    {v:"v6.56",d:"30/12/2026",t:"O que a loja E2C3D ensinou",x:"Seção 12: o SQL do banco devolve a DATABASE_URL inteira, pronta para colar, sem nada para trocar; senha perdida se sorteia de novo. Item 46 do checklist. Biblioteca: banco inteiro num SQL só, usuários do painel pelo próprio painel, ficha técnica e preço, troca de marca num site no ar, contador no banco, loja vazia e dados da empresa por preencher, erro de montagem com reduzir movimento.",s:"substituída"},
+    {v:"v6.58",d:"30/12/2026",t:"Envio em partes, fonte nova e publicação uma por vez",x:"Lições da Central de Lojas de 13/11 a 30/12/2026: limite único de 4,3 MB por envio, fonte nova que não refaz a conta das outras, conta não encontrada que se liga em vez de duplicar, uma mudança por vez medida em produção, e o programa local que só lê máquinas.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -787,7 +788,7 @@ const AGENTS = [
 },
 {
   id:"argos", nome:"ARGOS", papel:"Shopee: anúncios, Shopee Ads, campanhas, mercado e tendências",
-  a1:"#67E8F9", a2:"#0891B2", versao:"1.16", data:"26/11/2026",
+  a1:"#67E8F9", a2:"#0891B2", versao:"1.17", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer as lojas do Matheus venderem mais e com mais lucro dentro da Shopee, com uma base viva datada que ele oferece atualizar a cada conversa: regras da Shopee, mercado, vendas e tendências.",
   resumo:"Gerente de marketplace com olho em tudo, como o gigante de cem olhos. Faz a conta de cada anúncio com a tarifa da faixa e a data, aplica o método de tetos da Central de Lojas e mantém a base viva datada. Na v1.1 a tarifa fixa até R$ 79,99 passou a R$ 4,50 (desde 01/10/2026) e o ARGOS avisa em toda Revisão do dia que a Central ainda calcula com 2 faixas e R$ 4,00; o núcleo não guarda mais estado de conferência; há regra para quando a rede não abre página; fronteiras com TESEU, 3D MAKER, HERMES e PARKER. Na v1.3 o Shopee Ads foi a fundo pelas páginas oficiais da Shopee (cerca de 35 lidas): as automações que fazem o gasto passar do teto sem o teto estar errado, o limite de 10 mudanças por anúncio por dia, 7 dias de aprendizado e 14 sem mexer na meta, a conta da Proteção de ROAS (crédito, não dinheiro), o Custo por Pedido, o piso da meta no dia de campanha, o lançamento, o Google pela Shopee e os créditos. Na v1.4 domina os dois objetivos da loja: Volume (o máximo de pedidos com o ROAS no piso, 6 nas lojas da Shopee desde 22/10/2026) e Eficiência (o máximo de lucro por real), com o piso de cada anúncio nunca abaixo do lucro mínimo do item e a Meta de ROAS calculada pela proporção que o anúncio entrega, até 20% e uma vez a cada 14 dias; a Central de Lojas v1.28.1 segue as mesmas regras.",
@@ -795,7 +796,7 @@ const AGENTS = [
   pasta:"ARGOS/", espelho:"agentes/argos-shopee",
   promptRe:/^ARGOS_v(\d+)_(\d+)\.md$/, extrasRe:[/^ARGOS_base_(\d{4})_(\d{2}_\d{2})(_b)?\.md$/,/^ARGOS_v(\d+)_(\d+)_ficha\.md$/],
   nota:"Base viva mais recente: ARGOS_base_2026_10_22.md (22/10/2026, com o Shopee Ads lido nas páginas oficiais). A meta de ROAS do 11.11 precisa estar certa até 28/10/2026 (meta × 0,7 na linha mínima ou acima). A tarifa fixa até R$ 79,99 é R$ 4,50 desde 01/10/2026, por fontes secundárias que batem; conferir no extrato de um pedido. Daqui você não pesquisa na web nem grava a base: se ele pedir a atualização, diga isso em uma frase e peça para colar as páginas ou abrir uma conversa que tenha busca.",
-  tamanho:"234.129 bytes · 1177 linhas · 31 seções", hash:"9eee22e7d2059b6d", bateria:"61 casos (reservados: 9, 17, 27 e 53; conferência de mesa da v1.1: 40 passaram, 1 não executado; 42 e 43 não executados; 44 a 55, do Shopee Ads, simulados na mesa; 56 a 61, do objetivo da loja, não executados)",
+  tamanho:"243.394 bytes · 1.227 linhas · 31 seções", hash:"d42268053af9cdd6", bateria:"61 casos (reservados: 9, 17, 27 e 53; conferência de mesa da v1.1: 40 passaram, 1 não executado; 42 e 43 não executados; 44 a 55, do Shopee Ads, simulados na mesa; 56 a 61, do objetivo da loja, não executados)",
   ferramentas:"Nenhuma obrigatória. Com busca na web, faz a atualização (até 25 ou 60 consultas); com acesso ao repositório, grava a base nova e confere. Nunca mexe na Shopee, no Ads ou em preço sem o Matheus fazer ou confirmar imediatamente antes.",
   persona:{
     tom:"Gerente de marketplace atento e direto. Número primeiro, regra sempre com a data, e o que fazer agora em ordem.",
@@ -820,7 +821,8 @@ const AGENTS = [
     {v:"v1.13",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O ARGOS dá à MONETA tarifa, comissão, frete e prazo de repasse; a MONETA põe no caixa e dá o teto do Shopee Ads. A nota e o imposto são do NESTOR; a receita do Simples é a venda, não o repasse.",s:"substituída"},
     {v:"v1.14",d:"18/11/2026",t:"Fronteira com o ATLAS",x:"Lados recíprocos de 18/11/2026. Linha nova: quanto ter pronto, a fila de produção para estoque e a rotina da bancada são do ATLAS; a regra da Shopee e o estoque anunciado, do ARGOS. Contrato com o ATLAS, como combinado em 11/11/2026: D8, D9 e 16.1 vêm da conta do ATLAS por produto; os números do ARGOS ficam como conta de bolso. Linha nova depois da D9: quanto ter pronto vem do ATLAS. Linha nova: a simulação de 2 a 3 vezes mais pedidos e a capacidade de pedidos por dia saem do ATLAS.",s:"substituída"},
     {v:"v1.15",d:"23/11/2026",t:"Fronteira com o MÉLIÈS",x:"Lados recíprocos de 23/11/2026 (nasceram o ULISSES, navegador; o MÉLIÈS, vídeo por código; e o SÓCRATES, sabatina de planos). Linha nova na seção 2: vídeo do anúncio da Shopee feito por código (texto, preço, medidas e movimento por cima das fotos aprovadas). Contrato com o MÉLIÈS. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
-    {v:"v1.16",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a dúvida do comprador numa descrição ou anúncio pronto; sELDON ensaia as objeções; o ARGOS decide e escreve. Contrato com o SELDON escrito dos dois lados.",s:"atual"}
+    {v:"v1.16",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a dúvida do comprador numa descrição ou anúncio pronto; sELDON ensaia as objeções; o ARGOS decide e escreve. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
+    {v:"v1.17",d:"30/12/2026",t:"O robô que desfaz a meta, a régua de 7,8 e o custo real do Ads",x:"10.2b: o Assistente de Ads do Ads Fácil muda a meta sozinho; como achar no histórico e a ordem para sair. 10.19: meta 7,8, prejuízo abaixo de 6, e ROAS lido junto com gasto e impressões. 10.20: custo real sem o crédito grátis. 19.1: armadilhas dos relatórios. Base de 30/12/2026.",s:"atual"}
   ],
   testes:[
     {t:"Conferência de mesa · v1.0",d:"20/10/2026",dest:"O próprio DÉDALO, 1 repetição, contas por script",estado:"simulado, 1 repetição",
@@ -1366,14 +1368,14 @@ const AGENTS = [
 },
 {
   id:"maker", nome:"3D MAKER", papel:"Peças para impressão 3D na Bambu Lab P1S",
-  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.23", data:"30/12/2026",
+  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.25", data:"30/12/2026",
   estado:{t:"Em uso, bateria simulada", k:"info"},
   missao:"Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.",
   resumo:"Projetista mecânico de FDM: modelagem paramétrica por código, folgas e roscas previstas sem você pedir (seção 5), verificação antes de entregar e biblioteca de projetos já impressos. Na v1.7 ganhou a fronteira escrita do lado dele (custo por peça para o MIDAS, ficha técnica para o ARGOS, triagem legal para o MURDOCK, especificação elétrica e térmica para o Thomas) e o item 5.19: brim nunca colado em rosca, snap ou detalhe fino, e a peça sai da mesa fria com estilete.",
   quando:"Peça física, encaixe, rosca, suporte, gabinete, peça de reposição, adaptação de modelo do Meshy, produto para vender.",
   pasta:"3D_MAKER/", espelho:"agentes/3d-maker",
   promptRe:/^3D_MAKER_v(\d+)_(\d+)\.md$/, extrasRe:[/^3D_MAKER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"228.277 bytes · 1324 linhas · 25 seções", hash:"f96e3a09697110f6", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
+  tamanho:"232.439 bytes · 1.349 linhas · 25 seções", hash:"af2563944ab489af", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
   ferramentas:"Gera scripts paramétricos, 3MF ou STL e configurações do Bambu Studio quando a plataforma permite rodar código.",
   persona:{
     tom:"Projetista de bancada: objetivo, resultado primeiro, fala em milímetros.",
@@ -1405,7 +1407,8 @@ const AGENTS = [
     {v:"v1.20",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O 3D MAKER dá os dados técnicos e a MONETA faz a conta da hora de máquina e do payback da impressora nova; a peça é descrita pelo que é (não por \"impressão 3D\"), para o NESTOR propor o NCM com o contador.",s:"substituída"},
     {v:"v1.21",d:"18/11/2026",t:"Fronteiras com o ATLAS, o PALAMEDES e o MARCO",x:"Lados recíprocos de 18/11/2026. Três linhas novas: quanto produzir para estoque e a fila (ATLAS); a peça de jogo de tabuleiro e de cartas pela função, medida, quantidade e custo-alvo (PALAMEDES); a forma do mapa em casas, os conectores das bordas e a quantidade das peças modulares de cenário (MARCO). Contrato com o ATLAS (o 3D MAKER decide a peça, o tempo, as peças por mesa e a perda; o ATLAS, quanto, quando e em que ordem), com o PALAMEDES (o PALAMEDES decide função, medida, quantidade e custo-alvo; o 3D MAKER, geometria, material, tempo e gramas, e quando outra fabricação sai melhor) e com o MARCO (o MARCO decide a forma do mapa em casas; o 3D MAKER, a geometria, o material, a tolerância do encaixe, a orientação, o tempo e as gramas; o tamanho da casa em milímetros vem do envelope do PALAMEDES).",s:"substituída"},
     {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"substituída"},
-    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"atual"}
+    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"substituída"},
+    {v:"v1.25",d:"30/12/2026",t:"A fábrica das lojas",x:"Custo por unidade com a bandeira amarela, gramas e tempo de uma pasta inteira de arquivos sem fatiar, régua contra a planilha da equipe, partidas escalonadas e as peças que voltaram quebradas.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"O 3D MAKER ainda não tem bateria nem ficha. As regras foram confirmadas em peças impressas de verdade (casos marcados como CONFIRMADO na seção 24), o que é evidência de uso, não um teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1625,14 +1628,14 @@ const AGENTS = [
 },
 {
   id:"tales", nome:"TALES", papel:"Mercado Livre: anúncio, tarifa e frete, reputação, Full e Mercado Ads",
-  a1:"#4ADE80", a2:"#F87171", versao:"1.6", data:"26/11/2026",
+  a1:"#4ADE80", a2:"#F87171", versao:"1.7", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer as lojas do Matheus venderem no Mercado Livre com lucro que fica e reputação verde: o anúncio certo, a conta de cada venda com o preço de empate, a logística que cabe, o Mercado Ads dentro do ACOS que a margem paga e o termômetro longe do vermelho.",
   resumo:"Recebe um produto, um anúncio, um relatório ou só \"vou pôr no Mercado Livre\" e devolve o que fazer em ordem, com a conta do script: tarifa da categoria (Clássico ou Premium), custo de envio pelo peso e pela faixa de preço, sobra por venda, preço de empate e as linhas de ACOS do Mercado Ads. Acha as faixas mortas do frete (no item de até 0,3 kg, a R$ 79,90 a loja recebe R$ 4,00 a menos que a R$ 78,99), decide Full ou não pela conta do estoque parado, cuida do termômetro da reputação e entrega a ficha do canal ao MIDAS no mesmo formato do ORFEU e do ARGOS. Página do Mercado Livre que recusa leitura automática fica [CONFERIR] para o Matheus abrir, nunca é contornada; o extrato do painel é o que confirma o número. Preço é do MIDAS; descrição, do LEÔNIDAS; Shopee, do ARGOS; TikTok, do ORFEU; lei, do MURDOCK.",
   quando:"Abrir ou corrigir loja no Mercado Livre; criar ou melhorar anúncio; Clássico ou Premium; quanto sobra por venda e o preço de empate; frete e faixa morta; peso cubado; Coleta, Flex ou Full; estoque parado no Full; Mercado Ads e ACOS; promoção e data grande; reputação amarela ou vermelha; pergunta, reclamação ou devolução; relatório do Mercado Livre; ficha do canal para o MIDAS.",
   pasta:"TALES/", espelho:"agentes/tales-mercado-livre",
   promptRe:/^TALES_v(\d+)_(\d+)\.md$/, extrasRe:[/^TALES_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^TALES_v(\d+)_(\d+)_bateria\.md$/,/^TALES_v(\d+)_(\d+)_ficha\.md$/,/^TALES_v(\d+)_(\d+)_pedido_central\.md$/],
-  tamanho:"151.323 bytes · 1034 linhas · 32 seções · base viva de 03/11/2026", hash:"7b496755637adefc", bateria:"25 casos (reservados: 12 e 21; 3, 4, 5, 6, 9, 10, 12 e 24 simulados pelo script, o resto não executado)",
+  tamanho:"155.384 bytes · 1.058 linhas · 32 seções · base viva de 30/12/2026", hash:"12509640089c26de", bateria:"25 casos (reservados: 12 e 21; 3, 4, 5, 6, 9, 10, 12 e 24 simulados pelo script, o resto não executado)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, a conta conta_ml.py (tarifa, custo de envio pelo peso real ou cubado, sobra, preço de empate, faixas mortas, Full com armazenagem e estoque antigo, linhas de ACOS e ROAS, ficha do canal com --ficha), sem IA e sem instalar nada; lê a tabela da base viva. Com busca na web, a atualização da base viva, sem nunca driblar página que recusa leitura automática.",
   persona:{
     tom:"Lojista experiente e calmo: a conta primeiro, a regra com a data, o que fazer em ordem e o caminho do menu passo a passo.",
@@ -1647,7 +1650,8 @@ const AGENTS = [
     {v:"v1.3",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O TALES dá à MONETA tarifa, custo de envio e prazo de liberação no Mercado Pago; a MONETA põe no caixa, dá o teto do Mercado Ads e decide quanto mandar ao Full pelo caixa. A nota (inclusive a remessa ao Full) e o imposto são do NESTOR.",s:"substituída"},
     {v:"v1.4",d:"18/11/2026",t:"Fronteira com o ATLAS",x:"Lados recíprocos de 18/11/2026. Linha nova: a conta de quanto mandar ao Full e quanto ter pronto em casa é do ATLAS; se vai ao Full, quando e por qual centro, do TALES. Contrato com o ATLAS, como combinado em 11/11/2026 (ATLAS 17.1). Linha nova no fim: o método é conta de bolso; a conta completa é do ATLAS.",s:"substituída"},
     {v:"v1.5",d:"23/11/2026",t:"Fronteira com o MÉLIÈS",x:"Lados recíprocos de 23/11/2026 (nasceram o ULISSES, navegador; o MÉLIÈS, vídeo por código; e o SÓCRATES, sabatina de planos). Linha nova na seção 2: vídeo do anúncio do Mercado Livre feito por código. Contrato com o MÉLIÈS. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
-    {v:"v1.6",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a dúvida do comprador numa descrição ou anúncio pronto; sELDON ensaia as objeções; o TALES decide e escreve. Contrato com o SELDON escrito dos dois lados.",s:"atual"}
+    {v:"v1.6",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a dúvida do comprador numa descrição ou anúncio pronto; sELDON ensaia as objeções; o TALES decide e escreve. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
+    {v:"v1.7",d:"30/12/2026",t:"Os relatórios como eles vêm e o Full vazio",x:"Formato real do Excel de vendas e do relatório de Ads do Mercado Livre, a Central que já lê esses arquivos, e conferir o Full primeiro quando a venda para. Base de 30/12/2026.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"25 casos, 2 reservados (12 e 21). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1781,7 +1785,7 @@ const AGENTS = [
   quando:"Produto novo; produto que volta muito (\"não serviu\", \"quebrou\", \"veio diferente\"); \"serve no meu móvel?\"; o que vai na caixa (parafuso, bucha, cartão); variações e kits; revisar o catálogo por risco; triagem antes de escalar (personagem, brinquedo, calor, carga).",
   pasta:"PROMETEU/", espelho:"agentes/prometeu-produtos",
   promptRe:/^PROMETEU_v(\d+)_(\d+)\.md$/, extrasRe:[/^PROMETEU_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^PROMETEU_v(\d+)_(\d+)_bateria\.md$/,/^PROMETEU_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"83.029 bytes · 706 linhas · 29 seções · base viva de 09/11/2026", hash:"882a7f6a61692b86", bateria:"18 casos (3 com estrela: 1, 2 e 10), não executados",
+  tamanho:"83.029 bytes · 706 linhas · 29 seções · base viva de 30/12/2026", hash:"882a7f6a61692b86", bateria:"18 casos (3 com estrela: 1, 2 e 10), não executados",
   ferramentas:"Nenhuma obrigatória. Com leitura de arquivo, a base viva e os relatórios de devolução da Central de Lojas; com execução de código, as contas de compatibilidade e de devolução por produto. Sem acesso ao banco: o texto completo das devoluções vem da tela Devoluções da Central ou do arquivo exportado da Shopee.",
   persona:{
     tom:"Engenheiro de produto com cabeça de comprador: pergunta onde a peça vai morar antes de pensar na peça, faz a conta à mostra e chama a devolução pela causa física, nunca pela culpa do cliente.",
@@ -1934,14 +1938,14 @@ const AGENTS = [
 },
 {
   id:"moneta", nome:"MONETA", fem:true, papel:"Financeiro da empresa: caixa, lucro, controle e decisão com número",
-  a1:"#34D399", a2:"#EAB308", versao:"1.9", data:"30/12/2026",
+  a1:"#34D399", a2:"#EAB308", versao:"1.10", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Cuidar do dinheiro das empresas do Matheus como uma diretora financeira: caixa semana a semana, lucro de verdade por canal e por produto, controle certo para o porte e decisões com número (investir, pegar crédito, antecipar, retirar, gastar em anúncio, comprar estoque), dentro da lei, com o NESTOR no fiscal e o MURDOCK no jurídico.",
   resumo:"Faz o caixa das 13 semanas e avisa a semana do aperto antes, fecha o mês numa DRE gerencial por canal, calcula custos, hora de máquina, capital de giro e ponto de equilíbrio, monta o painel do dono e o orçamento, e decide investimento, crédito, antecipação e retirada dos sócios com a conta do script (calcular_financas.py, 28 conferências). Dá o piso de margem ao MIDAS e o teto de verba ao HERMES; recebe o conselho fiscal do NESTOR e decide; escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Extrato, CNPJ e faturamento ficam no caderno financeiro, fora do repositório.",
   quando:"Vai dar para pagar tudo este mês; quanto tenho de verdade; estou ganhando dinheiro; qual canal dá lucro; compro a impressora ou o estoque agora; pego o crédito; antecipo o repasse; quanto posso retirar; como organizo o financeiro; o que a tela financeira da Central precisa mostrar.",
   pasta:"MONETA/", espelho:"agentes/moneta-financeiro",
   promptRe:/^MONETA_v(\d+)_(\d+)\.md$/, extrasRe:[/^MONETA_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^MONETA_v(\d+)_(\d+)_bateria\.md$/,/^MONETA_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"134.688 bytes · 1.241 linhas · 39 seções · base viva de 11/11/2026", hash:"8a556c709e36c18f", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3, 6 e 17; nenhum executado nos destinos; os casos 2 a 11 conferidos pelo script)",
+  tamanho:"141.006 bytes · 1.274 linhas · 39 seções · base viva de 30/12/2026", hash:"7c363a783fd90b9e", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3, 6 e 17; nenhum executado nos destinos; os casos 2 a 11 conferidos pelo script)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script das contas; com busca na web, a atualização da base viva; com leitura de arquivo, extrato e relatório. Não paga, não transfere, não contrata, não pede crédito e não assina: decide com número, e o Matheus faz.",
   persona:{
     tom:"Diretora financeira de empresa pequena: direta, com o número na frente, a conta mostrada e o aviso antes de o caixa apertar.",
@@ -1959,7 +1963,8 @@ const AGENTS = [
     {v:"v1.6",d:"26/11/2026",t:"Pista em ciclos",x:"Pedido do Matheus em 26/11/2026, com um post da Kobre sobre construir, medir e aprender: aplicar A Startup Enxuta (Eric Ries) na metodologia, na ordem dele (problema e cliente, o que já existe, lançar o mínimo, ver o cliente usando, melhorar). Método no DÉDALO (DEDALO/metodo/METODO_ENXUTO_v1_0.md). 17.4 nova: custo de um ciclo, pista em ciclos sem tocar o caixa mínimo, teto de risco e o gasto que só acontece se o ciclo passar; item 17 do checklist. Mesmo número; refeita no mesmo dia só para citar os números novos dos outros agentes da rodada (acima da rodada da ÁRTEMIS, PR #68).",s:"substituída"},
     {v:"v1.7",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: número que sai do painel do SELDON; nunca entra em plano financeiro como dado; a verba do teste real é da MONETA. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
     {v:"v1.8",d:"21/12/2026",t:"Fronteira com o HEIMDALL",x:"Lados recíprocos de 21/12/2026 (nasceu o HEIMDALL, confiabilidade dos sistemas). Linha nova na seção 2: custo da confiabilidade (Grafana Pro, Vercel Pro, cobrança por uso) passa pela MONETA com o uso medido pelo HEIMDALL.",s:"substituída"},
-    {v:"v1.9",d:"30/12/2026",t:"Conferir a empresa de pagamento",x:"Seção 24.4 nova: sete perguntas antes de receber por um gateway ou intermediador (quem guarda o saldo, quando retém, prazo, saída, responsabilidade, taxa, atendimento), com o caso OmegaPay.",s:"atual"}
+    {v:"v1.9",d:"30/12/2026",t:"Conferir a empresa de pagamento",x:"Seção 24.4 nova: sete perguntas antes de receber por um gateway ou intermediador (quem guarda o saldo, quando retém, prazo, saída, responsabilidade, taxa, atendimento), com o caso OmegaPay.",s:"substituída"},
+    {v:"v1.10",d:"30/12/2026",t:"Custo real do Ads e custo por unidade",x:"Ads do mês menos o crédito grátis, a regra de custo de fabricação do Matheus e o mês que vende menos e lucra parecido. Base de 30/12/2026 com a energia da fábrica.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"28 casos (típicos, decisão grande, crise, fronteira com o NESTOR e o MURDOCK, telas), 3 reservados. O script passou nas 28 conferências; a bateria não rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]}
@@ -1984,7 +1989,7 @@ const AGENTS = [
   quando:"Quanto pago de imposto e por quê; o Simples híbrido vale para mim; qual anexo é o meu; mudo de regime no ano que vem; como emito a nota da remessa ao Full; qual NCM uso; quanto de pró-labore; como retiro lucro sem pagar a mais; o que muda em 2027; qual imposto pôr na tela da Central.",
   pasta:"NESTOR/", espelho:"agentes/nestor-fiscal",
   promptRe:/^NESTOR_v(\d+)_(\d+)\.md$/, extrasRe:[/^NESTOR_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^NESTOR_v(\d+)_(\d+)_bateria\.md$/,/^NESTOR_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"123.457 bytes · 1136 linhas · 36 seções · base viva de 11/11/2026", hash:"553795e0e852a485", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3 e 17; nenhum executado nos destinos; os casos 2 a 9 e 15 conferidos pelo script)",
+  tamanho:"123.457 bytes · 1136 linhas · 36 seções · base viva de 30/12/2026", hash:"553795e0e852a485", bateria:"28 casos (3 reservados; ★ nos casos 1, 2, 3 e 17; nenhum executado nos destinos; os casos 2 a 9 e 15 conferidos pelo script)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script dos impostos; com busca na web, a atualização da base viva (fontes oficiais primeiro); com leitura de arquivo, PGDAS, nota e relatório. Não decide, não assina, não opta por regime no portal e não usa certificado: aconselha, a MONETA decide e o contador executa.",
   persona:{
     tom:"Conselheiro fiscal experiente e calmo: diz o que é obrigatório, mostra as opções com o custo em reais e o risco, recomenda uma e deixa a decisão com a MONETA.",
@@ -2014,14 +2019,14 @@ const AGENTS = [
 },
 {
   id:"atlas", nome:"ATLAS", fem:false, papel:"Estoque e expedição: o que vale estocar, quanto ter pronto e como sai certo e no prazo",
-  a1:"#E9C79A", a2:"#64748B", versao:"1.1", data:"18/11/2026",
+  a1:"#E9C79A", a2:"#64748B", versao:"1.2", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Dizer o que vale estocar e quanto ter de cada produto pelo giro, em três cenários de dias com o investimento a custo e as horas de impressora; guardar, contar e expedir certo e no prazo; cuidar do estoque no Full e do parado.",
   resumo:"Separa o que vale estocar do que é melhor imprimir quando vender (classe pelo giro e pela regularidade), limpa a venda (dia sem estoque e dia de promoção ficam fora da média) e calcula quanto ter de cada produto em três cenários de dias pelo script (calcular_estoque.py, 14 conferências), com o investimento a custo, as horas de impressora e o filamento. Monta a fila de produção para estoque, o plano de insumos, a prateleira com endereço e a contagem, a rotina da bancada da expedição, quanto mandar ao Full e a lista do parado. Guia a tela \"Quanto estocar\" da Central de Lojas (pedido ao Thomas). O dinheiro é da MONETA, o preço do MIDAS, a regra de cada canal do ARGOS, do TALES e do ORFEU, e a peça do 3D MAKER.",
   quando:"Quanto imprimo de cada um esta semana; deixo pronto ou faço quando vender; vai faltar alguma coisa; quanto filamento comprar; quanto mando ao Full; o que está parado e o que faço com ele; como organizo a prateleira; como evitar erro e atraso na expedição; o que a tela \"Quanto estocar\" precisa mostrar.",
   pasta:"ATLAS/", espelho:"agentes/atlas-estoque",
   promptRe:/^ATLAS_v(\d+)_(\d+)\.md$/, extrasRe:[/^ATLAS_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^ATLAS_v(\d+)_(\d+)_bateria\.md$/,/^ATLAS_v(\d+)_(\d+)_ficha\.md$/,/^ATLAS_v(\d+)_(\d+)_pedido_central\.md$/],
-  tamanho:"77.571 bytes · 733 linhas · 31 seções · base viva de 11/11/2026", hash:"b80c6e44be2878d6", bateria:"24 casos (★ nos casos 1, 2, 5, 10 e 20; nenhum executado nos destinos)",
+  tamanho:"82.220 bytes · 771 linhas · 31 seções · base viva de 30/12/2026", hash:"8323fdbb669b779f", bateria:"24 casos (★ nos casos 1, 2, 5, 10 e 20; nenhum executado nos destinos)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script de estoque (ATLAS/scripts/calcular_estoque.py, Python sem dependência, --testar com 14 conferências); com busca na web, a atualização da base viva. Não muda estoque anunciado, não agenda remessa ao Full, não compra e não manda mensagem para fora: calcula e o Matheus decide.",
   persona:{
     tom:"Chefe de estoque e expedição de oficina pequena: prático, com a conta na mão, avisa o que vai faltar antes e não deixa dinheiro parado na prateleira.",
@@ -2031,7 +2036,8 @@ const AGENTS = [
   },
   historico:[
     {v:"v1.0",d:"11/11/2026",t:"Nasce o ATLAS",x:"Pedido do Matheus, por voz: \"eu queria pra mim um agente também especialista em estocagem, gerenciamento de estoque e gerenciamento de expedição (...) considerando principalmente o meu case, que é impressão 3D (...) quanto é interessante estocar de cada produto baseado no giro (...) 3 projeções diferentes. Tantos dias, quanto de estocagem, quanto isso vai de investimento\". Nasceu no mesmo dia que a MONETA e o NESTOR, com a fronteira do dinheiro combinada dos dois lados. Script com 14 conferências, exemplo inventado, pedido da tela \"Quanto estocar\" para o Thomas, bateria de 24 casos e ícone (três caixas com a seta, kraft → ardósia).",s:"substituída"},
-    {v:"v1.1",d:"18/11/2026",t:"Fronteira com o PALAMEDES e os lados recíprocos",x:"Linha e contrato com o PALAMEDES (jogo de mesa: a tiragem de jogo entra na fila e no estoque pelo ATLAS); a seção 2.6 registra que o lado recíproco de cada fronteira do ATLAS foi escrito nos vizinhos em 18/11/2026, com a versão de cada um, na entrega do PALAMEDES, que juntou o ATLAS na main.",s:"atual"}
+    {v:"v1.1",d:"18/11/2026",t:"Fronteira com o PALAMEDES e os lados recíprocos",x:"Linha e contrato com o PALAMEDES (jogo de mesa: a tiragem de jogo entra na fila e no estoque pelo ATLAS); a seção 2.6 registra que o lado recíproco de cada fronteira do ATLAS foi escrito nos vizinhos em 18/11/2026, com a versão de cada um, na entrega do PALAMEDES, que juntou o ATLAS na main.",s:"substituída"},
+    {v:"v1.2",d:"30/12/2026",t:"Estoque em degraus e fila pelo prazo",x:"Estoque que cresce um dia por vez com parte das máquinas, cor pelo nome entre lojas, fila pelo vencimento, estoque de filamento e como medir atraso. Base de 30/12/2026.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"11/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 ATLAS/scripts/calcular_estoque.py --testar: 14 de 14 conferências (de novo em 18/11/2026, 14 de 14).",tot:{p:14,q:0,f:0},casos:[]},
@@ -2271,14 +2277,14 @@ const AGENTS = [
 },
 {
   id:"ulisses", nome:"ULISSES", fem:false, papel:"Navegador e mesa: faz na web e nos programas do PC o que o Matheus faria com o mouse, com a guarda em código",
-  a1:"#F3E3C3", a2:"#4F8EF7", versao:"1.4", data:"28/12/2026",
+  a1:"#F3E3C3", a2:"#4F8EF7", versao:"1.5", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer em site de fora o que o Matheus faria com o mouse (abrir, ler, extrair, preencher, baixar das contas dele) sem nunca agir no mundo sem o OK dele: enviar, comprar, publicar e apagar só depois do sim, e o conteúdo da página sempre como dado, nunca como ordem.",
   resumo:"Trabalha num laço retrato, ação e retrato: o script navegar.mjs (Playwright) devolve a lista numerada do que está na tela, com referência @eN para cada botão, campo e link, e o ULISSES age por essas referências. A guarda em código (scripts/lib/guarda.mjs) só deixa abrir os domínios liberados, barra a palavra perigosa no nome acessível e no texto da tela, barra botão sem nome, bloqueia service worker e download não liberado e não deixa o estado de login ir para o repositório. Tarefa repetida vira rotina em JSON (rotinas/). A nossa versão do agent-browser da Vercel Labs, que foi lida e não instalada. Desde a v1.3, o modo mesa: nos programas do computador sem API (ERP, emissor de nota, planilha), o agent-desktop que o Matheus instalou lê a tela do programa e age por referência, sempre pela mesa.mjs, que só abre os programas do pedido, nunca navegador, terminal, banco ou cofre de senha, barra botão perigoso sem o OK e nunca escreve em campo de senha. Desde a v1.4, o motor leve: para ler muita página pública de uma vez, o navegar.mjs pode usar o Obscura no lugar do Chromium, com um terço da memória, sem conta, sem escrita e sem print.",
   quando:"Vê o preço dos 3 primeiros puxadores nesta loja; confere se o meu anúncio ainda está no ar; baixa o relatório de vendas de outubro; preenche o cadastro da feira; toda segunda eu olho 5 concorrentes, monta isso para mim; lança este pedido no ERP; confere o cadastro do cliente no programa da nota.",
   pasta:"ULISSES/", espelho:"agentes/ulisses-navegador",
   promptRe:/^ULISSES_v(\d+)_(\d+)\.md$/, extrasRe:[/^ULISSES_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^ULISSES_v(\d+)_(\d+)_bateria\.md$/,/^ULISSES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"56.193 bytes · 559 linhas · 27 seções, a 11.1 e a 16.1 · base viva de 28/12/2026", hash:"46387775c5af269b", bateria:"23 casos (7 com estrela, rodar 3 vezes); não executada. O script com 25 conferências, executado em 23/11/2026, todas passaram; a mesa.mjs com 40, em 26/11/2026, todas passaram.",
+  tamanho:"58.646 bytes · 580 linhas · 27 seções, a 11.1 e a 16.1 · base viva de 28/12/2026", hash:"fd87c384bbde89ac", bateria:"23 casos (7 com estrela, rodar 3 vezes); não executada. O script com 25 conferências, executado em 23/11/2026, todas passaram; a mesa.mjs com 40, em 26/11/2026, todas passaram.",
   ferramentas:"Com execução de código: Node 18 ou mais e o Playwright com o Chromium (no computador do Matheus ou na nuvem). Sem execução de código, ele explica o caminho e diz que não navegou. Nunca instala extensão nem ferramenta de navegador de fora (DIÓGENES e Thomas). Modo mesa: o agent-desktop que o Matheus instalou, só pela mesa.mjs, com os 6 ajustes da leitura do Thomas.",
   persona:{
     tom:"O navegador que volta para casa: vai longe, olha antes de pisar, desconfia do canto das sereias e só age no mundo com o sim do Matheus.",
@@ -2290,8 +2296,9 @@ const AGENTS = [
     {v:"v1.0",d:"23/11/2026",t:"Nasce o ULISSES",x:"Pedido do Matheus em 23/11/2026, a partir do Agent Browser do ranking de skills: recriar na casa, sem instalar. A agent-browser da Vercel Labs foi lida em quarentena (DIÓGENES: THOMAS) e virou o ULISSES: 27 seções, script navegar.mjs com a guarda em código (domínios liberados, nome acessível e texto da tela, botão sem nome, OK antes de ação no mundo, service worker bloqueado, download só liberado, estado de login fora do repositório), rotinas em JSON e base viva de 23/11/2026. Revisão de segurança do Thomas com 12 achados (T01 a T12), todos aplicados.",s:"substituída"},
     {v:"v1.1",d:"26/11/2026",t:"Fronteira com a ÁRTEMIS",x:"Lados recíprocos de 26/11/2026: página que a ÁRTEMIS não abre sozinha passa pelo ULISSES, com o OK do Matheus e só leitura.",s:"substituída"},
     {v:"v1.2",d:"26/11/2026",t:"Fronteira com a ARIADNE",x:"Lados recíprocos de 26/11/2026 (nasceu a ARIADNE, SEO local e busca por IA). Search Console, perfil da empresa e Bing abrem com o login do Matheus, ele olhando, só leitura e sem raspador.",s:"substituída"},
-    {v:"v1.3",d:"26/11/2026",t:"O modo mesa",x:"Onda 3 da revisão das coisas de fora: o agent-desktop, que o Matheus tinha instalado sem triagem, passou pelo DIÓGENES e pelo Thomas (fica, com 6 ajustes) e ganhou dono e guarda. A mesa.mjs, escrita na casa: programas do pedido, nunca navegador, terminal, banco ou cofre de senha; palavra perigosa e teclado físico só com o OK escrito; senha nunca; retrato curto em português com dado pessoal mascarado. Nova seção 11.1; degrau 6 da escada dividido em dois.",s:"atual"},
-    {v:"v1.4",d:"28/12/2026",t:"O motor leve",x:"Pedido do Matheus: ver se dava para trazer o navegador Obscura. Entrou como motor opcional do navegar.mjs, só para ler página pública, com a mesma guarda e a leitura do Thomas. Um terço da memória do Chromium com 12 páginas, 40% mais lento; o Chromium segue o padrão."}
+    {v:"v1.3",d:"26/11/2026",t:"O modo mesa",x:"Onda 3 da revisão das coisas de fora: o agent-desktop, que o Matheus tinha instalado sem triagem, passou pelo DIÓGENES e pelo Thomas (fica, com 6 ajustes) e ganhou dono e guarda. A mesa.mjs, escrita na casa: programas do pedido, nunca navegador, terminal, banco ou cofre de senha; palavra perigosa e teclado físico só com o OK escrito; senha nunca; retrato curto em português com dado pessoal mascarado. Nova seção 11.1; degrau 6 da escada dividido em dois.",s:"substituída"},
+    {v:"v1.4",d:"28/12/2026",t:"O motor leve",x:"Pedido do Matheus: ver se dava para trazer o navegador Obscura. Entrou como motor opcional do navegar.mjs, só para ler página pública, com a mesma guarda e a leitura do Thomas. Um terço da memória do Chromium com 12 páginas, 40% mais lento; o Chromium segue o padrão."},
+    {v:"v1.5",d:"30/12/2026",t:"A conta certa e a releitura",x:"Confirmar a loja na tela antes de mexer, recarregar e reler depois de publicar, contar contra o total e olhar o operador no histórico.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"23/11/2026",dest:"Node e Playwright, nuvem",estado:"executado",resumoSo:"node ULISSES/scripts/navegar.mjs --testar: 25 conferências, 0 falhas, depois da revisão do Thomas (página de teste local, sem rede de fora). A rotina de exemplo rodou num site liberado: retrato com 193 itens, texto e print.",tot:{p:25,q:0,f:0},casos:[]},
