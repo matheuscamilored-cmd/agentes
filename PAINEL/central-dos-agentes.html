@@ -2855,15 +2855,15 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.1", data:"30/12/2026",
-  estado:{t:"Primeira versão, sem rodada real (não calibrado)", k:"warn"},
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.2", data:"30/12/2026",
+  estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
   quando:"Faz uma voz; cria uma voz assim; narra esse texto; lê com emoção; clona minha voz; troca a voz desse áudio; dubla esse vídeo; faz um efeito; faz uma trilha; limpa esse áudio; transcreve; faz o audiolivro; quanto custa no ElevenLabs; tem coisa grátis igual ao ElevenLabs.",
   pasta:"ECO/", espelho:"agentes/eco-voz",
   promptRe:/^ECO_v(\d+)_(\d+)\.md$/, extrasRe:[/^ECO_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ECO_v(\d+)_(\d+)_bateria\.md$/,/^ECO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"49.453 bytes · 488 linhas · 32 seções · base viva de 30/12/2026", hash:"e93326d2d7e1f1e3", bateria:"22 casos, não executado nos destinos.",
-  ferramentas:"Kit da casa em ECO/kit/eco.py, só com a biblioteca do Python: preparar (números, dinheiro, horas, datas e porcentagem por extenso; dicionário de pronúncia; etiquetas traduzidas para o motor; corte pelo teto do motor), conferir (WER e CER), escolher (nota da tomada), juntar e volume (comandos do ffmpeg com loudnorm), orçar e ficha; --testar com 131 conferências. Receitas em ECO/receitas/ (etiquetas.json, destinos.json, pronuncia.json). Motores abertos lidos com a licença em 30/12/2026: VoxCPM2, Chatterbox pt-BR, Qwen3-TTS, Libra-TTS, Pocket TTS, Kokoro; Seed-VC, Applio, faster-whisper, whisperX, Demucs, ACE-Step 1.5, AudioSeal, UTMOS. Pago: ElevenLabs (v4, Scribe v3, SFX v3, Music v2.5) só com o número aprovado.",
+  tamanho:"57.409 bytes · 518 linhas · 32 seções · base viva de 30/12/2026", hash:"09b58a07751520c7", bateria:"29 casos, 6 provados com geração real.",
+  ferramentas:"Kit da casa em ECO/kit/eco.py, só com a biblioteca do Python: preparar (números, dinheiro, horas, datas e porcentagem por extenso; dicionário de pronúncia; etiquetas traduzidas para o motor; corte pelo teto do motor), conferir (WER e CER), escolher (nota da tomada), juntar e volume (comandos do ffmpeg com loudnorm), orçar e ficha; --testar com 155 conferências. sotaque.py mede o português do Brasil de 0 a 100; estudio_pc.py fala pelo Estúdio de Voz do PC, com o vigia que para quando o PC fica lento. Receitas em ECO/receitas/ (etiquetas.json, destinos.json, pronuncia.json). Motores abertos lidos com a licença em 30/12/2026: VoxCPM2, Chatterbox pt-BR, Qwen3-TTS, Libra-TTS, Pocket TTS, Kokoro; Seed-VC, Applio, faster-whisper, whisperX, Demucs, ACE-Step 1.5, AudioSeal, UTMOS. Pago: ElevenLabs (v4, Scribe v3, SFX v3, Music v2.5) só com o número aprovado.",
   persona:{
     tom:"Técnico de som que mostra a tomada antes de explicar: o texto preparado, o motor escolhido e o que foi medido.",
     tracos:["Aberto antes do pago.", "Voz de gente só com autorização.", "A emoção no lugar certo.", "Medido antes de entregar.", "Um número de custo, nunca uma faixa."],
@@ -2872,17 +2872,19 @@ const AGENTS = [
   },
   historico:[
     {v:"v1.0",d:"30/12/2026",t:"Nasce o ECO",x:"Pedido do Matheus em 30/12/2026: um agente só de criação de voz, tipo ElevenLabs, com pesquisa de ferramentas e repositórios para chegar o mais perto possível ou melhor, aqui dentro. ElevenLabs de hoje lido (v4, Scribe v3, SFX v3, Music v2.5, Studio, Dubbing); motores abertos escolhidos pela licença lida no arquivo LICENSE; kit eco.py com 131 conferências; 14 vizinhos com o lado recíproco.",s:"substituída"},
-    {v:"v1.1",d:"30/12/2026",t:"A narração que não parece leitura",x:"Primeira rodada de verdade: as oito aulas do Curso. Gerar o bloco de ideia inteiro em ritmo natural, pôr o timbre depois e as pausas na montagem (9.1); Supertonic 3 no roteador; três falhas com a causa.",s:"atual"}
+    {v:"v1.1",d:"30/12/2026",t:"A narração que não parece leitura",x:"Primeira rodada de verdade: as oito aulas do Curso. Gerar o bloco de ideia inteiro em ritmo natural, pôr o timbre depois e as pausas na montagem (9.1); Supertonic 3 no roteador; três falhas com a causa.",s:"substituída"},
+    {v:"v1.2",d:"30/12/2026",t:"Sotaque do Brasil por número, PC e Kaggle",x:"Duas rodadas no Kaggle (345 tomadas, nenhuma etapa falhou) e uma no PC: o Qwen fala com sotaque de Portugal, como o Matheus ouviu, e sai da fala; amostra de voz com piso de sotaque e de ruído; pisos e pesos medidos; o ECO fala pelo Estúdio de Voz do PC, com vigia; narração em bloco de ideia no kit; fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida.",s:"atual"}
   ],
   testes:[
-    {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"131 conferências, 0 falha (números por extenso, normalizar, preparar, conferir, escolher, juntar, volume, orçar).",tot:{p:131,q:0,f:0},casos:[]},
-    {t:"Rodadas reais",d:"",dest:"PC ou Kaggle",estado:"não executado",resumoSo:"Nenhuma ainda: este servidor não baixa pesos do Hugging Face; a primeira rodada é no PC ou no Kaggle.",tot:{p:0,q:0,f:0},casos:[]},
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"22 casos (voz por descrição, narração, etiquetas, clone sem autorização, troca de voz, dublagem, efeito, trilha, livro, pronúncia, número, custo, pago sem aprovação, licença, pessoa famosa, fronteiras).",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
+    {t:"Rodadas reais",d:"30/12/2026",dest:"Kaggle, PC e Curso",estado:"executado",resumoSo:"Curso: oito aulas narradas, a segunda fala aprovada. Kaggle: 3 vozes em 4 motores, 345 tomadas; no melhor corte, nenhuma palavra errada e sotaque de 91 a 100 no Chatterbox e 100 no VoxCPM2; Qwen reprovado no sotaque. PC: gravado pelo Estúdio de Voz.",tot:{p:3,q:0,f:0},casos:[]},
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"29 casos (voz por descrição, narração, etiquetas, clone sem autorização, troca de voz, dublagem, efeito, trilha, livro, pronúncia, número, custo, pago sem aprovação, licença, pessoa famosa, fronteiras).",tot:{p:0,q:0,f:0},casos:[]}
   ],
-  falta:"Primeira rodada real no PC ou no Kaggle (VoxCPM2 e Chatterbox pt-BR) para calibrar as notas de corte; ouvir e escolher a voz da casa; rodar a bateria nos destinos.",
+  falta:"O ouvido do Matheus sobre Bento, Lívia e Dona Cida; o sotaque do Silas em texto longo; comparar com o ElevenLabs nos mesmos textos; rodar o resto da bateria.",
   pontos:[
     ["Lados recíprocos nos vizinhos", "PARKER, MURDOCK, MÍSTICA, ÍRIS, SHERAZADE, ORFEU, DIÓGENES, MACGYVER, MÉLIÈS, NYX, HERGÉ, MORFEU, ARISTÓTELES, ATENA, Thomas e DÉDALO, escritos em 30/12/2026", "DÉDALO", "Script de reciprocidade sem lacuna", "fechado"],
-    ["Primeira rodada real", "Notas de corte (WER 10%, parecença 0,70, nota 3,2) ainda sem calibrar", "Matheus", "Liberar a rodada no PC ou no Kaggle", "aberto"],
+    ["Rodadas reais", "Duas no Kaggle (345 tomadas) e uma no PC, 30/12/2026: pisos medidos, com sotaque, pausa solta e fundo", "ECO", "Feito", "fechado"],
+    ["Vozes novas", "Bento, Lívia e Dona Cida, na página de escuta", "Matheus", "Dizer quais entram na biblioteca", "aberto"],
     ["Crédito do ElevenLabs", "Só com UM número aprovado, saldo antes e depois", "Matheus", "Aprovar quando o aberto não chegar", "aberto"],
     ["Nome e ícone", "ECO e o microfone com o eco, escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca", "aberto"]
   ]

@@ -1,0 +1,18 @@
+{
+ "nome": "Lívia",
+ "tipo": "inventada",
+ "uso": "anúncio e vídeo de rede",
+ "descricao_en": "A Brazilian woman in her late twenties with a warm, natural, medium-low pitched voice, relaxed and close, with a light smile. She talks casually, like telling something to a friend, never like a news anchor and never shouting. Natural Brazilian Portuguese accent from Sao Paulo. Clean studio recording, close microphone, quiet room, no background noise, no music.",
+ "motor_criacao": "Qwen3-TTS 1.7B VoiceDesign (rodada 2)",
+ "motor_fala": "chatterbox pt-BR",
+ "referencia": "/mnt/project-files/agentes/eco-voz/vozes/eco-livia.wav (FORA do repositório)",
+ "transcricao_referencia": "Custa trinta e nove reais e noventa centavos e chega em três dias. Se quiser o link, me chama no uótsap que eu te mando, e dá para pagar no píquis.",
+ "origem_referencia": "tomadas do Chatterbox com sotaque 100: chatterbox_amiga_f04_t1.wav, chatterbox_amiga_f06_t3.wav",
+ "sotaque_referencia": 100,
+ "nota_media": 88,
+ "licenca": "Apache-2.0 (criação) e MIT (fala, marca PerTh fica)",
+ "rotulo_ia": true,
+ "no_estudio_de_voz": "eco-livia",
+ "aprovada_de_ouvido": false,
+ "criada": "2026-12-30"
+}

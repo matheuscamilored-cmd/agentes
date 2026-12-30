@@ -1,0 +1,17 @@
+{
+ "nome": "Silas",
+ "tipo": "inventada",
+ "uso": "personagem de suspense e terror (foi o narrador do terror até 30/12/2026, 16h45)",
+ "descricao_en": "A sinister Brazilian man, about 40, speaking very close to the microphone in a low, cold, breathy, almost whispered voice. Menacing, slow, controlled, cruel. Native Brazilian Portuguese accent.",
+ "motor_criacao": "Qwen3-TTS 1.7B VoiceDesign (projeto \"Imagens e videos\")",
+ "motor_fala": "chatterbox pt-BR, exaggeration 0,7",
+ "referencia": "D:\\Estudio de Voz\\vozes\\m5-vilao\\ref.wav (no PC, FORA do repositório)",
+ "transcricao_referencia": "Oi, tudo bem? Senta aqui, que eu vou te contar uma história. Ela começa numa noite comum, numa rua igual à sua. Só que naquela noite, ninguém voltou pra casa.",
+ "sotaque_referencia": 0,
+ "observacao": "amostra com sotaque de Portugal; o conserto está no projeto \"Imagens e videos\". Até lá, frase curta e escolha pelo sotaque.",
+ "licenca": "Apache-2.0 (criação) e MIT (fala, marca PerTh fica)",
+ "rotulo_ia": true,
+ "no_estudio_de_voz": "m5-vilao",
+ "aprovada_de_ouvido": "30/12/2026: \"Gostei bastante dela\" (só no Chatterbox)",
+ "criada": "2026-12-30"
+}
