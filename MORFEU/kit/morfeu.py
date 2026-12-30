@@ -405,6 +405,13 @@ def quadros_cinza(clip, w=96, fps=8):
     return q[:n * w * h].reshape(n, h, w), fps
 
 
+def cortes_scdet(clip, limiar=10):
+    """Cortes pelo detector do ffmpeg (scdet). Pega o corte entre cenas da mesma paleta, que a diferença média não pega."""
+    out = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', clip, '-an', '-vf', f'scdet=threshold={limiar}',
+                          '-f', 'null', '-'], capture_output=True, text=True, errors='replace')
+    return [round(float(t), 2) for t in re.findall(r'lavfi\.scd\.time:\s*([\d.]+)', out.stderr)]
+
+
 def conferir(clip, esperado=None, saida=None):
     import numpy as np
     esperado = esperado or {}
@@ -435,6 +442,7 @@ def conferir(clip, esperado=None, saida=None):
     # corte que ninguém pediu
     limiar = max(30.0, 5 * med + 10)
     cortes = [round((i + 1) / fps, 2) for i, x in enumerate(dif) if x > limiar]
+    cortes = sorted(cortes + [t for t in cortes_scdet(clip) if all(abs(t - c) > 0.2 for c in cortes)])
     if cortes:
         (falhas if esperado.get('tomada_unica') else avisos).append(f'corte ou salto em {cortes} s')
     # piscar de luz (mais de 3 trocas fortes por segundo)
@@ -680,6 +688,15 @@ def testar():
         confere(any('não se mexe' in x for x in c['falhas']), 'clipe parado pego')
         c = conferir(corte, {'tomada_unica': True})
         confere(any('corte' in x for x in c['falhas']), f"corte pego ({c['cortes']}, mediana {c['movimento_mediano']})")
+        # corte entre duas cenas da mesma paleta: a diferença média não pega, o scdet pega
+        irmas = os.path.join(tmp, 'mesma_paleta.mp4')
+        subprocess.run(ff + ['-f', 'lavfi', '-i', 'testsrc2=s=360x640:r=24:d=2', '-f', 'lavfi', '-i',
+                             'testsrc2=s=360x640:r=24:d=2', '-filter_complex',
+                             '[1:v]hflip,vflip[b];[0:v][b]concat=n=2:v=1[v]', '-map', '[v]', '-c:v', 'libx264',
+                             '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', irmas], check=True)
+        c = conferir(irmas, {'tomada_unica': True})
+        confere(len(c['cortes']) == 1 and abs(c['cortes'][0] - 2) < 0.2, f"corte entre cenas parecidas pego uma vez só ({c['cortes']})")
+        confere(cortes_scdet(mov) == [], f'scdet não inventa corte em tomada única ({cortes_scdet(mov)})')
         c = conferir(mov, {'formato': '16:9'})
         confere(any('formato' in x for x in c['falhas']), 'formato errado pego')
         c = conferir(parado, {'som': True})

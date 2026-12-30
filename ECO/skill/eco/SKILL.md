@@ -183,7 +183,7 @@ Ordem de tentativa por tarefa. Pule o que a licença ou a máquina não deixam.
 | Dublagem | whisperX + Claude + Chatterbox/VoxCPM2 + Demucs | pyVideoTrans (GPL, só como programa) | — | ElevenLabs Dubbing |
 | Música | ACE-Step 1.5 | — | — | Eleven Music |
 | Efeito | acervo livre com licença por arquivo | Stable Audio Open (conferir licença para anúncio) | — | ElevenLabs SFX v3 |
-| Personagem fofo ou infantil em pt-BR, muitas falas, sem placa (desde a v1.1) | Supertonic 3 pelo `sherpa-onnx`, no processador, com a receita da 9.1 (**aprovado de ouvido em 30/12/2026**) | VoxCPM2 ou Qwen3-TTS por descrição (ainda não testados na casa) | — | ElevenLabs v4 |
+| Personagem fofo ou infantil em pt-BR, muitas falas, sem placa (desde a v1.1) | Supertonic 3 pelo `sherpa-onnx`, no processador, com a receita da 9.1 (**aprovado de ouvido em 30/12/2026**) | VoxCPM2 por descrição (testado com adulto em 30/12/2026; voz infantil ainda não) | — | ElevenLabs v4 |
 
 **Qwen3-TTS não fala em português na casa** até o Matheus aprovar um conserto do sotaque (30/12/2026, palavras dele: "por enquanto, usa só o" Chatterbox). Ele cria amostra, e só a que passa no sotaque.
 

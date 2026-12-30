@@ -15,7 +15,7 @@ Quem gera é a ferramenta (OpenArt MCP, Estúdio de Vídeo, Higgsfield MCP), sem
 | `licao --modelo --receita --nota N --licao "causa -> efeito" --prova "..."` | grava no `caderno/LICOES.md` (nota de 6 a 30) |
 | `licoes [--modelo ID] [--receita ID]` | lê o caderno filtrado (passo 0 do ciclo) |
 | `juntar a.mp4 b.mp4 --saida final.mp4 [--formato 9:16] [--trilha som.wav]` | junta normalizando tamanho, 30 fps e som; a trilha entra a -14 LUFS e corta no fim do vídeo |
-| `--testar` | 565 conferências sem rede e sem crédito (receitas, regras, preço, plano, conferidor com clipes sintéticos, juntar, caderno) |
+| `--testar` | 567 conferências sem rede e sem crédito (receitas, regras, preço, plano, conferidor com clipes sintéticos, juntar, caderno) |
 
 Exemplos:
 
