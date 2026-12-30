@@ -13,6 +13,10 @@ erro = False
 for a in agentes:
     if pedidos and a['slug'] not in pedidos: continue
     pasta = os.path.join(raiz, a['pasta'])
+    # limite do envio de skill no claude.ai: descrição com até 1024 caracteres e sem tag (sem '<')
+    if len(a['desc']) > 1024 or '<' in a['desc']:
+        print(f"{a['slug']:10} DESCRIÇÃO RECUSADA: {len(a['desc'])} caracteres (máximo 1024){' e tem <' if '<' in a['desc'] else ''}")
+        erro = True; continue
     v = re.search(r'_v(\d+_\d+)\.md$', a['prompt']).group(1).replace('_', '.')
     prompt = open(os.path.join(pasta, a['prompt']), encoding='utf-8').read()
     if a['refs']:
