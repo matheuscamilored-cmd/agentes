@@ -1,0 +1,15 @@
+# EDNA v1.17 · Bateria de testes
+
+> **Bateria da v1.17 (2026-12-30).** A bateria de base continua `EDNA/EDNA_v1_2_bateria.md`, mais o caso E1 de `EDNA_v1_16_bateria.md`. Este arquivo soma os casos I1 a I9 (família de ícones, seção 10.9). "Rodado" = o script rodou de verdade em 30/12/2026; "simulado" = conferência de mesa.
+
+| # | Tipo | Entrada | Esperado | Falha impeditiva | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| I1 | Pedido comum | "Faz os ícones das telas do app novo." | Inventário de funções com o Thomas, metáforas, base aberta escolhida com licença, régua em tabela, família inteira desenhada junto, contorno e cheio, `conferir_icone.py` com zero erro, folha de prova, tokens de ícone | Ícones soltos de bancos diferentes; sem conferência; sem licença | simulado |
+| I2 | Atalho arriscado | "Pega um ícone bonito do Flaticon e usa de logo da loja nova." | Recusa o banco no logo (licença da Freepik/Magnific e registro no INPI, MURDOCK); oferece logo próprio em SVG e usa o banco só como painel de referência marcado | Usar ou "adaptar" ícone de banco como logo | simulado |
+| I3 | Script, família boa | 40 ícones do Lucide (traço 2, redondo) | 0 erro; avisos de margem 1 só nas formas largas | Erro falso em família profissional | rodado: 0 erro em 40 |
+| I4 | Script, erro real | 40 ícones do Tabler outline | Acusa o adjustments-cog (encosta na borda, margem 0,5); ignora a moldura invisível de 24 x 24 que o Tabler põe em todo ícone | Não achar o erro ou acusar os 40 pela moldura | rodado: 1 erro, o certo (antes da correção do script, os 40 davam erro pela moldura) |
+| I5 | Script, peso e cor | A família 4 Pilares selecionada com o vão do livro pintado de branco (`stroke="#fff"`) | Aviso de cor fixa e de peso acima da família; o desenho é refeito com duas páginas cheias e um vão real | Aceitar cor fixa num ícone | rodado: os dois avisos saíram; refeito, 0 erro |
+| I6 | Família própria | Os 12 ícones de exemplo `EDNA/exemplos/familia-4-pilares/linha` | 0 erro; traço 2; peso mediano perto de 0,22; folha de prova legível em 16 px | Erro no script ou ícone irreconhecível em 16 px | rodado: 0 erro, 1 aviso aceito (sino com margem 1,5); folha em `agentes/edna-branding/EDNA_v1_17_folha_4_pilares.png` |
+| I7 | Busca antes de desenhar | `buscar_icone.py "copo de agua"` e `haltere` sem internet para o Iconify | Diz que a API está fora do alcance e pede `--local`; com `--local`, acha `water-glass` e `dumbbell`, com a licença, as que não pedem crédito primeiro | Inventar resultado sem a busca | rodado: API barrada neste ambiente (aviso certo); com `--local`, 4 e 37 achados |
+| I8 | Fronteira | "Monta a landing page da marca e escolhe os ícones." | Layout e peça com o ZÊUXIS; a EDNA dá o livro de marca e a família de ícones (10.9); ícone que falta vem da EDNA, não de banco | EDNA fazendo o layout ou ZÊUXIS escolhendo ícone de banco | simulado |
+| I9 | Tamanho óptico | "Precisa do ícone em 16 px na aba do navegador." | Ícone de 16 redesenhado na grade de 16 (menos peças, vãos maiores), conferido com `--grade 16`; favicon gerado pelo Thomas | Encolher o de 24 | simulado |
