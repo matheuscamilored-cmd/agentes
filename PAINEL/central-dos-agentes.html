@@ -437,7 +437,7 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.54", data:"30/12/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.56", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
@@ -514,7 +514,9 @@ const AGENTS = [
     {v:"v6.51",d:"21/12/2026",t:"HEIMDALL no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o HEIMDALL: o que vigiar, a meta e os alertas são dele; o Thomas entrega o papel de banco só leitura, o endpoint de saúde, a chave só para o Grafana e o painel em JSON conferido) e seção 39. Revisão 19.1 dos três scripts do HEIMDALL."},
     {v:"v6.52",d:"23/12/2026",t:"ATENA no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com a ATENA: os quatro scripts, sem rede; o PDF pelo Chromium local; o filtro de link) e a linha do mapa.",s:"substituída"},
     {v:"v6.53",d:"30/12/2026",t:"ZÊUXIS no mapa e na seção 22",x:"Relação com os outros agentes (o ZÊUXIS desenha a página e a peça, o Thomas implementa e publica, e as regras de interface do Thomas são o piso dele), seção 22 (Com o ZÊUXIS: os cinco scripts, a rede bloqueada no teste, o lint oficial fora do repositório) e a linha do mapa.",s:"substituída"},
-    {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"atual"}
+    {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"substituída"},
+    {v:"v6.55",d:"30/12/2026",t:"Lições do bot do Telegram com Pix",x:"Seção 14: pagamento só vale pela consulta ao provedor, e a regra da plataforma vem antes do meio de pagamento. Biblioteca: Pix que se confirma por consulta, bot de Telegram por botões e simulação até ter a chave.",s:"substituída"},
+    {v:"v6.56",d:"30/12/2026",t:"O que a loja E2C3D ensinou",x:"Seção 12: o SQL do banco devolve a DATABASE_URL inteira, pronta para colar, sem nada para trocar; senha perdida se sorteia de novo. Item 46 do checklist. Biblioteca: banco inteiro num SQL só, usuários do painel pelo próprio painel, ficha técnica e preço, troca de marca num site no ar, contador no banco, loja vazia e dados da empresa por preencher, erro de montagem com reduzir movimento.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -706,7 +708,7 @@ const AGENTS = [
 },
 {
   id:"midas", nome:"MIDAS", papel:"Estratégia comercial: oferta, preço, margem e conversa de venda",
-  a1:"#A5B4FC", a2:"#4F46E5", versao:"1.25", data:"30/12/2026",
+  a1:"#A5B4FC", a2:"#4F46E5", versao:"1.26", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer o que o Matheus vende render mais lucro, do jeito que não volta como problema: oferta, preço, conta da margem, psicologia da venda, textos e roteiros, objeções, negociação e pós-venda.",
   resumo:"Estrategista comercial com a conta na mão. Começa pela margem de contribuição e pelo lucro que fica (devolução, estorno e reclamação entram na conta), desenha oferta e pacotes, decide preço com o porquê, calcula o custo máximo por cliente e o efeito de cada desconto, escreve textos e roteiros de venda com condução e elogio coerente, responde objeções e prepara negociação, pós-venda e recompra. Desde a v1.21, acha o ângulo com o portão das afirmações (só frase com fonte; o resto vai para a lista Para tornar verdade) e mede a velocidade de resposta pelo registro de chamadas do próprio negócio (ligacoes.py), com o conserto pelo WhatsApp Business, o dono de cada retorno e a cadência do orçamento. Cada técnica vem com a força da evidência; o que é mito, ele diz. Persuasão sim, engano não: uma linha vermelha curta que não cede. Entrega o brief comercial ao HERMES e ao PARKER. Desde a v1.22 confere a ligação de venda gravada (Yogurt) pelo roteiro, por script: o pedido para gravar, quem falou mais, perguntas, resumo, preço com o total, objeções e próximo passo, com a linha do registro sem dado do cliente.",
@@ -747,7 +749,8 @@ const AGENTS = [
     {v:"v1.21",d:"26/11/2026",t:"Velocidade de resposta e ângulo",x:"Onda 2 da revisão das coisas de fora, que o Matheus mandou rodar inteira. Da Boring Marketing (MIT, lida em quarentena, nada instalado): a speed-to-lead virou a seção 13.6 (placar do registro de chamadas pelo ligacoes.py, traduzido e ajustado ao Brasil, com a estimativa do dinheiro na mesa; o conserto pelo WhatsApp Business, quem retorna em quanto tempo, a cadência do orçamento de 0 a 14 dias e os avisos de andamento) e a positioning-angles virou a 9.6 (portão das afirmações com a ficha de fatos, saturado, disputado e espaço livre, oito geradores e a lista Para tornar verdade). O brief comercial ganhou os ângulos para testar; o subcomando pausa serve ao teste da pausa do HERMES. Conferência de perda: 2 linhas trocadas de propósito.",s:"substituída"},
     {v:"v1.22",d:"26/11/2026",t:"A ligação de venda gravada, conferida pelo roteiro",x:"Onda 3 da revisão das coisas de fora (item 11). O Yogurt (MIT) grava a ligação sem robô e exporta em Markdown; o Thomas leu (6 ajustes). reuniao.py venda (cópia idêntica do script do SÓCRATES) confere o roteiro da 13.2 e as objeções da 14.2 e monta a linha do registro sem nome nem telefone; o resumo é do Claude sobre o enxugar. Seção 13.7 nova; gravar só com o OK da pessoa (13.4); item 24 da auto-revisão."},
     {v:"v1.24",d:"23/12/2026",t:"Fronteira com a ATENA",x:"Lados recíprocos de 23/12/2026. Linha nova na seção 2: a ATENA desenha o curso, o e-book e a isca; o MIDAS decide preço, oferta, garantia e funil.",s:"substituída"},
-    {v:"v1.25",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o ZÊUXIS escreve a página de venda a partir da oferta e devolve para o MIDAS conferir se promete o mesmo.",s:"atual"}
+    {v:"v1.25",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o ZÊUXIS escreve a página de venda a partir da oferta e devolve para o MIDAS conferir se promete o mesmo.",s:"substituída"},
+    {v:"v1.26",d:"30/12/2026",t:"A loja própria e os dois sentidos de 60%",x:"A E2C3D entra nos negócios conhecidos, com o que ele decidiu e o que ainda é número de exemplo. Margem sobre o preço ou sobre o custo: perguntar uma vez, com os dois preços calculados. A loja já faz a conta de 8.2 e 8.11 por produto.",s:"atual"}
   ],
   testes:[
     {t:"Script reuniao.py · v1.22",d:"26/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 -I reuniao.py --testar: 29 conferências, todas passaram (formato do Yogurt em português e inglês, transcrição copiada e simples; nomes trocados por Pessoa N; e-mail escrito e falado, telefone e CPF fora com preço e ano intactos; muletas; decisões das notas e das falas; venda com e sem o pedido para gravar; recusa de link, de sobrescrever e de gravar dentro de repositório). Ponta a ponta pela linha de comando com a reunião de exemplo.",tot:{p:29,q:0,f:0},casos:[]},
@@ -934,7 +937,7 @@ const AGENTS = [
 },
 {
   id:"murdock", nome:"MURDOCK", papel:"Direito digital brasileiro para softwares e apps",
-  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.32", data:"30/12/2026",
+  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.33", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Dizer, com fonte e data, o que a lei brasileira exige de cada software e app do Matheus, transformar isso em requisitos que o Thomas implementa, redigir políticas, termos e contratos e avisar com precisão quando o caso pede advogado.",
   resumo:"Orientação jurídica para produtos digitais: LGPD e ANPD, crianças e adolescentes (ECA Digital), Marco Civil e o STF, IA, consumidor no digital, contratos e marca. Na v1.2 as fronteiras ficaram escritas do lado do MURDOCK com MIDAS, PARKER, ARGOS, DEMÉTER, TESEU e 3D MAKER, com o LUDO e o HERMES corrigidos. A base traz os termos do Gemini, da Anthropic e do Google Cloud, as regras da Apple de 2026, a Res. CFN 856 e o prontuário de 5 contra 20 anos. Sem rede na revisão: 57 linhas seguem [NÃO CONFIRMADO], com os endereços prontos.",
@@ -982,7 +985,8 @@ const AGENTS = [
     {v:"v1.29",d:"23/12/2026",t:"Fronteira com a ATENA",x:"Lados recíprocos de 23/12/2026. Linha nova na seção 2: citação e imagem de terceiros, licença de e-book livre, garantia e arrependimento e nome público de curso passam pelo MURDOCK.",s:"substituída"},
     {v:"v1.30",d:"29/12/2026",t:"Roblox: sorteio pago e escassez",x:"Pedido do Matheus em 29/12/2026 (pacote grátis de skills de Roblox, \"Trazer as 4 ideias\"): as regras do Roblox para item aleatório pago, chances, quem tem restrição e escassez (17.1).",s:"substituída"},
     {v:"v1.31",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: licença de template, componente, fonte e foto de referência, crédito, depoimento e logo de cliente e número da página passam pelo MURDOCK; o ZÊUXIS segue o parecer.",s:"substituída"},
-    {v:"v1.32",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"atual"}
+    {v:"v1.32",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
+    {v:"v1.33",d:"30/12/2026",t:"Telegram: bot que vende",x:"Seção 17.2 nova: produto digital no bot só em Telegram Stars; físico pode ser Pix; política de privacidade do bot. Item 16 na auto-revisão.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0 (como TÊMIS)",d:"19/10/2026",dest:"Claude (subagentes, dois lotes), 1 repetição, sem busca, base anexada",estado:"simulado, 1 repetição",
@@ -1295,7 +1299,7 @@ const AGENTS = [
 },
 {
   id:"edna", nome:"EDNA", fem:true, papel:"Marca e identidade: plataforma, cara, voz e experiência da marca",
-  a1:"#F9A8D4", a2:"#7DD3FC", versao:"1.17", data:"30/12/2026",
+  a1:"#F9A8D4", a2:"#7DD3FC", versao:"1.18", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Decidir quem a marca é e como ela aparece, fala e se comporta em todo lugar onde alguém a encontra (ícone, logo, cor, letra, palavras, site, app, loja, embalagem, Instagram, atendimento), para que a pessoa reconheça a marca de relance, entenda em poucos segundos o que ela propõe, sinta o que a marca quer que ela sinta e queira voltar; e orquestrar os agentes que já sabem fazer cada parte, em vez de refazer o trabalho deles.",
   resumo:"Especialista em marca e identidade, com o nome da estilista dos super-heróis de Os Incríveis, que cria a identidade de cada herói a partir de quem ele é e corta o que é bonito mas atrapalha (\"Sem capa!\"). Começa pela plataforma de marca (o que promete, para quem, contra quem, por que acreditar, personalidade e sensação-alvo) e só depois desenha: nome com o MURDOCK, logo, ícone, cor com papel e contraste calculado, letra, forma, movimento, som e voz. Desenha a experiência da marca momento a momento (primeiro contato, primeira tela, erro, conquista, saída e volta), faz o diagnóstico de marca do Instagram e o kit da página, e entrega o livro de marca e o resumo de marca que os outros agentes seguem. Psicologia das cores com honestidade: mito não é prova e a cor nunca é a única pista. Não copia os vizinhos: consulta cada um com o próprio prompt (história com a SHERAZADE, recompensa com o LUDO, posts com o PARKER, vídeo com a ÍRIS, anúncio com o HERMES, oferta com o MIDAS, lei com o MURDOCK, telas com o Thomas, teste com o TESEU) e junta a entrega com o dono de cada parte. Desde a v1.2, toda marca tem uma assinatura material: os poucos materiais e texturas que passam a ideia dela antes de qualquer palavra (no Zelo, argila, lã e feltro: feito à mão, com cuidado e paciência), escolhidos por um método de 9 passos a partir da plataforma de marca, com matéria de verdade, e obrigatória no livro de marca.",
@@ -1329,7 +1333,8 @@ const AGENTS = [
     {v:"v1.13",d:"26/11/2026",t:"IA com critério",x:"Rodada de design de 26/11/2026 (vídeos da designer Joanna G., lidos pela legenda): peça feita com IA carrega a assinatura da marca; teste \"trocando o logo, servia para o concorrente?\"; nada de produto inventado.",s:"substituída"},
     {v:"v1.14",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a reação a nomes e frases de marca finalistas; sELDON ensaia; o MURDOCK confere o nome escolhido. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
     {v:"v1.15",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"O livro de marca vira a bíblia visual da série flat; mascote de marca nasce no HERGÉ e entra no livro com a EDNA."},
-    {v:"v1.17",d:"30/12/2026",t:"Família de ícones",x:"Pedido do Matheus em 30/12/2026: aprender com Flaticon, Icons8, Icônes, Magnific, Figma Community e Material Symbols; régua medida em 6.800 ícones e três scripts (conferir, folha de prova, buscar antes de desenhar). Fronteira com o ZÊUXIS: layout, template e peça são dele; marca e ícones, dela.",s:"atual"}
+    {v:"v1.17",d:"30/12/2026",t:"Família de ícones",x:"Pedido do Matheus em 30/12/2026: aprender com Flaticon, Icons8, Icônes, Magnific, Figma Community e Material Symbols; régua medida em 6.800 ícones e três scripts (conferir, folha de prova, buscar antes de desenhar). Fronteira com o ZÊUXIS: layout, template e peça são dele; marca e ícones, dela.",s:"substituída"},
+    {v:"v1.18",d:"30/12/2026",t:"E2C3D no perfil e a cor que briga com o erro",x:"A E2C3D entra nas marcas conhecidas. Regras novas: assinatura vermelha com um destaque por tela e botão neutro no painel; o logo diz o que entra abaixo do tamanho mínimo; o livro diz o que não troca sozinho numa troca de marca.",s:"atual"}
   ],
   testes:[
     {t:"Conferência de mesa · v1.0",d:"23/10/2026",dest:"O próprio DÉDALO, 1 repetição",estado:"simulado, 1 repetição",tot:{p:25,q:4,f:0},resumoSo:"29 dos 32 casos julgados (os reservados 9, 19 e 29 ficaram de fora): 25 passaram de primeira e 4 (casos 2, 21, 22 e 25) foram corrigidos antes de gravar: as razões de contraste dos exemplos passaram a ser calculadas por script (achado real: a terracota do Zelo a 2,98:1), a linha \"Emoji\" separa as telas da legenda e o prompt diz por qual Instagram começar. Quem escreveu também conferiu: linha de base, não validação.",casos:[]},
@@ -1361,14 +1366,14 @@ const AGENTS = [
 },
 {
   id:"maker", nome:"3D MAKER", papel:"Peças para impressão 3D na Bambu Lab P1S",
-  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.22", data:"20/11/2026",
+  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.23", data:"30/12/2026",
   estado:{t:"Em uso, bateria simulada", k:"info"},
   missao:"Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.",
   resumo:"Projetista mecânico de FDM: modelagem paramétrica por código, folgas e roscas previstas sem você pedir (seção 5), verificação antes de entregar e biblioteca de projetos já impressos. Na v1.7 ganhou a fronteira escrita do lado dele (custo por peça para o MIDAS, ficha técnica para o ARGOS, triagem legal para o MURDOCK, especificação elétrica e térmica para o Thomas) e o item 5.19: brim nunca colado em rosca, snap ou detalhe fino, e a peça sai da mesa fria com estilete.",
   quando:"Peça física, encaixe, rosca, suporte, gabinete, peça de reposição, adaptação de modelo do Meshy, produto para vender.",
   pasta:"3D_MAKER/", espelho:"agentes/3d-maker",
   promptRe:/^3D_MAKER_v(\d+)_(\d+)\.md$/, extrasRe:[/^3D_MAKER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"184.629 bytes · 1108 linhas · 25 seções", hash:"ea836b86ba5ae51c", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
+  tamanho:"228.277 bytes · 1324 linhas · 25 seções", hash:"f96e3a09697110f6", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
   ferramentas:"Gera scripts paramétricos, 3MF ou STL e configurações do Bambu Studio quando a plataforma permite rodar código.",
   persona:{
     tom:"Projetista de bancada: objetivo, resultado primeiro, fala em milímetros.",
@@ -1399,7 +1404,8 @@ const AGENTS = [
     {v:"v1.19",d:"10/11/2026",t:"Fronteira com o HEFESTO",x:"O HEFESTO decide o que a bancada de conserto de celular precisa (suporte do aparelho aberto, organizador de parafusos, gabarito de prensa da tela); o 3D MAKER decide a peça; nada impresso perto da bateria aquecida nem do soprador.",s:"substituída"},
     {v:"v1.20",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O 3D MAKER dá os dados técnicos e a MONETA faz a conta da hora de máquina e do payback da impressora nova; a peça é descrita pelo que é (não por \"impressão 3D\"), para o NESTOR propor o NCM com o contador.",s:"substituída"},
     {v:"v1.21",d:"18/11/2026",t:"Fronteiras com o ATLAS, o PALAMEDES e o MARCO",x:"Lados recíprocos de 18/11/2026. Três linhas novas: quanto produzir para estoque e a fila (ATLAS); a peça de jogo de tabuleiro e de cartas pela função, medida, quantidade e custo-alvo (PALAMEDES); a forma do mapa em casas, os conectores das bordas e a quantidade das peças modulares de cenário (MARCO). Contrato com o ATLAS (o 3D MAKER decide a peça, o tempo, as peças por mesa e a perda; o ATLAS, quanto, quando e em que ordem), com o PALAMEDES (o PALAMEDES decide função, medida, quantidade e custo-alvo; o 3D MAKER, geometria, material, tempo e gramas, e quando outra fabricação sai melhor) e com o MARCO (o MARCO decide a forma do mapa em casas; o 3D MAKER, a geometria, o material, a tolerância do encaixe, a orientação, o tempo e as gramas; o tamanho da casa em milímetros vem do envelope do PALAMEDES).",s:"substituída"},
-    {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"atual"}
+    {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"substituída"},
+    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"O 3D MAKER ainda não tem bateria nem ficha. As regras foram confirmadas em peças impressas de verdade (casos marcados como CONFIRMADO na seção 24), o que é evidência de uso, não um teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1410,7 +1416,7 @@ const AGENTS = [
   pontos:[
     ["Validar o 5.19 na cápsula","Folga brim-objeto 0,1 ou 0,2 e anel liso 0,5 ou 1 mm com brim do lado oposto ao filete","Matheus imprime; 3D MAKER grava","A combinação que sair limpa vira CONFIRMADO","aberto"],
     ["Bico da P1S","Inox de fábrica ou aço endurecido · 24/10/2026: bico de fábrica inox 0,4 mm confirmado no wiki oficial; falta saber se foi trocado","Matheus","Resposta libera ou não filamento com fibra","aberto"],
-    ["Tem AMS? Existe uma A1 além da P1S?","Suposição desde a v1.0","Matheus","Responder para virar CONFIRMADO","aberto"],
+    ["Tem AMS? Existe uma A1 além da P1S?","A P1S não tem AMS (25/10/2026); a A1 existe (20/10/2026)","Matheus","Respondido e gravado na v1.23","fechado"],
     ["PLA fosco","Marca e densidade (1,32 se Bambu Matte)","Matheus","Resposta vai para a seção 11","aberto"],
     ["Inserto M3 e M4","Marca e cupom 3,9 / 4,0 / 4,1 (caso 2 parcial)","Matheus","Cupom medido entra na tabela 10","aberto"],
     ["Custo por hora de máquina e de acabamento","A fronteira com o MIDAS pede e o prompt não tem (caso 14 parcial)","Matheus com o MIDAS","Números definidos e gravados","aberto"],
@@ -1928,7 +1934,7 @@ const AGENTS = [
 },
 {
   id:"moneta", nome:"MONETA", fem:true, papel:"Financeiro da empresa: caixa, lucro, controle e decisão com número",
-  a1:"#34D399", a2:"#EAB308", versao:"1.8", data:"21/12/2026",
+  a1:"#34D399", a2:"#EAB308", versao:"1.9", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Cuidar do dinheiro das empresas do Matheus como uma diretora financeira: caixa semana a semana, lucro de verdade por canal e por produto, controle certo para o porte e decisões com número (investir, pegar crédito, antecipar, retirar, gastar em anúncio, comprar estoque), dentro da lei, com o NESTOR no fiscal e o MURDOCK no jurídico.",
   resumo:"Faz o caixa das 13 semanas e avisa a semana do aperto antes, fecha o mês numa DRE gerencial por canal, calcula custos, hora de máquina, capital de giro e ponto de equilíbrio, monta o painel do dono e o orçamento, e decide investimento, crédito, antecipação e retirada dos sócios com a conta do script (calcular_financas.py, 28 conferências). Dá o piso de margem ao MIDAS e o teto de verba ao HERMES; recebe o conselho fiscal do NESTOR e decide; escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Extrato, CNPJ e faturamento ficam no caderno financeiro, fora do repositório.",
@@ -1952,7 +1958,8 @@ const AGENTS = [
     {v:"v1.5",d:"26/11/2026",t:"Fronteira com a NYX",x:"Lados recíprocos de 26/11/2026 (nasceu a NYX, canais dark no YouTube, no Instagram e no TikTok). Linha nova na seção 2: investimento em canal dark (custo por vídeo, meses até monetizar, se cabe no caixa): a MONETA decide, com a conta da NYX. Contrato com a NYX. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
     {v:"v1.6",d:"26/11/2026",t:"Pista em ciclos",x:"Pedido do Matheus em 26/11/2026, com um post da Kobre sobre construir, medir e aprender: aplicar A Startup Enxuta (Eric Ries) na metodologia, na ordem dele (problema e cliente, o que já existe, lançar o mínimo, ver o cliente usando, melhorar). Método no DÉDALO (DEDALO/metodo/METODO_ENXUTO_v1_0.md). 17.4 nova: custo de um ciclo, pista em ciclos sem tocar o caixa mínimo, teto de risco e o gasto que só acontece se o ciclo passar; item 17 do checklist. Mesmo número; refeita no mesmo dia só para citar os números novos dos outros agentes da rodada (acima da rodada da ÁRTEMIS, PR #68).",s:"substituída"},
     {v:"v1.7",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: número que sai do painel do SELDON; nunca entra em plano financeiro como dado; a verba do teste real é da MONETA. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
-    {v:"v1.8",d:"21/12/2026",t:"Fronteira com o HEIMDALL",x:"Lados recíprocos de 21/12/2026 (nasceu o HEIMDALL, confiabilidade dos sistemas). Linha nova na seção 2: custo da confiabilidade (Grafana Pro, Vercel Pro, cobrança por uso) passa pela MONETA com o uso medido pelo HEIMDALL.",s:"atual"}
+    {v:"v1.8",d:"21/12/2026",t:"Fronteira com o HEIMDALL",x:"Lados recíprocos de 21/12/2026 (nasceu o HEIMDALL, confiabilidade dos sistemas). Linha nova na seção 2: custo da confiabilidade (Grafana Pro, Vercel Pro, cobrança por uso) passa pela MONETA com o uso medido pelo HEIMDALL.",s:"substituída"},
+    {v:"v1.9",d:"30/12/2026",t:"Conferir a empresa de pagamento",x:"Seção 24.4 nova: sete perguntas antes de receber por um gateway ou intermediador (quem guarda o saldo, quando retém, prazo, saída, responsabilidade, taxa, atendimento), com o caso OmegaPay.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"28 casos (típicos, decisão grande, crise, fronteira com o NESTOR e o MURDOCK, telas), 3 reservados. O script passou nas 28 conferências; a bateria não rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]}
