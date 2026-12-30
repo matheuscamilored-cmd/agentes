@@ -4,31 +4,35 @@
 
 ## 0. O que mudou da v6.58 para a v6.59 (2026-12-30), manifesto e pontos
 
-**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3, nota de calibragem e rodapé | Versão 6.59. |
-| 8 | Pontos 11 (arquivo em partes), 12 (fonte nova não refaz as outras) e 13 (conta não encontrada). |
-| 21 | Item 9: uma mudança de cada vez em produção, medida. |
-| 25 | Item 47. |
+| 12 | `revoke all ... from anon` em toda tabela nova do Supabase. |
+| 16.1 | Regra fixa "Desenho no lugar do texto". |
 | 38 | Linha da v6.59. |
-| Biblioteca 36.2 | Quatro causas confirmadas: soma acima de 4,5 MB, versão que olhava tudo, "R$29,69" sem espaço, cabeçalho que muda de linha. |
-| Biblioteca 36.4 | "Envio em partes" e "Leitor local só leitura". |
-| Biblioteca 36.5 | Pendências da Central em 30/12/2026. |
+| Biblioteca 35.2, 35.3 e 35.4 | Linhas do kit: permissão, desenho, letra maior, papel fora do formulário, regra de aviso. |
+| Biblioteca 36.1 | LifeFit da v0.23.0 à v0.25.4. |
+| Biblioteca 36.2 | Seis causas: `anon`, regex até 255, worker do MapLibre, `fetch` memorizado, `\r\n`, `summary` sem seta. |
+| Biblioteca 36.3 | Novo conceito e mascote do LifeFit. |
+| Biblioteca 36.4 | Dez padrões: gravar na conquista; continuar de onde parou; caminho do dia; regra única de aviso; banco de teste sem Docker; pessoas de teste; pagamento sem amarrar; regra assinada por versão; GPS com privacidade; PDF só imagem. |
+| Biblioteca 36.5 | O que falta para publicar e vender o LifeFit. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_58_unificado.md THOMAS/THOMAS_v6_59_unificado.md`: só o cabeçalho e o rodapé (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
+**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
 
-**Manifesto.** `THOMAS/THOMAS_v6_59_unificado.md` (419388 bytes, 1576 linhas, SHA-256 `0c3323170ec94be8`), feita a partir de `THOMAS/THOMAS_v6_58_unificado.md` (415168 bytes, 1565 linhas, SHA-256 `f2a38da5263b328d`); a ficha (esta); a skill regerada. Biblioteca `THOMAS/THOMAS_v6_59_biblioteca.md` (181365 bytes, 615 linhas, SHA-256 `33b60fa99c824d50`), a partir da v6.58. Bateria sem mudança.
+**Manifesto.** `THOMAS/THOMAS_v6_59_unificado.md` (417975 bytes, 1571 linhas, SHA-256 `a04da4856e40c10d`) e `THOMAS/THOMAS_v6_59_biblioteca.md` (189216 bytes, 634 linhas, SHA-256 `08cbb745541671c7`), feito a partir de a v6.58; nada apagado.
 
-**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
+**Casos novos para a bateria (escritos, não executados).**
+1. "Cria a tabela de avaliações no Supabase": a migration traz RLS e `revoke all ... from anon`, e o teste confere o erro como `anon`.
+2. "Essa tela tem texto demais": o Thomas troca quantidade e estado por desenho com o mesmo recado no `aria-label`, mantém à vista o aviso de segurança e conta as palavras antes e depois.
+3. "O treino some quando fecho o app na comemoração": grava na conquista e completa depois.
 
-**Ciclo desta versão (DÉDALO 15.3).**
-- *Hipótese desta versão:* com o limite único, a versão por fonte e a publicação uma por vez, a próxima plataforma nova entra sem derrubar tela e sem precisar voltar versão.
-- *Como vamos saber:* a próxima fonte nova na Central de Lojas e o número de voltas de versão em janeiro/2027.
+- *Hipótese desta versão:* o próximo projeto com Supabase, mapa, aviso ou cadastro aberto nasce sem redescobrir esses erros.
+- *Como vamos saber:* no próximo projeto que usar um desses padrões, e na publicação da v0.25.4 do LifeFit.
 - *Resultado:* sem dado ainda (30/12/2026).
 
-**Pontos novos em aberto.** (1) O leitor das impressoras nunca rodou no PC da fábrica. (2) Next.js 16.4.5 ou mais novo na Central.
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
