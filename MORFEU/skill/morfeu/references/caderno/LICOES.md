@@ -113,3 +113,23 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
 - 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: orçar só as cenas que dão certo -> 3 cenas somavam perto de 10 mil créditos e o gasto foi perto de 15 mil; dar o número com folga e refazer a foto, não o vídeo.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+
+As cinco abaixo são de 15/12/2026, antes de o MORFEU nascer: vídeo realista de um passo de receita (cozinhar frango, só
+mãos, 9:16, 37 s) para a Marmiteca. Ninguém deu nota de 30 àqueles clipes, então entram **sem nota** e foram gravadas à mão
+em 30/12/2026 (o script exige nota). Não contam como calibragem.
+
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: "slicing/cutting chicken with knife" -> o filtro recusa; "uses a kitchen knife to divide it into three portions" passou. Descreva o resultado do corte, não o ato de cortar.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: cenário igual entre tomadas -> uma foto de referência do lugar, depois um quadro inicial por cena feito a partir dela, e só então imagem para vídeo; sem isso a cozinha muda a cada clipe.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · mãos · sem nota
+  LIÇÃO: tomada pedida só com mãos -> às vezes aparece uma cabeça na borda; confira a folha de contato até o último quadro e recorte ou pule o trecho.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · imagem2video · sem nota
+  LIÇÃO: mudança de estado pequena ("desliga o fogo") -> a mão gira o botão e a chama continua; corrija na montagem ou corte antes, não gaste outra geração.
+  PROVA: projeto Marmiteca, frango cozido v1
+- 2026-12-15 · kling-3-pro (pela ElevenLabs) · custo · sem nota
+  LIÇÃO: conta feita antes evita susto -> 1080p custou cerca de 3.054 créditos por 6 s e 3.563 por 7 s, e a foto 409 (dezembro de 2026; peça a estimativa no dia).
+  PROVA: projeto Marmiteca, frango cozido v1
