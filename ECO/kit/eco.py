@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ECO, kit de voz da casa (v1.0, 30/12/2026). Python 3.8+ da biblioteca padrão, sem rede e sem crédito.
+"""ECO, kit de voz da casa (v1.1, 30/12/2026). Python 3.8+ da biblioteca padrão, sem rede e sem crédito.
 
 Faz a parte que não precisa de placa de vídeo nem de ouvido:
   preparar   texto -> plano de falas (números e moeda por extenso, dicionário de pronúncia,
@@ -10,9 +10,10 @@ Faz a parte que não precisa de placa de vídeo nem de ouvido:
   volume     comando do ffmpeg que deixa o áudio no volume do destino (reels, podcast, audiolivro...)
   orcar      caracteres que o ElevenLabs vai cobrar (o número final vem do estimate_only do conector)
   ficha      molde da ficha de uma voz da casa (o áudio de referência nunca entra no repositório)
+  fundo      quantos dB a voz fica acima do ruído (WAV de 16 bits); referência boa: 45 ou mais
   --testar   roda as conferências internas
 
-Uso: python3 eco.py preparar roteiro.txt --motor chatterbox [--dicionario ../receitas/pronuncia.json]
+Uso: python3 eco.py preparar roteiro.txt --motor chatterbox [--ritmo 15.5] [--dicionario ../receitas/pronuncia.json]
 """
 import json, os, re, sys, unicodedata
 
@@ -116,6 +117,8 @@ def _hora(m):
     if h > 23 or mi > 59:
         return m.group(0)
     t = por_extenso(h, fem=True)
+    if mi and h % 10 == 3 and h != 13:
+        t += ' horas'   # "três e dezessete" soa "treze e dezessete" (rodada 1, 30/12/2026)
     if mi:
         t += ' e ' + por_extenso(mi)
     return t
@@ -182,8 +185,9 @@ def _cortar(frase, teto):
     return _cortar(frase[:c].strip(), teto) + _cortar(frase[c:].strip(), teto)
 
 
-def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None):
-    """Devolve a lista de falas: texto que vai ao motor, instrução de estilo, parâmetros, pausa depois."""
+def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=CARACTERES_POR_SEGUNDO):
+    """Devolve a lista de falas: texto que vai ao motor, instrução de estilo, parâmetros, pausa depois.
+    ritmo: caracteres por segundo DA VOZ (letras da referência / segundos de fala dela); 14 só sem referência."""
     if motor not in TETO_MOTOR:
         raise ValueError('motor desconhecido: %s (conheço: %s)' % (motor, ', '.join(sorted(TETO_MOTOR))))
     etiquetas = etiquetas if etiquetas is not None else _carregar('etiquetas.json')
@@ -237,7 +241,7 @@ def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None):
                 ultimo = (j == len(frases) - 1)
                 falas.append({'i': len(falas) + 1, 'texto': pedaco, 'instrucao': ', '.join(instr),
                               'params': dict(params), 'pausa_depois': 0.0,
-                              'segundos_esperados': round(len(ETIQUETA.sub('', pedaco)) / CARACTERES_POR_SEGUNDO, 1)})
+                              'segundos_esperados': round(len(re.sub(r'^\([^)]*\) |\[[^\]]*\]', '', pedaco)) / ritmo, 1)})
             if falas:
                 falas[-1]['pausa_depois'] = max(falas[-1]['pausa_depois'], 0.26)
         if falas and pausa:
@@ -287,12 +291,16 @@ def conferir(alvo, ouvido, dicionario=None):
     return {'wer': round(wer, 4), 'cer': round(cer, 4), 'palavras': len(a)}
 
 
-# Régua da tomada (de 0 a 100). Os pesos e pisos são da casa e mudam pelo caderno, com o OK do Matheus.
-PISOS = {'wer': 0.10, 'sim': 0.70, 'mos': 3.2}
+# Régua da tomada (de 0 a 100). Pisos calibrados na rodada 1 (30/12/2026: 150 tomadas, 4 motores, 3 vozes inventadas,
+# 36 estragos de propósito). Mudam pelo caderno, com o OK do Matheus.
+#   wer 0,10: 149 de 150 tomadas boas ficaram em 0,0625 ou menos; toda cortada (>= 0,167) e repetida (>= 0,308) passou disso.
+#   sim 0,55: a maior parecença entre vozes diferentes foi 0,49. Fala curta (< 2,5 s) ou com etiqueta muda o timbre: 0,40.
+#   mos 2,3: com chiado a 10 dB a nota foi de 1,29 a 2,18. Acima disso só compara tomadas DA MESMA voz (voz aguda pontua menos).
+PISOS = {'wer': 0.10, 'sim': 0.55, 'sim_curta': 0.40, 'mos': 2.3, 'fundo_referencia': 45}
 
 
 def nota_tomada(t):
-    """t: {'wer', 'sim' (0-1, voz igual à ficha), 'mos' (1-5, UTMOS), 'dur', 'dur_esperada'}.
+    """t: {'wer', 'sim' (0-1, voz igual à ficha), 'mos' (1-5, UTMOS), 'dur', 'dur_esperada', 'etiquetada'}.
     Campos que faltam não pontuam nem reprovam (a conferência diz o que não mediu)."""
     pontos, peso, motivos = 0.0, 0.0, []
     if t.get('wer') is not None:
@@ -300,11 +308,12 @@ def nota_tomada(t):
         if t['wer'] > PISOS['wer']:
             motivos.append('leitura errada (WER %.0f%%)' % (100 * t['wer']))
     if t.get('sim') is not None:
-        pontos += 25 * max(0.0, min(1.0, (t['sim'] - 0.5) / 0.4)); peso += 25
-        if t['sim'] < PISOS['sim']:
+        curta = t.get('etiquetada') or (t.get('dur') is not None and t['dur'] < 2.5)
+        pontos += 25 * max(0.0, min(1.0, (t['sim'] - 0.4) / 0.45)); peso += 25
+        if t['sim'] < PISOS['sim_curta' if curta else 'sim']:
             motivos.append('voz diferente da ficha (%.2f)' % t['sim'])
     if t.get('mos') is not None:
-        pontos += 25 * max(0.0, min(1.0, (t['mos'] - 2.5) / 2.0)); peso += 25
+        pontos += 25 * max(0.0, min(1.0, (t['mos'] - 2.0) / 2.3)); peso += 25
         if t['mos'] < PISOS['mos']:
             motivos.append('pouco natural (MOS %.1f)' % t['mos'])
     if t.get('dur') and t.get('dur_esperada'):
@@ -330,6 +339,21 @@ def escolher(tomadas):
                       'motivos': melhor['motivos'], 'tomadas': len(lista),
                       'refazer': not melhor['passou']})
     return saida
+
+
+def fundo(arquivo):
+    """Quantos dB a voz fica acima do som de fundo (WAV PCM de 16 bits). Referência boa: 45 ou mais.
+    Rodada 1: descrição com "gravado no celular" ou "perto do fogão" trouxe o ruído junto (21 a 35 dB) para toda tomada."""
+    import array, math, wave
+    with wave.open(arquivo, 'rb') as w:
+        if w.getsampwidth() != 2:
+            raise ValueError('preciso de WAV PCM de 16 bits')
+        x = array.array('h', w.readframes(w.getnframes())); canais, taxa = w.getnchannels(), w.getframerate()
+    x = x[::canais]; n = max(1, int(0.02 * taxa))
+    e = sorted(10 * math.log10(sum(v * v for v in x[i:i + n]) / n / 2 ** 30 + 1e-12) for i in range(0, len(x) - n + 1, n))
+    if not e:
+        raise ValueError('áudio vazio')
+    return round(e[int(0.9 * (len(e) - 1))] - e[int(0.05 * (len(e) - 1))])
 
 
 def _aspas(c):
@@ -407,6 +431,10 @@ def _testar():
     eq(normalizar('R$ 2.000.000'), 'dois milhões de reais', 'milhões de reais')
     eq(normalizar('R$ 1.299'), 'mil duzentos e noventa e nove reais', 'milhar')
     eq(normalizar('às 14h30'), 'às catorze e trinta', 'hora')
+    eq(normalizar('São 3h17'), 'São três horas e dezessete', 'três e dezessete soa treze')
+    eq(normalizar('às 23h10 e às 13h10'), 'às vinte e três horas e dez e às treze e dez', 'vinte e três horas')
+    eq(preparar('[sussurro] Não olhe agora.', 'voxcpm2')['falas'][0]['segundos_esperados'], 1.1, 'etiqueta não conta na duração')
+    eq(preparar('Não olhe agora.', 'kokoro', ritmo=7)['falas'][0]['segundos_esperados'], 2.1, 'ritmo da voz')
     eq(normalizar('às 9h'), 'às nove', 'hora cheia')
     eq(normalizar('às 1h'), 'às uma', 'uma hora')
     eq(normalizar('dia 1/12'), 'dia primeiro de dezembro', 'data')
@@ -469,6 +497,17 @@ def _testar():
     r = nota_tomada({'wer': 0.0, 'dur': 1.0, 'dur_esperada': 3.0})
     assert not r['passou'] and 'duração' in r['motivos'][0]; ok[0] += 1
     eq(nota_tomada({})['motivos'], ['nada medido'], 'nada medido não passa')
+    eq(nota_tomada({'sim': 0.49, 'dur': 4})['passou'], False, 'outra voz não passa')
+    eq(nota_tomada({'sim': 0.49, 'dur': 4, 'etiquetada': True})['passou'], True, 'sussurro muda o timbre e passa')
+    eq(nota_tomada({'mos': 2.18})['passou'], False, 'chiado não passa')
+    import array, math, tempfile, wave
+    with tempfile.TemporaryDirectory() as d:
+        for nome, piso in (('limpo', 3), ('sujo', 1500)):
+            x = array.array('h', (int((9000 if i // 8000 % 2 else 0) * math.sin(i / 9)) + (i * 7919 % 101 - 50) * piso // 50 for i in range(48000)))
+            with wave.open(os.path.join(d, nome + '.wav'), 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(x.tobytes())
+        eq(fundo(os.path.join(d, 'limpo.wav')) >= PISOS['fundo_referencia'], True, 'referência limpa')
+        eq(fundo(os.path.join(d, 'sujo.wav')) < PISOS['fundo_referencia'], True, 'referência com ruído')
     esc = escolher([{'frase': 1, 'arquivo': 'a.wav', 'wer': 0.2, 'sim': 0.9, 'mos': 4.4},
                     {'frase': 1, 'arquivo': 'b.wav', 'wer': 0.0, 'sim': 0.85, 'mos': 4.0},
                     {'frase': 2, 'arquivo': 'c.wav', 'wer': 0.5, 'sim': 0.6, 'mos': 2.8}])
@@ -497,7 +536,7 @@ def _testar():
 
 
 def main(argv):
-    if not argv or argv[0] in ('-h', '--help'):
+    if not argv or '-h' in argv or '--help' in argv:
         print(__doc__); return 0
     if argv[0] == '--testar':
         _testar(); return 0
@@ -507,15 +546,17 @@ def main(argv):
             i = args.index(nome); v = args[i + 1]; del args[i:i + 2]; return v
         return padrao
     if cmd == 'preparar':
-        motor = opc('--motor', 'chatterbox')
+        motor, ritmo = opc('--motor', 'chatterbox'), opc('--ritmo', CARACTERES_POR_SEGUNDO)
         dic_arq = opc('--dicionario', os.path.join(RECEITAS, 'pronuncia.json'))
         with open(dic_arq, encoding='utf-8') as f:
             dic = json.load(f)
         with open(args[0], encoding='utf-8') as f:
-            plano = preparar(f.read(), motor, dic)
+            plano = preparar(f.read(), motor, dic, ritmo=float(ritmo))
         print(json.dumps(plano, ensure_ascii=False, indent=1)); return 0
     if cmd == 'conferir':
-        print(json.dumps(conferir(args[0], args[1]), ensure_ascii=False)); return 0
+        print(json.dumps(conferir(args[0], args[1], _carregar('pronuncia.json')), ensure_ascii=False)); return 0
+    if cmd == 'fundo':
+        d = fundo(args[0]); print('%d dB: %s' % (d, 'limpa' if d >= PISOS['fundo_referencia'] else 'com ruído de fundo, refaça a referência')); return 0
     if cmd == 'escolher':
         with open(args[0], encoding='utf-8') as f:
             print(json.dumps(escolher(json.load(f)), ensure_ascii=False, indent=1)); return 0
