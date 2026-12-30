@@ -1,0 +1,25 @@
+# Scripts do ZÊUXIS (Python 3 da biblioteca padrão e Node com Playwright; nenhum usa rede)
+
+| Script | Para quê | Teste |
+| :-- | :-- | :-- |
+| `mola.py --preset padrao [--bezier] [--json]` · `--css` | Mola (rigidez, amortecimento, massa) vira curva CSS `linear()` e duração; `--css` dá o bloco `:root` com as 6 molas da casa e o reduced-motion; `--bezier` dá também a `cubic-bezier()` mais próxima (para o DESIGN.md, que não aceita `linear()` com pontos) | `--testar` (15) |
+| `conferir_template.py pagina.html [--tipo site\|app\|post] [--final] [--autonomo] [--json]` | Regras T1 a T24 lendo o HTML: idioma, zoom, um h1, alt, `alert`, lorem, emoji (site: nunca; post: em toda linha, FLASH 13.14), reduced-motion, contraste dos pares de `<meta name="zeuxis:pares">`, famílias de letra, arquivo de fora, "cara de IA", marcadores, rótulo de campo, título e descrição, foco, peso de imagem, campo de 16 px, nome acessível, `noopener`, número sem fonte, depoimento sem `data-real` | `--testar` (36) |
+| `provar_template.mjs pagina.html [--larguras 390,1440] [--rede] [--jpg] [--saida pasta]` · `--post` | Abre no Chromium, rola a página toda e mede P1 a P11: rolagem de lado, erro de script, imagem quebrada, alvo de toque, contraste calculado, letra miúda, campo de 16 px, loop com reduzir movimento, pedido de fora bloqueado, foto da tela, texto que nunca aparece; `--post` exporta cada `.slide` em PNG 1080 x 1350 e reprova acima de 2 MB | `--testar` (15) |
+| `design_md.py montar --css arquivo --nome X [--mapa primary=--var,...]` · `conferir DESIGN.md [--final]` · `css DESIGN.md` | Monta o DESIGN.md (formato do Google Labs, alpha) a partir do CSS, confere D1 a D15 (formato, YAML, referências, contraste de pares e de componentes com a transparência misturada, seções, cores sem uso, curva de movimento aceita) e exporta as variáveis CSS | `--testar` (23) |
+| `acervo.py novo\|listar\|buscar\|conferir` | O acervo de referências: uma ficha por site, template, biblioteca ou ferramenta, com a licença em palavras (livre, crédito, só ideia, pago, desconhecida) e a receita de fazer do nosso jeito; o `conferir` regera o `INDICE.md` | `--testar` (15) |
+
+Total: **104 testes, todos passando em 30/12/2026.** O `provar_template.mjs` precisa do Playwright (no PC:
+`npm i playwright` e `npx playwright install chromium`; neste ambiente: `NODE_PATH=/usr/local/lib/node_modules_global`).
+
+## Segunda opinião (ferramenta oficial, fora do repositório)
+
+O lint oficial do DESIGN.md é o pacote npm `@google/design.md` (Apache-2.0, versão 0.5.0 em 30/12/2026). Não vem no
+repositório e não roda daqui de dentro: instale numa pasta à parte, sem os scripts de instalação, e passe o arquivo:
+
+```
+mkdir -p /tmp/fora/designmd-cli && cd /tmp/fora/designmd-cli && npm i @google/design.md@0.5.0 --ignore-scripts
+node node_modules/@google/design.md/dist/index.js lint caminho/do/DESIGN.md
+```
+
+O `design_md.py` já faz o que o lint oficial faz (e mistura a transparência no contraste, que o oficial não faz);
+o oficial fica como conferência de que o arquivo passa nas ferramentas de fora (Stitch, v0) antes de entregar.

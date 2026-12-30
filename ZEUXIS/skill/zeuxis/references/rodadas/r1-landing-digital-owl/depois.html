@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Owl · Sites e landing pages sob encomenda</title>
+<meta name="description" content="Sua loja aberta também de noite: você conta o que vende no WhatsApp, a Digital Owl monta o site e você aprova cada tela.">
+<meta name="theme-color" content="#0c1210">
+<!-- Pares de texto e fundo que o conferir_template.py mede (grande: = letra de 24 px ou mais) -->
+<meta name="zeuxis:pares" content="var(--tinta)/var(--fundo); var(--tinta-2)/var(--fundo); var(--tinta)/var(--fundo-2); var(--tinta-2)/var(--fundo-2); var(--sobre-menta)/var(--menta); var(--menta)/var(--fundo); grande:var(--menta)/var(--fundo-2)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&display=swap">
+<style>
+/* ZÊUXIS · tokens (no projeto de verdade vêm do DESIGN.md: design_md.py css DESIGN.md) */
+:root{
+  color-scheme: dark;
+  --fundo:#0c1210; --fundo-2:#121b18; --fundo-3:#18241f;
+  --tinta:#eef6f2; --tinta-2:#a8bab2; --linha:rgba(238,246,242,.12);
+  --menta:#7be3b5; --menta-forte:#a6f0cf; --sobre-menta:#06130e; --luz:#ffd166;
+  --f-titulo:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-dado: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --raio:20px; --raio-p:12px;
+  --largura: 1180px;
+  /* mola.py --preset padrao e firme */
+  --mola-padrao: linear(0, 0.0058 1.08%, 0.0203 2.15%, 0.0449 3.36%, 0.08 4.70%, 0.1563 7.12%, 0.3652 13.04%, 0.4638 15.99%, 0.5603 19.22%, 0.6404 22.31%, 0.7112 25.54%, 0.7721 28.90%, 0.8249 32.53%, 0.8678 36.29%, 0.9048 40.59%, 0.9347 45.43%, 0.9574 50.81%, 0.9745 57.12%, 0.9856 64.11%, 0.9929 72.58%, 1);
+  --mola-padrao-dur: 744ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.6 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* textura discreta: grão em SVG, sem arquivo de fora */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+a{color:var(--menta)} a:hover{color:var(--menta-forte)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px;border-radius:8px}
+img,svg{display:block;max-width:100%}
+.envoltorio{width:min(100% - 40px, var(--largura));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular:focus{position:fixed;left:16px;top:12px;width:auto;height:auto;clip:auto;z-index:60;padding:12px 18px;border-radius:999px;background:var(--luz);color:var(--sobre-menta);font-weight:600}
+.rotulo{font:600 12.5px/1.2 var(--f-dado);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);display:flex;gap:10px;align-items:center}
+.rotulo b{color:var(--menta);font-weight:600}
+.rotulo::after{content:"";height:1px;width:48px;background:var(--linha)}
+h1,h2,h3{font-family:var(--f-titulo);line-height:1.04;margin:0;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(30px,4.2vw,52px);letter-spacing:-.02em}
+h3{font-weight:600;font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.marca{font-family:var(--f-titulo);font-size:20px;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;display:inline-flex;gap:2px;align-items:center;min-height:44px}
+.marca span:first-child{font-weight:300}
+.marca span:last-child{font-weight:900;color:var(--menta)}
+.marca:hover{color:var(--tinta)}
+
+/* botões com mola */
+.botao{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--f-texto);text-decoration:none;border:1px solid transparent;
+  transition:transform var(--mola-padrao-dur) var(--mola-padrao), background-color .2s, color .2s}
+.botao svg{width:20px;height:20px;flex:none}
+.botao-principal{background:var(--menta);color:var(--sobre-menta);box-shadow:0 10px 30px -12px rgba(123,227,181,.6)}
+.botao-principal:hover{background:var(--menta-forte);color:var(--sobre-menta);transform:translateY(-2px)}
+.botao-segundo{border-color:var(--linha);color:var(--tinta)}
+.botao-segundo:hover{border-color:var(--menta);color:var(--tinta);transform:translateY(-2px)}
+
+/* barra de progresso da leitura: rolagem guia (CSS) ou JS como reserva */
+.progresso{position:fixed;inset:0 0 auto;height:3px;background:var(--menta);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40}
+@supports (animation-timeline: scroll()){
+  .progresso{animation:encher linear both;animation-timeline:scroll(root)}
+  @keyframes encher{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* cabeçalho */
+.topo{position:sticky;top:0;z-index:30;background:rgba(12,18,16,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .envoltorio{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.topo nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.topo nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--tinta-2);text-decoration:none;font-size:15px;border-radius:999px}
+.topo nav a:hover{color:var(--tinta);background:var(--fundo-3)}
+.topo .botao{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width: 860px){.topo nav{display:none}}
+@media (max-width: 420px){.topo .botao span{display:none}.topo .botao{width:48px;padding:0;justify-content:center}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero .envoltorio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero h1{font-weight:300;font-size:clamp(40px,5.6vw,76px);letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 strong{font-weight:900;color:var(--menta)}
+.hero h1 em{font-style:normal;padding-bottom:.08em;background:linear-gradient(var(--luz),var(--luz)) no-repeat 0 100% / 100% .085em;animation:sublinhar 1s .9s var(--mola-padrao) both}
+@keyframes sublinhar{from{background-size:0% .085em}to{background-size:100% .085em}}
+.hero .apoio{font-size:clamp(17px,1.6vw,20px);color:var(--tinta-2);max-width:34ch}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .nota{margin-top:22px;font:500 13px/1.4 var(--f-dado);color:var(--tinta-2);display:flex;gap:8px;align-items:center}
+.hero .nota svg{width:16px;height:16px;color:var(--menta)}
+.entra{animation:entrar .9s var(--mola-padrao) both}
+.entra:nth-child(2){animation-delay:.08s}.entra:nth-child(3){animation-delay:.16s}.entra:nth-child(4){animation-delay:.24s}.entra:nth-child(5){animation-delay:.32s}
+@keyframes entrar{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* a vitrine: camadas que acendem com a rolagem */
+.cena{position:relative;aspect-ratio:1/1;border-radius:28px;background:radial-gradient(120% 80% at 70% 0%, #1b2a25 0%, var(--fundo-2) 55%, #0a0f0d 100%);border:1px solid var(--linha);overflow:hidden;isolation:isolate}
+.cena > svg{position:absolute;inset:0;width:100%;height:100%}
+.cena .luz-janela{opacity:var(--acesa,.15);transition:opacity .6s}
+.cena .brilho{opacity:calc(var(--acesa,.15) * .9);transition:opacity .6s}
+.cena .letreiro{opacity:var(--acesa,.15);transition:opacity .4s}
+.celular{position:absolute;right:7%;bottom:8%;width:34%;aspect-ratio:9/18.5;border-radius:22px;background:#0b100e;border:2px solid #2a3a34;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 6px rgba(238,246,242,.03);padding:8px;transform:translateY(calc((1 - var(--acesa,.15)) * 26px)) rotate(-4deg);transition:transform .6s var(--mola-padrao)}
+.celular .tela{height:100%;border-radius:15px;background:linear-gradient(180deg,#132019,#0e1613);padding:12% 10%;display:flex;flex-direction:column;gap:7%}
+.celular .tela i{display:block;border-radius:6px;background:var(--fundo-3)}
+.celular .tela i:nth-child(1){height:9%;width:55%;background:var(--menta)}
+.celular .tela i:nth-child(2){height:30%;background:linear-gradient(135deg,#21352d,#18241f)}
+.celular .tela i:nth-child(3){height:6%;width:80%}
+.celular .tela i:nth-child(4){height:6%;width:60%}
+.celular .tela i:nth-child(5){height:12%;width:70%;border-radius:999px;background:var(--menta);margin-top:auto}
+.aviso-pedido{position:absolute;left:6%;top:9%;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(18,27,24,.92);border:1px solid var(--linha);font-size:13.5px;line-height:1.3;opacity:var(--acesa,.15);transform:translateY(calc((1 - var(--acesa,.15)) * -12px));transition:opacity .5s,transform .6s var(--mola-padrao)}
+.aviso-pedido svg{width:22px;height:22px;color:var(--menta);flex:none}
+.aviso-pedido small{display:block;color:var(--tinta-2);font-family:var(--f-dado);font-size:11.5px}
+@supports (animation-timeline: view()){
+  .cena{animation:acender linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+  @property --acesa{syntax:"<number>";inherits:true;initial-value:.15}
+  @keyframes acender{from{--acesa:.15}to{--acesa:1}}
+}
+/* a coruja pisca */
+.olho{transform-box:fill-box;transform-origin:center;animation:piscar 5s infinite}
+@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+/* antes e depois */
+.secao{padding:96px 0}
+.secao-cabeca{display:grid;gap:16px;max-width:760px;margin-bottom:44px}
+.secao-cabeca p{color:var(--tinta-2);font-size:18px;max-width:56ch}
+.comparar{position:relative;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/8;min-height:300px;background:var(--fundo-2)}
+.comparar .lado{position:absolute;inset:0;display:grid;align-items:center;padding:24px 6%}
+.comparar .sem{justify-items:end}
+.comparar .com{justify-items:start}
+.comparar .sem{background:repeating-linear-gradient(135deg,#0d1311 0 14px,#0f1614 14px 28px)}
+.comparar .com{background:radial-gradient(90% 90% at 30% 30%,#203a30 0%,#122019 60%,#0e1613 100%);clip-path:inset(0 calc(100% - var(--corte,50%)) 0 0)}
+.placa{display:grid;gap:10px;max-width:min(30ch,40%)}
+.sem .placa{justify-items:end;text-align:right}
+.placa svg{width:56px;height:56px}
+.placa strong{font-family:var(--f-titulo);font-size:clamp(20px,2.6vw,30px);font-weight:600}
+.placa span{color:var(--tinta-2);font-size:15px}
+.sem .placa svg{color:var(--tinta-2)}
+.com .placa svg{color:var(--menta)}
+.linha-corte{position:absolute;top:0;bottom:0;left:var(--corte,50%);width:2px;background:var(--luz);transform:translateX(-1px);pointer-events:none}
+.linha-corte::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 6px rgba(255,209,102,.18)}
+.comparar input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparar input[type=range]:focus-visible + .linha-corte::after{outline:3px solid var(--tinta);outline-offset:3px}
+.legenda-comparar{display:flex;justify-content:space-between;margin-top:12px;font:500 13px/1.3 var(--f-dado);color:var(--tinta-2)}
+
+/* passos: título preso à esquerda no computador */
+.passos{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.passos .fixo{position:sticky;top:110px;display:grid;gap:16px}
+.passos .fixo p{color:var(--tinta-2);font-size:18px}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:passo}
+.passo{position:relative;padding:28px 28px 28px 96px;border-radius:var(--raio);background:var(--fundo-2);border:1px solid var(--linha);counter-increment:passo}
+.passo::before{content:counter(passo, decimal-leading-zero);position:absolute;left:28px;top:26px;font:600 15px/1 var(--f-dado);color:var(--menta);letter-spacing:.1em}
+.passo h3{margin-bottom:8px}
+.passo p{color:var(--tinta-2)}
+.passo .icone{position:absolute;left:26px;top:58px;width:34px;height:34px;color:var(--tinta-2)}
+
+/* aparece ao rolar (com reserva sem JS) */
+.revela{opacity:1}
+.js .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform var(--mola-padrao-dur) var(--mola-padrao)}
+.js .revela.visto{opacity:1;transform:none}
+
+/* o que entra */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cartao{position:relative;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:var(--raio);background:var(--fundo-2);border:1px solid var(--linha);transition:transform var(--mola-padrao-dur) var(--mola-padrao), border-color .2s}
+.cartao:hover{transform:translateY(-4px);border-color:rgba(123,227,181,.45)}
+.cartao .icone{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--fundo-3);color:var(--menta)}
+.cartao p{color:var(--tinta-2)}
+.cartao ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.cartao li{display:flex;gap:10px;align-items:flex-start}
+.cartao li svg{width:18px;height:18px;margin-top:4px;color:var(--menta);flex:none}
+.cartao .para{margin-top:auto;font:500 13px/1.4 var(--f-dado);color:var(--tinta-2);border-top:1px solid var(--linha);padding-top:14px}
+.cartao.destaque{background:linear-gradient(180deg,#15241e,var(--fundo-2));border-color:rgba(123,227,181,.35)}
+.selo{position:absolute;top:20px;right:20px;font:600 12px/1 var(--f-dado);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--menta);color:var(--sobre-menta)}
+
+/* sempre vem */
+.sempre{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.sempre div{background:var(--fundo);padding:26px 22px;display:grid;gap:10px}
+.sempre svg{width:26px;height:26px;color:var(--menta)}
+.sempre strong{font-size:16.5px}
+.sempre span{color:var(--tinta-2);font-size:15px}
+
+/* perguntas */
+.perguntas{display:grid;gap:12px;max-width:860px}
+.perguntas details{border:1px solid var(--linha);border-radius:var(--raio-p);background:var(--fundo-2)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 20px;font-weight:600;font-size:17px}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary svg{width:22px;height:22px;flex:none;color:var(--menta);transition:transform var(--mola-padrao-dur) var(--mola-padrao)}
+.perguntas details[open] summary svg{transform:rotate(45deg)}
+.perguntas details p{padding:0 20px 20px;color:var(--tinta-2);max-width:64ch}
+
+/* chamada final */
+.final{padding:110px 0 120px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:40%;width:720px;height:720px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(123,227,181,.16),transparent);pointer-events:none}
+.final h2{font-weight:300;font-size:clamp(36px,5.6vw,72px);letter-spacing:-.03em}
+.final h2 strong{font-weight:900;color:var(--menta)}
+.final p{color:var(--tinta-2);margin:18px auto 32px;max-width:46ch;font-size:18px}
+.final .numero{display:block;margin-top:18px;font:500 14px/1.4 var(--f-dado);color:var(--tinta-2)}
+.rodape{border-top:1px solid var(--linha);padding:28px 0;color:var(--tinta-2);font-size:14px}
+.rodape .envoltorio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+@media (max-width: 980px){
+  .hero .envoltorio,.passos{grid-template-columns:1fr}
+  .passos .fixo{position:static}
+  .grade{grid-template-columns:1fr}
+  .sempre{grid-template-columns:1fr 1fr}
+  .cena{max-width:520px}
+}
+@media (max-width: 560px){
+  .hero{padding-top:44px}
+  .secao{padding:72px 0}
+  .passo{padding:24px 22px 24px 22px}
+  .passo::before{position:static;display:block;margin-bottom:12px}
+  .passo .icone{display:none}
+  .sempre{grid-template-columns:1fr}
+  .comparar{aspect-ratio:auto;height:360px}
+  .placa{max-width:44%}
+  .placa svg{width:40px;height:40px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .cena{--acesa:1}
+  .js .revela{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="sr-only pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="envoltorio">
+    <a class="marca" href="#topo" aria-label="Digital Owl, início"><span>digital</span><span>owl</span></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#como">Como funciona</a></li>
+        <li><a href="#o-que-entra">O que entra</a></li>
+        <li><a href="#perguntas">Perguntas</a></li>
+      </ul>
+    </nav>
+    <a class="botao botao-principal" href="https://wa.me/5511994619133?text=Oi%2C%20quero%20um%20site%20para%20a%20minha%20loja" aria-label="Chamar no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      <span>Chamar no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="topo">
+    <div class="envoltorio">
+      <div>
+        <p class="rotulo entra"><b>01</b> Sites e landing pages sob encomenda</p>
+        <h1 class="entra">Sua loja <strong>aberta</strong> <em>também de noite.</em></h1>
+        <p class="apoio entra">Você conta no WhatsApp o que vende. Eu monto o site, você aprova cada tela, e ele fica no ar no seu endereço.</p>
+        <div class="acoes entra">
+          <a class="botao botao-principal" href="https://wa.me/5511994619133?text=Oi%2C%20quero%20um%20site%20para%20a%20minha%20loja">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            Chamar no WhatsApp
+          </a>
+          <a class="botao botao-segundo" href="#como">Ver como funciona</a>
+        </div>
+        <p class="nota entra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> O preço sai na primeira conversa, antes de começar.</p>
+      </div>
+
+      <div class="cena" role="img" aria-label="Uma vitrine de loja à noite que acende enquanto a página desce, com um celular mostrando o site da loja e um aviso de pedido recebido">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="g-brilho" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+            <linearGradient id="g-janela" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#ffc24d"/></linearGradient>
+          </defs>
+          <g fill="#eef6f2" opacity=".5"><circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="22" r="1"/><circle cx="300" cy="34" r="1.3"/><circle cx="360" cy="70" r="1"/><circle cx="210" cy="56" r="1"/></g>
+          <ellipse class="brilho" cx="170" cy="250" rx="170" ry="120" fill="url(#g-brilho)"/>
+          <rect x="40" y="120" width="260" height="230" rx="6" fill="#16211d" stroke="#2a3a34"/>
+          <path d="M30 120h280l-16-34H46z" fill="#1d2b26" stroke="#2a3a34"/>
+          <g fill="#7be3b5"><path d="M46 120h29l-4 18H50z"/><path d="M104 120h29l-2 18h-25z"/><path d="M162 120h29v18h-29z"/><path d="M220 120h29l2 18h-25z"/><path d="M278 120h16l4 18h-16z"/></g>
+          <rect class="luz-janela" x="62" y="168" width="150" height="150" rx="4" fill="url(#g-janela)"/>
+          <rect x="62" y="168" width="150" height="150" rx="4" fill="none" stroke="#2a3a34" stroke-width="4"/>
+          <rect x="228" y="190" width="54" height="160" rx="3" fill="#0f1714" stroke="#2a3a34"/>
+          <g class="letreiro"><rect x="92" y="186" width="90" height="26" rx="13" fill="#0c1210"/><text x="137" y="204" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7be3b5">ABERTO</text></g>
+          <g transform="translate(108 236)">
+            <path d="M0 52c0-30 12-48 30-48s30 18 30 48z" fill="#7be3b5"/>
+            <path d="M8 10 4 0l12 6zM52 10l4-10-12 6z" fill="#7be3b5"/>
+            <circle cx="20" cy="26" r="9" fill="#0c1210"/><circle cx="40" cy="26" r="9" fill="#0c1210"/>
+            <circle class="olho" cx="20" cy="26" r="5" fill="#ffd166"/><circle class="olho" cx="40" cy="26" r="5" fill="#ffd166"/>
+            <path d="M27 34h6l-3 5z" fill="#ffd166"/>
+          </g>
+          <rect x="20" y="350" width="360" height="6" rx="3" fill="#2a3a34"/>
+        </svg>
+        <div class="aviso-pedido" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Pedido novo pelo site<small>23:41 · loja fechada</small></span>
+        </div>
+        <div class="celular" aria-hidden="true"><div class="tela"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-comparar">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>02</b> Arraste e compare</p>
+        <h2 id="t-comparar">Sem site, a vitrine apaga às 18h.</h2>
+        <p>Quem procura de noite vai para quem aparece. Puxe a linha amarela e veja a mesma loja nas duas versões.</p>
+      </div>
+      <div class="comparar revela" style="--corte:50%">
+        <div class="lado sem">
+          <div class="placa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14h6"/></svg>
+            <strong>Fechado</strong>
+            <span>A pessoa procura, não acha e compra no concorrente.</span>
+          </div>
+        </div>
+        <div class="lado com">
+          <div class="placa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 12 3l9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>
+            <strong>Aberto, 24 horas</strong>
+            <span>A pessoa vê os produtos, o preço e chama você no WhatsApp.</span>
+          </div>
+        </div>
+        <label class="sr-only" for="corte">Quanto da loja aparece com site (para a direita, mais com site)</label>
+        <input id="corte" type="range" min="0" max="100" value="50">
+        <div class="linha-corte" aria-hidden="true"></div>
+      </div>
+      <div class="legenda-comparar" aria-hidden="true"><span>Com site</span><span>Sem site</span></div>
+    </div>
+  </section>
+
+  <section class="secao" id="como" aria-labelledby="t-como">
+    <div class="envoltorio passos">
+      <div class="fixo revela">
+        <p class="rotulo"><b>03</b> Como funciona</p>
+        <h2 id="t-como">Três conversas, e a loja está no ar.</h2>
+        <p>Você não precisa entender de site. Precisa saber o que vende e como atende, e isso você já sabe.</p>
+      </div>
+      <ol>
+        <li class="passo revela">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          <h3>Você conta como é a loja</h3>
+          <p>Pelo WhatsApp: fotos, preços, horário, como entrega. Se tiver uma loja que você admira, manda o link também.</p>
+        </li>
+        <li class="passo revela">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <h3>Você escolhe entre três caminhos</h3>
+          <p>Eu desenho a primeira tela de três jeitos diferentes. Você escolhe uma, pede mudança, e eu sigo daquela.</p>
+        </li>
+        <li class="passo revela">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <h3>O site vai para o seu endereço</h3>
+          <p>Você aprova tela por tela antes de publicar. Depois, todo pedido chega no seu WhatsApp, de dia ou de noite.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-entra" aria-labelledby="t-entra">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>04</b> O que entra</p>
+        <h2 id="t-entra">Do cartão de visita à vitrine completa.</h2>
+        <p>Começa pelo que a loja precisa agora. Dá para crescer depois sem jogar nada fora.</p>
+      </div>
+      <div class="grade">
+        <article class="cartao revela">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          <h3>Página da loja</h3>
+          <p>Uma página que diz quem você é, o que vende e como chamar.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Endereço, horário e mapa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Botão do WhatsApp em toda tela</li>
+          </ul>
+          <p class="para">Para quem ainda não aparece na internet</p>
+        </article>
+        <article class="cartao destaque revela">
+          <span class="selo">O mais pedido</span>
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+          <h3>Landing page de campanha</h3>
+          <p>Uma página para uma oferta só, feita para o anúncio do Instagram levar até ela.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Uma oferta, um botão</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pronta para o anúncio do Meta</li>
+          </ul>
+          <p class="para">Para quem vai anunciar</p>
+        </article>
+        <article class="cartao revela">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          <h3>Vitrine com catálogo</h3>
+          <p>Os produtos com foto e preço, e o pedido chegando pronto no WhatsApp.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Categorias e busca</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Você mesmo muda o preço</li>
+          </ul>
+          <p class="para">Para quem vende muitos produtos</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-sempre">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>05</b> Vem em todos</p>
+        <h2 id="t-sempre">O básico bem feito, sem cobrar à parte.</h2>
+      </div>
+      <div class="sempre revela">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><strong>Feito para o celular</strong><span>Testado na tela pequena e na grande antes de entregar.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><strong>Abre rápido</strong><span>Imagem leve e nada pesado que faça esperar no 4G.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><strong>Achado no Google</strong><span>Nome, endereço e horário escritos do jeito que a busca entende.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg><strong>Fácil de ler</strong><span>Letra grande, contraste bom e nada piscando sem parar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>06</b> Perguntas</p>
+        <h2 id="t-perguntas">O que todo mundo pergunta antes.</h2>
+      </div>
+      <div class="perguntas">
+        <details class="revela">
+          <summary>Quanto custa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Depende do tamanho: uma página da loja custa menos que uma vitrine com catálogo. O preço fechado sai na primeira conversa, antes de começar, e não muda no meio.</p>
+        </details>
+        <details class="revela">
+          <summary>Em quanto tempo fica pronto?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>O prazo é combinado na primeira conversa, junto com o preço, e depende de quando chegam as fotos e os textos da loja.</p>
+        </details>
+        <details class="revela">
+          <summary>Preciso ter um endereço (domínio)?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Não precisa ter antes. Se ainda não tem, a gente escolhe junto um endereço com o nome da loja e eu explico como registrar no seu nome.</p>
+        </details>
+        <details class="revela">
+          <summary>Depois eu consigo mudar alguma coisa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Sim. Preço e produto você muda sozinho na vitrine com catálogo; o resto é só chamar no WhatsApp.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="envoltorio revela">
+      <h2 id="t-final">Vamos acender <strong>a sua vitrine?</strong></h2>
+      <p>Me conte o que você vende. Em uma conversa você já sabe o preço e o caminho.</p>
+      <a class="botao botao-principal" href="https://wa.me/5511994619133?text=Oi%2C%20quero%20um%20site%20para%20a%20minha%20loja">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <span class="numero">WhatsApp (11) 99461-9133</span>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envoltorio">
+    <a class="marca" href="#topo" aria-label="Digital Owl, voltar ao início"><span>digital</span><span>owl</span></a>
+    <span>Sites e landing pages sob encomenda · 2026</span>
+  </div>
+</footer>
+
+<script>
+  // Camada 2 do movimento: aparece ao rolar e a vitrine acende (reserva para navegador sem animation-timeline).
+  document.documentElement.classList.add('js');
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revelas = document.querySelectorAll('.revela');
+  if (calmo || !('IntersectionObserver' in window)) {
+    revelas.forEach((el) => el.classList.add('visto'));
+  } else {
+    const io = new IntersectionObserver((itens) => itens.forEach((i) => {
+      if (i.isIntersecting) { i.target.classList.add('visto'); io.unobserve(i.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    revelas.forEach((el) => io.observe(el));
+  }
+  const temLinhaDoTempo = CSS.supports('animation-timeline: view()');
+  const cena = document.querySelector('.cena');
+  const barra = document.querySelector('.progresso');
+  if (!temLinhaDoTempo && !calmo) {
+    const medir = () => {
+      const r = cena.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.9)));
+      cena.style.setProperty('--acesa', (0.15 + t * 0.85).toFixed(3));
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      barra.style.setProperty('--p', h > 0 ? (window.scrollY / h).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', medir, { passive: true });
+    medir();
+  }
+  // Camada 3: comparar antes e depois (o próprio campo de faixa, que funciona no teclado e no leitor de tela)
+  const faixa = document.getElementById('corte');
+  const caixa = faixa.closest('.comparar');
+  const mover = () => {
+    caixa.style.setProperty('--corte', faixa.value + '%');
+    faixa.setAttribute('aria-valuetext', faixa.value + '% com site');
+  };
+  faixa.addEventListener('input', mover);
+  mover();
+</script>
+</body>
+</html>
