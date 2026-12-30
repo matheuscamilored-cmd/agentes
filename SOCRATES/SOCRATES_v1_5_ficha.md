@@ -4,14 +4,14 @@
 
 ## 0. O que mudou da v1.4 para a v1.5 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.58, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.5 e a nota de 30/12/2026. |
 | 2 (contratos) | Parágrafo novo: livro de conceito. |
 
-**Manifesto.** `SOCRATES/SOCRATES_v1_5.md` (40132 bytes, 441 linhas, SHA-256 `055dc3fa08efc6e7`), feita a partir de `SOCRATES/SOCRATES_v1_4.md` (39034 bytes, 438 linhas, SHA-256 `3d515c025cbae77a`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `SOCRATES/SOCRATES_v1_5.md` (40132 bytes, 441 linhas, SHA-256 `1281c13ee8198168`), feita a partir de `SOCRATES/SOCRATES_v1_4.md` (39034 bytes, 438 linhas, SHA-256 `3d515c025cbae77a`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
 - *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.

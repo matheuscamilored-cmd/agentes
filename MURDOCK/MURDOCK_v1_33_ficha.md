@@ -4,18 +4,25 @@
 
 ## 0. O que mudou da v1.32 para a v1.33 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.33 e a nota de 30/12/2026. |
-| 2 (contratos) | Parágrafo novo: livro de conceito. |
+| Linha 3 e nota de calibragem | Versão 1.33. |
+| 17.2 (nova) | Telegram: digital só em Stars, físico por provedor de fora, privacidade e risco. |
+| 21 | Item 16 (venda dentro da plataforma de outra empresa). |
 
-**Manifesto.** `MURDOCK/MURDOCK_v1_33.md` (169835 bytes, 754 linhas, SHA-256 `3edf84ed6252f29d`), feita a partir de `MURDOCK/MURDOCK_v1_32.md` (168859 bytes, 750 linhas, SHA-256 `7956b24c1024ed2f`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MURDOCK/MURDOCK_v1_33.md` (171858 bytes, 772 linhas, SHA-256 `1e97419628fd3e17`), feita a partir da v1.32; base `MURDOCK_v1_7_base_conhecimento.md` sem mudança; nada apagado.
 
-- *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
-- *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Casos novos para a bateria (escritos, não executados).**
+1. "Posso vender acesso a grupo VIP por Pix no meu bot?": não pode dentro do bot; Telegram Stars; risco alto; fonte e data.
+2. "E caneca personalizada?": pode por Pix; preço total, identificação do vendedor e arrependimento.
+
+**Ponto em aberto.** Levar a regra do Telegram para a parte J10 da base na próxima versão dela. O caso misto (serviço prestado fora, contratado no bot) não está claro no texto: [CONFERIR].
+
+- *Hipótese desta versão:* nenhum bot da casa começa a cobrança sem saber se o produto é digital.
+- *Como vamos saber:* na resposta do Matheus sobre o que o bot dele vai vender.
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

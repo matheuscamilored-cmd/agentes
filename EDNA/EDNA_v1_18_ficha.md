@@ -4,18 +4,24 @@
 
 ## 0. O que mudou da v1.17 para a v1.18 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (Matheus, 30/12/2026, no projeto da loja online)
+
+**De onde veio.** A E2C3D foi a primeira marca com livro da casa aplicada numa loja com painel (loja 1.7.0, 21/12/2026), aprovada por ele.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.18 e a nota de 30/12/2026. |
-| 2 (contratos) | Parágrafo novo: livro de conceito. |
+| Linha 3 e nota de calibragem | Versão 1.18. |
+| 3 | Linha da E2C3D no "O que já se sabe". |
+| 10.2 | Tamanho mínimo diz o que entra abaixo dele. |
+| 10.3 | Item 9: assinatura com cor de estado (vermelho no painel). |
+| 13.1 | "O livro fala com quem opera também". |
+| 17 e 19 | Antipadrões 27 e 28; item 22 da auto-revisão. |
 
-**Manifesto.** `EDNA/EDNA_v1_18.md` (174809 bytes, 1091 linhas, SHA-256 `63c6ee76924ed20f`), feita a partir de `EDNA/EDNA_v1_17.md` (173794 bytes, 1087 linhas, SHA-256 `69f1a73b30b17402`); nada apagado (só a linha da versão foi trocada).
+**Conferência.** `conferir_perda.py`: 1 linha fora (o cabeçalho da versão). `reciprocidade.py`: 0 lacunas. Cores e regras tiradas do `CLAUDE.md` da loja, que resume o livro de marca; o livro não foi relido inteiro nesta versão.
 
-- *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
-- *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`), feita a partir de `EDNA/EDNA_v1_17.md`; nada apagado. A bateria continua a da v1.17.
+
+**Pontos em aberto novos.** Assinatura material da E2C3D (quando ele pedir); confirmar "40 máquinas em produção própria".
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

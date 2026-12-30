@@ -4,7 +4,7 @@
 
 ## 0. O que mudou da v1.21 para a v1.22 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.58, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |

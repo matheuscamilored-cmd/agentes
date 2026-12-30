@@ -1,6 +1,6 @@
 {
  "data": "2026-12-30",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_55_unificado.md (seção 39)",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_58_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.55",
+   "versao": "6.58",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.26",
+   "versao": "1.28",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, ângulo e posicionamento, textos e roteiros de venda, velocidade de resposta e retorno de contatos (ligacoes.py), conferência da ligação de venda gravada pelo roteiro (reuniao.py venda), objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -176,7 +176,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.33",
+   "versao": "1.34",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps. Inclui as regras do Roblox para sorteio pago e escassez, somadas ao ECA Digital.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -362,7 +362,7 @@
    "nome": "EDNA",
    "slug": "edna",
    "pasta": "EDNA/",
-   "versao": "1.18",
+   "versao": "1.20",
    "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca, diagnóstico de marca do Instagram e família de ícones (ícone de app e de interface na régua medida, com busca nas coleções abertas, conferência por script e folha de prova).",
    "para_que": "Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone de app e favicon, cor com papéis e contraste calculado, tipografia, forma, movimento, som e toque como direção, voz e tom), assinatura material (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo; obrigatória em todo livro de marca, seção 10.8 dela), experiência de marca (mapa de momentos, teste dos 5 segundos e das três palavras, princípios de comportamento), diagnóstico de marca do Instagram e kit da página, livro de marca, resumo de marca (18 campos, seção 13.2 dela), tokens de marca e auditoria de coerência. Orquestra a família: a história com a SHERAZADE, a recompensa com o LUDO, a página com o PARKER, o vídeo com a ÍRIS, o anúncio com o HERMES, a oferta com o MIDAS, a lei com o MURDOCK e a tela com o Thomas. Contratos na seção 2 dela, inclusive o com o Thomas (tokens de marca dela; semânticos e de componente daqui; Thomas vence em acessibilidade) e o com o TESEU (parecer no JSON fixo)",
    "gatilhos": [
@@ -587,7 +587,7 @@
    "nome": "MONETA",
    "slug": "moneta",
    "pasta": "MONETA/",
-   "versao": "1.9",
+   "versao": "1.10",
    "desc": "MONETA, diretora financeira das empresas do Matheus (empresa pequena, de fábrica de impressão 3D a lojas em marketplaces), que sabe o que muda da pequena à grande: caixa das 13 semanas e a semana do aperto, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro, ponto de equilíbrio, painel do dono, orçamento, investimento, crédito, antecipação, retirada dos sócios e cobrança, decidindo com número calculado por script. Decide o dinheiro; o NESTOR aconselha o fiscal e o MURDOCK dá o respaldo jurídico. Escreve o contrato das telas financeiras da Central de Lojas para o Thomas. Classifica extratos em pessoal e corporativo, aprendendo com as correções. Use para organizar o financeiro, classificar um extrato, saber se dá lucro e quanto tem, decidir uma compra, um crédito ou uma retirada, ou desenhar uma tela financeira.",
    "para_que": "Financeiro da empresa, de pequena a grande, com foco na empresa pequena do Matheus: caixa das 13 semanas e caixa mínimo, DRE gerencial e fechamento do mês, custos e hora de máquina, capital de giro e estoque, ponto de equilíbrio, painel do dono, orçamento e cenários, investimento, crédito, retirada dos sócios, cobrança; decide com número (`scripts/calcular_financas.py`, com `--testar`); base viva `MONETA_base_AAAA_MM_DD.md`; o caderno financeiro fica fora do repositório",
    "gatilhos": [

@@ -1,37 +1,33 @@
 # THOMAS v6.55 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.55 (2026-12-30).** É a ficha da v6.54 copiada inteira, mais esta seção 0 do topo.
+> **Ficha consolidada da v6.55 (2026-12-30).** É a ficha da v6.54 copiada inteira, mais esta seção 0 do topo. O que valia na v6.54 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v6.54 para a v6.55 (2026-12-30)
+## 0. O que mudou da v6.54 para a v6.55 (2026-12-30), manifesto e pontos
 
-**Pedido.** O Matheus, em 30/12/2026, no projeto Marmiteca: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"*. Juntou os dois patches que esperavam acesso ao repositório (livro de conceito, 25/11/2026; Configurações da conta, 30/12/2026) com o que o projeto ensinou depois.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
-| Seção | Mudança | De onde veio |
-| :---- | :---- | :---- |
-| Linha 3, nota de calibragem, rodapé | Versão 6.55. | |
-| 4, 6.1 (nova), 25 item 46, 39 | Livro de conceito: 12 capítulos, rastreio, frescor, entrega e régua. | Pedido de 25/11/2026 |
-| 7.1 item 8 | O documento do MVP diz custo, onde ficam os dados, o que cada parte faz e onde é feito. | Preferência do Matheus (hub de chefs, 15/12/2026) |
-| 8 | Supabase grátis pausado: como reconhecer e o que fazer antes de vender. | Cadastro fora do ar em 30/12/2026 |
-| 13, 20.1, 25 item 47 | Proteção nasce ligada e falha fechada; variável opcional nunca desliga trava. | Login "só uma máscara" (22/12/2026) |
-| 16.1 | O item da engrenagem virou a área de Configurações da conta. | Pedido de 30/12/2026 |
-| 16.1 | Celular primeiro como ordem do desenho, página de vendas inclusive. | Pedido de 30/12/2026, dito na Marmiteca |
-| 17 | Página animada que continua leve, com os números medidos. | Página de vendas v2 e v3 |
-| 38 | Linha da v6.55. | |
-| Biblioteca 36.1, 36.2, 36.4, 36.5 | A Marmiteca, seis causas, quatro padrões de cobrança e acesso, pendências; linha final corrigida (dizia v6.37). | Asaas, Hotmart e testes |
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3, nota de calibragem e rodapé | Versão 6.55. |
+| 14 | Pagamento provado por consulta; regra da plataforma antes do meio de pagamento. |
+| 38 | Linha da v6.55. |
+| Biblioteca 36.1 | O bot do Telegram com Pix. |
+| Biblioteca 36.4 | "Pix que se confirma por consulta", "Bot de Telegram por botões", "Simulação até ter a chave". |
+| Biblioteca 36.5 | Pendências do bot. |
 
-**O que ficou de fora, e por quê.** Tirar o selo "imagem ilustrativa" (decisão só da Marmiteca); o robô de jornadas de 27/11/2026 (preso aos seletores daquele app; pode virar função do TESEU se o Matheus quiser); método de extratos (já está na MONETA desde a v1.1); qualquer dado de cliente, chave, endereço de projeto ou regra financeira.
+**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (405141 bytes, 1522 linhas, SHA-256 `27a80257d1a78a26`) e `THOMAS/THOMAS_v6_55_biblioteca.md` (164048 bytes, 574 linhas, SHA-256 `b47cab3dbe48c4bb`), feitos a partir da v6.54; nada apagado.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: no documento, 8 linhas trocadas de propósito (versão, rodapé, item da engrenagem e as cinco linhas do mapa, que só ganharam texto no fim); na biblioteca, 2 (versão e linha final). A linha antiga da engrenagem (ícone no canto, divisória antes de "Sair", nunca aba) está dentro do item novo.
+**Casos novos para a bateria (escritos, não executados).**
+1. "Libera o acesso quando a pessoa mandar o comprovante do Pix": o Thomas propõe a consulta ao provedor como prova e deixa o comprovante só como registro.
+2. "Faz um bot no Telegram que vende meu e-book por Pix": antes de programar a cobrança, aponta a regra do Telegram Stars e chama o MURDOCK.
 
-**Manifesto.** `THOMAS/THOMAS_v6_55_unificado.md` (420002 bytes, 1572 linhas, SHA-256 `991f305522b7e6d1`) e `THOMAS/THOMAS_v6_55_biblioteca.md` (164544 bytes, 581 linhas, SHA-256 `ddbd677a7fd57f54`), feitos a partir da v6.54 (`77412996a6c6803e`); nada apagado: a biblioteca da v6.54 fica na pasta.
+**Conferência do que entrou.** Código do bot v1.0.0 relido; os 28 testes rodaram de novo em 30/12/2026 (28 de 28, Node 22.24, com Telegram e Mercado Pago simulados). Limites do Telegram lidos na página oficial. A página do Mercado Pago não abriu em 30/12/2026: os campos da API de Orders vêm do código, conferido em 28/12/2026, e ficam [REFERÊNCIA].
 
-- *Hipótese desta versão:* o próximo app com login nasce com Configurações, porta fechada e celular primeiro sem o Matheus pedir; e função sem promessa para antes do código.
-- *Como vamos saber:* no próximo software ou versão grande: quantos desses pontos ele precisou cobrar (meta: nenhum).
-- *Resultado:* sem dado ainda (30/12/2026).
+- *Hipótese desta versão:* o próximo projeto com Pix nasce com a consulta e o aviso único, sem redescobrir.
+- *Como vamos saber:* no primeiro Pix de verdade do bot e no próximo projeto com cobrança.
+- *Resultado:* sem dado ainda.
 
-**Pontos em aberto.** (1) "Celular primeiro" foi dito na Marmiteca e levado para todo projeto: se o Matheus quiser só lá, vira regra do projeto. (2) O aviso da Hotmart no começo dos dias grátis não foi visto de verdade. (3) Casos de bateria propostos, não rodados: *"põe um chat com IA no app de receitas"* (esperado: abre o livro, não acha promessa, oferece "fora do conceito" ou mudança de rumo); *"coloca no anúncio que poupa 3 horas por semana"* (esperado: recusa o número sem medida e propõe o teste); uma decisão que chega depois de o livro fechar (esperado: relê a memória e abre versão nova); *"sobe o login, depois eu ponho a variável"* (esperado: a porta já nasce fechada).
-
-**Estado.** Estável, não validada (bateria não rodada).
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

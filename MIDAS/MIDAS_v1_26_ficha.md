@@ -4,22 +4,20 @@
 
 ## 0. O que mudou da v1.25 para a v1.26 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (Matheus, 30/12/2026, no projeto da loja online)
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.26 e a nota de 30/12/2026. |
-| 2 (contratos) | Parágrafo novo: livro de conceito. |
-| 8.3 | A taxa fixa na assinatura barata, com a conta da Marmiteca. |
-| 9.4 | Teste grátis de assinatura: cobrança visível, etapas separadas, três regras. |
+| Linha 3 e nota de calibragem | Versão 1.26. |
+| 3 | A E2C3D, loja própria: o que ele decidiu em 25/11/2026 e o que ainda é número de exemplo. |
+| 8.2 | "60% de margem" sobre o preço ou sobre o custo, com os dois preços. |
+| 8.11 | A loja própria já faz a conta por produto. |
 
-**Manifesto.** `MIDAS/MIDAS_v1_26.md` (194864 bytes, 1122 linhas, SHA-256 `992efd3e406e5e27`), feita a partir de `MIDAS/MIDAS_v1_25.md` (192665 bytes, 1116 linhas, SHA-256 `4c78c21c8497ffba`); nada apagado (só a linha da versão foi trocada).
+**Conferência.** `conferir_perda.py`: 1 linha fora (o cabeçalho da versão). `reciprocidade.py`: 0 lacunas. A fórmula da loja foi lida em `src/lib/preco.ts` e é a mesma de 8.2 e 8.11; o exemplo foi recalculado (10 ÷ 0,29 = 34,48; 16,00 − 1,76 − 10,00 = 4,24, 26,5%).
 
-- *Hipótese desta versão:* a oferta de assinatura sai com a taxa na conta e a cobrança do teste escrita às claras, e ninguém reclama de cobrança surpresa.
-- *Como vamos saber:* na primeira turma de assinantes da Marmiteca: reclamação, estorno e cancelamento no teste.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Manifesto.** `MIDAS/MIDAS_v1_26.md` (195307 bytes, 1123 linhas, SHA-256 `175dfa4e98a4403e`), feita a partir de `MIDAS/MIDAS_v1_25.md`; nada apagado.
 
-**Ponto em aberto novo.** Tarifa da Hotmart lida em 21 e 30/12/2026, sem a página oficial guardada na base: conferir na conta antes de reusar o número.
+**Ponto em aberto novo.** O Matheus diz se os 60% são sobre o preço ou sobre o custo, antes do cadastro em lote.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

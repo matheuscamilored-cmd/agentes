@@ -4,18 +4,25 @@
 
 ## 0. O que mudou da v1.8 para a v1.9 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.55, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do bot do Telegram: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.9 e a nota de 30/12/2026. |
-| 2.5 (contratos) | Parágrafo novo: livro de conceito. |
+| Linha 3 e nota de calibragem | Versão 1.9. |
+| 24.4 (nova) | Sete perguntas antes de receber por uma empresa de pagamento, a regra de decisão e o caso OmegaPay. |
+| 31 | Item 18. |
 
-**Manifesto.** `MONETA/MONETA_v1_9.md` (135742 bytes, 1244 linhas, SHA-256 `ee1e15b5b4f7c62c`), feita a partir de `MONETA/MONETA_v1_8.md` (134688 bytes, 1240 linhas, SHA-256 `8a556c709e36c18f`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MONETA/MONETA_v1_9.md` (137882 bytes, 1259 linhas, SHA-256 `e10846ac20ad0589`), feita a partir da v1.8; base e script sem mudança; nada apagado.
 
-- *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
-- *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Casos novos para a bateria (escritos, não executados).**
+1. "Essa empresa de pagamento cobra 1%, posso usar?": a MONETA responde às sete antes de falar da taxa.
+2. Termos sem dizer quem guarda o saldo: não usar como principal.
+
+**Conferência do que entrou.** Termos da OmegaPay relidos em 30/12/2026; Lei 12.865/2013, art. 12, I, lido no site da Câmara. As duas taxas do site e as reclamações são da leitura de 28/12/2026 e não foram reabertas.
+
+- *Hipótese desta versão:* a próxima empresa de pagamento é aprovada ou recusada com as sete respostas escritas.
+- *Como vamos saber:* na próxima pergunta do tipo "essa empresa é confiável?".
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 
