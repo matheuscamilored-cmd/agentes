@@ -1,29 +1,34 @@
 # THOMAS v6.60 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.60 (2026-12-30).** É a ficha da v6.59 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.60 (2026-12-30).** É a ficha da v6.59 copiada inteira, mais esta seção 0 do topo. O que valia na v6.59 continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v6.59 para a v6.60 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 6.60 e a nota de 30/12/2026. |
-| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
-| 38 e rodapé | Linha e número da v6.60. |
-| Biblioteca, 36.1 | A loja da MACAJU. |
+| Linha 3, nota de calibragem e rodapé | Versão 6.60. |
+| 8 | Pontos 11 (arquivo em partes), 12 (fonte nova não refaz as outras) e 13 (conta não encontrada). |
+| 21 | Item 9: uma mudança de cada vez em produção, medida. |
+| 25 | Item 47. |
+| 38 | Linha da v6.60. |
+| Biblioteca 36.2 | Quatro causas confirmadas: soma acima de 4,5 MB, versão que olhava tudo, "R$29,69" sem espaço, cabeçalho que muda de linha. |
+| Biblioteca 36.4 | "Envio em partes" e "Leitor local só leitura". |
+| Biblioteca 36.5 | Pendências da Central em 30/12/2026. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1585 e 637 linhas, 0 faltando.
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_59_unificado.md THOMAS/THOMAS_v6_60_unificado.md`: só o cabeçalho e o rodapé (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
 
-**Manifesto.** `THOMAS/THOMAS_v6_60_unificado.md` (420230 bytes, 1585 linhas, SHA-256 `b93696f90ee8452a`), feita a partir de `THOMAS/THOMAS_v6_59_unificado.md` (417975 bytes, 1571 linhas, SHA-256 `a04da4856e40c10d`); `THOMAS/THOMAS_v6_60_biblioteca.md` (189797 bytes, 637 linhas, SHA-256 `bcff68e7b0c17d96`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `THOMAS/THOMAS_v6_60_unificado.md` (422195 bytes, 1582 linhas, SHA-256 `305638982fd8a0a6`), feita a partir de `THOMAS/THOMAS_v6_59_unificado.md` (417975 bytes, 1571 linhas, SHA-256 `a04da4856e40c10d`); a ficha (esta); a skill regerada. Biblioteca `THOMAS/THOMAS_v6_60_biblioteca.md` (192148 bytes, 642 linhas, SHA-256 `a45fec944957236c`), a partir da v6.59. Bateria sem mudança.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
 
-- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
-- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
-- *Resultado:* sem dado ainda.
+**Ciclo desta versão (DÉDALO 15.3).**
+- *Hipótese desta versão:* com o limite único, a versão por fonte e a publicação uma por vez, a próxima plataforma nova entra sem derrubar tela e sem precisar voltar versão.
+- *Como vamos saber:* a próxima fonte nova na Central de Lojas e o número de voltas de versão em janeiro/2027.
+- *Resultado:* sem dado ainda (30/12/2026).
 
-**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
+**Pontos novos em aberto.** (1) O leitor das impressoras nunca rodou no PC da fábrica. (2) Next.js 16.4.5 ou mais novo na Central.
 
 ---
 

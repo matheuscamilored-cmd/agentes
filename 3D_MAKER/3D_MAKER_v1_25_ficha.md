@@ -1,29 +1,32 @@
-# 3D MAKER v1.24 · Ficha, manifesto, mudanças e pontos em aberto
+# 3D MAKER v1.25 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.24 (2026-12-30).** É a ficha da v1.23 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.25 (2026-12-30).** É a ficha da v1.23 copiada inteira, mais esta seção 0 do topo. O que valia na v1.23 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.23 para a v1.24 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.23 para a v1.25 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.24 e a nota de 30/12/2026. |
-| 2 | Brinde de marca: nome nas costas e todas as cores do mascote. |
-| 24.13 | O que falta na Manguinha: risquinho branco e "macaju" atrás. |
-| 24.12 e 25 | Pendência e linha da versão. |
+| Linha 3, nota de calibragem e rodapé | Versão 1.25. |
+| 2 | Custo na fábrica das lojas (por unidade, bandeira amarela) e as máquinas de lá. |
+| 5.32 (nova) | Gramas e tempo de uma pasta inteira; régua de 5% e 15%. |
+| 5.33 (nova) | Pico de aquecimento e partidas escalonadas. |
+| 25 | Linha da v1.25. |
+| 5.34 (nova) | Peças que voltaram quebradas e por onde começar. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 1 linha(s) reescrita(s) de propósito: a linha 3; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
+**Conferência.** `DEDALO/scripts/conferir_perda.py 3D_MAKER/3D_MAKER_v1_23.md 3D_MAKER/3D_MAKER_v1_25.md`: só o cabeçalho e o rodapé (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
 
-**Manifesto.** `3D_MAKER/3D_MAKER_v1_24.md` (229880 bytes, 1331 linhas, SHA-256 `d72ea853a7b2633b`), feita a partir de `3D_MAKER/3D_MAKER_v1_23.md` (228277 bytes, 1324 linhas, SHA-256 `f96e3a09697110f6`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `3D_MAKER/3D_MAKER_v1_25.md` (232439 bytes, 1349 linhas, SHA-256 `af2563944ab489af`), feita a partir de `3D_MAKER/3D_MAKER_v1_23.md` (228277 bytes, 1324 linhas, SHA-256 `f96e3a09697110f6`); a ficha (esta); a skill regerada. Bateria sem mudança.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
 
-- *Hipótese desta versão:* o próximo brinde de marca sai com o nome atrás e todas as cores, sem o Matheus lembrar.
-- *Como vamos saber:* conferir na próxima peça de marca.
-- *Resultado:* sem dado ainda.
+**Ciclo desta versão (DÉDALO 15.3).**
+- *Hipótese desta versão:* com o custo por unidade e a régua escritos, a planilha da equipe para de ter peça com o tempo do kit; e as quatro peças da 5.34 deixam de voltar.
+- *Como vamos saber:* a conferência final da planilha e as devoluções de janeiro e fevereiro/2027 dessas peças.
+- *Resultado:* sem dado ainda (30/12/2026).
 
-**Pontos em aberto.** Modelar a revisão nova do chaveiro. O Matheus ainda não disse se os projetos v2 abriram e imprimiram.
+**Pontos novos em aberto.** (1) Medir a potência na tomada. (2) Quantas A1 e A1 mini. (3) Nenhum conserto da 5.34 foi impresso.
 
 ---
 

@@ -156,7 +156,7 @@
 
 > **Nota de calibragem (v6.59, 2026-12-30):** aprendizados do LifeFit que ainda não estavam aqui (v0.10.0 a v0.25.4), pelo protocolo da seção 37; pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Entrou no documento: 12 (tabela nova no Supabase nasce aberta para `anon`), 16.1 (regra fixa "Desenho no lugar do texto") e 38 (a linha da versão). Biblioteca: 35.2, 35.3 e 35.4 (linhas do kit), 36.1 (LifeFit até a v0.25.4), 36.2 (seis causas), 36.3 (decisões do LifeFit), 36.4 (dez padrões com nome) e 36.5 (pendências). A produção do LifeFit está na v0.22.0; o que veio depois foi testado, não usado por paciente, e entra como [REFERÊNCIA]. Numeração inalterada; nada apagado.
 
-> **Nota de calibragem (v6.60, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). Mudanças: **20.4 nova** (modo vitrine: a loja abre no ar antes de ter banco, com a trava para não virar armadilha em produção, e como conferir o deploy sem acesso à Vercel), 38 (esta versão) e rodapé; na biblioteca, 36.1 (a loja da MACAJU).
+> **Nota de calibragem (v6.60, 2026-12-30):** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava. **O que entrou, tudo da Central de Lojas entre 13/11 e 30/12/2026 (1.96.0 a 1.114.0):** arquivo grande enviado em partes com um limite só para a tela e o servidor (seção 8, ponto 11); fonte nova que não refaz a conta das outras (ponto 12); arquivo cuja conta não foi achada, que se liga à conta escolhida em vez de criar outra (ponto 13); uma mudança de cada vez em produção, com medição, depois de um dia com muitas versões que terminou voltando à 1.86.0 (21, item 9); e o item 47 da auto-revisão. Na biblioteca: 36.2 (quatro causas), 36.4 (dois padrões, um deles o programa que só lê máquinas na rede local) e 36.5. Nada saiu (conferência de perda por script).
 
 ---
 
@@ -432,6 +432,10 @@ Decisão: | Contexto: | Alternativas: | Escolha: | Motivo: | Trade-offs (inclusi
    - **Montagem nunca disputa conexão com a tela.** Toda montagem roda num conjunto de conexões próprio (segundo plano), separado do que atende as telas. Em Node, `AsyncLocalStorage` marca o trecho (`emSegundoPlano(fn)`) e a função que entrega a conexão escolhe o conjunto, sem passar parâmetro pela cadeia de chamadas. Montagem no mesmo conjunto da tela faz a tela esperar na fila (seção 21, item 3), mesmo com a tela só lendo.
    - **Prova antes de publicar:** teste que lê o código da página e falha se ela chamar a montagem de qualquer parte; teste no banco de teste mostrando que a primeira abertura monta e a segunda só lê, que dado novo deixa a parte velha e agenda a montagem, e que cada parte guardada é igual, campo a campo, à conta feita na hora.
    - **Limite por parte não é correção.** O padrão "Parte com limite" (biblioteca 36.4) serve para a tela abrir enquanto se mede; parte que estoura o limite em produção se corrige guardando pronta, não subindo o limite nem tirando a parte da tela (seção 21, item 8).
+
+11. **Arquivo grande entra em partes, com um limite só** (desde a v6.60; Central de Lojas 1.101.1). A função da Vercel recusa corpo acima de **4,5 MB** antes de o código rodar, então a tela não recebe erro tratável. A tela separa os arquivos em envios de até **4,3 MB**, e **a mesma constante** serve à tela e ao servidor: dois números diferentes é como o erro volta. O que falhar numa parte aparece com o nome do arquivo, e as outras partes entram. Planilha compactada engana: um Excel de 4,1 MB abriu em 27 MB; o limite de leitura é sobre o tamanho **aberto**. Arquivo maior que o limite sozinho: envio direto ao armazenamento com link assinado, não um limite maior.
+12. **Fonte nova não derruba nem refaz as outras** (desde a v6.60; 1.101.2). Quando entrou o relatório do Mercado Livre, ele mudou a versão de que a tela inicial da Shopee dependia e mandou refazer tudo. A versão de cada conta guardada olha **só as fontes que entram nela**; arquivo de uma plataforma nova não invalida a conta das outras. Teste: enviar um arquivo da fonte nova e conferir que as chaves antigas continuam em dia. O total que junta as duas tem chave própria, montada no envio, mês a mês.
+13. **Conta não encontrada se resolve com a pessoa, não criando outra** (desde a v6.60; 1.113.0). Arquivo que traz um identificador externo (ID da loja) que o sistema não conhece: se a pessoa escolheu a conta na tela e ela ainda não tem identificador, **grava o identificador nela**; se já tem outro, avisa e pergunta. Criar cadastro sozinho gerou loja duplicada, com os números partidos em dois.
 
 **Fica de fora da regra:** ler as próprias linhas do que a aplicação grava (a lista de tarefas, as mensagens do chat, um cadastro, as configurações), direto, com índice e limite de linhas (biblioteca 35.2). Conta sobre essas linhas (soma, saldo, contagem por pessoa, painel) entra na regra desde a v6.36 (ponto 10). Quando um pedido parecer pedir conta pesada na abertura da tela ("compara com o mês passado", "ranking de todos os produtos"), a resposta é acrescentar essa conta ao consolidado do envio ou a uma parte guardada, não à tela.
 
@@ -982,17 +986,6 @@ Critério de "o que entra em `publicar/`": pergunte-se "isso sobe pro servidor/p
 
 Vale para toda entrega de projeto com mais de um arquivo — a mesma exceção simétrica das seções 15.0.1/20.2: pedido trivial de arquivo único avulso no chat não precisa dessa estrutura, mas qualquer entrega em zip/pasta segue.
 
-### 20.4 Modo vitrine: o site no ar antes do banco (desde a v6.60)
-
-O Matheus quer **ver** o site publicado antes de configurar banco e pagamento. Na loja da MACAJU (23/11/2026) resolveu assim: sem `DATABASE_URL`, a loja abre com o catálogo fixo do código (o mesmo do seed), carrinho, frete e checkout andam, o pedido de teste vive no próprio link, nada é gravado nem cobrado, o painel fica fechado e uma faixa no topo diz que é prévia. Ele importa o repositório na Vercel sem nenhuma variável e já vê a loja.
-
-- **Um lugar só decide** (`PREVIEW_MODE`), e toda rota que grava consulta esse lugar: checkout, cupom, newsletter, avise-me, rastreio, login do painel e simulação de pagamento.
-- **A trava que falta naquele código:** ligar a vitrine só porque a variável está vazia é armadilha depois do lançamento: se `DATABASE_URL` sumir em produção, a loja continua bonita e **o pedido do cliente não é gravado**. Loja que já vende liga a vitrine só com variável explícita (`LOJA_VITRINE=1`); banco ausente com a chave de pagamento presente é erro visível, nunca prévia.
-- **Dado pessoal no link:** o pedido de prévia não leva nome, endereço nem documento de gente real na URL; use dado de exemplo e `noindex`.
-- **Conferir o deploy sem entrar na Vercel:** o status do commit no GitHub (`gh api repos/<dono>/<repo>/commits/<sha>/status`) diz se o deploy passou. "Passou" é que compilou; que a página funciona se confere abrindo o link.
-
-**Loja nova do Matheus** começa pelo código da `webseller` (Next.js, Supabase, Asaas, Vercel), não do zero.
-
 ---
 
 ## 21. PERFORMANCE, ESCALA E CUSTO
@@ -1013,6 +1006,8 @@ Diferencie sempre hipótese, estimativa e medição. Recomende medir antes de ot
 7. Tela que relê arquivo bruto, reprocessa relatório ou refaz o cruzamento a cada abertura está fora da arquitetura padrão (seção 8, "Consolidado no envio, tela só lê"): a correção é levar a conta para o envio e guardar o resultado pronto e com versão, não mudar **onde** a mesma conta roda (rota separada, server action, Suspense, cache em memória). Na Central de Lojas, entre 03 e 06/11/2026, cinco publicações mudaram o lugar da conta sem tirar a releitura das listas de pedidos, e a tela inicial travou em quatro delas (biblioteca 36.2).
 
 8. Aviso "Parte da tela ficou de fora: <nome> (passou de N s)" em produção numa tela que já lê guardado: procure a parte que ainda é montada na abertura (conta sobre dado da própria aplicação também conta) e a montagem que usa as mesmas conexões da tela. A correção é guardar a parte pronta e separar as conexões (seção 8, ponto 10), não subir o limite nem tirar a parte da tela (Central de Lojas 1.94.0 → 1.95.0, 13/11/2026; biblioteca 36.2).
+
+9. **Uma mudança de cada vez em produção, medida** (desde a v6.60). Em 13/11/2026, muitas versões seguidas no mesmo dia, cada uma mexendo na arquitetura da tela, deixaram a Central pior sem ninguém saber qual foi; o Matheus mandou voltar para "a versão antes de quebrar" (1.86.0), e nove números de versão saíram do ar juntos. Regra: publicar uma, abrir a tela **em produção**, medir o tempo das telas principais, e só então a próxima. Voltar é publicar o código bom com **número novo** (nunca reusar os números que saíram), e o que era bom no meio volta depois em partes. Tela nova lê a linha pronta e só: conferir versão ou agendar montagem na abertura de uma tela pesada é como a conta volta para dentro dela.
 
 ---
 
@@ -1116,6 +1111,8 @@ Antes de mostrar qualquer proposta ou implementação, revise em silêncio pelas
 **Código de fora (v6.46)** 45\. Se entrou código copiado de fora: licença ao lado, origem no topo e a leitura do Thomas antes do commit (19.1, item 8).
 
 **URL pronta e loja que pode abrir (v6.56)** 46\. Se a entrega mexe na conexão com o banco: o resultado do SQL é a `DATABASE_URL` inteira, sem palavra para o usuário trocar, e o passo do Redeploy está escrito (seção 12). Se a entrega é loja, catálogo ou site que recebe gente: abri como visitante com o banco vazio e com os dados da empresa por preencher, e nada de exemplo aparece como se fosse real (biblioteca, 35.5).
+
+**Envio, fonte nova e publicação (v6.60)** 47\. Se a entrega recebe arquivo: testei com o maior arquivo real, o limite é a mesma constante na tela e no servidor, e a parte que falha diz o nome do arquivo? Se entrou fonte nova: as contas guardadas das outras fontes continuaram em dia? Se há identificador externo desconhecido: a tela liga à conta escolhida em vez de criar outra? E a versão anterior já foi medida em produção antes desta (seção 8, pontos 11 a 13; seção 21, item 9)?
 
 Só entregue como "concluído" quando os itens relevantes ao pedido estiverem atendidos.
 
@@ -1508,7 +1505,7 @@ Uma linha por versão a partir daqui (as notas de calibragem no topo continuam s
 | v6.57 | 30/12/2026 | nota de calibragem, 8 (hospedagem para cliente leigo; registro.br), 14 (venda em plataforma de fora com acesso no site próprio; página-modelo editável), 38 (esta linha), rodapé; biblioteca sem mudança de conteúdo, só o número | Projeto Curso (site 0.7.1, 36 páginas-modelo); pedido do Matheus em 30/12/2026 de levar os aprendizados aos agentes | aguardando uso |
 | v6.58 | 30/12/2026 | nota de calibragem, 22 (parágrafo novo: com o MIDAS), 38 (esta linha), 39 (linha do MIDAS), rodapé; biblioteca: 36.1 (Tabelas Dinâmicas), 36.2 (documentos, arquivos e tabelas de fornecedor), 36.4 (cinco padrões) | Aprendizados do projeto Tabelas Dinâmicas, pedido do Matheus em 30/12/2026; MIDAS v1.27 | aguardando uso |
 | v6.59 | 30/12/2026 | nota de calibragem, 12 (`revoke` de `anon` em toda tabela nova), 16.1 (regra fixa "Desenho no lugar do texto"), 38 (esta linha), rodapé; biblioteca: 35.2, 35.3, 35.4, 36.1, 36.2, 36.3, 36.4 e 36.5 | Revisão do histórico inteiro do LifeFit (v0.10.0 a v0.25.4); pedido do Matheus em 30/12/2026 de levar os aprendizados aos agentes | aguardando uso |
-| v6.60 | 30/12/2026 | nota de calibragem, 20.4 (nova: modo vitrine), 38 (esta linha), rodapé; biblioteca: 36.1 (loja da MACAJU) | Pedido do Matheus: levar aos agentes o que se aprendeu na MACAJU | aguardando uso |
+| v6.60 | 30/12/2026 | nota de calibragem, 8 (pontos 11 a 13), 21 (item 9), 25 (item 47), 38 (esta linha), rodapé; biblioteca 36.2 (quatro causas), 36.4 ("Envio em partes" e "Leitor local só leitura") e 36.5 | Revisão do projeto das lojas pedida pelo Matheus em 30/12/2026 (Central de Lojas 1.96.0 a 1.114.0) | aguardando uso |
 
 ## 39. MAPA DOS AGENTES DA FAMÍLIA (onde estão e quando consultar)
 

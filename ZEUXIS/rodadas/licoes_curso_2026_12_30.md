@@ -1,6 +1,6 @@
 # ZÊUXIS · lições do projeto Curso, para a próxima versão
 
-Recado de 30/12/2026. **Ainda não está no prompt:** a v1.1 do ZÊUXIS estava no PR #95, aberto, e mexer no mesmo texto daria conflito. Quem fizer a versão seguinte lê isto, põe no prompt e anota aqui o número da versão.
+Recado de 30/12/2026. **Entrou no prompt na v1.2**, no mesmo dia, depois que a v1.1 (PR #95) foi para a `main`. O que está em "Em prova" continua fora das regras.
 
 ## Decidido pelo Matheus
 

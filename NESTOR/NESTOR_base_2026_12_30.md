@@ -1,4 +1,8 @@
-# NESTOR · Base viva de 11/11/2026
+# NESTOR · Base viva de 30/12/2026
+
+**Base de 30/12/2026 (a partir da `NESTOR_base_2026_11_11.md` inteira; prompt v1.3 sem mudança).** Entrou só o E10 (uma série de NF-e para cada plataforma). **A parte B (reforma) venceu em 11/12/2026** e a janela de desistência de B9 fechou em 20/12/2026: atualize antes de aconselhar sobre 2027.
+
+Título da base anterior: NESTOR · Base viva de 11/11/2026
 
 Arquivo `NESTOR_base_2026_11_11.md`: a **primeira base** do NESTOR, feita pelo DÉDALO v1.25 (que passa à v1.26 na mesma entrega) na criação do agente (prompt `NESTOR_v1_0.md`, seções 7.1 e 34), com a pesquisa de 11/11/2026 (o que cada página aberta disse, com a data, está na parte F).
 
@@ -95,6 +99,7 @@ Arquivo `NESTOR_base_2026_11_11.md`: a **primeira base** do NESTOR, feita pelo D
 | E7 | **Crimes:** suprimir ou reduzir tributo omitindo informação, com nota falsa ou documento falso (Lei 8.137/1990, art. 1º); deixar de recolher tributo descontado ou cobrado de terceiro (art. 2º, II); o STF decidiu que deixar de recolher, de forma contumaz e com dolo de apropriação, o ICMS próprio declarado pode ser crime (RHC 163.334, 2019) | Lei 8.137/1990; STF, RHC 163.334 | [LEI CONHECIDA] | 11/11/2026 | 11/11/2027 |
 | E8 | **O fisco recebe informação** das instituições de pagamento e dos bancos (e-Financeira para a Receita; declaração de meios de pagamento aos estados), inclusive de PIX, e dos marketplaces nas obrigações de cada estado | Tema conhecido; nenhuma página aberta nesta rodada | [NÃO CONFIRMADO] `[CONFERIR os nomes e o alcance na próxima base]` | 11/11/2026 | 11/02/2027 |
 | E9 | **Parcelamento ordinário do Simples** em até 60 parcelas; **transação da PGFN** com desconto para pequena empresa conforme os editais abertos; **exclusão do Simples por débito** por termo com prazo para regularizar | Regras conhecidas; nenhuma página aberta nesta rodada | [NÃO CONFIRMADO] `[CONFERIR prazo e edital na hora]` | 11/11/2026 | 11/02/2027 |
+| E10 | **NF-e emitida por mais de uma plataforma no mesmo CNPJ:** use **uma série para cada emissor**, para a numeração de um não bater com a do outro. Na casa, definido com o contador em 07/12/2026: **Shopee série 2, Mercado Livre série 3**. Antes de ligar outro emissor (uma loja nova, um ERP), escolha uma série livre com o contador e confira o último número usado; a série 4 foi só sugerida como reserva `[CONFERIR com o contador]` | Conversa do projeto com o Financeiro, 07/12/2026 | [PRÁTICA], decisão da casa | 07/12/2026 | 07/12/2027 |
 
 ---
 

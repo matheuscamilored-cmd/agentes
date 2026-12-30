@@ -1,6 +1,12 @@
-# ARGOS · Base viva de 24/10/2026
+# ARGOS · Base viva de 30/12/2026
 
-**Base conferida em 24/10/2026 com rede (WebFetch); o que mudou:** a lei das "blusinhas" tem número, **Lei 15.502, de 10/09/2026** (Planalto lido; A8.7 virou `SUBSTITUÍDO` por A8.8: a lei dá ao ministro da Fazenda o poder de zerar o imposto até US$ 50 e fixar 30% até US$ 3 mil, e cria deveres novos para as plataformas); o **Full+** teve os 40% confirmados no post oficial 1432 do Telegram da Shopee e a validade até dezembro de 2026 numa matéria lida (A1.9 e A1.16); a **validade do crédito comprado** continua com duas páginas oficiais que se contradizem, as duas lidas hoje (217/906: não expira; 339/1496: sem desconto expira em 6 meses; A2.46); a meta 15,8 do Barra com ROAS 8,6 (D12) e o aviso do painel sobre a Proteção de ROAS (A2.23) vieram do prompt v1.4 para a base. **Continuam sem página oficial:** a taxa de R$ 4,50 (o artigo 18483 e o 26839 abrem só o esqueleto, o texto é montado por JavaScript; duas matérias de 22/09/2026 foram lidas, A1.19) e a Meta Ads pela Central (363/1854 e 363/1855 só com o menu, A7.12). Relatório: `DEDALO/revisao_2026-10-24/fatos_SHOPEE.md`.
+**Base de 30/12/2026 (ARGOS v1.17, a partir da `ARGOS_base_2026_10_30.md` inteira).** Traz o que o projeto das lojas viu **no painel, no extrato e nos relatórios** entre 03/11 e 30/12/2026: A2.48 a A2.53 (Assistente de Ads, custo real, mínimos do painel), A1.31 (a taxa de 5% da AGELUX tem nome) e D17 a D23 (as lojas). `SUBSTITUÍDO`: D8 e D9 (por D17). **Não houve pesquisa nova na web nesta data:** os itens de plataforma continuam com a data de conferência de antes, e os que passaram da data de reconferir contam como vencidos na abertura (seção 7.1 do prompt), como as tendências (B5, 19/12/2026). O texto abaixo é o da base anterior, inteiro.
+
+Título da base anterior: ARGOS · Base viva de 30/10/2026
+
+**Base de 30/10/2026 (ARGOS v1.8, a partir da `ARGOS_base_2026_10_24.md` inteira), pedida pelo Matheus:** "pesquisar exatamente quais são as taxas da Shopee, eu quero ser capas de colocar um valor e saber exatamente o quanto vai sobrar pra mim depois de todas as taxas". **Pela primeira vez as páginas oficiais da tarifa abriram:** o proxy da nuvem recusa a Shopee (403) e o leitor de páginas só traz o esqueleto, então os artigos do Centro de Educação do Vendedor foram abertos pelo **Edge sem janela no computador do Matheus** (`msedge --headless=new --dump-dom`, pelo desktop-commander) e as cópias ficaram em `Projetos ativos\Financeiro\fontes_shopee_2026-10-30\` (HTML, texto e as imagens das tabelas). Lidos: 18483, 26839, 18484, 23431, 4478, 3757, 2909, 2856, 27298, 24595 e 23254. **E o Matheus mandou o extrato de 15 pedidos de outubro** (6 da Agelux Iluminação, 9 da Agelux Decoração): a conta desta base bate todos no centavo. **O que mudou:** a tarifa de **R$ 4,50 desde 01/10/2026 é oficial** (A1.13 e A1.20); o extrato divide a comissão em **18,6% + 1,4%** (A1.21); a base das taxas é o preço **menos o cupom da loja** (A1.21); o limite da metade do preço passou para **R$ 9** (A1.5 virou `SUBSTITUÍDO` por A1.22); o cupom da Shopee volta por ajuste (A1.24); **a Agelux Decoração paga 5% de "Taxa de serviço adicional"** que a Iluminação não paga (A1.25, programa a conferir); a Central de Lojas v1.51.0 ainda usa R$ 4 (A1.15 virou `SUBSTITUÍDO` por A1.28). Saíram daqui a planilha `Calculadora_Taxas_Shopee_v1_0.xlsx` e o programa `Calculadora_Preco_Shopee_v1_0.html` (em `/mnt/project-files/financeiro/shopee/` e na área de trabalho do Matheus).
+
+Texto de origem da base anterior (24/10/2026): **Base conferida em 24/10/2026 com rede (WebFetch); o que mudou:** a lei das "blusinhas" tem número, **Lei 15.502, de 10/09/2026** (Planalto lido; A8.7 virou `SUBSTITUÍDO` por A8.8: a lei dá ao ministro da Fazenda o poder de zerar o imposto até US$ 50 e fixar 30% até US$ 3 mil, e cria deveres novos para as plataformas); o **Full+** teve os 40% confirmados no post oficial 1432 do Telegram da Shopee e a validade até dezembro de 2026 numa matéria lida (A1.9 e A1.16); a **validade do crédito comprado** continua com duas páginas oficiais que se contradizem, as duas lidas hoje (217/906: não expira; 339/1496: sem desconto expira em 6 meses; A2.46); a meta 15,8 do Barra com ROAS 8,6 (D12) e o aviso do painel sobre a Proteção de ROAS (A2.23) vieram do prompt v1.4 para a base. **Continuam sem página oficial:** a taxa de R$ 4,50 (o artigo 18483 e o 26839 abrem só o esqueleto, o texto é montado por JavaScript; duas matérias de 22/09/2026 foram lidas, A1.19) e a Meta Ads pela Central (363/1854 e 363/1855 só com o menu, A7.12). Relatório: `DEDALO/revisao_2026-10-24/fatos_SHOPEE.md`.
 
 Arquivo `ARGOS_base_2026_10_22.md`: a base de **22/10/2026**, feita pelo DÉDALO na versão 1.3 do ARGOS, a pedido do Matheus ("o Argus ainda tá muito cru (...) principalmente sobre a parte de ads dentro da Shopee"), a partir da `ARGOS_base_2026_10_20_b.md` inteira. Pela primeira vez as páginas oficiais do Shopee Ads abriram: cerca de 35 artigos da Central de Aprendizado (`ads.shopee.com.br/learn`) foram lidos (pesquisa em `pesquisa_2026-10-22/`). O texto abaixo, até o "Estado em 22/10/2026", é o da base anterior, mantido inteiro.
 
@@ -22,6 +28,8 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 
 **Estado em 24/10/2026:** **1 item vencido** (continua A4.6, `[VELHO]`; nenhuma data de reconferir passou de 24/10/2026). Entraram **A1.19** (tarifa: o que as páginas abertas dizem), **A2.46** (validade do crédito comprado: a divergência continua), **A7.12** (Meta Ads e a parceria de afiliados no Instagram), **A8.8** (Lei 15.502/2026) e **D12** (meta e ROAS entregue do Barra). Virou `SUBSTITUÍDO`: **A8.7** (por A8.8). Reescritos de propósito, com a nota "(conferido em 24/10/2026: ...)": A1.9, A1.13, A1.16, A2.23 e A2.36. Limite desta rodada: 40 chamadas de busca e leitura no total, e o limite de leituras por hora, dividido com outros agentes, recusou 10 leituras (repetidas depois, quando deu); B5 (tendências) não foi reconferida (vence em 19/12/2026).
 
+**Estado em 30/10/2026:** **1 item vencido** (continua A4.6, `[VELHO]`; nenhuma data de reconferir passou de 30/10/2026). Entraram **A1.20 a A1.30**, **A2.47**, **A5.14 a A5.17**, **A7.13** e **D13 a D16**. Viraram `SUBSTITUÍDO`: **A1.5** (por A1.22: o limite é R$ 9) e **A1.15** (por A1.28: Central v1.51.0). Reescritos com a nota "(conferido em 30/10/2026: ...)": A1.3, A1.4, A1.6, A1.8, A1.13 e A1.18. Itens novos de plataforma: reconferir até **28/01/2027**. Limites desta rodada: a página da Central de Ajuda do Shopee Antecipa (165837) abriu vazia; o programa que cobra os 5% da Decoração não aparece no extrato; os valores novos do CPF abaixo de R$ 12 não estão publicados.
+
 **Limite da pesquisa desta base:** a Central de Educação do Vendedor (`seller.shopee.com.br/edu`) monta o texto por JavaScript e não pôde ser lida; a tabela de comissão veio de imprensa e ERPs que batem entre si; pontos de penalidade, selo e ferramentas de marketing vêm em boa parte de terceiros. A lista dos artigos oficiais não lidos está na parte C3: são os primeiros a conferir com a conta logada.
 
 **Limite da revisão de 20/10/2026 (b):** a rede da sessão não abriu página nenhuma (DNS recusado para todos os endereços: Shopee, Central de Ajuda, Central de Anúncios, imprensa, blogs; 22 tentativas); foram 36 buscas pelo buscador (resumos e trechos), mais 2 recusadas quando a cota acabou. Nenhum item desta rodada é `oficial`; o que entrou leva a força `busca (trecho)` e a URL na C4. A conta do dinheiro (tarifa de 01/10/2026, A1.13) tem quatro fontes que batem entre si, uma delas análise de banco (Itaú BBA), e ainda assim pede o extrato. Tendências das categorias (B5) não foram pesquisadas nesta rodada (cota).
@@ -36,27 +44,41 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | :- | :- | :- | :- | :- | :- |
 | A1.1 | **SUBSTITUÍDO em 20/10/2026 por A1.13** (só a taxa fixa da primeira faixa mudou, de R$ 4 para R$ 4,50; o resto da tabela continua). **Tabela em vigor desde 01/03/2026** (fim do teto de R$ 100 por item): até R$ 79,99 → **20% + R$ 4**; R$ 80 a R$ 99,99 → **14% + R$ 16**; R$ 100 a R$ 199,99 → **14% + R$ 20**; R$ 200 a R$ 499,99 → **14% + R$ 26**; R$ 500 ou mais → **14% + R$ 26** (a Irroba diz R$ 28 `[CONFERIR]`) | Brazil Journal 04/02/2026; E-Commerce Brasil 23/02/2026; EuQueroInvestir 05/02/2026; ANYMARKET 23/06/2026; Lupfy 09/09/2026; página oficial (artigos 18483, 18484, 26839) não lida | imprensa (4 fontes batem) | 20/10/2026 | 18/01/2027 |
 | A1.2 | **SUBSTITUÍDO em 20/10/2026 por A1.13.** Nenhuma mudança de comissão anunciada entre março e 20/10/2026; as matérias de agosto a outubro repetem a tabela | Lupfy 09/09/2026 e buscas de 20/10/2026 | relato | 20/10/2026 | 18/01/2027 |
-| A1.3 | A taxa fixa é **por item**, não por pedido: duas unidades no mesmo pedido pagam duas taxas. Kit vendido como um item paga uma vez | Lupfy 09/09/2026 (a ANYMARKET diz "por pedido" na introdução e "por item" no corpo) | relato `[CONFERIR]` | 20/10/2026 | 18/01/2027 |
-| A1.4 | A comissão incide só sobre o produto, não sobre o frete; inclui a taxa de transação; não é cobrada em cancelamento, devolução ou reembolso | Lupfy 09/09/2026; ANYMARKET 23/06/2026 | relato `[CONFERIR]` | 20/10/2026 | 18/01/2027 |
-| A1.5 | Item abaixo de R$ 8 (CNPJ): a taxa fixa é metade do preço | ANYMARKET 23/06/2026; Lupfy 09/09/2026 | relato `[CONFERIR]` | 20/10/2026 | 18/01/2027 |
-| A1.6 | **Subsídio Pix:** a Shopee dá ao comprador 5% (R$ 80 a R$ 499) ou 8% (R$ 500 ou mais) quando paga com Pix; sai da comissão, o líquido do vendedor fica igual, mas a nota sai pelo preço com desconto | EuQueroInvestir 05/02/2026; ANYMARKET 23/06/2026 | imprensa + relato | 20/10/2026 | 18/01/2027 |
+| A1.3 | A taxa fixa é **por item**, não por pedido: duas unidades no mesmo pedido pagam duas taxas. Kit vendido como um item paga uma vez | Lupfy 09/09/2026 (a ANYMARKET diz "por pedido" na introdução e "por item" no corpo) | painel (conferido em 30/10/2026: CONFIRMADO no extrato: pedido com 2 unidades pagou 2 × R$ 4,50, e a faixa vale pelo preço de cada item (itens de R$ 29,65 e R$ 76,13 pagaram R$ 4,50 cada); ver A1.23) | 30/10/2026 | 28/01/2027 |
+| A1.4 | A comissão incide só sobre o produto, não sobre o frete; inclui a taxa de transação; não é cobrada em cancelamento, devolução ou reembolso | Lupfy 09/09/2026; ANYMARKET 23/06/2026 | oficial (conferido em 30/10/2026: CONFIRMADO no artigo oficial 18483: comissão só sobre o produto, inclui a taxa de transação, sem comissão em cancelamento, devolução, reembolso ou desistência; numa disputa com compensação, a comissão é cobrada sobre o valor recebido) | 30/10/2026 | 28/01/2027 |
+| A1.5 | **SUBSTITUÍDO em 30/10/2026 por A1.22** (o artigo 26839 diz que o limite passou de R$ 8 para R$ 9 junto com a tarifa de R$ 4,50). Item abaixo de R$ 8 (CNPJ): a taxa fixa é metade do preço | ANYMARKET 23/06/2026; Lupfy 09/09/2026 | relato `[CONFERIR]` | 20/10/2026 | 18/01/2027 |
+| A1.6 | **Subsídio Pix:** a Shopee dá ao comprador 5% (R$ 80 a R$ 499) ou 8% (R$ 500 ou mais) quando paga com Pix; sai da comissão, o líquido do vendedor fica igual, mas a nota sai pelo preço com desconto | EuQueroInvestir 05/02/2026; ANYMARKET 23/06/2026 | oficial (conferido em 30/10/2026: CONFIRMADO no artigo 18483 com exemplo oficial: item de R$ 500, nota de R$ 460, comissão de R$ 56, líquido de R$ 404 com ou sem Pix; ver A1.27) | 30/10/2026 | 28/01/2027 |
 | A1.7 | "Campanhas de Destaque" somariam 2,5% à comissão durante a promoção | Só Irroba 06/02/2026 | relato `[CONFERIR]` (não confirmado) | 20/10/2026 | 18/01/2027 |
-| A1.8 | CPF: mesma tabela abaixo de 450 pedidos em 90 dias; acima, + R$ 3 por item; migração obrigatória para CNPJ ao somar R$ 81 mil em 12 meses. Não vale para as lojas do Matheus (CNPJ) | Lupfy 09/09/2026; EuQueroInvestir 05/02/2026; Actana 18/08/2026 | relato `[CONFERIR]` | 20/10/2026 | 18/01/2027 |
+| A1.8 | CPF: mesma tabela abaixo de 450 pedidos em 90 dias; acima, + R$ 3 por item; migração obrigatória para CNPJ ao somar R$ 81 mil em 12 meses. Não vale para as lojas do Matheus (CNPJ) | Lupfy 09/09/2026; EuQueroInvestir 05/02/2026; Actana 18/08/2026 | oficial (conferido em 30/10/2026: CONFIRMADO nos artigos 26839 e 18484; ver A1.26) | 30/10/2026 | 28/01/2027 |
 | A1.9 | **Full+** (desde junho de 2026): até 14% de desconto sobre a comissão (cerca de 2 pontos percentuais) em itens acima de R$ 50, para quem manda pelo menos 40% desses pedidos pelo Full, mais cupons e campanhas exclusivas | Telegram oficial "Shopee Brasil · Vendedores", post 1432 (jun/2026); Times Brasil 01/08/2026 | oficial + imprensa (conferido em 24/10/2026: post 1432 do canal oficial lido em `https://t.me/s/shopeebrasilvendedores?before=1440`: "receba até 14% de desconto* sobre sua comissão" e "Envie no mínimo 40% dos pedidos com itens acima de R$50 pelo Full Shopee"; o post não traz data de início nem de fim) | 24/10/2026 | 18/01/2027 |
 | A1.10 | **SUBSTITUÍDO em 20/10/2026 por A1.14** (as faixas mortas encolheram com a taxa de R$ 4,50). **Faixas mortas** (conta do ARGOS sobre A1.1): de R$ 80,00 a R$ 88,36 a loja recebe menos que a R$ 79,99; de R$ 100,00 a R$ 104,64, menos que a R$ 99,99; de R$ 200,00 a R$ 206,97, menos que a R$ 199,99. Ou o preço fica em R$ 79,99, R$ 99,99 ou R$ 199,99, ou passa com folga | Cálculo sobre A1.1 | cálculo | 20/10/2026 | junto com A1.1 |
 | A1.11 | **SUBSTITUÍDO em 20/10/2026 por A1.15** (a Central v1.26.1 continua com 2 faixas e agora erra também abaixo de R$ 80). **A Central de Lojas v1.4.0 usa 2 faixas** (`src/lib/regras/taxas.ts`: até R$ 79,99 → 20% + 4; acima → 14% + 16). Para anúncios de **R$ 100 ou mais**, as linhas de ROAS da Revisão do dia saem mais baixas que as reais (ex.: R$ 129,90: empate 2,05 na Central contra 2,19 pela A1.1; verde 3,86 contra 4,25; R$ 249,90: verde 3,28 contra 3,65). Abaixo de R$ 100 as duas tabelas batem | Leitura do código da Central v1.4.0 + cálculo | painel (código) | 20/10/2026 | até a Central mudar `taxas.ts` |
 | A1.12 | **Divergência antiga:** uma análise da XP noticiada em 06/01/2026 falava em tarifa fixa de R$ 7 para pessoa física e R$ 4 para CNPJ, com comissão de 14%; a regra mudou em janeiro e de novo em março/2026 e a tabela de A1 é a de março. Sem comissão em pedido cancelado ou devolvido com retorno do produto (há relato de vendedor dizendo o contrário). Se o extrato mostrar outro valor, vale o extrato | Prompt do especialista Shopee v1 (18/10/2026), citando a XP e relatos | relato `[CONFERIR]` | 18/10/2026 (especialista) | 18/01/2027 |
-| A1.13 | **Taxa fixa da primeira faixa subiu para R$ 4,50 em 01/10/2026** (itens até R$ 79,99: **20% + R$ 4,50**); comissões, subsídio Pix e as outras faixas ficaram iguais (R$ 80 a R$ 99,99: 14% + R$ 16; R$ 100 a R$ 199,99: 14% + R$ 20; R$ 200 ou mais: 14% + R$ 26). Pelo Itaú BBA, a faixa até R$ 80 é cerca de 60% do GMV e 90% das unidades vendidas na Shopee do Brasil; o banco leu a alta como sinal de que a disputa com o Mercado Livre não vai virar guerra de subsídio. **Nenhum comunicado da Shopee foi achado**; a base trabalha com R$ 4,50 porque é a conta mais conservadora para a loja e porque quatro fontes batem. O trecho do Money Times diz "1º de outubro" sem o ano; um blog de vendedores diz "1º de outubro de 2026" | Money Times (análise do Itaú BBA, "Movimento da Shopee beneficia gigante argentina"); BP Money (`?p=422629`); ANYMARKET (`mudanca-de-comissao-shopee`); Ajuda Ecom e Calcularte (tabelas de 2026); busca de 20/10/2026, páginas não abertas Corroboração da revisão cruzada de 20/10/2026 (MIDAS v1.2, base A1): Big Drop, Hunter Hub e Edson Saldanha [SECUNDÁRIA via busca] dizem o mesmo R$ 4,50 desde 01/10/2026; a página oficial seller.shopee.com.br/edu/article/18483 também não abriu para o MIDAS; a tabela com a faixa de R$ 200 está em `MIDAS/revisao_2026-10-20/contas_bateria_v1_2.md`. Prevalece o que esta base achou (mesmo valor), com as fontes daqui; somadas, são 7 fontes secundárias e nenhuma oficial. | imprensa (2 páginas lidas) + busca (trecho), nenhuma oficial `[CONFERIR no extrato de um pedido de outubro]` (conferido em 24/10/2026: Money Times e BP Money abertos, os dois de 22/09/2026, "a partir de 1º de outubro" sem o ano, pela análise do Itaú BBA; página oficial 18483 só com o esqueleto; detalhe em A1.19) | 24/10/2026 | 18/01/2027 |
+| A1.13 | **Taxa fixa da primeira faixa subiu para R$ 4,50 em 01/10/2026** (itens até R$ 79,99: **20% + R$ 4,50**); comissões, subsídio Pix e as outras faixas ficaram iguais (R$ 80 a R$ 99,99: 14% + R$ 16; R$ 100 a R$ 199,99: 14% + R$ 20; R$ 200 ou mais: 14% + R$ 26). Pelo Itaú BBA, a faixa até R$ 80 é cerca de 60% do GMV e 90% das unidades vendidas na Shopee do Brasil; o banco leu a alta como sinal de que a disputa com o Mercado Livre não vai virar guerra de subsídio. **Nenhum comunicado da Shopee foi achado**; a base trabalha com R$ 4,50 porque é a conta mais conservadora para a loja e porque quatro fontes batem. O trecho do Money Times diz "1º de outubro" sem o ano; um blog de vendedores diz "1º de outubro de 2026" **(conferido em 30/10/2026: CONFIRMADO pela página oficial e pelo extrato; ver A1.20 e A1.21)** | Money Times (análise do Itaú BBA, "Movimento da Shopee beneficia gigante argentina"); BP Money (`?p=422629`); ANYMARKET (`mudanca-de-comissao-shopee`); Ajuda Ecom e Calcularte (tabelas de 2026); busca de 20/10/2026, páginas não abertas Corroboração da revisão cruzada de 20/10/2026 (MIDAS v1.2, base A1): Big Drop, Hunter Hub e Edson Saldanha [SECUNDÁRIA via busca] dizem o mesmo R$ 4,50 desde 01/10/2026; a página oficial seller.shopee.com.br/edu/article/18483 também não abriu para o MIDAS; a tabela com a faixa de R$ 200 está em `MIDAS/revisao_2026-10-20/contas_bateria_v1_2.md`. Prevalece o que esta base achou (mesmo valor), com as fontes daqui; somadas, são 7 fontes secundárias e nenhuma oficial. | oficial + painel (conferido em 30/10/2026: artigos 18483, de 01/03/2026 com atualização em 21/10/2026, e 26839, de 18/09/2026 com atualização em 01/10/2026, lidos pelo Edge do computador do Matheus: "Com o ajuste da taxa fixa de R$4,00 para R$4,50"; 15 extratos de outubro com "Taxa por item vendido" de R$ 4,50) | 30/10/2026 | 28/01/2027 |
 | A1.14 | **Faixas mortas com a tabela de 01/10/2026** (conta do ARGOS sobre A1.13): de R$ 80,00 a R$ 87,78 a loja recebe menos que a R$ 79,99 (recupera em R$ 87,79); de R$ 100,00 a R$ 104,64, menos que a R$ 99,99 (recupera em R$ 104,65); de R$ 200,00 a R$ 206,96, menos que a R$ 199,99 (recupera em R$ 206,97). A primeira faixa morta encolheu 58 centavos em relação a A1.10 porque a R$ 79,99 a loja agora recebe R$ 0,50 a menos; o limite de cima da terceira é R$ 206,96, não R$ 206,97 como estava em A1.10 (em R$ 206,97 a loja já recebe o mesmo que a R$ 199,99) | Cálculo sobre A1.13 (`revisao_2026-10-20/contas_v1_1.py`) | cálculo | 20/10/2026 | junto com A1.13 |
-| A1.15 | **A Central de Lojas v1.26.1 (20/10/2026) continua com 2 faixas** em `src/lib/regras/taxas.ts` (até R$ 79,99 → 20% + R$ 4; acima → 14% + R$ 16): agora erra nas duas pontas. Abaixo de R$ 80 usa R$ 4 em vez de R$ 4,50 (R$ 0,50 por item a menos de taxa: no ticket médio de R$ 31,85 a taxa real é 34,1% e a da tela 32,6%); de R$ 100 para cima usa R$ 16 em vez de R$ 20 ou R$ 26. Linhas de ROAS (produção 25%, lucro 15%, folga 30%): **R$ 120**: tela empate 2,10 · mínimo 3,06 · verde 3,98; real 2,26 · 3,41 · 4,43 (verde da tela 10,2% abaixo); **R$ 250**: tela 1,83 · 2,53 · 3,28; real 1,98 · 2,81 · 3,65 (10,1% abaixo); **R$ 59**: tela verde 3,91; real 4,02 (2,6%); **R$ 38,19**: tela 2,25 · 3,39 · 4,40; real 2,31 · 3,54 · 4,61 (4,5%); **R$ 31,85**: tela 2,36 · 3,64 · 4,74; real 2,45 · 3,87 · 5,02 (5,7%); **R$ 15 com custo R$ 4**: tela verde 11,14; real 15,60 (28,6%). Efeito na decisão: anúncio de R$ 120 com ROAS 4,40 e teto R$ 60 que bateu 3 de 3 está acima da verde da tela (**subir 10%, para R$ 66**) mas entre o mínimo e a verde reais (**subir 5%, para R$ 63**). Pedido ao Thomas em `ARGOS_v1_1_pedido_central.md` | Leitura do código da Central v1.26.1 (`service_workflow`, 20/10/2026 à noite; versão pelo `package.json` e `git log`, sem CHANGELOG no clone) + `contas_v1_1.py` | painel (código) + cálculo | 20/10/2026 | até a Central mudar `taxas.ts` |
+| A1.15 | **SUBSTITUÍDO em 30/10/2026 por A1.28** (a Central v1.51.0 continua com R$ 4, agora também em `precos.ts`). **A Central de Lojas v1.26.1 (20/10/2026) continua com 2 faixas** em `src/lib/regras/taxas.ts` (até R$ 79,99 → 20% + R$ 4; acima → 14% + R$ 16): agora erra nas duas pontas. Abaixo de R$ 80 usa R$ 4 em vez de R$ 4,50 (R$ 0,50 por item a menos de taxa: no ticket médio de R$ 31,85 a taxa real é 34,1% e a da tela 32,6%); de R$ 100 para cima usa R$ 16 em vez de R$ 20 ou R$ 26. Linhas de ROAS (produção 25%, lucro 15%, folga 30%): **R$ 120**: tela empate 2,10 · mínimo 3,06 · verde 3,98; real 2,26 · 3,41 · 4,43 (verde da tela 10,2% abaixo); **R$ 250**: tela 1,83 · 2,53 · 3,28; real 1,98 · 2,81 · 3,65 (10,1% abaixo); **R$ 59**: tela verde 3,91; real 4,02 (2,6%); **R$ 38,19**: tela 2,25 · 3,39 · 4,40; real 2,31 · 3,54 · 4,61 (4,5%); **R$ 31,85**: tela 2,36 · 3,64 · 4,74; real 2,45 · 3,87 · 5,02 (5,7%); **R$ 15 com custo R$ 4**: tela verde 11,14; real 15,60 (28,6%). Efeito na decisão: anúncio de R$ 120 com ROAS 4,40 e teto R$ 60 que bateu 3 de 3 está acima da verde da tela (**subir 10%, para R$ 66**) mas entre o mínimo e a verde reais (**subir 5%, para R$ 63**). Pedido ao Thomas em `ARGOS_v1_1_pedido_central.md` | Leitura do código da Central v1.26.1 (`service_workflow`, 20/10/2026 à noite; versão pelo `package.json` e `git log`, sem CHANGELOG no clone) + `contas_v1_1.py` | painel (código) + cálculo | 20/10/2026 | até a Central mudar `taxas.ts` |
 | A1.16 | **Full+ (A1.9) vale até dezembro de 2026**, pela imprensa de julho de 2026: devolução de até 2 pontos percentuais da comissão em itens a partir de R$ 50, até 14% de desconto sobre a comissão conforme a categoria e a "faixa de participação" no Full. A exigência de 40% dos pedidos pelo Full (A1.9) não apareceu de novo na busca; fica `[CONFERIR]` | Central do Varejo e Estado de Minas (jul/2026); Times Brasil 01/08/2026; busca de 20/10/2026, páginas não abertas | imprensa (lida) para a validade + oficial para os 40% (A1.9) (conferido em 24/10/2026: `https://centraldovarejo.com.br/pedidos-processados-pelo-shopee-full-crescem-15-vezes-em-um-ano/`, de 28/07/2026, lida: "devolve aos vendedores até 2 pontos percentuais na taxa de comissão em itens a partir de R$ 50", "podendo chegar a 14% de desconto sobre a comissão dependendo da categoria", "O benefício é válido até dezembro de 2026"; a matéria não fala dos 40%, que estão no post oficial 1432) | 24/10/2026 | 31/12/2026 |
 | A1.17 | **Reconfirmados pela busca de 20/10/2026, sem página aberta:** o subsídio Pix (A1.6: 5% de R$ 80 a R$ 499,99 e 8% a partir de R$ 500, "para o líquido do vendedor ficar igual"), a política de março (A1.1, comunicada em 04/02/2026 e vigente em 01/03/2026, fim do teto de R$ 100), a taxa fixa de metade do preço abaixo de R$ 8 (A1.5), os R$ 3 por item do CPF (A1.8) e "a comissão já contempla a taxa de transação" (A1.4). Nada sobre a nota fiscal pelo preço com desconto do Pix (segue A1.6, `[CONFERIR com o contador]`). Versões de blog que **não** valem: "comissão unificada de 20% com teto de R$ 100" (Tributei) e "taxa fixa de R$ 5 para R$ 7" (Actana) descrevem regras velhas ou de CPF | ANYMARKET (`mudanca-de-comissao-shopee`); E-Commerce na Prática (`taxa-shopee`); Tributei e Actana como contraexemplo; busca de 20/10/2026 | busca (trecho) | 20/10/2026 | 18/01/2027 |
-| A1.18 | **"Campanhas de Destaque" com 2,5% a mais (A1.7): continua sem confirmação.** A busca de 20/10/2026 achou só um blog repetindo "campanhas destacadas podem somar 2,5%"; nenhuma regra do 11.11 de 2026 fala em taxa extra. Vale A3.11: olhar a tela de adesão antes de indicar | Busca de 20/10/2026 | busca (trecho) `[CONFERIR na tela de adesão]` | 20/10/2026 | 11/11/2026 |
+| A1.18 | **"Campanhas de Destaque" com 2,5% a mais (A1.7): continua sem confirmação.** A busca de 20/10/2026 achou só um blog repetindo "campanhas destacadas podem somar 2,5%"; nenhuma regra do 11.11 de 2026 fala em taxa extra. Vale A3.11: olhar a tela de adesão antes de indicar | Busca de 20/10/2026 | busca (trecho) `[CONFERIR na tela de adesão]` (conferido em 30/10/2026: a página oficial das Campanhas Oficiais (artigo 3757, 14/08/2025) foi lida e não cita taxa nenhuma; segue `[NÃO CONFIRMADO]`; ver A1.29) | 30/10/2026 | 28/01/2027 |
 | A1.19 | **Tarifa de 01/10/2026, o que as páginas abertas em 24/10/2026 dizem (complementa A1.13, sem mudar a conta):** (1) **Money Times** e **BP Money**, ambos de **22/09/2026**, lidos: "a partir de 1º de outubro" a taxa fixa dos itens abaixo de R$ 80 passa de R$ 4 para R$ 4,50; comissão, subsídio Pix e as outras faixas iguais; a fonte é a análise do Itaú BBA (60% do GMV e 90% das unidades na faixa), **sem comunicado da Shopee citado** e sem o ano escrito (pela data da matéria, 2026). (2) **ANYMARKET** (`mudanca-de-comissao-shopee`), lida: ainda mostra a tabela de março (20% + R$ 4; 14% + R$ 16, R$ 20 e R$ 26; R$ 26 também acima de R$ 500, contra os R$ 28 da Irroba em A1.1), subsídio Pix de 5% de R$ 80 a R$ 499,99 e 8% acima, taxa fixa de metade do preço abaixo de R$ 8, "por pedido" na introdução e "por item" no corpo (A1.3); aponta como tabela vigente o artigo oficial 26839. (3) **Páginas oficiais** `seller.shopee.com.br/edu/article/18483` e `seller.br.shopee.cn/edu/article/26839`: abriram só o esqueleto ("Seller Education Hub", página gerada em 15/10/2026), o texto vem por JavaScript. (4) **Canal oficial no Telegram**, posts 1459 a 1481 (o último é o lembrete do 11.11): nenhum fala de tarifa nem de R$ 4,50. Leitura: R$ 4,50 segue pela imprensa e por blogs, sem página oficial; o extrato de um pedido de outubro continua o jeito de fechar | `https://www.moneytimes.com.br/mercado-livre-meli34-movimento-da-shopee-beneficia-gigante-argentina-e-melhora-ambiente-competitivo-ve-bba-lmrs/` (22/09/2026); `https://bpmoney.com.br/?p=422629` (22/09/2026); `https://marketplace.anymarket.com.br/mudanca-de-comissao-shopee/`; `https://t.me/s/shopeebrasilvendedores?after=1478` | imprensa (lida) `[SECUNDÁRIA]` + oficial (só o que o canal não diz) `[CONFERIR no extrato]` | 24/10/2026 | 18/01/2027 |
+| A1.20 | **Tabela oficial de comissão para CNPJ (lida em 30/10/2026):** até R$ 79,99 → **20% + R$ 4,50**; R$ 80 a R$ 99,99 → **14% + R$ 16** (subsídio Pix 5%); R$ 100 a R$ 199,99 → **14% + R$ 20** (Pix 5%); R$ 200 a R$ 499,99 → **14% + R$ 26** (Pix 5%); R$ 500 ou mais → **14% + R$ 26** (Pix até 8%). A comissão já contempla a taxa de transação. Fecha A1.13 e a dúvida dos R$ 28 acima de R$ 500 (A1.1: é R$ 26) | https://seller.shopee.com.br/edu/article/18483 (01/03/2026, atualização 21/10/2026, imagem da tabela salva como `artigo_18483_img1_tabela_cnpj.png`); https://seller.shopee.com.br/edu/article/26839 (18/09/2026, atualização 01/10/2026) | oficial | 30/10/2026 | 28/01/2027 |
+| A1.21 | **Como o extrato mostra a comissão (15 pedidos de outubro, todos batem no centavo):** a base é o **preço do item menos o "Cupom da loja pago pelo vendedor"**; a comissão de 20% aparece em duas linhas arredondadas cada uma ao centavo: **"Taxa de comissão bruta" = 18,6% da base** e **"Taxa de transação" = 1,4% da base**; depois vem a **"Taxa por item vendido"** (R$ 4,50 × unidades). Renda = preço − cupom da Shopee − cupom da loja − taxas (já com o ajuste de A1.24). Na faixa de 14% a divisão em 12,6% + 1,4% é suposição (nenhum pedido de R$ 80 para cima); o total é o mesmo | Extratos "Detalhes do pedido" de 15 pedidos das lojas Agelux, mandados pelo Matheus em 30/10/2026 (números na aba "Conferência com pedidos" da planilha) | painel | 30/10/2026 | 28/01/2027 |
+| A1.22 | **Abaixo de R$ 9 a tarifa fixa é metade do preço do item** (CNPJ); o limite era R$ 8 com a tarifa de R$ 4. Divergência interna da Shopee: o artigo 18483 (atualizado em 21/10/2026) ainda escreve R$ 8; vale o 26839, que explica a mudança. Substitui A1.5 | https://seller.shopee.com.br/edu/article/26839 ("Com o ajuste da taxa fixa de R$4,00 para R$4,50, esse limite passa de R$8 para R$9"); https://seller.shopee.com.br/edu/article/18483 | oficial | 30/10/2026 | 28/01/2027 |
+| A1.23 | **Tarifa fixa por unidade, faixa por item:** pedido com 2 unidades paga 2 × R$ 4,50; pedido com itens de R$ 29,65 e R$ 76,13 pagou 2 × R$ 4,50 (cada item na sua faixa). Kit cadastrado como 1 item paga uma vez. Confirma A1.3 | Extratos de 30/10/2026 (pedidos 246990221161298, 247006257196250, 247017482191446, 247019263138812 e 247049542191057) | painel | 30/10/2026 | 28/01/2027 |
+| A1.24 | **Cupom da Shopee não custa nada ao vendedor:** a comissão é calculada antes do cupom de "ação comercial" e o extrato devolve o mesmo valor como "Ajuste por participação em ação comercial", dividido entre a comissão e a taxa de serviço (ex.: cupom de R$ 2,49 = ajustes de R$ 1,26 + R$ 1,23; cupom de R$ 3,96 = R$ 1,92 + R$ 2,04; cupom de R$ 0,71 = R$ 0,26 + R$ 0,45) | Extratos de 30/10/2026 (pedidos 246989080199005, 247019263138812 e 247049542191057) | painel | 30/10/2026 | 28/01/2027 |
+| A1.25 | **A Agelux Decoração paga 5% de "Taxa de serviço adicional"** sobre a mesma base (preço − cupom da loja), arredondado ao centavo, nos 9 pedidos de outubro; a **Agelux Iluminação não paga** (6 pedidos). Não é regra geral da tabela: vem de algum programa em que a Decoração está (o extrato não diz qual; perguntado ao Matheus em 30/10/2026). Toda conta de preço da Decoração precisa somar os 5% | Extratos de 30/10/2026 | painel `[CONFERIR o programa na Central do Vendedor]` | 30/10/2026 | 28/01/2027 |
+| A1.31 | **A taxa de 5% da AGELUX (A1.25) é a taxa extra do programa de campanhas, cobrada todos os dias**, não só nas datas: 3,5% até 27/10/2026 e 5% desde 28/10/2026. A Escudeiro (`ageluxiluminacao`) não paga. O Matheus decidiu em 03/11/2026 pedir a saída; a saída ainda não foi vista. Se sair impede indicar produtos numa data dupla: `[CONFERIR]` | Lista de pedidos de outubro das duas lojas, conferida em 03/11/2026 | painel `[CONFERIR se ainda é cobrada em 2027]` | 03/11/2026 | 31/01/2027 |
+| A1.26 | **Vendedor CPF, pelas páginas oficiais:** até 450 pedidos em 90 dias paga só a tarifa fixa da faixa (R$ 4,50, R$ 16, R$ 20 ou R$ 26); acima de 450 pedidos em 90 dias soma **R$ 3 por item**; abaixo de R$ 12 essa soma é "regressiva" (os exemplos publicados ainda são da tabela de R$ 4: R$ 10 → R$ 6,50; R$ 8 → R$ 6; os valores com R$ 4,50 não foram publicados); faturamento de R$ 81 mil por ano exige CNPJ; depois da migração os R$ 3 somem em até 7 dias úteis. Confirma A1.8 | https://seller.shopee.com.br/edu/article/26839 (imagem da tabela CPF salva como `artigo_26839_img7.png`); https://seller.shopee.com.br/edu/article/18484 (01/03/2026, atualização 21/10/2026) | oficial `[CONFERIR os valores abaixo de R$ 12]` | 30/10/2026 | 28/01/2027 |
+| A1.27 | **Subsídio Pix, exemplo oficial:** item de R$ 500 pago no Pix: o cliente paga R$ 460, a nota sai de R$ 460, a comissão é R$ 56 e o vendedor recebe R$ 404, o mesmo que sem Pix. O imposto sobre a nota menor fica menor (pergunta do contador). Confirma A1.6 | https://seller.shopee.com.br/edu/article/18483 (imagem `artigo_18483_img2_exemplo_pix.png`) | oficial | 30/10/2026 | 28/01/2027 |
+| A1.28 | **A Central de Lojas v1.51.0 (main em 30/10/2026, commit `cbc52d0`; o `package.json` ainda diz 1.50.0) continua com R$ 4:** `src/lib/regras/taxas.ts` com 2 faixas (20% + R$ 4 até R$ 79,99; 14% + R$ 16 acima); `src/lib/regras/precos.ts` com 4 faixas e `fixo: 4`, `PRECO_MINIMO_SHOPEE = 8`, comissão calculada sobre a venda inteira antes do cupom ("lado seguro", o extrato mostra que é depois), uma "taxa extra" de 10% que "cobre o que a Shopee cobra além de 20% + R$ 4" e nenhuma taxa de serviço adicional por loja; `src/app/(sistema)/precos/page.tsx` escreve "Até R$ 79,99: 20% + R$ 4,00". A tela "Novo anúncio" mostrou o aviso "tarifa fixa de R$ 4" em 30/10/2026 (print do Matheus). Pedido ao Thomas: `ARGOS_v1_8_pedido_central.md`. Substitui A1.15 | Leitura do código da Central em 30/10/2026 (`service_workflow`, main) + print da tela "Novo anúncio" | painel (código) | 30/10/2026 | até a Central mudar `taxas.ts` e `precos.ts` |
+| A1.29 | **Continuam sem confirmação em 30/10/2026:** adicional de 2% a 2,5% por "campanhas de destaque" (só blogs de 2025 e de fevereiro de 2026; a página oficial das Campanhas, 3757, não cita taxa); **Shopee Antecipa a 3,5%** (um blog de 27/11/2025; a página da Central de Ajuda 165837 abriu vazia); multa de R$ 100 a partir de 3 pontos (só terceiros, A4.2). Nenhum entra em conta sem aparecer no extrato | https://seller.shopee.com.br/edu/article/3757 (14/08/2025); help.shopee.com.br/portal/article/165837 (vazia); blogs citados em A1.7 e A1.18 | oficial (o que a página não diz) + relato `[NÃO CONFIRMADO]` | 30/10/2026 | 28/01/2027 |
+| A1.30 | **Pagamento e saque:** o dinheiro é liberado de 24 horas a 7 dias depois da entrega confirmada, só em dias úteis das 9h às 18h, em até 10 dias corridos. Nenhuma das duas páginas oficiais da carteira fala em taxa de saque | https://seller.shopee.com.br/edu/article/2856 (24/04/2026, atualização 27/10/2026); https://seller.shopee.com.br/edu/article/2909 (23/07/2025, atualização 27/10/2026) | oficial | 30/10/2026 | 28/01/2027 |
 
 **Exemplos de tarifa (conta sobre A1.1, sem frete, imposto, Ads nem cupom):** R$ 15 → 46,7% do preço; R$ 24,90 → 36,1%; R$ 31,85 (ticket médio da Agelux Decoração em outubro) → 32,6%; R$ 49,90 → 28,0%; R$ 59 → 26,8%; R$ 79,99 → 25,0%; R$ 84,90 → 32,8%; R$ 129,90 → 29,4%; R$ 249,90 → 24,4%.
 
 **Exemplos de tarifa com a tabela de 01/10/2026 (conta sobre A1.13; substituem os da linha acima, que são da tabela de março):** R$ 15 → 50,0% do preço; R$ 24,90 → 38,1%; R$ 31,85 (ticket médio da Agelux Decoração em outubro) → 34,1%; R$ 38,19 → 31,8%; R$ 49,90 → 29,0%; R$ 59 → 27,6%; R$ 79,99 → 25,6%; R$ 84,90 → 32,8%; R$ 129,90 → 29,4%; R$ 249,90 → 24,4%. Acima de R$ 80 nada mudou; abaixo, a diferença é 0,50 ÷ preço (a R$ 15, 3,3 pontos a mais; a R$ 59, 0,8 ponto).
+
+**Exemplos conferidos no extrato (30/10/2026, base = preço − cupom da loja; 18,6% + 1,4% + R$ 4,50):** R$ 16,73 → taxas R$ 7,84 (46,9%); R$ 20,38 → R$ 8,58; R$ 28,90 → R$ 10,28; R$ 34,76 → R$ 11,46 (33,0%). Na Agelux Decoração, com os 5% de serviço adicional: R$ 18,90 → R$ 9,23 (48,8%); R$ 63,88 com cupom da loja de R$ 1 → base R$ 62,88 e taxas R$ 20,22. Faixas mortas (A1.14) continuam certas.
 
 ### A2. Shopee Ads
 
@@ -108,6 +130,13 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | A2.44 | **Atribuição por visualização e ROAS inflado:** consultoria relata que o ROAS de operações subiu (de 4 para 6 a 8) depois de 07/05/2026 sem mudança nenhuma; sinal de alerta: ROAS sobe mais de 20% sem mudança e as vendas totais não acompanham. Teste de incrementalidade: pausar ou reduzir em alguns produtos por 7 a 14 dias e comparar a queda das vendas totais com a das atribuídas (base de 30 a 45 dias). Outras heurísticas de vendedores (subir até 20% a cada 3 a 4 dias; R$ 10 a R$ 30 por dia por produto em teste; pausar mais de 7 a 10 dias reinicia o aprendizado) ficam como opinião | Petina Soluções (04/05/2026); Destrave e Escale (15/08/2025); Base do E-commerce (02/04/2026) | relato `[VENDEDORES]` | 22/10/2026 | 20/01/2027 |
 | A2.45 | **GMV Max da Loja e Meta de ROAS, releitura:** GMV Max da Loja (ex-"Selecionar Melhores Produtos Automaticamente") mostra estimativa de ROAS antes de começar, pega todo produto sem campanha ativa (dá para remover produtos nos detalhes), uma por loja, no topo da lista (confirma A2.3). Meta de ROAS: três sugestões (menor: mais impressões; ideal; maior: mais controle, pode não gastar o orçamento) e personalizada; a página de "como definir" ensina ACOS = 1 ÷ ROAS e ROAS mínimo pela margem (confirma A2.6 e A2.12) e **não diz quando nem quanto ajustar** | ads.shopee.com.br/learn/faq/329/1672 (atualizada em 17/07/2026), 473/1527, 473/1951 | oficial (lida) | 22/10/2026 | 20/01/2027 |
 | A2.46 | **Validade do crédito de anúncio comprado, as duas páginas lidas em 24/10/2026 (a divergência de A2.36 continua):** a 217/906 diz "Não, não há data de expiração para os créditos comprados" (e mínimo de R$ 15,00, "o Ads não é reembolsável"); a 339/1496 diz "Valores sem desconto expiram em 6 meses" e, para pacote com desconto, "certifique a data de validade" (sem prazo escrito), sem dizer de quando contam os 6 meses. Nenhuma das duas tem data de atualização; entre duas oficiais sem data, vale o pior caso para o caixa até a Carteira mostrar. Crédito grátis 1:1 vale 30 dias (A2.37). **Para a conta da loja:** tratar o crédito comprado como válido por 6 meses e não comprar adiantado mais do que se gasta em 6 meses; a data exata de cada recarga está na Carteira de Anúncios `[CONFERIR na Carteira]` | `https://ads.shopee.com.br/learn/faq/339/1496` (sem data); `https://ads.shopee.com.br/learn/faq/217/906` (sem data) | oficial (lidas), com divergência `[OFICIAL]` `[CONFERIR na Carteira]` | 24/10/2026 | 22/01/2027 |
+| A2.47 | **Ads Fácil, página oficial lida:** a Shopee guarda no máximo **5% de cada venda concluída** e devolve como crédito de anúncio válido por 30 dias; permanência mínima de 21 dias; no extrato do pedido aparece como "Programa Ads Fácil" (não apareceu nos 15 pedidos de outubro). Confirma A2.35 | https://seller.shopee.com.br/edu/article/23254 (Programa Ads Fácil, dúvidas frequentes, 01/10/2025) | oficial | 30/10/2026 | 28/01/2027 |
+| A2.48 | **Assistente de Ads (dentro do Ads Fácil 2.0):** muda meta e orçamento, cria grupo e pausa sozinho; aparece no histórico do anúncio como operador `shopee_ads_assistant`. Barra da AGELUX: 7,8 (18/12) → 9,8 (19/12) → 21,4 (21/12) → 14,0 (29/12). Criou em 30/12, 0h17, o grupo "Ad Group 30/12/2026" (14 produtos, 12 luzes de LED). Saindo do Ads Fácil, o plano do Assistente ficou "Pausado" na hora (30/12, 15h25) | Painel do Shopee Ads da AGELUX | painel | 30/12/2026 | 30/03/2027 |
+| A2.49 | **O relatório do Ads não desconta crédito grátis.** Novembro/2026: relatório R$ 8.290,85 = extrato R$ 8.290,81. Crédito grátis no extrato = "Reembolso de Proteção ROAS" + "Crédito de Anúncios Grátis" (novembro: R$ 373,52, sendo R$ 284,57 da Proteção). "Recarga Automática (Pedido)" é paga | Hist. de transações do Ads e relatório da AGELUX | painel | 30/12/2026 | 30/03/2027 |
+| A2.50 | **Ads Fácil na AGELUX recarregava 2% das vendas** (a página oficial diz até 5%, A2.47); essa recarga por pedido só existe dentro do Ads Fácil. A Recarga Automática pelo saldo é separada e continua | Painel do Shopee Ads da AGELUX | painel | 30/12/2026 | 30/03/2027 |
+| A2.51 | **Aumento Automático de Orçamento, no painel:** +20% por vez, até 3 vezes por dia, só orçamento, quando o ROAS de 7 dias está na meta ou acima (completa A2.26). Fica em Ferramentas de Impulsão > Configurações | Painel do Shopee Ads da AGELUX | painel | 30/12/2026 | 30/03/2027 |
+| A2.52 | **Grupo de anúncios: orçamento mínimo de R$ 50 por dia**; anúncio individual aceitou R$ 15 | Painel do Shopee Ads da AGELUX | painel | 30/12/2026 | 30/03/2027 |
+| A2.53 | **Aviso do painel ao trocar a meta:** a Proteção de ROAS não vale se a meta ou o lance mudar 2 vezes ou mais. O selo "Proteção ROAS" continuou em 21 anúncios depois de várias trocas; o selo não prova o pagamento | Painel do Shopee Ads da AGELUX | painel `[CONFERIR no próximo reembolso]` | 30/12/2026 | 31/01/2027 |
 
 ### A3. Ferramentas de marketing e campanhas
 
@@ -165,6 +194,10 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | A5.11 | **Prazo de envio em 2026, leitura consistente de A5.5 e A5.9:** produto com DTS de 2 dias úteis posta até o fim do 2º dia útil depois da confirmação do pagamento (dia 0 = pagamento; dias 1 e 2 = postar; dia 3 = atraso; dia 4 sem envio = cancelamento), o que fecha a divergência registrada em A5.9. Um guia fala em 2 a 3 dias úteis para vendedor nacional (Bling). A regra de 1 dia útil até as 13h (A5.4) é de 2024 e não apareceu em nenhuma fonte de 2026. Índice de atraso de postagem alto gera pontos e tira visibilidade. Vale o DTS que o painel mostra em cada produto | GoSmarter (`?p=7247`); Bling (`prazo-de-envio-shopee`); busca de 20/10/2026 | busca (trecho) `[CONFERIR o DTS no painel]` | 20/10/2026 | 18/01/2027 |
 | A5.12 | **Rede de Agências Shopee:** mais de 5 mil agências em mais de 1.200 municípios (crescimento de 60% em um ano; mais de 85% tocadas por micro e pequenos empreendedores); vendedor que migrou para a Shopee Xpress usa ponto de coleta até ter volume e reputação para a coleta em casa; 14º centro de distribuição em outubro de 2025 e 26 em 2026 (A5.7). Sem dado oficial de prazo médio de entrega por região | Times Brasil, Paraíba Business, Mundo Logística (2026); Bling (nov/2025); busca de 20/10/2026 | busca (trecho) | 20/10/2026 | 20/04/2027 |
 | A5.13 | **Frete Grátis (A5.1 e A5.2) reconfirmado pela busca de 20/10/2026:** programa obrigatório para todos desde 01/03/2026 (Tributei fala em "6% dentro da comissão"; Actana, "aplicado automaticamente"); cupons de frete por faixa (até R$ 20, R$ 30 ou R$ 40) e coparticipação de 25% até R$ 10 por pedido **para quem integra a logística por API** (yav.com.br), o que reforça a leitura da Irroba em A5.2; a loja paga a diferença quando o frete real passa do teto subsidiado. Nada oficial aberto | Tributei; Actana; yav.com.br; GoSmarter (`shopee-frete-gratis-obrigatorio-2026`); busca de 20/10/2026 | busca (trecho) `[CONFERIR se as lojas integram por API]` | 20/10/2026 | 18/01/2027 |
+| A5.14 | **Frete Grátis para todos, página oficial:** cupons de frete da Shopee válidos para fretes de até R$ 20 (itens até R$ 79,99), R$ 30 (R$ 80 a R$ 199,99) e R$ 40 (acima de R$ 200), mais cupom de 50% no frete em compras acima de R$ 10; pontos de penalidade podem limitar ou tirar os cupons. Confirma A5.1, A5.3 e A5.13 | https://seller.shopee.com.br/edu/article/23431 (16/03/2026); https://seller.shopee.com.br/edu/article/26839 (01/10/2026) | oficial | 30/10/2026 | 28/01/2027 |
+| A5.15 | **Cobrança adicional de frete, página oficial:** se o peso ou o tamanho cadastrado for menor que o medido, a diferença é cobrada até 90 dias depois da entrega; o vendedor pode contestar por até 12 meses. Confirma A5.6 e A5.10 | https://seller.shopee.com.br/edu/article/4478 (31/10/2025) | oficial | 30/10/2026 | 28/01/2027 |
+| A5.16 | **Frete nos 15 pedidos de outubro:** a loja pagou R$ 0 em todos. Quando a transportadora cobrou mais que o teto de R$ 20 (R$ 22,65 e R$ 26,30), a Shopee pagou R$ 20 e o cliente o resto; num pedido o cliente pagou o frete inteiro (R$ 10,83) | Extratos de 30/10/2026 | painel | 30/10/2026 | 28/01/2027 |
+| A5.17 | **Devolução Fácil:** R$ 0,49 por pedido confirmado, só para a loja inscrita no programa (a inscrição pode ser automática, com opção de sair). Não apareceu nos 15 pedidos de outubro | https://seller.shopee.com.br/edu/article/27298 (Termos de Serviço, 23/03/2026) | oficial | 30/10/2026 | 28/01/2027 |
 
 ### A6. Busca, anúncio e IA
 
@@ -196,6 +229,7 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | A7.10 | [NÃO CONFIRMADO] Pendente de leitura (tentativa em 20/10/2026, a rede não abriu página): o artigo 18967 da Central do Vendedor (relatório de Anúncios de tráfego externo e UTM) e a página 363/1855 (Meta Ads pela Central do Vendedor). A medição do HERMES depende deles: sem Pixel na página da Shopee, o HERMES otimiza por evento que existe (clique no link, visualização da página ou conversa) e devolve ao ARGOS gasto, cliques, custo por clique, vendas atribuídas e o ângulo que vendeu; o relatório de tráfego externo do painel é do ARGOS. Complementa A7.7. Fronteira recíproca colada na revisão cruzada de 20/10/2026. | HERMES v1.4, seção 2 (relato interno da família); endereços como o HERMES anotou: artigo 18967 e página 363/1855 da Central do Vendedor da Shopee, a abrir pelo procedimento de C4 | relato + [NÃO CONFIRMADO] | 20/10/2026 | sem data: fecha quando a página abrir (C4); sem data não conta como vencido |
 | A7.11 | **Google pela Shopee, página lida (confirma A7.6 e acrescenta):** Performance Max for Marketplaces pela Central de Marketing > Mídia Colaborativa (aceitar os termos > Começar; conta nova em cerca de 15 minutos); cobra por clique; **taxa de 4,5% sobre a recarga**; uma recarga por dia; crédito separado do Shopee Ads e sem reembolso; reconciliação no 8º dia útil do mês; **mínimo R$ 50 por dia**, recarga = diário × dias; sem crédito, tudo pausa; **orçamento muda no máximo a cada 15 dias**; pelo menos 4 semanas (2 de aprendizado e 2 de resultado) e 5 produtos; data sazonal: 2 a 3 semanas antes. Imagem = capa (fundo branco, pouco texto); título até 120 caracteres; descrição até 3.000, os primeiros 150 em frases completas; o Google analisa em até 4 dias úteis; preço e estoque atualizam em 1 h. Métricas: impressões, cliques, CTR, pedidos, itens, GMV até 7 dias após o clique; avaliar com cerca de 14 dias. **A Meta Ads pela Central (363/1854 e 363/1855) continuou sem leitura em 22/10/2026** (só o menu abriu); A7.10 segue aberto | ads.shopee.com.br/learn/faq/363/1795 (sem data) | oficial (lida) | 22/10/2026 | 20/01/2027 |
 | A7.12 | **Meta Ads pela Central, rodada de 24/10/2026 (A7.7, A7.10, A7.11):** 363/1855 e 363/1854 abriram de novo só o menu; o menu da seção 363 ("Como Usar os Anúncios" e "Mídia Colaborativa") **só traz link para o artigo do Google (363/1795)**, nenhum de Meta: pode ser que o artigo tenha saído do ar ou que a ferramenta não exista para o Brasil `[NÃO CONFIRMADO]`. Fato achado ao lado (imprensa lida): em 02/07/2026 a Shopee e a Meta lançaram o **Programa de Afiliados para o Instagram** no Brasil, no Sudeste Asiático e em Taiwan: criadores ligam a conta de afiliado da Shopee ao Instagram e marcam produtos do catálogo em Reels e no Feed, com a etiqueta "elegível para comissão"; a comissão segue a de afiliado (A7.3). A transformação de conteúdo de afiliado em **anúncio pago da Meta** estava em "fase de implementação limitada" no Sudeste Asiático; **o Brasil não é citado**. Para as lojas: a Comissão Extra (A7.3) passa a pagar também venda vinda do Instagram; anúncio na Meta para a página da Shopee continua com o HERMES e o PARKER | `https://ads.shopee.com.br/learn/faq/363/1855` e `/363/1854` (só menu em 24/10/2026); `https://mercadoeconsumo.com.br/02/07/2026/ecommerce/shopee-leva-programa-de-afiliados-para-o-instagram-em-parceria-com-a-meta/` (02/07/2026) | imprensa (lida) `[SECUNDÁRIA]` + limitação `[NÃO CONFIRMADO]` (Meta Ads pela Central) | 24/10/2026 | 22/01/2027 |
+| A7.13 | **Afiliados do Vendedor, páginas oficiais:** só para CNPJ; taxa mínima de 4%; venda direta paga 100% da taxa e venda indireta 30%; a base é o valor pago sem descontos, frete, cupons e moedas. Confirma A7.3 | https://seller.shopee.com.br/edu/article/24595 (17/04/2026); help.shopee.com.br, artigo 76443 (atualização 17/08/2026) | oficial | 30/10/2026 | 28/01/2027 |
 
 ### A8. Fiscal e lei (o que toca a Shopee; dúvida jurídica é do MURDOCK, imposto é do contador)
 
@@ -305,6 +339,7 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | Agência Senado, Receita Federal, Comsefaz, Planalto | Imposto de importação, reforma, CDC | Completa | oficial |
 | Google Trends, Pinterest Trends e Predicts, tendências do Mercado Livre, TikTok Creative Center, "Mais vendidos" da Shopee | Tendências das categorias | Completa (mensal) | sinal |
 | Nuvemshop (calendário comercial) | Datas do ano | Anual | imprensa |
+| Edge sem janela no computador do Matheus (`msedge --headless=new --dump-dom`, pelo desktop-commander), quando o proxy da nuvem recusa a Shopee | O texto inteiro do Centro de Educação do Vendedor (seller.shopee.com.br/edu), que só carrega com JavaScript, e as imagens das tabelas | Quando a página oficial não abre na nuvem (usado em 30/10/2026) | oficial |
 | Buscador (resumo e trechos), quando a rede não abre página | Pista para a lista de conferência; nunca a regra final | Só quando a página não abre | busca (trecho): sempre `[CONFERIR]` |
 
 ### C2. Prazos de reconferir (seção 7.2 do prompt)
@@ -318,6 +353,8 @@ Central de Educação: 18483, 18484 e 26839 (comissão 2026); 7955 (pontos de pe
 **Conferência de 20/10/2026 (b):** nenhum destes abriu (DNS recusado na sessão). Continuam os primeiros da próxima atualização, agora com dois à frente: a página da política de comissão com a vigência de **01/10/2026** (taxa fixa de R$ 4,50, A1.13) e o comunicado do Full+ (validade até dezembro de 2026, A1.16).
 
 **Conferência de 24/10/2026:** 18483 e 26839 abriram só o esqueleto (texto por JavaScript; página gerada em 15/10/2026). Os da Central de Educação seguem para a conta logada ou para o Matheus colar.
+
+**Conferência de 30/10/2026 (Edge no computador do Matheus):** abriram com texto **18483, 26839, 18484, 23431, 4478, 3757, 2909, 2856, 27298, 24595 e 23254** (itens A1.20 a A1.30, A2.47, A5.14, A5.15, A5.17 e A7.13). Continuam para a próxima rodada: 7955 (penalidade), 1892 (Vendedor Indicado), 26838 (sábado), 18421 e 8504 (Oferta Relâmpago), 23724, 20971, 25598 (Full), 25793 e 18967. Cópias em `Projetos ativos\Financeiro\fontes_shopee_2026-10-30\`.
 
 ### C4. Endereços que a revisão de 20/10/2026 (b) tentou abrir e não conseguiu (a próxima rodada abre nesta ordem)
 
@@ -334,6 +371,8 @@ Todos devolveram "getaddrinfo ENOTFOUND" (a rede da sessão recusou o DNS) ou c�
 **Rodada de 22/10/2026:** a rede abriu as páginas do Shopee Ads (`ads.shopee.com.br/learn`), lidas pelo leitor de páginas (resumo fiel). Continuaram fechadas: `seller.shopee.com.br/edu/article/18483` (só o esqueleto; texto por JavaScript), 363/1854 e 363/1855 (Meta Ads, só o menu), 113/1297 e 325/415 (erro do servidor) e o artigo 18483 da Central do Vendedor. A tarifa (A1.13) e a Meta Ads continuam os primeiros da próxima rodada.
 
 **Rodada de 24/10/2026 (WebFetch):** abriram Money Times, BP Money, ANYMARKET, Central do Varejo (Full+), Mercado & Consumo (afiliados no Instagram), o canal oficial no Telegram (posts 1419 a 1439 e 1459 a 1481), a 339/1496, a 217/906 e o Planalto (Lei 15.502). Continuaram fechadas: 18483 e 26839 (esqueleto), 363/1854 e 363/1855 (menu). Não tentadas por teto: 473/1911, 329/2261, help.shopee 76324, 77827, 76443, 198296, os blogs da linha 3 e o mercado da linha 4. **A próxima rodada abre nesta ordem:** o extrato de um pedido de outubro (com o Matheus); 473/1911 e 329/2261; a data de validade de uma recarga na Carteira de Anúncios (fecha A2.46); os artigos da Central de Educação com a conta logada; B5 (tendências) antes de 19/12/2026.
+
+**Rodada de 30/10/2026:** na nuvem, `seller.shopee.com.br`, `help.shopee.com.br` e `down-br.img.susercontent.com` deram 403 pelo proxy, e o leitor de páginas trouxe só o esqueleto ("Seller Education Hub"). A leitura foi feita pelo Edge do computador do Matheus (pasta autorizada por ele), sem serviço de terceiros (seção 7.8 do prompt). Fontes de fora lidas só para conferir: Central do Varejo (21/10/2026) e Hunter Hub (atualizado em 29/10/2026), as duas com R$ 4,50 desde 01/10/2026.
 
 ### C5. Mapa dos artigos oficiais do Shopee Ads (lidos em 22/10/2026; a próxima atualização abre estes primeiro)
 
@@ -381,13 +420,26 @@ Endereço: `https://ads.shopee.com.br/learn/faq/<seção>/<artigo>`. Nenhum traz
 | D5 | Agelux Decoração | **SUBSTITUÍDO em 20/10/2026 por D11** (conta com a tabela de R$ 4 e 2 faixas). Linhas de ROAS no ticket médio (R$ 31,85, produção padrão de 25%): **empate 2,36, mínima 3,64, verde 4,74**; o ROAS do mês (6,8) está acima da verde no agregado | Conta pela seção 9 do prompt e `linhas.ts` | 20/10/2026 |
 | D6 | Agelux Decoração | Caso real de 15/10/2026: anúncio 46714023273 com ROAS 12,4 e clique caro recebia "suba a Meta de ROAS"; o certo era trocar a capa (Central v1.3.x corrigiu) | CHANGELOG da Central | 15/10/2026 |
 | D7 | Agelux Decoração | Caso real: teto registrado R$ 34 contra R$ 60 no painel (motivo da regra "Conferir teto", Central v1.1.0) | CHANGELOG da Central | 2026-10 |
-| D8 | Agelux Iluminação (`ageluxiluminacao`) | Na Central; números não lidos nesta base | — | — |
-| D9 | Escudero 3D | Entrou na Central pelo relatório, sem plano inicial; a lista do Shopee Ads de 15/10 serviu de teste do coletor | README da Central v1.4.0 | 15/10/2026 |
+| D8 | Agelux Iluminação (`ageluxiluminacao`) | **SUBSTITUÍDO em 30/12/2026 por D17.** Na Central; números não lidos nesta base | — | — |
+| D9 | Escudero 3D | **SUBSTITUÍDO em 30/12/2026 por D17.** Entrou na Central pelo relatório, sem plano inicial; a lista do Shopee Ads de 15/10 serviu de teste do coletor | README da Central v1.4.0 | 15/10/2026 |
 | D10 | Capsuli | Marca de produtos impressos em 3D com tabela de preços própria; números não lidos nesta base | Projeto do Matheus | — |
 | D11 | Agelux Decoração | Linhas de ROAS no ticket médio (R$ 31,85) com a tabela de 01/10/2026 (A1.13; produção padrão de 25%): taxa 34,1%, c 40,9%, **empate 2,45, mínima 3,87, verde 5,02**; a Central v1.26.1 mostra 2,36 · 3,64 · 4,74 (A1.15). O ROAS de 14/09 a 14/10 (6,8, D2) continua acima da verde no agregado. Os R$ 0,50 a mais por item, numa loja com 791 pedidos em 17 dias (D3), são cerca de R$ 700 a menos por mês se cada pedido tiver um item (mais, quando o kit é vendido como unidades separadas, A1.3) | Conta pela seção 9 do prompt e `revisao_2026-10-20/contas_v1_1.py` | 20/10/2026 |
 | D12 | Agelux Decoração | **A Meta de ROAS do painel não é o ROAS entregue:** no puxador modelo Barra (provavelmente o anúncio 58208462067 de D2; o prompt não diz o código), de **14 a 21/10/2026**, a **meta 15,8 entregou ROAS 8,6**, **55% da meta** (proporção ROAS ÷ meta = 0,54). Pela proporção, no objetivo Volume com piso 6 (alvo 6,90, ROAS que queremos 6,45): 6,45 ÷ 8,6 = 0,75, limitado a 0,8; meta nova 15,8 × 0,8 = **12,6**, e só depois de 14 dias a próxima. Proporção por anúncio: só a do Barra é conhecida; anotar meta e ROAS entregue de cada anúncio com Meta de ROAS na próxima conversa | Painel e relatório da loja, vistos pelo Matheus (prompt v1.4, nota de calibragem e 10.18.4; trazido para a base em 24/10/2026, ponto 38 da ficha) | 22/10/2026 |
+| D13 | Agelux Iluminação | **6 pedidos de outubro conferidos no extrato** (246940112100499, 246989080199005, 246992142103726, 246993170189418, 247006592154148, 247009194123306; itens de R$ 11,92 a R$ 34,76): comissão 18,6% + transação 1,4% + R$ 4,50, **sem taxa de serviço adicional**; um com cupom da Shopee de R$ 0,71 devolvido pelo ajuste (A1.24) | Telas "Detalhes do pedido" mandadas pelo Matheus | 30/10/2026 |
+| D14 | Agelux Decoração | **9 pedidos de outubro conferidos no extrato** (246990221161298 a 247049542191057; de R$ 12,40 a R$ 105,78): as mesmas taxas mais **5% de "Taxa de serviço adicional"** (A1.25); cupom da loja AGELAGE09 de R$ 1,00 em 5 pedidos, pago pelo vendedor e tirado da base das taxas; dois cupons da Shopee (R$ 2,49 e R$ 3,96) devolvidos pelo ajuste. Ex.: R$ 18,90 → taxas R$ 9,23, renda R$ 9,67 | Telas "Detalhes do pedido" mandadas pelo Matheus | 30/10/2026 |
+| D15 | Agelux (as duas) | **Custo do produto pela planilha "Custo 3d"** (Google Sheets, ~200 produtos): valor do produto = gramas × R$ 0,0379 (R$ 37,90 o quilo) + horas × R$ 0,50; total = valor do produto + R$ 0,11 + R$ 0,15 + R$ 0,23 (**R$ 0,49 de insumos de envio por venda**, sem nome na planilha; o mesmo 0,49 da "Embalagem" da Central). O Matheus quer digitar o preço do filamento de cada produto (muda com o modelo e o fornecedor; a Página3 mostra rolos a R$ 61). Erros avisados: SKU 10018 com tempo 0,53 lido como 12,7 h; 0,065, 0,09 e 0,5 do topo sem uso; coluna M dos puxadores multiplica por célula vazia | Planilha "Custo 3d" lida pelo conector Google Drive em 30/10/2026 | 30/10/2026 |
+| D16 | Agelux (as duas) | **Imposto:** a Shopee não retém imposto em nenhum dos 15 extratos; o Matheus usa 10% na conta e o imposto sai na guia do contador (regime e alíquota a confirmar com o contador; A8.2) | Extratos de 30/10/2026 e a conversa | 30/10/2026 |
+| D17 | Todas | **Quem é quem:** AGELUX = `ageluxdecoracao`; **Escudeiro 3D = `ageluxiluminacao`** (a mesma loja que aparece antes como "Agelux Iluminação" e "Escudero 3D"); Hygge (pedidos desde 14/11/2026); Contini = `continisep` (Ads desde 01/12/2026); Rig (sem números). Cada loja tem o próprio perfil de Chrome no computador | Painéis das lojas | 30/12/2026 |
+| D18 | AGELUX | **1 a 17/11 contra 1 a 17/12/2026:** gasto do Ads R$ 4.512 → 2.398 (−47%), vendas do Ads −17%, impressões 958 mil → 531 mil, ROAS 5,8 → 9,1, pedidos válidos 752 → 583 (−22%). Meta do Assistente 12,8; GMV Max da Loja 20,4 com R$ 15 por dia. Perderam entrega: Ampulheta 10146, Alça 10055, Alça Linea e Colorido | Dados Gerais e lista de pedidos | 18/12/2026 |
+| D19 | AGELUX | **Estado em 30/12/2026, 16h20:** todos os anúncios ativos em meta 7,8, conferidos depois de recarregar (12 antigos, 8 de "Novos Produtos" e o GMV Max da Loja); o grupo do robô foi pausado; Ads Fácil e Assistente fora; Aumento Automático de Orçamento **ligado por escolha do Matheus**. Primeira conferência em 31/12/2026 | Painel | 30/12/2026 |
+| D20 | Escudeiro 3D | **1 a 17/11 contra 1 a 17/12/2026:** gasto R$ 4.096 → 5.114, ROAS 5,9 → 6,5, pedidos 799 → 980 (+23%), sem Assistente. Preparação 1,28 dia e resposta no chat 62,7% (mínimo 60%): as duas perto do limite | Dados Gerais e Desempenho da Conta | 18/12/2026 |
+| D21 | Contini | Loja nova: 4 anúncios em lance automático com orçamento **ilimitado** gastaram R$ 256 para ROAS **2,3**; passaram para meta 7,8 em 18/12. Conta "Precisa Melhorar": envio atrasado 100%, preparação 2,67 dias, resposta 25%. Loja nova não começa em orçamento ilimitado | Painel | 18/12/2026 |
+| D22 | Shopee (AGELUX, Escudeiro e Hygge) | **Devoluções abertas em novembro/2026:** 149, 56 por culpa da loja (cor 15, faltou peça 12, trocado 8, quebra 5, parafuso 3); tamanho é o maior motivo geral (51). Atraso: 47 pedidos com prazo em 01/12, a segunda onda da Black Friday | Retornos e lista de pedidos | 08/12/2026 |
+| D23 | Shopee (três lojas) | **Pedidos válidos por dia em novembro/2026:** AGELUX 44,5; Escudeiro 43,7; Hygge 3,4 | Lista de pedidos | 08/12/2026 |
 
 **Pedir na próxima conversa:** custo real por anúncio (a Central usa 25% do preço como estimativa), o regime de imposto de cada loja (Simples ou não, A8.2), se as lojas usam Full ou frete por API (A5.2), e os números de Agelux Iluminação, Escudero 3D e Capsuli.
+
+**Pedir na próxima conversa (30/10/2026):** de qual programa vem a taxa de serviço adicional de 5% da Agelux Decoração (A1.25); qual insumo é R$ 0,11, R$ 0,15 e R$ 0,23 (D15); o preço do filamento de hoje; a alíquota de imposto confirmada pelo contador (D16).
 
 ---
 
@@ -405,6 +457,7 @@ Endereço: `https://ads.shopee.com.br/learn/faq/<seção>/<artigo>`. Nenhum traz
 - **O que o ARGOS pediu ao Thomas:** `ARGOS_v1_0_pedido_central.md` (quadro "Novidades da Shopee e do mercado" no Relatório central lendo a parte G; aviso de tarifa diferente; aviso de campanha 21 dias antes; opcional: prompt v2 da análise da loja derivado do ARGOS). Não implementado.
 - **Pedido atualizado em 20/10/2026 (b):** `ARGOS_v1_1_pedido_central.md` substitui o v1_0 (mesmo quadro e avisos; `tarifas_shopee` com R$ 4,50; a conta do erro de R$ 120 e R$ 250; pedido de `taxas.ts` com 4 faixas e data de vigência; testes de aceite com os números; a tarefa do ARGOS usa a ligação tarefa e anúncio da 1.26.0). Não implementado.
 - **Conferida em 22/10/2026 (ARGOS v1.3): v1.26.5.** A 1.27.0 ("O que foi mexido") entrou e foi desfeita no mesmo dia (a Central travou ao carregar). Regras do Ads iguais às da v1.26.1: `decisao.ts` com `FOLGA_GASTO_ACIMA_DO_TETO = 0.15` e "Conferir teto" quando o gasto passa de teto × 1,15 + R$ 1; `taxas.ts` ainda com 2 faixas e R$ 4 (A1.15). Pedido novo ao Thomas: `ARGOS_v1_3_pedido_central.md` (o da v1.1 inteiro, mais as automações do Shopee Ads, a data da última mudança de meta, o anúncio novo fixo por 7 dias, a visão do ROAS e o aviso do piso da meta antes das datas duplas).
+- **Conferida em 30/10/2026 (ARGOS v1.8): v1.51.0** (main, commit `cbc52d0` "v1.51.0"; o `package.json` diz 1.50.0). Além de `taxas.ts` (2 faixas, R$ 4), há agora a calculadora de preço do anúncio novo em `src/lib/regras/precos.ts` (`FAIXAS_SHOPEE` com 4 faixas e `fixo: 4`, `PRECO_MINIMO_SHOPEE = 8`, `ADICIONAL_CPF = 3`, `AJUSTES_PADRAO` com imposto de 10% e taxa extra de 10%; a comissão é calculada sobre o que o cliente paga antes do cupom) e o texto da tela em `src/app/(sistema)/precos/page.tsx` (linhas 31 e 34: "20% + R$ 4,00", "a taxa sobe de R$ 4 para R$ 16"). Detalhe e pedido em A1.28 e `ARGOS_v1_8_pedido_central.md`.
 
 ---
 
@@ -417,6 +470,8 @@ Endereço: `https://ads.shopee.com.br/learn/faq/<seção>/<artigo>`. Nenhum traz
 | 20/10/2026 (b) | Revisão geral da família (rápida, sem página aberta) | 36 buscas pelo buscador (mais 2 recusadas pela cota); 0 páginas abertas (a rede da sessão recusou o DNS de todos os endereços, 22 tentativas); a cota de busca acabou no fim | Achado que muda dinheiro: **taxa fixa de R$ 4,50 desde 01/10/2026** (A1.13; A1.1 e A1.2 substituídos; A1.14 faixas mortas refeitas; A1.15 a Central v1.26.1 erra nas duas pontas; D11 linhas novas da Agelux). A5.4 saiu de `[VELHO]` para substituído por A5.5 e A5.11; A8.3 fechado pela sanção de 10/09/2026 (A8.7); MEI (A8.6) e API (A6.8) vieram do núcleo do prompt. Entraram A1.16 a A1.18, A2.19 e A2.20, A3.12 a A3.14, A4.12 a A4.15, A5.10 a A5.13, A6.9, A7.8 e A7.9, B1.6 a B1.9, B2.5, B3.8, B4.8 e B4.9 e a parte C4 (URLs não abertas). Vencidos: 1 (A4.6). Parte G refeita (tarifa com 4,5; item crítico novo) | Revisor do ARGOS na revisão geral de 20/10/2026 (sob o DÉDALO v1.9) |
 | 22/10/2026 | Aprofundamento do Shopee Ads (pedido do Matheus) | cerca de 45 leituras de página (35 artigos oficiais do Shopee Ads lidos, 5 que não abriram, relatos e imprensa) e 12 buscas | Achados que mudam dinheiro: Proteção de ROAS com a conta oficial e o crédito 1:1 que só se gasta com crédito pago (A2.23, A2.37); limite de 10 ações por item por dia, e editar a meta tira a Proteção do dia (A2.21); automações que fazem o gasto passar do teto sem o teto estar errado (A2.25, A2.26); piso da meta em dia de campanha (A2.25 com A2.27: meta × 0,49 no pior caso); Ads Fácil 2.0 e Recarga por pedido tiram o teto das mãos da Central (A2.35); visões Realizado, Pago e Confirmado (A2.30). Entraram A2.21 a A2.45, A7.11 e C5; A2.5, A2.16, A2.17 e A2.20 viraram SUBSTITUÍDO. Vencidos: 1 (A4.6). Parte G refeita com os itens do Ads | DÉDALO (ARGOS v1.3) |
 | 24/10/2026 | Conferência de fatos com rede (DÉDALO, grupo SHOPEE) | 36 chamadas no total, divididas com a base do MIDAS (27 leituras: 13 com texto, 4 só com esqueleto ou menu, 10 recusadas pelo limite de leituras por hora; 9 buscas) | A8.7 virou SUBSTITUÍDO por A8.8 (Lei 15.502/2026, lida no Planalto); entraram A1.19, A2.46, A7.12, A8.8 e D12; A1.9, A1.13, A1.16, A2.23 e A2.36 reescritos com a conferência (Full+ com os 40% oficiais e a validade até dez/2026; R$ 4,50 com duas matérias lidas e nenhuma página oficial; crédito comprado: as duas páginas oficiais lidas e ainda divergentes). Vencidos: 1 (A4.6). Parte G: base, data, Full+, importados e fonte da tarifa | DÉDALO (revisão de 24/10/2026) |
+| 30/10/2026 | Taxas da Shopee a fundo (pedido do Matheus, ARGOS v1.8) | 11 páginas oficiais abertas pelo Edge do computador do Matheus (mais 1 vazia), 5 imagens de tabela, 2 fontes de fora para conferir, 15 extratos de pedido mandados pelo Matheus e a planilha "Custo 3d" pelo Google Drive | **R$ 4,50 oficial** (A1.13 e A1.20); divisão 18,6% + 1,4% e base depois do cupom da loja (A1.21); limite de R$ 9 (A1.22, A1.5 substituído); tarifa por unidade (A1.23); cupom da Shopee devolvido (A1.24); **5% de serviço adicional só na Decoração** (A1.25); CPF (A1.26); Pix (A1.27); Central v1.51.0 ainda com R$ 4 (A1.28, A1.15 substituído); não confirmados (A1.29); pagamento (A1.30); A2.47, A5.14 a A5.17, A7.13, D13 a D16. Vencidos: 1 (A4.6). Parte G: tarifa oficial, item da Decoração, pedido novo ao Thomas, meta do 12.12. Saídas: `Calculadora_Taxas_Shopee_v1_0.xlsx` e `Calculadora_Preco_Shopee_v1_0.html` | ARGOS v1.8 (sessão do DÉDALO) |
+| 30/12/2026 | O que o projeto das lojas viu no painel (ARGOS v1.17) | 0 buscas; painel, extrato do Ads e relatórios de 03/11 a 30/12/2026 | Entraram A1.31, A2.48 a A2.53 e D17 a D23; D8 e D9 substituídos por D17; na parte G saíram os avisos com data vencida e entrou o do Assistente de Ads | ARGOS v1.17 |
 
 ---
 
@@ -427,40 +482,242 @@ Lido pela tela pedida em `ARGOS_v1_1_pedido_central.md` (o de número maior na p
 <!-- boletim-central:inicio -->
 ```json
 {
-  "base": "2026-10-24",
-  "gerado_em": "2026-10-24T12:00:00-03:00",
+  "base": "2026-12-30",
+  "gerado_em": "2026-12-30T18:00:00-03:00",
   "itens": [
-    {"nivel": "critico", "titulo": "Taxa fixa subiu para R$ 4,50 nos itens até R$ 79,99 desde 01/10/2026", "texto": "Pelo Itaú BBA e por quatro sites de vendedores, a Shopee passou a cobrar R$ 4,50 (eram R$ 4) por item até R$ 79,99 a partir de 1º de outubro; comissão, Pix e as outras faixas não mudaram. Nenhum comunicado da Shopee foi lido: conferir no extrato de um pedido de outubro. A Central ainda calcula com R$ 4.", "acao": "Abrir o extrato de um pedido de outubro de cada loja e conferir a tarifa fixa; se for R$ 4,50, pedir ao Thomas a troca em taxas.ts (pedido pronto).", "fonte": "Money Times (Itaú BBA); BP Money; ANYMARKET; Ajuda Ecom (páginas não abertas)", "url": "https://www.moneytimes.com.br/mercado-livre-meli34-movimento-da-shopee-beneficia-gigante-argentina-e-melhora-ambiente-competitivo-ve-bba-lmrs/", "data_fonte": "2026-10-01", "reconferir_ate": "2027-01-18", "lojas": ["ageluxdecoracao", "ageluxiluminacao"]},
-    {"nivel": "critico", "titulo": "3 pontos de penalidade tiram a loja do 11.11 e da Black Friday", "texto": "Pelo guia oficial de campanhas, quem tem 3 pontos ou mais não entra em campanha, e itens já indicados são recusados. Desde julho de 2026 há também multa a partir de 3 pontos (R$ 100, segundo terceiros).", "acao": "Olhar hoje o Desempenho da Conta de cada loja e resolver atraso e cancelamento antes da janela de indicação do 11.11.", "fonte": "Shopee, Guia de Usuário para Campanhas (PDF)", "url": "https://deo.shopeemobile.com/shopee/seller/seller_cms/9723b019880747190c85ef570ebf4615/%5BBR%5D%20Campaigns%20Seller%20Centre%20User%20Guide.pdf", "data_fonte": "2026-10-20", "reconferir_ate": "2026-11-11", "lojas": []},
-    {"nivel": "critico", "titulo": "Meta de ROAS do 11.11 precisa estar certa até 28/10", "texto": "No dia de campanha, a Shopee baixa a meta em até 30% nos anúncios que bateram a meta nos 7 dias antes, e com a Impulsão Rápida ligada a meta efetiva pode cair à metade (× 0,49). Uma meta 4,5 num anúncio de R$ 38,19 vira 3,15 no dia, abaixo da linha mínima (3,54). Como a meta não deve mudar por 14 dias, a última data para acertar é 28/10/2026 (12.12: 28/11/2026).", "acao": "Até 28/10/2026, conferir cada anúncio com Meta de ROAS: a meta × 0,7 precisa ficar na linha mínima ou acima (no exemplo, meta 5,06 ou mais).", "fonte": "Central de Aprendizado do Shopee Ads, Otimização de Aumento de Campanhas e Impulsão Rápida", "url": "https://ads.shopee.com.br/learn/faq/329/2040", "data_fonte": "2026-10-22", "reconferir_ate": "2026-11-11", "lojas": ["ageluxdecoracao", "ageluxiluminacao"]},
-    {"nivel": "atencao", "titulo": "Gasto acima do teto pode ser a própria Shopee", "texto": "O Aumento Automático de Orçamento e a Otimização em dias de campanha sobem o orçamento sozinhos (no dia de campanha, até cerca de 2,5 vezes o teto). Nesses casos a Central mostra Conferir teto sem o teto estar errado.", "acao": "Antes de corrigir o teto, olhar o registro de operações do anúncio: evento Aumento Automático de Orçamento ou Auto Budget Reset, operador system. Nos dias comuns, deixar o Aumento Automático desligado nas lojas da Central.", "fonte": "Central de Aprendizado do Shopee Ads", "url": "https://ads.shopee.com.br/learn/faq/329/1888", "data_fonte": "2026-10-22", "reconferir_ate": "2027-01-20", "lojas": []},
-    {"nivel": "atencao", "titulo": "Até 10 mudanças por anúncio por dia", "texto": "A Shopee bloqueia novas edições no anúncio depois de cerca de 10 ações no dia (criar, pausar, retomar, mudar orçamento ou meta). Mudar a Meta de ROAS tira o anúncio da Proteção de ROAS naquele dia.", "acao": "Fazer as mudanças do dia de uma vez, de manhã, começando pelos anúncios que mais gastam.", "fonte": "Central de Aprendizado do Shopee Ads", "url": "https://ads.shopee.com.br/learn/faq/111/2241", "data_fonte": "2026-10-22", "reconferir_ate": "2027-01-20", "lojas": []},
-    {"nivel": "atencao", "titulo": "Tarifa da Central desatualizada nas duas pontas", "texto": "A Shopee cobra 20% + R$ 4,50 até R$ 79,99 (desde 01/10/2026), 14% + R$ 20 de R$ 100 a R$ 199,99 e 14% + R$ 26 a partir de R$ 200 (desde 01/03/2026). A Central usa 20% + R$ 4 até R$ 79,99 e 14% + R$ 16 acima, e as linhas de ROAS saem baixas (R$ 120: verde 3,98 na Central, 4,43 pela tabela nova; R$ 31,85: 4,74 contra 5,02).", "acao": "Pedir ao Thomas a tabela de 4 faixas com R$ 4,50 em taxas.ts; até lá, tratar a linha verde da tela como 10% baixa acima de R$ 100 e conferir à mão o anúncio que estiver perto dela.", "fonte": "Money Times (Itaú BBA), Brazil Journal e E-Commerce Brasil (página oficial não lida)", "url": "https://www.ecommercebrasil.com.br/artigos/shopee-acaba-com-o-teto-de-comissao-de-r-100-e-aumenta-a-taxa-fixa-cobrada-por-cada-item-vendido-em-ate-550", "data_fonte": "2026-10-01", "reconferir_ate": "2027-01-18", "lojas": ["ageluxdecoracao", "ageluxiluminacao"]},
-    {"nivel": "atencao", "titulo": "Faixas de preço que pagam mais tarifa", "texto": "De R$ 80,00 a R$ 87,78, de R$ 100,00 a R$ 104,64 e de R$ 200,00 a R$ 206,96 a loja recebe menos do que no preço logo abaixo da faixa (R$ 79,99, R$ 99,99 e R$ 199,99), já com a taxa de R$ 4,50.", "acao": "Listar os anúncios com preço nessas faixas e mandar ao MIDAS a decisão de preço.", "fonte": "Conta do ARGOS sobre a tabela de 01/10/2026", "url": "https://braziljournal.com/shopee-aumenta-comissoes-o-mercado-livre-agradece/", "data_fonte": "2026-10-20", "reconferir_ate": "2027-01-18", "lojas": []},
-    {"nivel": "atencao", "titulo": "GMV Max cobra por impressão desde 07/05/2026", "texto": "A cobrança do GMV Max passou de clique para impressão otimizada (oCPM), com atribuição de 7 dias após o clique ou 1 dia após a visualização. O custo por clique da Central agora é gasto dividido por cliques.", "acao": "Nada a mudar no método; comparar anúncios pelo ROAS e pelo custo por clique calculado.", "fonte": "Central de Anúncios Shopee", "url": "https://ads.shopee.com.br/learn/faq/329/2205", "data_fonte": "2026-05-07", "reconferir_ate": "2027-01-18", "lojas": []},
-    {"nivel": "info", "titulo": "Aprendizado de 7 dias; meta sem mexer por 14 dias", "texto": "As páginas oficiais do GMV Max falam de duas regras: a campanha aprende por 7 dias e a Meta de ROAS não deve ser editada por pelo menos 14 dias (depois, revisão mensal). A Central muda o teto a cada 3 dias, calibrada nos resultados da Agelux, e a página não diz que subir o orçamento volta a campanha ao aprendizado.", "acao": "Anúncio novo ou recriado: teto fixo por 7 dias. Meta: no máximo uma mudança a cada 14 dias, salvo meta abaixo do empate.", "fonte": "Central de Aprendizado do Shopee Ads (páginas lidas em 22/10/2026)", "url": "https://ads.shopee.com.br/learn/faq/473/1527", "data_fonte": "2026-10-22", "reconferir_ate": "2027-01-20", "lojas": []},
-    {"nivel": "atencao", "titulo": "93% das vendas da Agelux Decoração vêm de anúncio", "texto": "De 01 a 17/10/2026, R$ 23.400 de R$ 25.190 vieram do Ads, nada de vídeo nem de live. 57% dos compradores preferem vídeo caseiro de depoimento.", "acao": "Gravar 1 vídeo curto por semana do puxador mais vendido instalado e ligar ao anúncio.", "fonte": "Estatísticas da loja; CNDL/SPC", "url": "https://www.revistaanamaco.com.br/consumo-on-line-levou-139-milhoes-de-consumidores-as-compras-no-ultimo-ano", "data_fonte": "2026-10-17", "reconferir_ate": "2026-11-17", "lojas": ["ageluxdecoracao"]},
-    {"nivel": "info", "titulo": "Full+ dá cerca de 2 pontos a menos de comissão, até dezembro de 2026", "texto": "Desde junho de 2026, quem manda 40% ou mais dos pedidos acima de R$ 50 pelo Full ganha até 14% de desconto na comissão, além de cupons e campanhas exclusivas. O canal oficial da Shopee confirma os 40% e os 14%; a imprensa de julho diz que o benefício vale até dezembro de 2026.", "acao": "Avaliar com o MIDAS para os itens acima de R$ 50 que vendem 5 a 10 unidades por mês, antes de dezembro.", "fonte": "Telegram oficial Shopee Brasil Vendedores (post 1432, lido em 24/10/2026); Central do Varejo (28/07/2026, lida)", "url": "https://timesbrasil.com.br/empresas-e-negocios/como-vender-mais-na-shopee-programa-full-promete-ate-5-vezes-mais-pedidos/", "data_fonte": "2026-08-01", "reconferir_ate": "2026-12-31", "lojas": []},
-    {"nivel": "info", "titulo": "Importado até US$ 50 sem imposto de importação, agora por lei", "texto": "A MP 1.357/2026 zerou o imposto de importação até US$ 50 desde maio (ICMS continua) e virou a Lei 15.502, de 10/09/2026: o zero até US$ 50 e os 30% até US$ 3 mil são poder do ministro da Fazenda, revisto a cada 6 meses (a primeira avaliação perto de 10/12/2026). Puxador, fita LED e decoração genéricos importados ficaram mais baratos.", "acao": "Destacar o que o importado não tem: desenho próprio, kit, prazo curto.", "fonte": "Planalto, Lei 15.502/2026 (lida em 24/10/2026); Agência Senado", "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15502.htm", "data_fonte": "2026-09-10", "reconferir_ate": "2027-01-18", "lojas": []},
-    {"nivel": "info", "titulo": "Proteção de ROAS devolve crédito, não dinheiro", "texto": "Com 5 ou mais conversões no dia, a Shopee devolve por semana gasto − GMV ÷ (meta × 80%) em crédito 1:1, que vale 30 dias e só se gasta junto com o mesmo valor de crédito pago.", "acao": "Não contar com a Proteção para escolher meta ou teto.", "fonte": "Central de Aprendizado do Shopee Ads", "url": "https://ads.shopee.com.br/learn/faq/329/2074", "data_fonte": "2026-10-22", "reconferir_ate": "2027-01-20", "lojas": []},
-    {"nivel": "info", "titulo": "Ads Fácil 2.0 tira o controle dos anúncios", "texto": "Desde 15 de setembro, o Ads Fácil 2.0 junta a recarga por % das vendas (até 5%) com a gestão dos anúncios pela Shopee, com permanência mínima de 21 dias. A Recarga Automática por pedido liga sozinha o GMV Max da Loja.", "acao": "Não aderir nas lojas operadas pela Central sem decisão do Matheus.", "fonte": "Central de Aprendizado do Shopee Ads", "url": "https://ads.shopee.com.br/learn/faq/217/1894", "data_fonte": "2026-10-22", "reconferir_ate": "2027-01-20", "lojas": []}
+    {
+      "nivel": "critico",
+      "titulo": "O Assistente de Ads muda a meta sozinho",
+      "texto": "O robô do Ads Fácil 2.0 mudou quase todo dia a Meta de ROAS posta à mão na AGELUX em dezembro. No histórico do anúncio ele aparece como shopee_ads_assistant.",
+      "acao": "Antes de mudar meta, conferir se o Ads Fácil e o plano do Assistente estão fora ou pausados. Não clicar em Reativar.",
+      "fonte": "Painel do Shopee Ads da AGELUX (30/12/2026)",
+      "url": "https://seller.shopee.com.br/portal/marketing/pas/index",
+      "data_fonte": "2026-12-30",
+      "reconferir_ate": "2027-03-30",
+      "lojas": []
+    },
+    {
+      "nivel": "critico",
+      "titulo": "Tarifa de R$ 4,50 confirmada: a Central ainda calcula com R$ 4",
+      "texto": "A página oficial da Shopee (artigos 18483 e 26839) e o extrato de 15 pedidos de outubro confirmam 20% + R$ 4,50 por item até R$ 79,99 desde 01/10/2026; abaixo de R$ 9 a tarifa é metade do preço. A comissão é calculada sobre o preço menos o cupom da loja. A Central de Lojas (taxas.ts e precos.ts) ainda usa R$ 4.",
+      "acao": "Pedir ao Thomas a troca de taxas.ts e precos.ts (pedido pronto em ARGOS_v1_8_pedido_central.md). Até lá, somar R$ 0,50 por item na conta da tela.",
+      "fonte": "Shopee, Centro de Educação do Vendedor, artigos 18483 e 26839 (lidos em 30/10/2026); extratos de pedidos das lojas",
+      "url": "https://seller.shopee.com.br/edu/article/26839",
+      "data_fonte": "2026-10-01",
+      "reconferir_ate": "2027-01-28",
+      "lojas": [
+        "ageluxdecoracao",
+        "ageluxiluminacao"
+      ]
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "Agelux Decoração paga 5% a mais de taxa",
+      "texto": "A AGELUX paga a taxa extra do programa de campanhas todos os dias: 3,5% até 27/10/2026 e 5% desde 28/10/2026, sobre o preço menos o cupom da loja. A Escudeiro não paga.",
+      "acao": "Conferir na Central do Vendedor se a saída do programa já foi feita; até lá, somar 5% em toda conta de preço da AGELUX.",
+      "fonte": "Lista de pedidos de outubro das duas lojas (03/11/2026)",
+      "url": "https://seller.shopee.com.br/edu/article/18483",
+      "data_fonte": "2026-11-03",
+      "reconferir_ate": "2027-01-31",
+      "lojas": [
+        "ageluxdecoracao"
+      ]
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "Gasto acima do teto pode ser a própria Shopee",
+      "texto": "O Aumento Automático de Orçamento e a Otimização em dias de campanha sobem o orçamento sozinhos (no dia de campanha, até cerca de 2,5 vezes o teto). Nesses casos a Central mostra Conferir teto sem o teto estar errado.",
+      "acao": "Antes de corrigir o teto, olhar o registro de operações do anúncio: evento Aumento Automático de Orçamento ou Auto Budget Reset, operador system. Nos dias comuns, deixar o Aumento Automático desligado nas lojas da Central.",
+      "fonte": "Central de Aprendizado do Shopee Ads",
+      "url": "https://ads.shopee.com.br/learn/faq/329/1888",
+      "data_fonte": "2026-10-22",
+      "reconferir_ate": "2027-01-20",
+      "lojas": []
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "Até 10 mudanças por anúncio por dia",
+      "texto": "A Shopee bloqueia novas edições no anúncio depois de cerca de 10 ações no dia (criar, pausar, retomar, mudar orçamento ou meta). Mudar a Meta de ROAS tira o anúncio da Proteção de ROAS naquele dia.",
+      "acao": "Fazer as mudanças do dia de uma vez, de manhã, começando pelos anúncios que mais gastam.",
+      "fonte": "Central de Aprendizado do Shopee Ads",
+      "url": "https://ads.shopee.com.br/learn/faq/111/2241",
+      "data_fonte": "2026-10-22",
+      "reconferir_ate": "2027-01-20",
+      "lojas": []
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "Tarifa da Central desatualizada nas duas pontas",
+      "texto": "A Shopee cobra 20% + R$ 4,50 até R$ 79,99 (oficial desde 01/10/2026), 14% + R$ 16, R$ 20 e R$ 26 nas faixas de cima. A Central v1.51.0 usa R$ 4 em taxas.ts e em precos.ts, calcula a comissão antes do cupom da loja e não tem a taxa de serviço adicional por loja; as linhas de ROAS e o preço sugerido saem baixos.",
+      "acao": "Pedir ao Thomas as 5 faixas com R$ 4,50, o limite de R$ 9, a base depois do cupom e a taxa adicional por loja (ARGOS_v1_8_pedido_central.md).",
+      "fonte": "Shopee, artigos 18483 e 26839 (lidos em 30/10/2026); leitura do código da Central v1.51.0",
+      "url": "https://seller.shopee.com.br/edu/article/18483",
+      "data_fonte": "2026-10-01",
+      "reconferir_ate": "2027-01-28",
+      "lojas": [
+        "ageluxdecoracao",
+        "ageluxiluminacao"
+      ]
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "Faixas de preço que pagam mais tarifa",
+      "texto": "De R$ 80,00 a R$ 87,78, de R$ 100,00 a R$ 104,64 e de R$ 200,00 a R$ 206,96 a loja recebe menos do que no preço logo abaixo da faixa (R$ 79,99, R$ 99,99 e R$ 199,99), já com a taxa de R$ 4,50.",
+      "acao": "Listar os anúncios com preço nessas faixas e mandar ao MIDAS a decisão de preço.",
+      "fonte": "Conta do ARGOS sobre a tabela de 01/10/2026",
+      "url": "https://braziljournal.com/shopee-aumenta-comissoes-o-mercado-livre-agradece/",
+      "data_fonte": "2026-10-20",
+      "reconferir_ate": "2027-01-18",
+      "lojas": []
+    },
+    {
+      "nivel": "atencao",
+      "titulo": "GMV Max cobra por impressão desde 07/05/2026",
+      "texto": "A cobrança do GMV Max passou de clique para impressão otimizada (oCPM), com atribuição de 7 dias após o clique ou 1 dia após a visualização. O custo por clique da Central agora é gasto dividido por cliques.",
+      "acao": "Nada a mudar no método; comparar anúncios pelo ROAS e pelo custo por clique calculado.",
+      "fonte": "Central de Anúncios Shopee",
+      "url": "https://ads.shopee.com.br/learn/faq/329/2205",
+      "data_fonte": "2026-05-07",
+      "reconferir_ate": "2027-01-18",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Aprendizado de 7 dias; meta sem mexer por 14 dias",
+      "texto": "As páginas oficiais do GMV Max falam de duas regras: a campanha aprende por 7 dias e a Meta de ROAS não deve ser editada por pelo menos 14 dias (depois, revisão mensal). A Central muda o teto a cada 3 dias, calibrada nos resultados da Agelux, e a página não diz que subir o orçamento volta a campanha ao aprendizado.",
+      "acao": "Anúncio novo ou recriado: teto fixo por 7 dias. Meta: no máximo uma mudança a cada 14 dias, salvo meta abaixo do empate.",
+      "fonte": "Central de Aprendizado do Shopee Ads (páginas lidas em 22/10/2026)",
+      "url": "https://ads.shopee.com.br/learn/faq/473/1527",
+      "data_fonte": "2026-10-22",
+      "reconferir_ate": "2027-01-20",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Full+ dá cerca de 2 pontos a menos de comissão, até dezembro de 2026",
+      "texto": "Desde junho de 2026, quem manda 40% ou mais dos pedidos acima de R$ 50 pelo Full ganha até 14% de desconto na comissão, além de cupons e campanhas exclusivas. O canal oficial da Shopee confirma os 40% e os 14%; a imprensa de julho diz que o benefício vale até dezembro de 2026.",
+      "acao": "Avaliar com o MIDAS para os itens acima de R$ 50 que vendem 5 a 10 unidades por mês, antes de dezembro.",
+      "fonte": "Telegram oficial Shopee Brasil Vendedores (post 1432, lido em 24/10/2026); Central do Varejo (28/07/2026, lida)",
+      "url": "https://timesbrasil.com.br/empresas-e-negocios/como-vender-mais-na-shopee-programa-full-promete-ate-5-vezes-mais-pedidos/",
+      "data_fonte": "2026-08-01",
+      "reconferir_ate": "2026-12-31",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Importado até US$ 50 sem imposto de importação, agora por lei",
+      "texto": "A MP 1.357/2026 zerou o imposto de importação até US$ 50 desde maio (ICMS continua) e virou a Lei 15.502, de 10/09/2026: o zero até US$ 50 e os 30% até US$ 3 mil são poder do ministro da Fazenda, revisto a cada 6 meses (a primeira avaliação perto de 10/12/2026). Puxador, fita LED e decoração genéricos importados ficaram mais baratos.",
+      "acao": "Destacar o que o importado não tem: desenho próprio, kit, prazo curto.",
+      "fonte": "Planalto, Lei 15.502/2026 (lida em 24/10/2026); Agência Senado",
+      "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15502.htm",
+      "data_fonte": "2026-09-10",
+      "reconferir_ate": "2027-01-18",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Proteção de ROAS devolve crédito, não dinheiro",
+      "texto": "Com 5 ou mais conversões no dia, a Shopee devolve por semana gasto − GMV ÷ (meta × 80%) em crédito 1:1, que vale 30 dias e só se gasta junto com o mesmo valor de crédito pago.",
+      "acao": "Não contar com a Proteção para escolher meta ou teto.",
+      "fonte": "Central de Aprendizado do Shopee Ads",
+      "url": "https://ads.shopee.com.br/learn/faq/329/2074",
+      "data_fonte": "2026-10-22",
+      "reconferir_ate": "2027-01-20",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Ads Fácil 2.0 tira o controle dos anúncios",
+      "texto": "Desde 15 de setembro, o Ads Fácil 2.0 junta a recarga por % das vendas (até 5%) com a gestão dos anúncios pela Shopee, com permanência mínima de 21 dias. A Recarga Automática por pedido liga sozinha o GMV Max da Loja.",
+      "acao": "Não aderir nas lojas operadas pela Central sem decisão do Matheus.",
+      "fonte": "Central de Aprendizado do Shopee Ads",
+      "url": "https://ads.shopee.com.br/learn/faq/217/1894",
+      "data_fonte": "2026-10-22",
+      "reconferir_ate": "2027-01-20",
+      "lojas": []
+    },
+    {
+      "nivel": "info",
+      "titulo": "Cupom da loja baixa a base das taxas; cupom da Shopee não custa nada",
+      "texto": "No extrato, a comissão, a transação e a taxa adicional são calculadas sobre o preço menos o cupom criado pela loja. O cupom pago pela Shopee volta inteiro como Ajuste por participação em ação comercial.",
+      "acao": "Na conta de preço, tirar o cupom da loja antes das taxas e não descontar o cupom da Shopee.",
+      "fonte": "Extratos de 15 pedidos das lojas Agelux (30/10/2026)",
+      "url": "https://seller.shopee.com.br/edu/article/18483",
+      "data_fonte": "2026-10-30",
+      "reconferir_ate": "2027-01-28",
+      "lojas": []
+    }
   ],
   "tarifas_shopee": [
-    {"ate": 79.99, "comissao_pct": 0.20, "fixo": 4.5},
-    {"ate": 99.99, "comissao_pct": 0.14, "fixo": 16.0},
-    {"ate": 199.99, "comissao_pct": 0.14, "fixo": 20.0},
-    {"ate": null, "comissao_pct": 0.14, "fixo": 26.0}
+    {
+      "ate": 79.99,
+      "comissao_pct": 0.2,
+      "fixo": 4.5
+    },
+    {
+      "ate": 99.99,
+      "comissao_pct": 0.14,
+      "fixo": 16.0
+    },
+    {
+      "ate": 199.99,
+      "comissao_pct": 0.14,
+      "fixo": 20.0
+    },
+    {
+      "ate": 499.99,
+      "comissao_pct": 0.14,
+      "fixo": 26.0
+    },
+    {
+      "ate": null,
+      "comissao_pct": 0.14,
+      "fixo": 26.0
+    }
   ],
-  "tarifas_conferidas_em": "2026-10-24",
-  "tarifas_fonte": "Taxa fixa de R$ 4,50 desde 01/10/2026: Money Times (análise do Itaú BBA), BP Money, ANYMARKET, Ajuda Ecom (Money Times e BP Money, de 22/09/2026, lidos em 24/10/2026; a página oficial 18483 abre só o esqueleto). Faixas de 01/03/2026: Brazil Journal 04/02/2026, E-Commerce Brasil 23/02/2026, ANYMARKET 23/06/2026, Lupfy 09/09/2026. Página oficial não lida: conferir no extrato de um pedido de outubro",
+  "tarifas_conferidas_em": "2026-10-30",
+  "tarifas_fonte": "Oficial: Shopee, Centro de Educação do Vendedor, artigos 18483 (atualizado em 21/10/2026) e 26839 (atualizado em 01/10/2026), lidos em 30/10/2026 pelo navegador do computador do Matheus. Painel: extratos de 15 pedidos de outubro das lojas Agelux (todos batem no centavo com 18,6% + 1,4% + R$ 4,50 sobre o preço menos o cupom da loja, mais 5% na Decoração).",
   "campanhas": [
-    {"nome": "11.11 A Maior Liquida do Ano", "inicio": "2026-11-11", "fim": "2026-11-11", "inscricao_ate": null, "exigencia": "Menos de 3 pontos de penalidade; produto sem outra promoção ativa; desconto dentro da faixa aceita"},
-    {"nome": "Black Friday", "inicio": "2026-11-27", "fim": "2026-11-30", "inscricao_ate": null, "exigencia": "Conferir na Central de Marketing"},
-    {"nome": "12.12", "inicio": "2026-12-12", "fim": "2026-12-12", "inscricao_ate": null, "exigencia": "Sem fonte oficial aberta; conferir na Central de Marketing"}
+    {
+      "nome": "11.11 A Maior Liquida do Ano",
+      "inicio": "2026-11-11",
+      "fim": "2026-11-11",
+      "inscricao_ate": null,
+      "exigencia": "Menos de 3 pontos de penalidade; produto sem outra promoção ativa; desconto dentro da faixa aceita"
+    },
+    {
+      "nome": "Black Friday",
+      "inicio": "2026-11-27",
+      "fim": "2026-11-30",
+      "inscricao_ate": null,
+      "exigencia": "Conferir na Central de Marketing"
+    },
+    {
+      "nome": "12.12",
+      "inicio": "2026-12-12",
+      "fim": "2026-12-12",
+      "inscricao_ate": null,
+      "exigencia": "Sem fonte oficial aberta; conferir na Central de Marketing"
+    }
   ],
   "vencidos": [
-    {"titulo": "Limites de métricas de penalidade de 2022 (A4.6)", "conferido_em": "2022-12-28"}
-  ]
+    {
+      "titulo": "Limites de métricas de penalidade de 2022 (A4.6)",
+      "conferido_em": "2022-12-28"
+    }
+  ],
+  "tarifas_regras": {
+    "metade_do_preco_abaixo_de": 9.0,
+    "transacao_pct_dentro_da_comissao": 0.014,
+    "base": "preco_menos_cupom_da_loja",
+    "fixo_por": "unidade",
+    "adicional_cpf_acima_de_450_pedidos": 3.0,
+    "devolucao_facil_por_pedido": 0.49,
+    "servico_adicional_por_loja": {
+      "ageluxdecoracao": 0.05,
+      "ageluxiluminacao": 0.0
+    }
+  }
 }
 ```
 <!-- boletim-central:fim -->
