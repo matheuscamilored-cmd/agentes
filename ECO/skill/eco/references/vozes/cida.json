@@ -1,0 +1,18 @@
+{
+ "nome": "Dona Cida",
+ "tipo": "inventada",
+ "uso": "causo e história de assombração",
+ "descricao_en": "An elderly Brazilian woman, about seventy years old, with a low, slightly raspy and tender voice. She tells old ghost stories slowly, with long breaths and suspense. Natural Brazilian Portuguese accent from the countryside of Minas Gerais. Clean studio recording, close microphone, quiet room, no background noise, no music.",
+ "motor_criacao": "Qwen3-TTS 1.7B VoiceDesign (rodada 2)",
+ "motor_fala": "chatterbox pt-BR",
+ "referencia": "/mnt/project-files/agentes/eco-voz/vozes/eco-cida.wav (FORA do repositório)",
+ "transcricao_referencia": "Quando eu era menina, minha avó dizia para nunca responder se alguém chamasse o meu nome na estrada. Desde aquele dia, eu só atravesso a ponte quando o sol está alto.",
+ "origem_referencia": "tomadas do Chatterbox com sotaque 100: chatterbox_contadora_f01_t2.wav, chatterbox_contadora_f05_t2.wav",
+ "sotaque_referencia": 100,
+ "nota_media": 92,
+ "licenca": "Apache-2.0 (criação) e MIT (fala, marca PerTh fica)",
+ "rotulo_ia": true,
+ "no_estudio_de_voz": false,
+ "aprovada_de_ouvido": false,
+ "criada": "2026-12-30"
+}

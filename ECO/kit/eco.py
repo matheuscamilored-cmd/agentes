@@ -10,7 +10,7 @@ Faz a parte que não precisa de placa de vídeo nem de ouvido:
   volume     comando do ffmpeg que deixa o áudio no volume do destino (reels, podcast, audiolivro...)
   orcar      caracteres que o ElevenLabs vai cobrar (o número final vem do estimate_only do conector)
   ficha      molde da ficha de uma voz da casa (o áudio de referência nunca entra no repositório)
-  fundo      quantos dB a voz fica acima do ruído (WAV de 16 bits); referência boa: 45 ou mais
+  fundo      quantos dB a voz fica acima do ruído (WAV de 16 bits); referência boa: 38 ou mais
   --testar   roda as conferências internas
 
 Uso: python3 eco.py preparar roteiro.txt --motor chatterbox [--ritmo 15.5] [--dicionario ../receitas/pronuncia.json]
@@ -296,11 +296,12 @@ def conferir(alvo, ouvido, dicionario=None):
 #   wer 0,10: 149 de 150 tomadas boas ficaram em 0,0625 ou menos; toda cortada (>= 0,167) e repetida (>= 0,308) passou disso.
 #   sim 0,55: a maior parecença entre vozes diferentes foi 0,49. Fala curta (< 2,5 s) ou com etiqueta muda o timbre: 0,40.
 #   mos 2,3: com chiado a 10 dB a nota foi de 1,29 a 2,18. Acima disso só compara tomadas DA MESMA voz (voz aguda pontua menos).
-PISOS = {'wer': 0.10, 'sim': 0.55, 'sim_curta': 0.40, 'mos': 2.3, 'fundo_referencia': 45}
+PISOS = {'wer': 0.10, 'sim': 0.55, 'sim_curta': 0.40, 'mos': 2.3, 'fundo_referencia': 38, 'sotaque': 40, 'sotaque_referencia': 80}
 
 
 def nota_tomada(t):
-    """t: {'wer', 'sim' (0-1, voz igual à ficha), 'mos' (1-5, UTMOS), 'dur', 'dur_esperada', 'etiquetada'}.
+    """t: {'wer', 'sim' (0-1, voz igual à ficha), 'mos' (1-5, UTMOS), 'sotaque' (100 Brasil, 0 Portugal,
+    sotaque.py), 'dur', 'dur_esperada', 'etiquetada'}.
     Campos que faltam não pontuam nem reprovam (a conferência diz o que não mediu)."""
     pontos, peso, motivos = 0.0, 0.0, []
     if t.get('wer') is not None:
@@ -316,6 +317,10 @@ def nota_tomada(t):
         pontos += 25 * max(0.0, min(1.0, (t['mos'] - 2.0) / 2.3)); peso += 25
         if t['mos'] < PISOS['mos']:
             motivos.append('pouco natural (MOS %.1f)' % t['mos'])
+    if t.get('sotaque') is not None:
+        pontos += 15 * max(0.0, min(1.0, t['sotaque'] / 100.0)); peso += 15
+        if t['sotaque'] < PISOS['sotaque']:
+            motivos.append('sotaque de Portugal (%d de 100)' % t['sotaque'])
     if t.get('dur') and t.get('dur_esperada'):
         razao = t['dur'] / t['dur_esperada']
         pontos += 10 * max(0.0, 1 - abs(1 - razao) / 0.5); peso += 10
@@ -342,7 +347,7 @@ def escolher(tomadas):
 
 
 def fundo(arquivo):
-    """Quantos dB a voz fica acima do som de fundo (WAV PCM de 16 bits). Referência boa: 45 ou mais.
+    """Quantos dB a voz fica acima do som de fundo (WAV PCM de 16 bits). Referência boa: 38 ou mais.
     Rodada 1: descrição com "gravado no celular" ou "perto do fogão" trouxe o ruído junto (21 a 35 dB) para toda tomada."""
     import array, math, wave
     with wave.open(arquivo, 'rb') as w:
@@ -500,6 +505,8 @@ def _testar():
     eq(nota_tomada({'sim': 0.49, 'dur': 4})['passou'], False, 'outra voz não passa')
     eq(nota_tomada({'sim': 0.49, 'dur': 4, 'etiquetada': True})['passou'], True, 'sussurro muda o timbre e passa')
     eq(nota_tomada({'mos': 2.18})['passou'], False, 'chiado não passa')
+    eq(nota_tomada({'wer': 0, 'mos': 4.3, 'sotaque': 0})['passou'], False, 'sotaque de Portugal não passa')
+    eq(nota_tomada({'wer': 0, 'mos': 4.3, 'sotaque': 97})['passou'], True, 'sotaque do Brasil passa')
     import array, math, tempfile, wave
     with tempfile.TemporaryDirectory() as d:
         for nome, piso in (('limpo', 3), ('sujo', 1500)):

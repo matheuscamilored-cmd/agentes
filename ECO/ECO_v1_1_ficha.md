@@ -1,4 +1,4 @@
-# ECO v1.0 · ficha de ferramentas e ameaças (30/12/2026)
+# ECO v1.1 · ficha de ferramentas e ameaças (30/12/2026)
 
 Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar código), **conferir** (ler a licença ou testar antes), **fora**.
 
@@ -6,7 +6,7 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 |---|---|---|---|---|
 | VoxCPM2 | usar | Apache-2.0 | fala, voz por descrição, clone | instalar em venv no Kaggle; pesos da OpenBMB |
 | Chatterbox pt-BR | usar | MIT | narração pt-BR, troca de voz | sem conserto desde ago/2026; marca PerTh fica |
-| Qwen3-TTS (+ GGUF) | usar | Apache-2.0 / MIT | fala, VoiceDesign, clone | sotaque às vezes "de leitura" |
+| Qwen3-TTS (+ GGUF) | usar só para criar amostra | Apache-2.0 / MIT | VoiceDesign | **sotaque de Portugal** (medido 0 no narrador e ouvido pelo Matheus em 30/12/2026); fora da fala até ele aprovar o conserto |
 | Libra-TTS | usar | Apache-2.0 | voz rápida no PC | vozes fixas |
 | Pocket TTS | conferir | MIT + CC BY 4.0 com termos | voz no processador | pesos com acesso pedido; ler os termos de uso; crédito CC BY |
 | Kokoro | usar | Apache-2.0 | Voz da casa | vozes fixas |
@@ -23,6 +23,8 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 | Stable Audio Open | conferir | comunitária da Stability | efeito | teto de receita; anúncio |
 | Woosh (Sony) | conferir | não dita na página | efeito | não usar até ler |
 | AudioSeal | usar | MIT | marca d'água | nunca tirar marca de motor |
+| Classificador de sotaque (lgris/portuguese-accent-classifier) | usar | Apache-2.0 | sotaque Brasil x Portugal | só separa os dois; erra mais em trecho curto, sussurro e criança |
+| Estúdio de Voz (da casa, PC) | usar | da casa | falar e guardar vozes no PC | é de outra thread: só acrescentar |
 | SpeechMOS (UTMOS) | usar | MIT | nota de naturalidade | nota de modelo, não de ouvido |
 | Voicebox | conferir | MIT | estúdio no PC | ocupa disco; DIÓGENES antes de instalar |
 | ElevenLabs (conector) | usar com OK | termos do plano (Starter comercial) | quando o aberto não chega | crédito: regra de 15/12 |
