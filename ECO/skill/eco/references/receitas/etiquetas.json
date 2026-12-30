@@ -1,0 +1,19 @@
+{
+  "_sobre": "Etiquetas da casa (escreva sempre assim no roteiro) e como cada motor entende. 'sem' = o motor não tem: o kit tira a etiqueta e, quando der, troca por parâmetro ou silêncio. Conferido em 30/12/2026; mudou o motor, muda aqui.",
+  "etiquetas": {
+    "riso":      {"elevenlabs": "[laughs]",    "voxcpm2": "(laughing softly)",   "qwen3": "laughing softly",     "chatterbox": "sem", "kokoro": "sem"},
+    "risinho":   {"elevenlabs": "[chuckles]",  "voxcpm2": "(with a light chuckle)", "qwen3": "with a light chuckle", "chatterbox": "sem", "kokoro": "sem"},
+    "sussurro":  {"elevenlabs": "[whispers]",  "voxcpm2": "(whispering)",        "qwen3": "whispering",          "chatterbox": "exaggeration=0.3", "kokoro": "sem"},
+    "suspiro":   {"elevenlabs": "[sighs]",     "voxcpm2": "(with a sigh)",       "qwen3": "with a sigh",         "chatterbox": "sem", "kokoro": "sem"},
+    "animada":   {"elevenlabs": "[excited]",   "voxcpm2": "(excited, faster)",   "qwen3": "excited and energetic", "chatterbox": "exaggeration=0.8", "kokoro": "sem"},
+    "calma":     {"elevenlabs": "[calm]",      "voxcpm2": "(calm, slow)",        "qwen3": "calm and slow",       "chatterbox": "exaggeration=0.4", "kokoro": "sem"},
+    "triste":    {"elevenlabs": "[sad]",       "voxcpm2": "(sad, low voice)",    "qwen3": "sad, low voice",      "chatterbox": "exaggeration=0.45", "kokoro": "sem"},
+    "medo":      {"elevenlabs": "[nervous]",   "voxcpm2": "(scared, trembling)", "qwen3": "scared, trembling voice", "chatterbox": "exaggeration=0.7", "kokoro": "sem"},
+    "brava":     {"elevenlabs": "[angry]",     "voxcpm2": "(angry)",             "qwen3": "angry",               "chatterbox": "exaggeration=0.9", "kokoro": "sem"},
+    "misterio":  {"elevenlabs": "[mysterious]","voxcpm2": "(mysterious, low)",   "qwen3": "mysterious, low and slow", "chatterbox": "exaggeration=0.5", "kokoro": "sem"},
+    "grito":     {"elevenlabs": "[shouts]",    "voxcpm2": "(shouting)",          "qwen3": "shouting",            "chatterbox": "exaggeration=1.0", "kokoro": "sem"},
+    "pigarro":   {"elevenlabs": "[clears throat]", "voxcpm2": "sem",             "qwen3": "sem",                 "chatterbox": "sem", "kokoro": "sem"}
+  },
+  "pausa": {"_sobre": "[pausa 0.6] = silêncio de 0,6 s. Nunca vai para o motor: o kit corta a frase ali e põe o silêncio na junção (funciona em todos).", "max_s": 3.0},
+  "teto_por_frase": {"_sobre": "No máximo 2 etiquetas de emoção por frase (mais que isso o motor mistura). Regra da casa, tirada das dicas do ElevenLabs v3/v4 e do VoxCPM2 (1 a 3 tomadas)."}
+}
