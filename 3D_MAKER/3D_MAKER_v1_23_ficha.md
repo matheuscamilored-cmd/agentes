@@ -11,7 +11,7 @@
 | Seção | Mudança |
 | :---- | :---- |
 | 2, 4 | A1 confirmada; altura útil da P1S 250 mm; "liso", "sem logo", três versões da cápsula, dois níveis de produto, arquivo dele como referência, custo a R$ 80/kg, figura humana, um arquivo principal. |
-| 5.1 a 5.4, 5.8, 5.10, 5.11, 5.18, 5.19 | Folga por material e na vertical; 608 volta para cupom; rosca suave; emenda sem chanfro; não somar correções; conta do snap-fit; borda interna da cápsula. |
+| 5.1 a 5.4, 5.8, 5.10 a 5.12, 5.18, 5.19 | Folga por material e na vertical; 608 volta para cupom; rosca suave; emenda sem chanfro; não somar correções; conta do snap-fit; borda interna da cápsula. |
 | 5.20 | Receita sobe a [CONFIRMADO]; itens 9 a 13 (perfis achatados, onde vai cada ajuste, 6 casas, costura em rampa, dois projetos). |
 | 5.21 a 5.31 | Novos: fatiar antes de entregar; mexer só no pedido; casca de 1 linha; tempo; camada pelo degrau; modo vaso; pausa para ímã; aliviar é cortar parede; figura; objeto real; suporte. |
 | 9.4, 9.6, 10 a 15, 17, 20, 21 | Eixo que gira; ímã, bocal, garrafa e ficha reais; malha que não abre; provas; perfil; cupom em cinco palavras e diário; 10 sintomas novos; pastas A1 e P1S; nada de ferramenta de fora sem parecer; itens 26 a 29. |
@@ -19,9 +19,9 @@
 
 **Rótulos.** Só é [CONFIRMADO na impressão] o que o Matheus imprimiu e comentou. O que só fatiou sem aviso está como "[CONFIRMADO no fatiador]" com "aguardando impressão". Duas marcas da linha do projeto foram rebaixadas por falta desse retorno: a pausa para ímã e o bolso de Ø 8,2.
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py 3D_MAKER/3D_MAKER_v1_22.md 3D_MAKER/3D_MAKER_v1_23.md`: 29 linhas reescritas de propósito (cabeçalho, linhas ajustadas das seções da tabela acima e a linha do fim); nenhuma apagada. Remissões a seções conferidas por script: todas existem.
+**Conferência.** `DEDALO/scripts/conferir_perda.py 3D_MAKER/3D_MAKER_v1_22.md 3D_MAKER/3D_MAKER_v1_23.md`: 30 linhas reescritas de propósito (cabeçalho, linhas ajustadas das seções da tabela acima e a linha do fim); nenhuma apagada. Remissões a seções conferidas por script: todas existem.
 
-**Manifesto.** `3D_MAKER/3D_MAKER_v1_23.md` (228120 bytes, 1324 linhas, SHA-256 `e09d2f78790d44e3`), feita a partir de `3D_MAKER/3D_MAKER_v1_22.md` (184629 bytes, 1107 linhas, SHA-256 `ea836b86ba5ae51c`); esta ficha; `3D_MAKER/recebidos_2026-12-30/`; `3D_MAKER/ferramentas/`; a skill regerada. Base e bateria sem mudança.
+**Manifesto.** `3D_MAKER/3D_MAKER_v1_23.md` (228277 bytes, 1324 linhas, SHA-256 `f96e3a09697110f6`), feita a partir de `3D_MAKER/3D_MAKER_v1_22.md` (184629 bytes, 1107 linhas, SHA-256 `ea836b86ba5ae51c`); esta ficha; `3D_MAKER/recebidos_2026-12-30/`; `3D_MAKER/ferramentas/`; a skill regerada. Base e bateria sem mudança.
 
 **Estado.** Não validada: a bateria não rodou de novo.
 
