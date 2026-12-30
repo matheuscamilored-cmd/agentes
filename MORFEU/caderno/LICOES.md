@@ -59,6 +59,21 @@ rodada real (com crédito liberado pelo Matheus) grava as primeiras lições da 
 - 2026-12-21 · todos · imagem2video · nota 0/30 (base)
   LIÇÃO: foto inicial ruim vira vídeo ruim -> faça 2 ou 3 fotos baratas (10 créditos cada) e escolha antes de pagar o vídeo.
   PROVA: estudo (ai-video-skill, MIT)
+- 2026-10-18 · veo3-1 · corpo · nota 0/30 (base)
+  LIÇÃO: o modelo puxa o corpo para o padrão dele -> corpo na primeira linha, antes do rosto, e as proporções repetidas no que se mantém; câmera em 3/4, porque de perfil some.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: demonstração com 1 s parado no começo não emenda -> começar na posição inicial, só repetições inteiras e iguais, último quadro igual ao primeiro.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: personagem acena, anda ou mexe no cabelo no meio do exercício -> bloco LOOP: a ação única primeiro, depois a lista curta do que fica de fora.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · duração · nota 0/30 (base)
+  LIÇÃO: movimento alternado dos dois lados não cabe em 8 s -> um lado só, dito no texto.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · byte-plus-seedance-2 · referências · nota 0/30 (base)
+  LIÇÃO: repetir a descrição do corpo com foto de referência briga com a foto -> começar por "The woman from the reference image" e descrever só o movimento.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
 
 Crédito: as lições de base foram estudadas em 0xadvait/ai-video-skill (MIT, LESSONS.md e reference/failure-modes.md) e em
 OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em quarentena em 21/12/2026, e reescritas na casa.
