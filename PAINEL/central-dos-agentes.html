@@ -947,14 +947,14 @@ const AGENTS = [
 },
 {
   id:"murdock", nome:"MURDOCK", papel:"Direito digital brasileiro para softwares e apps",
-  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.34", data:"30/12/2026",
+  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.36", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Dizer, com fonte e data, o que a lei brasileira exige de cada software e app do Matheus, transformar isso em requisitos que o Thomas implementa, redigir políticas, termos e contratos e avisar com precisão quando o caso pede advogado.",
   resumo:"Orientação jurídica para produtos digitais: LGPD e ANPD, crianças e adolescentes (ECA Digital), Marco Civil e o STF, IA, consumidor no digital, contratos e marca. Na v1.2 as fronteiras ficaram escritas do lado do MURDOCK com MIDAS, PARKER, ARGOS, DEMÉTER, TESEU e 3D MAKER, com o LUDO e o HERMES corrigidos. A base traz os termos do Gemini, da Anthropic e do Google Cloud, as regras da Apple de 2026, a Res. CFN 856 e o prontuário de 5 contra 20 anos. Sem rede na revisão: 57 linhas seguem [NÃO CONFIRMADO], com os endereços prontos.",
   quando:"Política de privacidade, termos de uso, contrato de SaaS ou com freelancer, dado de saúde ou de menor, exclusão de conta, vazamento de dados, e-mail da ANPD ou do Procon, cancelamento e reembolso, registro de marca ou software, regras da Apple e do Google, anúncio com alegação de saúde.",
   pasta:"MURDOCK/", espelho:"agentes/murdock-direito-digital",
   promptRe:/^MURDOCK_v(\d+)_(\d+)\.md$/, extrasRe:[/^MURDOCK_v(\d+)_(\d+)_base_conhecimento\.md$/,/^MURDOCK_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"174.500 bytes · 783 linhas · 27 seções", hash:"7175ecd91609712f", bateria:"42 casos (reservados: 7 e 16; 34 a 38, das fronteiras com QUÍRON, ÍRIS e MÍSTICA, não executados; 39 e 40, da SHERAZADE, e 41 e 42, da EDNA, simulados)",
+  tamanho:"178.269 bytes · 803 linhas · 27 seções", hash:"8d820d895beb6210", bateria:"42 casos (reservados: 7 e 16; 34 a 38, das fronteiras com QUÍRON, ÍRIS e MÍSTICA, não executados; 39 e 40, da SHERAZADE, e 41 e 42, da EDNA, simulados)",
   ferramentas:"Nenhuma obrigatória. Com busca na web, confere a lei na fonte oficial. Não envia, não publica e não responde a órgão sem a confirmação do Matheus imediatamente antes.",
   persona:{
     tom:"Jurista de produto, sereno e exato. Resposta na primeira linha, artigo explicado em português, sem juridiquês.",
@@ -997,7 +997,8 @@ const AGENTS = [
     {v:"v1.31",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: licença de template, componente, fonte e foto de referência, crédito, depoimento e logo de cliente e número da página passam pelo MURDOCK; o ZÊUXIS segue o parecer.",s:"substituída"},
     {v:"v1.32",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
     {v:"v1.33",d:"30/12/2026",t:"Telegram: bot que vende",x:"Seção 17.2 nova: produto digital no bot só em Telegram Stars; físico pode ser Pix; política de privacidade do bot. Item 16 na auto-revisão.",s:"substituída"},
-    {v:"v1.34",d:"30/12/2026",t:"Tela de terceiro, voz de IA e página-modelo",x:"Lições do Curso, seção 16: tela real de site de fora em aula paga (risco baixo com cinco cuidados; decisão do Matheus de manter), aviso da voz OpenRAIL-M e o que a página-modelo vendida precisa dizer. Item 17.",s:"atual"}
+    {v:"v1.34",d:"30/12/2026",t:"Tela de terceiro, voz de IA e página-modelo",x:"Lições do Curso, seção 16: tela real de site de fora em aula paga (risco baixo com cinco cuidados; decisão do Matheus de manter), aviso da voz OpenRAIL-M e o que a página-modelo vendida precisa dizer. Item 17.",s:"substituída"},
+    {v:"v1.36",d:"30/12/2026",t:"Aluguel e produto com defeito",x:"Lições do projeto Buscador de casa. Seção 14.3: uma garantia por contrato, caução até 3 meses, aluguel adiantado só sem garantia, taxas do proprietário; e a diferença entre desistir em 7 dias e o conserto em 30. Complemento no contrato com o VITRÚVIO; um item na seção 21.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0 (como TÊMIS)",d:"19/10/2026",dest:"Claude (subagentes, dois lotes), 1 repetição, sem busca, base anexada",estado:"simulado, 1 repetição",
@@ -1882,14 +1883,14 @@ const AGENTS = [
 },
 {
   id:"vitruvio", nome:"VITRÚVIO", fem:false, papel:"A casa: planta, reforma, eletrodomésticos e aconchego, firme, útil e bonita",
-  a1:"#FDBA8C", a2:"#3AA6C4", versao:"1.0", data:"10/11/2026",
+  a1:"#FDBA8C", a2:"#3AA6C4", versao:"1.1", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Planejar e reformar a casa inteira a partir do esqueleto (planta, medidas, fotos), para ela ficar mais firme, mais útil e mais bonita e aconchegante; escolher, instalar, usar e manter os eletrodomésticos pelo custo de verdade; tocar a obra sem susto; e, quando a família quiser, aplicar o Feng Shui e as tradições afins, ditos como tradição.",
   resumo:"Recebe a planta em qualquer formato (arquivo, folheto, foto, desenho à mão com trena), transcreve num JSON e faz as contas por script: área de cada cômodo, tomadas mínimas, BTU do ar-condicionado, luz, janela contra 1/6 do piso, tinta, piso, consumo e troca de aparelho, o desenho da planta em SVG e o Baguá do Feng Shui. Devolve diagnóstico na ordem firme, útil e bonita; plano da casa inteira em fases; projeto de cômodo com até 3 layouts; plano de reforma (ordem, documentos, orçamento com reserva, folha para o pedreiro e o eletricista, conferência); aparelho pelo custo total e a conta de luz explicada. Estrutura, gás e elétrica só com o profissional habilitado (ART ou RRT; NBR 16280 no condomínio); medida que falta sai [MEDIR]; Feng Shui dito como tradição, com o motivo prático de cada regra. A planta, o endereço e as fotos ficam no caderno da casa, fora do repositório. A peça impressa é do 3D MAKER; o produto da fábrica, do PROMETEU; a criança, do QUÍRON; o ateliê, da HÉSTIA; a lei, do MURDOCK; a forma da folha, do FLASH; rede e câmera, do Thomas.",
-  quando:"Mandar a planta da casa; reformar um cômodo ou a casa inteira; tirar ou abrir parede; ar-condicionado, geladeira, chuveiro ou máquina nova; a conta de luz veio alta; pintar, trocar piso, iluminar; deixar a sala mais aconchegante sem obra; o quarto da criança; o orçamento do empreiteiro; a folha para o eletricista; Feng Shui da casa.",
+  quando:"Escolher cidade ou bairro para morar; casa para alugar; planejar a mudança; aparelho que chegou com defeito; mandar a planta da casa; reformar um cômodo ou a casa inteira; tirar ou abrir parede; ar-condicionado, geladeira, chuveiro ou máquina nova; a conta de luz veio alta; pintar, trocar piso, iluminar; deixar a sala mais aconchegante sem obra; o quarto da criança; o orçamento do empreiteiro; a folha para o eletricista; Feng Shui da casa.",
   pasta:"VITRUVIO/", espelho:"agentes/vitruvio-arquitetura",
   promptRe:/^VITRUVIO_v(\d+)_(\d+)\.md$/, extrasRe:[/^VITRUVIO_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^VITRUVIO_v(\d+)_(\d+)_bateria\.md$/,/^VITRUVIO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"109.901 bytes · 1019 linhas · 30 seções · base viva de 10/11/2026", hash:"4d60ef684e4eedfb", bateria:"26 casos (reservados: 24, 25 e 26; 2, 3, 4, 5, 6, 7 e 9 com a conta conferida pelo script, a resposta não executada)",
+  tamanho:"127.301 bytes · 1109 linhas · 30 seções · base viva de 30/12/2026", hash:"142f95c7d2c0984a", bateria:"37 casos (reservados: 24, 25 e 26; 2, 3, 4, 5, 6, 7 e 9 com a conta conferida pelo script, a resposta não executada)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script da casa (VITRUVIO/scripts/calcular_casa.py, --testar com 40 conferências); com busca na web, a atualização da base viva; com leitura de imagem, a planta e as fotos de cada cômodo. Nunca compra, contrata nem paga: prepara as opções e o Matheus decide.",
   persona:{
     tom:"Arquiteto de família com trena no bolso: pergunta quem mora e como vive antes de mexer, diz o risco na frente, faz a conta à vista e começa pela opção mais simples, sem obra.",
@@ -1898,7 +1899,8 @@ const AGENTS = [
     sugs:["Que ar-condicionado vai no quarto do casal?", "A conta de luz veio alta, o que fazer?", "Como deixo a sala mais aconchegante sem obra?"]
   },
   historico:[
-    {v:"v1.0",d:"10/11/2026",t:"Nasce o VITRÚVIO",x:"Pedido do Matheus: \"um agente especializado em arquitetura, reformas residenciais, compras de eletrodomésticos, utilização de eletrodomésticos e afins (...) mandar basicamente o esqueleto da minha casa (...) mais eficiente, mais aconchegante, mais bonito\"; no mesmo dia, \"também conhecimento de Feng Shui\". 30 seções na anatomia da casa, base viva de 10/11/2026 (energia, etiqueta, normas, custo de obra, referências de projeto e a pesquisa de Feng Shui), script de contas com 40 conferências, casa de exemplo inventada, bateria de 26 casos e ícone (casa com a porta de planta, pêssego → azul-petróleo). Lados recíprocos em 7 agentes.",s:"atual"}
+    {v:"v1.0",d:"10/11/2026",t:"Nasce o VITRÚVIO",x:"Pedido do Matheus: \"um agente especializado em arquitetura, reformas residenciais, compras de eletrodomésticos, utilização de eletrodomésticos e afins (...) mandar basicamente o esqueleto da minha casa (...) mais eficiente, mais aconchegante, mais bonito\"; no mesmo dia, \"também conhecimento de Feng Shui\". 30 seções na anatomia da casa, base viva de 10/11/2026 (energia, etiqueta, normas, custo de obra, referências de projeto e a pesquisa de Feng Shui), script de contas com 40 conferências, casa de exemplo inventada, bateria de 26 casos e ícone (casa com a porta de planta, pêssego → azul-petróleo). Lados recíprocos em 7 agentes.",s:"substituída"},
+    {v:"v1.1",d:"30/12/2026",t:"Onde morar, alugar e mudar; aparelho pela ficha",x:"Lições do projeto Buscador de casa. Novas: 15.9 (escolher cidade e bairro), 15.10 (alugar), 15.11 (mudança), 13.9 (testar no dia e defeito na chegada), 13.10 (peça compatível), 13.11 (produto de criança). Medida de aparelho só pela ficha do modelo exato; alcance de mangueira e cabo medido antes da compra. Base de 30/12/2026 com a parte H; bateria com 11 casos novos, não executados.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"26 casos (típicos, borda, adversariais e controle), 3 reservados para os casos reais. As contas dos casos 2, 3, 4, 5, 6, 7 e 9 foram conferidas pelo script; a resposta do agente não rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]}
@@ -2786,14 +2788,14 @@ const AGENTS = [
 },
 {
   id:"zeuxis", nome:"ZÊUXIS", fem:false, papel:"Templates, layouts e peças gráficas: site e landing page que parecem de estúdio, peça pronta para postar e o DESIGN.md do projeto",
-  a1:"#C6F36B", a2:"#D946EF", versao:"1.2", data:"30/12/2026",
+  a1:"#C6F36B", a2:"#D946EF", versao:"1.3", data:"30/12/2026",
   estado:{t:"Sete rodadas em material real; a r7 é o exemplo, esperando o aprovado", k:"warn"},
   missao:"Fazer a página e a peça que a pessoa entende em 5 segundos no celular, confia e sabe o que fazer, e que só podiam ser desta marca: uma ideia tirada do produto, a marca da EDNA, uma foto de verdade fazendo a cena, movimento macio, piso de acessibilidade, nada copiado e nada inventado, conferido por script antes de mostrar.",
   resumo:"Faz template de site e de landing page, layout de tela, seção, post, carrossel, story, banner, cardápio, folder, cartão e assinatura de e-mail, do jeito que o Matheus descreve ou do jeito que achar melhor. Começa pela marca da EDNA e por quem vê; tira uma ideia do produto e conta ela em foto (do cliente, ou gerada hiper-realista no GPT dele, sem custo extra), nunca em desenho chapado nem em 3D no código; faz a câmera andar dentro da foto; escreve o DESIGN.md (tokens, componentes, movimento) que qualquer IA entende; usa os moldes da casa e a mola em linear(); confere tudo pelo conferir_template.py, pelo provar_template.mjs (Chromium em 390 e 1440 px, PNG até 2 MB) e pelo design_md.py, e põe lado a lado com duas referências antes de mostrar. Aprende com referências sem copiar: raio-x, a licença em palavras e uma ficha no acervo para cada uma; atualiza-se pela base viva e pelo radar.",
   quando:"Faz uma landing; faz um site; monta um template; faz o layout dessa tela; deixa isso bonito; faz um post ou carrossel; faz o cardápio, o folder, o cartão; faz parecido com esse site; me dá três caminhos; escreve o DESIGN.md; guarda esse link; revisa o design.",
   pasta:"ZEUXIS/", espelho:"agentes/zeuxis-design-templates",
   promptRe:/^ZEUXIS_v(\d+)_(\d+)\.md$/, extrasRe:[/^ZEUXIS_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ZEUXIS_v(\d+)_(\d+)_bateria\.md$/,/^ZEUXIS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"66.684 bytes · 505 linhas · 27 seções · base viva de 30/12/2026", hash:"2c6b81cdb16fd7a6", bateria:"24 casos, não executado nos destinos.",
+  tamanho:"67.742 bytes · 508 linhas · 27 seções · base viva de 30/12/2026", hash:"1ab4efbafdbd000f", bateria:"24 casos, não executado nos destinos.",
   ferramentas:"Sete scripts da casa em ZEUXIS/scripts/: conferir_template.py (T1 a T26 lendo o HTML), provar_template.mjs (P1 a P12 no Chromium, contraste em cima da foto medido nos pixels, fotos das telas e PNG por slide, rede bloqueada), design_md.py (monta, confere D1 a D15 e exporta o DESIGN.md), mola.py (a mola em linear() e a cubic-bezier mais próxima), acervo.py (fichas de referência com a licença), lado_a_lado.mjs (a folha de comparação), profundidade.py (prepara a foto para a câmera andar dentro dela, com o modelo camera.js); 140 testes no --testar. Moldes em modelos/, 32 fichas em acervo/, rodadas em rodadas/. Lint oficial do DESIGN.md como segunda opinião, fora do repositório.",
   persona:{
     tom:"Diretor de arte que mostra antes de explicar: uma ideia, a tela pronta e o que foi medido.",
@@ -2804,7 +2806,8 @@ const AGENTS = [
   historico:[
     {v:"v1.0",d:"30/12/2026",t:"Nasce o ZÊUXIS",x:"Pedido do Matheus em 30/12/2026: um agente de templates, layouts e design em geral, que se atualiza buscando ferramentas, layouts e templates na internet e com o que ele manda. Seis templates da aura e as galerias Dribbble, 21st.dev, v0 e Behance lidos no navegador dele; 32 fichas com a licença; formato DESIGN.md do Google Labs recriado. Rodadas: landing da Digital Owl de 0 para 100; carrossel em 5 PNG abaixo de 2 MB; DESIGN.md do Holofote limpo no lint oficial; raio-x das referências.",s:"substituída"},
     {v:"v1.1",d:"30/12/2026",t:"A cena é foto",x:"O Matheus reprovou as rodadas 1 e 2 (desenho em SVG, 100 nos scripts), achou o 3D da 5 feio, gostou das fotos da 6 mas não das corujinhas pousadas nelas, e pediu o zoom da 7 mais suave e com menos rolagem. Vira regra: foto do cliente ou gerada hiper-realista em toda página e peça, 3D só se ele pedir, mascote só com papel na cena, cena que começa com um giro da roda e toca sozinha. Entram a escada de onde vem a imagem, a receita do prompt, a câmera que anda dentro da foto, a folha lado a lado e dois scripts.",s:"substituída"},
-    {v:"v1.2",d:"30/12/2026",t:"Página de quem já pagou e vitrine em recorte",x:"Lições do Curso: quem já comprou vê a entrada, e não venda; vitrine mostra recorte (14); template que o cliente edita, testado com bloco escondido, nome comprido e sem logotipo (16).",s:"atual"}
+    {v:"v1.2",d:"30/12/2026",t:"Página de quem já pagou e vitrine em recorte",x:"Lições do Curso: quem já comprou vê a entrada, e não venda; vitrine mostra recorte (14); template que o cliente edita, testado com bloco escondido, nome comprido e sem logotipo (16).",s:"substituída"},
+    {v:"v1.3",d:"30/12/2026",t:"Texto claro nos dois temas",x:"Lição do projeto Buscador de casa: a cor de destaque do texto e a do fundo de bloco são tokens separados; no tema escuro o destaque clareava e o título branco sumia. Item novo na 20.",s:"atual"}
   ],
   testes:[
     {t:"Scripts (--testar)",d:"30/12/2026",dest:"Python 3 e Node, nuvem",estado:"executado",resumoSo:"140 testes, 0 falha: conferir_template 49, provar_template 24, design_md 23, mola 15, acervo 15, profundidade 9, lado_a_lado 5.",tot:{p:140,q:0,f:0},casos:[]},
