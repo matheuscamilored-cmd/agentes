@@ -1,21 +1,28 @@
 # MURDOCK v1.34 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.34 (2026-12-30).** É a ficha da v1.33 copiada inteira, mais esta seção 0 do topo. O que valia na v1.33 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.34 (2026-12-30).** É a ficha da v1.33 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.33 para a v1.34 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.58, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.34 e a nota de 30/12/2026. |
-| 2 (contratos) | Parágrafo novo: livro de conceito. |
+| 16 | Voz de IA com licença OpenRAIL-M; tela de site de terceiro em curso pago; página-modelo vendida a cliente. |
+| 21 | Item 17. |
 
-**Manifesto.** `MURDOCK/MURDOCK_v1_34.md` (172876 bytes, 776 linhas, SHA-256 `b889a9658a063e11`), feita a partir de `MURDOCK/MURDOCK_v1_33.md` (171858 bytes, 772 linhas, SHA-256 `1e97419628fd3e17`); nada apagado (só a linha da versão foi trocada).
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
 
-- *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
-- *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
-- *Resultado:* sem dado ainda (30/12/2026).
+**Conferência.** `DEDALO/scripts/conferir_perda.py MURDOCK/MURDOCK_v1_33.md MURDOCK/MURDOCK_v1_34.md`: nada apagado além da linha da versão.
+
+**Manifesto.** `MURDOCK/MURDOCK_v1_34.md` (174500 bytes, 782 linhas, SHA-256 `7175ecd91609712f`), a partir de `MURDOCK/MURDOCK_v1_33.md` (171858 bytes, SHA-256 `1e97419628fd3e17`).
+
+**Pontos em aberto.** Autorização do registro.br por e-mail (o Matheus manda, antes de vender). Inciso do art. 46 da Lei 9.610 a conferir no Planalto. Termos, licença e privacidade do Curso são rascunhos para advogado.
+
+- *Hipótese desta versão:* o próximo material com tela ou voz de terceiro já nasce com a licença lida e o aviso no lugar.
+- *Como vamos saber:* na próxima aula, tutorial ou vídeo que mostre um serviço de fora.
+- *Resultado:* sem dado ainda.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

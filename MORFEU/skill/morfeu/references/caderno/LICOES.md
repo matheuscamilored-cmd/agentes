@@ -17,6 +17,8 @@ Não apague lição de base. Se a prática contrariar uma, grave outra que a sub
 
 Estado em 21/12/2026: **não calibrado**. As lições de base abaixo vêm do estudo, não de clipe nosso; a primeira
 rodada real (com crédito liberado pelo Matheus) grava as primeiras lições da casa.
+Estado em 2026-12-30 (v1.2): **começou a calibrar**. As lições da casa, no fim, vêm de clipes entregues, ainda sem a nota de 30
+(por isso "0/30 (sem nota)"): valem mais que as de base e menos que uma lição com nota.
 
 ## Lições de base (do estudo; crédito no fim)
 
@@ -64,6 +66,25 @@ Crédito: as lições de base foram estudadas em 0xadvait/ai-video-skill (MIT, L
 OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em quarentena em 21/12/2026, e reescritas na casa.
 
 ## Lições da casa (gravadas pela conferência; a mais nova embaixo)
+
+- 2026-12-21 · kling-3-0 · transicao-de-roupa · nota 0/30 (sem nota)
+  LIÇÃO: segunda foto feita com a primeira como referência -> quarto e luz iguais nos dois clipes, e o corte some; nunca gerar as duas fotos soltas.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-21 · kling-3-0 · coreografia · nota 0/30 (sem nota)
+  LIÇÃO: ação contada por segundo no prompt -> movimento certo e mãos boas na primeira geração; escrever o que acontece em cada segundo.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-21 · todos · corte · nota 0/30 (sem nota)
+  LIÇÃO: palma cobrindo a lente no fim de um clipe e no começo do outro -> emenda invisível; pedir a palma nos dois prompts.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-30 · todos · filmagem-real · nota 0/30 (sem nota)
+  LIÇÃO: guia desenhada fora da cena -> perspectiva e luz não batem com a filmagem; fazer a guia sobre um quadro real e travar a câmera.
+  PROVA: MORFEU 16.1 B
+- 2026-12-30 · todos · objeto-parado · nota 0/30 (sem nota)
+  LIÇÃO: gerar vídeo para trocar um objeto parado -> caro e treme; editar uma foto e colar por máscara custou 12 créditos.
+  PROVA: MORFEU 16.1 C
+- 2026-12-30 · todos · custo · nota 0/30 (sem nota)
+  LIÇÃO: cotar sem a foto de referência -> o preço real vem maior (12 virou 16); cotar com a referência anexada e deixar folga.
+  PROVA: MORFEU 11
 
 As cinco abaixo são de 15/12/2026, antes de o MORFEU nascer: vídeo realista de um passo de receita (cozinhar frango, só
 mãos, 9:16, 37 s) para a Marmiteca. Ninguém deu nota de 30 àqueles clipes, então entram **sem nota** e foram gravadas à mão

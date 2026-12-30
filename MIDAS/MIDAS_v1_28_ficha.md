@@ -1,10 +1,10 @@
 # MIDAS v1.28 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.28 (2026-12-30).** É a ficha da v1.26 copiada inteira, mais esta seção 0 do topo. O que valia na v1.26 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.28 (2026-12-30).** É a ficha da v1.27 copiada inteira, mais esta seção 0 do topo. O que valia na v1.27 continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.26 para a v1.28 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v1.27 para a v1.28 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.58, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.60, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
@@ -13,7 +13,7 @@
 | 8.3 | A taxa fixa na assinatura barata, com a conta da Marmiteca. |
 | 9.4 | Teste grátis de assinatura: cobrança visível, etapas separadas, três regras. |
 
-**Manifesto.** `MIDAS/MIDAS_v1_28.md` (197480 bytes, 1129 linhas, SHA-256 `3ffdb7bfccfa878f`), feita a partir de `MIDAS/MIDAS_v1_26.md` (195307 bytes, 1123 linhas, SHA-256 `175dfa4e98a4403e`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `MIDAS/MIDAS_v1_28.md` (207048 bytes, 1188 linhas, SHA-256 `a77275aea9add2da`), feita a partir de `MIDAS/MIDAS_v1_27.md` (204868 bytes, 1182 linhas, SHA-256 `ed66794782437ae9`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* a oferta de assinatura sai com a taxa na conta e a cobrança do teste escrita às claras, e ninguém reclama de cobrança surpresa.
 - *Como vamos saber:* na primeira turma de assinantes da Marmiteca: reclamação, estorno e cancelamento no teste.
@@ -21,9 +21,43 @@
 
 **Ponto em aberto novo.** Tarifa da Hotmart lida em 21 e 30/12/2026, sem a página oficial guardada na base: conferir na conta antes de reusar o número.
 
-**Número.** A v1.27 está em uso no PR #99, aberto no mesmo dia; esta versão saiu da maior da `main` e ainda não tem o conteúdo dela. Quem juntar depois refaz a sua por cima.
-
 **Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
+# MIDAS v1.27 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.27 (2026-12-30).** É a ficha da v1.26 copiada inteira, mais esta seção 0 do topo. O que valia na v1.26 continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.26 para a v1.27 (2026-12-30), manifesto e pontos
+
+**Pedido.** O Matheus, no projeto Tabelas Dinâmicas: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026. A revisão leu a memória, as 12 conversas e os arquivos do projeto.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.27 e a nota de 30/12/2026. |
+| 2 (tabela) | Duas linhas: o papel da venda (MIDAS) e a tabela de fornecedor que vira dado (Thomas). |
+| 3 | Como ele pede orçamento. |
+| 8.2 | Complemento do parágrafo da v1.26: em orçamento avulso, margem é sobre a venda (confirmado por ele em 13/11/2026); percentuais seguidos; fórmula própria se confirma. |
+| 12.3 | Remissão para a 14.5. |
+| 14.5 (nova) | Orçamento, pedido, tabela, carta de pagamento e solicitação de compra: receber por voz, preço, nada interno para o cliente, layout, tipos, número, CNPJ, documento de terceiro, entrega e dado fora do repositório. |
+| 22 | Item 26. |
+| 26 e 29 | O `orcamento.py` e os arquivos novos. |
+| `scripts/orcamento.py`, `modelos/` | Script novo com 41 conferências no `--testar`, CSS do layout e exemplo inventado. |
+
+**Conferência.** `orcamento.py --testar`: 41 de 41. Orçamento com assinatura, orçamento com 24 itens e carta de pagamento saíram em uma página A4 e foram olhados. O QR Code da carta foi lido de volta no PDF por um leitor de fora (jsQR) e bateu com o copia e cola; mais 13 tamanhos de texto (versões 1 a 13) foram lidos, 13 de 13. Pagamento de verdade não foi feito. Busca por nome de cliente, CNPJ, fornecedor, chave e e-mail nos arquivos novos: nada.
+
+**Ficou de fora, de propósito.** Dados reais (clientes, CNPJs, contatos, custos, fornecedores, chaves Pix) e a fórmula de preço combinada para um fornecedor: ficam na memória do projeto.
+
+**Manifesto.** `MIDAS/MIDAS_v1_27.md` (204868 bytes, 1182 linhas, SHA-256 `ed66794782437ae9`), feita a partir de `MIDAS/MIDAS_v1_26.md` (195307 bytes, SHA-256 `175dfa4e98a4403e`); nada apagado.
+
+- *Hipótese desta versão:* o próximo orçamento sai certo na primeira, sem o Matheus repetir layout, margem ou o que o cliente não pode ver.
+- *Como vamos saber:* nos próximos 5 documentos, contar quantas correções ele pediu.
+- *Resultado:* sem dado ainda (30/12/2026).
+
+**Ponto em aberto.** O script foi testado em Linux; no Windows do Matheus, com Edge ou Chrome, ainda não rodou.
+
+**Estado.** Estável, não validada (os casos O1 a O10 estão escritos; só a parte de conta e documento foi conferida por script).
 
 ---
 

@@ -504,7 +504,10 @@ LINK = re.compile(r'https?://\S{1,200}|\bwww\.\S{1,200}|\b[\w-]{1,63}\.(com|com\
 HASHTAG = re.compile(r'(?:^|(?<=\s))#(\w{1,100})')
 
 
-def checar_legenda(texto, corte=CORTE_LEGENDA, termos=None, publi=False):
+SEGUIR = re.compile(r'(?<!\w)(segue|siga|seguir|sigam|me segue)(?!\w)', re.I)  # v1.24: regra do Matheus de 30/12/2026
+
+
+def checar_legenda(texto, corte=CORTE_LEGENDA, termos=None, publi=False, fixado=False):
     t = texto.strip()
     janela = t[:corte]
     itens = []
@@ -567,6 +570,14 @@ def checar_legenda(texto, corte=CORTE_LEGENDA, termos=None, publi=False):
         item('PUBLICIDADE', 'OK' if ok else 'CORRIGIR',
              'identificação visível antes do "mais"' if ok else
              'parceria precisa de "#publi", "#publicidade" ou o rótulo "parceria paga" visível antes do "mais" (base I12)')
+    if fixado:
+        linhas = [l for l in t.split('\n') if l.strip() and not l.strip().startswith('#')]
+        ok = bool(linhas) and bool(SEGUIR.search(linhas[-1]))
+        tem = bool(SEGUIR.search(t))
+        item('SEGUIR NO FIXADO', 'OK' if ok else ('REVER' if tem else 'CORRIGIR'),
+             'a última linha pede para seguir' if ok else
+             ('o pedido de seguir existe, mas não fecha o comentário' if tem else
+              'todo comentário fixado termina pedindo para seguir: "➕ Segue o perfil para ver o próximo episódio" (seção 12.1)'))
     estados = [i['estado'] for i in itens]
     veredito = 'CORRIGIR' if 'CORRIGIR' in estados else ('REVER' if 'REVER' in estados else 'PRONTA')
     return {'janela': janela, 'veredito': veredito, 'itens': itens, 'hashtags': tags,
@@ -576,7 +587,7 @@ def checar_legenda(texto, corte=CORTE_LEGENDA, termos=None, publi=False):
 def cmd_legenda(a):
     texto = ler_texto(a.texto)
     termos = [x.strip() for x in a.palavras.split(',') if x.strip()] if a.palavras else None
-    r = checar_legenda(texto, a.corte, termos, a.publi)
+    r = checar_legenda(texto, a.corte, termos, a.publi, a.fixado)
     if a.json:
         return print(json.dumps(r, ensure_ascii=False, indent=2))
     print(f'Antes do "mais" (~{a.corte} caracteres; o corte muda com o aparelho, confira na prévia do app):')
@@ -1168,6 +1179,12 @@ def testar():
     ok(checar_emojis('#terror #suspense')['linhas'] == 0, 'linha de hashtags fica de fora')
     ok(not [m for m in checar_maquina(ep2)['marcas'] if m['tipo'] == 'emoji'], 'emoji do assunto não é marca de máquina')
     ok(nota_gancho('🎬 Sua irmã sumiu há 6 anos. Hoje a foto dela piscou.')['eliminatorias'] == [], 'um emoji no começo do gancho vale')
+    # comentário fixado pede para seguir (v1.24)
+    fx = lambda x: [i['estado'] for i in checar_legenda(x, fixado=True)['itens'] if i['item'] == 'SEGUIR NO FIXADO'][0]
+    ok(fx('🗳️ Voto até hoje, 23h\n➕ Segue o perfil para ver o próximo episódio') == 'OK', 'fixado que termina em seguir passa')
+    ok(fx('🗳️ Voto até hoje, 23h') == 'CORRIGIR', 'fixado sem seguir é CORRIGIR')
+    ok(fx('➕ Segue o perfil\n🗳️ Voto até hoje, 23h') == 'REVER', 'seguir fora do fim é REVER')
+    ok(not [i for i in checar_legenda(ep2)['itens'] if i['item'] == 'SEGUIR NO FIXADO'], 'legenda comum não cobra o fixado')
     # emoji composto conta 1 e não é invisível
     ok(contar_emojis('👩\u200d💻') == 1, 'emoji composto conta 1')
     ok(invisiveis('oi 👩\u200d💻') == [], 'junção de emoji não é invisível')
@@ -1292,6 +1309,7 @@ def main(argv=None):
     l.add_argument('--corte', type=int, default=CORTE_LEGENDA, help='caracteres antes do "mais" (padrão 125)')
     l.add_argument('--palavras', help='palavras de busca separadas por vírgula')
     l.add_argument('--publi', action='store_true', help='é parceria paga ou publicidade')
+    l.add_argument('--fixado', action='store_true', help='é comentário fixado: cobra o pedido de seguir na última linha (v1.24)')
     m = sub.add_parser('maquina', help='guia de texto sem cara de máquina')
     m.add_argument('texto', help='texto (arquivo, - ou texto)')
     pf = sub.add_parser('perfil', help='nota do perfil de 0 a 100')

@@ -4,20 +4,18 @@
 
 ## 0. O que mudou da v1.18 para a v1.20 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.58, que ganhou o livro de conceito (seção 6.1).
+**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes"* (Matheus, 30/12/2026, projeto Marmiteca). Rodada junto com o Thomas v6.60, que ganhou o livro de conceito (seção 6.1).
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.20 e a nota de 30/12/2026. |
 | 2 (contratos) | Parágrafo novo: livro de conceito. |
 
-**Manifesto.** `EDNA/EDNA_v1_20.md` (179126 bytes, 1101 linhas, SHA-256 `0f98f8bc217cfafa`), feita a partir de `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`); nada apagado (só a linha da versão foi trocada).
+**Manifesto.** `EDNA/EDNA_v1_20.md` (179126 bytes, 1101 linhas, SHA-256 `67c4d79fb247c649`), feita a partir de `EDNA/EDNA_v1_18.md` (178064 bytes, 1097 linhas, SHA-256 `ed6d8c6958921784`); nada apagado (só a linha da versão foi trocada).
 
 - *Hipótese desta versão:* o primeiro livro de conceito feito com esta versão sai com a parte deste agente preenchida e com origem, sem o Thomas ter de inventar.
 - *Como vamos saber:* no próximo produto novo ou mudança de rumo, conferindo os capítulos dele no livro.
 - *Resultado:* sem dado ainda (30/12/2026).
-
-**Número.** A v1.19 está em uso no PR #98, aberto no mesmo dia; esta versão saiu da maior da `main` e ainda não tem o conteúdo dela. Quem juntar depois refaz a sua por cima.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

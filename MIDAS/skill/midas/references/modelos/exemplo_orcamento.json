@@ -1,0 +1,25 @@
+{
+  "tipo": "orcamento",
+  "numero": "2026-0001",
+  "status": "Negociação",
+  "data": "2026-12-30",
+  "validade": "2027-01-29",
+  "emitente": {
+    "nome": "Empresa Exemplo",
+    "razao": "EMPRESA EXEMPLO INVENTADA LTDA",
+    "cnpj": "11.222.333/0001-81",
+    "telefone": "(00) 0000-0000",
+    "endereco": "Rua Inventada, 100, Centro",
+    "cidade": "São Paulo"
+  },
+  "cliente": { "nome": "Cliente Inventado", "endereco": "Avenida de Teste, 200" },
+  "itens": [
+    { "codigo": "EX-01", "nome": "Cordão de luz de exemplo, 10 m, branco quente", "quantidade": 60, "unitario": 20.00 },
+    { "codigo": "EX-02", "nome": "Estrela luminosa de exemplo, 80 cm", "quantidade": 4, "unitario": 230.00 }
+  ],
+  "desconto": { "percentual": 7, "motivo": "pagamento à vista" },
+  "credito": { "valor": 95.20, "origem": "devolução de 1 item do pedido 2026-0000" },
+  "frete": { "transportadora": "A combinar", "prazo": "10 dias úteis", "obs": "Frete não incluso" },
+  "pagamento": ["Pix à vista"],
+  "observacoes": "Instalação não inclusa."
+}

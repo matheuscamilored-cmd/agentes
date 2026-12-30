@@ -1,0 +1,106 @@
+/* Layout do orçamento do Hygge ERP (gerarHTMLOrcamento), com o ajuste compacto aprovado para uma página A4. */
+@page { margin: 8mm; size: auto; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #eef1f5; font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: #1a2233; }
+.orcamento-pdf-container { background: #fff; max-width: 210mm; margin: 0 auto; padding: 0 0 8px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.orcamento-pdf-accent-bar { height: 6px; background: linear-gradient(90deg, #0a2540, #14477a); border-radius: 10px 10px 0 0; }
+.orcamento-pdf-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 32px 40px 24px; border-bottom: 2px solid #0a2540; }
+.orcamento-pdf-empresa { flex: 1; min-width: 0; }
+.orcamento-pdf-empresa-nome { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: #0a2540; line-height: 1.2; }
+.orcamento-pdf-empresa-razao { font-size: 13px; color: #475467; font-weight: 500; margin-top: 3px; }
+.orcamento-pdf-empresa-detalhes { font-size: 12.5px; color: #6b7a8f; margin-top: 6px; }
+.orcamento-pdf-empresa-endereco, .orcamento-pdf-empresa-email { font-size: 12.5px; color: #6b7a8f; margin-top: 2px; }
+.orcamento-pdf-titulo { text-align: right; flex-shrink: 0; }
+.orcamento-pdf-doc-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #6b7a8f; }
+.orcamento-pdf-titulo h2 { font-size: 25px; font-weight: 700; margin: 2px 0 8px; letter-spacing: -0.3px; color: #0a2540; }
+.orcamento-pdf-datas { margin-top: 12px; display: flex; flex-direction: column; gap: 3px; }
+.orcamento-pdf-datas div { display: flex; justify-content: flex-end; gap: 8px; font-size: 12.5px; }
+.orcamento-pdf-datas span { color: #6b7a8f; }
+.orcamento-pdf-datas strong { color: #1a2233; font-weight: 600; }
+.orcamento-status-badge { display: inline-block; padding: 4px 14px; border-radius: 16px; font-size: 12px; font-weight: 600; }
+.orcamento-status-negociacao { background: #e0f2fe; color: #0369a1; }
+.orcamento-status-fechamento { background: #fef3c7; color: #b45309; }
+.orcamento-status-pagamento { background: #dbeafe; color: #1d4ed8; }
+.orcamento-status-ganho { background: #dcfce7; color: #15803d; }
+.orcamento-status-perdido { background: #fee2e2; color: #b91c1c; }
+.orcamento-pdf-section { padding: 22px 40px; border-bottom: 1px solid #eef1f5; }
+.orcamento-pdf-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0a2540; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #e4e9f0; }
+.orcamento-pdf-cliente { background: #f7f9fb; border: 1px solid #eef1f5; border-radius: 8px; padding: 18px 20px; }
+.grid-cliente { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+.grid-cliente > div strong { font-size: 10.5px; color: #8a97a8; display: block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.grid-cliente > div span { font-size: 14.5px; color: #1a2233; font-weight: 500; word-break: break-word; }
+.divider-vendedor { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #dbe2ea; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.divider-vendedor strong { font-size: 10.5px; color: #8a97a8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.divider-vendedor span { font-size: 14px; font-weight: 600; color: #0a2540; }
+.orcamento-pdf-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13.5px; }
+.orcamento-pdf-table th { background: #0a2540; text-align: left; padding: 11px 14px; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
+.orcamento-pdf-table th:nth-child(1) { width: 13%; border-radius: 6px 0 0 6px; }
+.orcamento-pdf-table th:nth-child(2) { width: 34%; }
+.orcamento-pdf-table th:nth-child(3) { width: 9%; }
+.orcamento-pdf-table th:nth-child(4) { width: 16%; }
+.orcamento-pdf-table th:nth-child(5) { width: 14%; }
+.orcamento-pdf-table th:nth-child(6) { width: 14%; }
+.orcamento-pdf-table th:last-child { border-radius: 0 6px 6px 0; }
+.orcamento-pdf-table td { padding: 11px 14px; border-bottom: 1px solid #eef1f5; color: #1a2233; font-size: 13.5px; }
+.orcamento-pdf-table tbody tr:nth-child(even) { background: #f7f9fb; }
+.orcamento-pdf-table tbody tr:last-child td { border-bottom: none; }
+.orcamento-pdf-table .text-right { text-align: right; }
+.orcamento-pdf-table .text-center { text-align: center; }
+.orcamento-pdf-table-empty { text-align: center; color: #8a97a8; padding: 22px 14px; }
+.orcamento-pdf-bottom-grid { padding: 22px 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; border-bottom: 1px solid #eef1f5; }
+.orcamento-pdf-extra { display: flex; flex-direction: column; gap: 14px; }
+.orcamento-pdf-extra-card { background: #f7f9fb; border: 1px solid #eef1f5; border-radius: 8px; padding: 14px 16px; }
+.orcamento-pdf-extra-card h4 { margin: 0 0 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0a2540; }
+.orcamento-pdf-extra-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 3px 0; }
+.orcamento-pdf-extra-row span { color: #6b7a8f; }
+.orcamento-pdf-extra-row strong { color: #1a2233; font-weight: 600; text-align: right; }
+.orcamento-pdf-extra-empty { margin: 0; font-size: 12.5px; color: #8a97a8; }
+.orcamento-pdf-pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.orcamento-pdf-pill { background: #e0f2fe; color: #0369a1; font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 12px; }
+.orcamento-pdf-totals { background: #0a2540; border-radius: 10px; padding: 18px 20px; align-self: stretch; }
+.orcamento-pdf-totals-inner .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; color: #cbd6e4; }
+.orcamento-pdf-totals-inner .row.is-desconto span:last-child { color: #fca5a5; }
+.orcamento-pdf-totals-inner .row.total { font-weight: 700; font-size: 19px; border-top: 1px solid rgba(255,255,255,0.18); margin-top: 8px; padding-top: 12px; color: #fff; }
+.orcamento-pdf-totals-inner .row.total.row-recorrente { font-size: 14.5px; margin-top: 4px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.18); }
+.orcamento-pdf-obs-box { background: #f7f9fb; border: 1px solid #eef1f5; border-left: 3px solid #0a2540; border-radius: 0 8px 8px 0; padding: 14px 16px; font-size: 13px; color: #3a4658; white-space: pre-wrap; word-break: break-word; }
+.orcamento-pdf-footer { padding: 18px 40px 4px; font-size: 11.5px; color: #8a97a8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.orcamento-pdf-footer .footer-left { display: flex; flex-direction: column; gap: 2px; }
+.orcamento-pdf-footer strong { color: #1a2233; }
+@media print {
+    body { background: #fff; padding: 0; }
+    .orcamento-pdf-container { box-shadow: none; border-radius: 0; max-width: 100%; }
+    .orcamento-pdf-section, .orcamento-pdf-bottom-grid { break-inside: avoid; }
+    .orcamento-pdf-table tr { break-inside: avoid; }
+    .orcamento-pdf-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .orcamento-pdf-totals, .orcamento-pdf-accent-bar, .orcamento-pdf-pill, .orcamento-status-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Ajuste compacto aprovado */
+
+@page { size: A4; margin: 10mm; }
+@media print { body { padding:0 !important; } .orcamento-pdf-container{max-width:100% !important;}
+ .orcamento-pdf-section, .orcamento-pdf-bottom-grid { break-inside: auto !important; } }
+.orcamento-pdf-header{padding:24px 32px 18px !important;}
+.orcamento-pdf-section,.orcamento-pdf-bottom-grid{padding:18px 32px !important;}
+.orcamento-pdf-table th:nth-child(1){width:15% !important}.orcamento-pdf-table th:nth-child(2){width:39% !important}
+.orcamento-pdf-table th:nth-child(3){width:6% !important}.orcamento-pdf-table th:nth-child(4){width:15% !important}
+.orcamento-pdf-table th:nth-child(5){width:9% !important}.orcamento-pdf-table th:nth-child(6){width:16% !important}
+.orcamento-pdf-table td{padding:12px 12px !important;vertical-align:middle;line-height:1.4}
+.orcamento-pdf-table td:nth-child(1){font-size:12px;white-space:nowrap}
+.orcamento-pdf-table tbody tr:nth-child(odd) td{border-top:6px solid #fff;}
+.orcamento-pdf-table tbody tr:nth-child(even) td{border-bottom:2px solid #c9d3df;}
+.orcamento-pdf-table tbody tr:nth-child(even){background:#eef4fb}
+.orcamento-pdf-obs-box{line-height:1.5;padding:12px 16px} .orcamento-pdf-header{padding:18px 28px 12px !important}.orcamento-pdf-section,.orcamento-pdf-bottom-grid{padding:12px 28px !important} .orcamento-pdf-section-title{margin-bottom:8px !important;padding-bottom:5px !important} .orcamento-pdf-cliente{padding:10px 14px !important}.grid-cliente{gap:6px 24px !important}.divider-vendedor{margin-top:8px !important;padding-top:8px !important} .orcamento-pdf-table td{padding:7px 10px !important}.orcamento-pdf-table th{padding:8px 10px !important} .orcamento-pdf-extra{gap:8px !important}.orcamento-pdf-extra-card{padding:10px 12px !important}.orcamento-pdf-totals{padding:12px 16px !important} .orcamento-pdf-titulo h2{margin:0 0 4px !important}.orcamento-pdf-datas{margin-top:6px !important} .orcamento-pdf-footer{padding:10px 28px 2px !important}.orcamento-pdf-accent-bar{height:5px} .orcamento-pdf-container{font-size:12.5px !important} .orcamento-pdf-table td{font-size:12.5px !important}
+
+/* Campo de assinatura (Gov.br): só quando pedido */
+.orc-assina{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.orc-assina-data{font-size:12.5px;color:#3a4658;padding-bottom:6px}
+.orc-assina-bloco{width:540px;flex-shrink:0;text-align:center}
+.orc-assina-caixa{height:160px;border:1.5px dashed #9aa8b8;border-radius:8px;background:#fbfcfd;position:relative}
+.orc-assina-caixa span{position:absolute;top:8px;left:12px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9aa8b8}
+.orc-assina-nome{border-top:1.5px solid #0a2540;margin:10px 20px 0;padding-top:6px;font-weight:700;color:#0a2540;font-size:13px}
+.orc-assina-doc{font-size:12px;color:#6b7a8f}
+/* Carta de pagamento */
+.orc-pix{display:flex;gap:24px;align-items:center}
+.orc-pix svg{width:190px;height:190px;flex-shrink:0}
+.orc-pix-codigo{font-family:monospace;font-size:11px;word-break:break-all;background:#f7f9fb;border:1px solid #eef1f5;border-radius:6px;padding:10px 12px;margin-top:10px}
