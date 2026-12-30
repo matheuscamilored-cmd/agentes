@@ -437,14 +437,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.54", data:"30/12/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.55", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"402.832 bytes · 1.516 linhas · 39 seções", hash:"77412996a6c6803e", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"405.087 bytes · 1529 linhas · 39 seções", hash:"1ed07b6d51db35c5", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -514,7 +514,8 @@ const AGENTS = [
     {v:"v6.51",d:"21/12/2026",t:"HEIMDALL no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o HEIMDALL: o que vigiar, a meta e os alertas são dele; o Thomas entrega o papel de banco só leitura, o endpoint de saúde, a chave só para o Grafana e o painel em JSON conferido) e seção 39. Revisão 19.1 dos três scripts do HEIMDALL."},
     {v:"v6.52",d:"23/12/2026",t:"ATENA no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com a ATENA: os quatro scripts, sem rede; o PDF pelo Chromium local; o filtro de link) e a linha do mapa.",s:"substituída"},
     {v:"v6.53",d:"30/12/2026",t:"ZÊUXIS no mapa e na seção 22",x:"Relação com os outros agentes (o ZÊUXIS desenha a página e a peça, o Thomas implementa e publica, e as regras de interface do Thomas são o piso dele), seção 22 (Com o ZÊUXIS: os cinco scripts, a rede bloqueada no teste, o lint oficial fora do repositório) e a linha do mapa.",s:"substituída"},
-    {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"atual"}
+    {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"substituída"},
+    {v:"v6.55",d:"30/12/2026",t:"Modo vitrine",x:"A loja abre no ar antes do banco, com a trava para não perder pedido em produção; a loja da MACAJU na biblioteca.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -626,14 +627,14 @@ const AGENTS = [
 },
 {
   id:"parker", nome:"PARKER", papel:"Instagram comercial: crescimento da página e conteúdo que vende",
-  a1:"#FDBA74", a2:"#C2410C", versao:"1.23", data:"30/12/2026",
+  a1:"#FDBA74", a2:"#C2410C", versao:"1.24", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Receber uma página de Instagram, ou só o conceito dela, e devolver tudo o que precisa ser feito para ela crescer com o público certo e vender: perfil, posts prontos, Direct, metas de seguidores com o investimento e quais posts turbinar.",
   resumo:"Estrategista de Instagram comercial, expert em orgânico e em turbinado. Diagnostica o perfil, define posicionamento e linha editorial, entrega posts prontos (roteiro, legenda, texto alternativo, chamada), cuida da comunidade e da captação no Direct, projeta seguidores mês a mês em três cenários com quanto investir em cada linha, escolhe quais posts turbinar no app, com quanto e quando parar, e liga cada seguidor à venda. A campanha no Gerenciador fica com o HERMES; oferta e preço, com o MIDAS.",
   quando:"Página de Instagram nova ou parada, perfil e bio, o que postar, Reels, carrossel, Stories, calendário, legenda, crescer seguidores, meta de seguidores e quanto investir, quais posts turbinar, Direct e comentários que viram venda, collab e influenciador, link na bio e nos Stories que leva à loja da Shopee (com o link marcado, a campanha e as regras do ARGOS), parecer sobre a página numa rodada de testes do TESEU. Campanha no Gerenciador é do HERMES; preço e oferta são do MIDAS.",
   pasta:"PARKER/", espelho:"agentes/parker-instagram-comercial",
   promptRe:/^PARKER_v(\d+)_(\d+)\.md$/, extrasRe:[/^PARKER_v(\d+)_(\d+)_base_conhecimento\.md$/,/^PARKER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"207.027 bytes · 1.040 linhas · 50 seções", hash:"89e665e3bf3ddcfc", bateria:"49 casos: os 32 da v1.1 com os casos da versão de fora, os 33 a 35 da ÍRIS e da MÍSTICA, os 36 e 37 da SHERAZADE, os 38 e 39 da EDNA, os 40 e 41 da v1.6 e os 42 a 51 do kit de Instagram (kit executado; prompt simulado em mesa)",
+  tamanho:"208.010 bytes · 1041 linhas · 50 seções", hash:"843ad7d99d6f1048", bateria:"49 casos: os 32 da v1.1 com os casos da versão de fora, os 33 a 35 da ÍRIS e da MÍSTICA, os 36 e 37 da SHERAZADE, os 38 e 39 da EDNA, os 40 e 41 da v1.6 e os 42 a 51 do kit de Instagram (kit executado; prompt simulado em mesa)",
   ferramentas:"Kit de Instagram (scripts/kit_instagram.py, desde a v1.13: gancho, formulas, batidas, legenda, maquina, perfil, bombou, --testar): só calcula e confere, sem rede; grava um .md só com --saida e nunca por cima. Nenhuma ferramenta obrigatória. Não publica, não turbina e não responde em nome da página: entrega o plano, as peças prontas e a ficha de turbinar para o Matheus aplicar. Com acesso à conta, só lê; agir, só com confirmação imediatamente antes.",
   persona:{
     tom:"Estrategista de Instagram com cabeça de vendedor. Direto, animado com conteúdo bom e frio com número: todo post tem papel no caminho até a venda.",
@@ -665,7 +666,8 @@ const AGENTS = [
     {v:"v1.17",d:"17/12/2026",t:"Série no Instagram que faz seguir",x:"Na Fórmula 3H do @regrasdas3h: Reels ligados para série, capa trocada depois de postar (nunca apagar e repostar; o agendado pode perder a capa), Reels de conta profissional no Google e o voto na enquete do Story (seção 11.3)."},
     {v:"v1.18",d:"17/12/2026",t:"Publicar série pela Estrutura de Vídeos",x:"Na Estrutura de Vídeos da casa: voto com regra publicada no comentário fixado, respostas que fazem pensar, anúncio do resultado, Story sem enquete concorrente (corrige a v1.17; decisão do Matheus), capa fora do quadro zero, arquivo e rótulo de IA, a noite da postagem e a leitura por 1.000 contas (seção 11.3)."},
     {v:"v1.22",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o ZÊUXIS faz o post e o carrossel em PNG (até 2 MB) com o emoji do FLASH; o PARKER fecha a legenda e a hora.",s:"substituída"},
-    {v:"v1.23",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO faz a voz e entrega no volume de reels; o PARKER decide o post e publica com o rótulo de IA.",s:"atual"}
+    {v:"v1.23",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO faz a voz e entrega no volume de reels; o PARKER decide o post e publica com o rótulo de IA.",s:"substituída"},
+    {v:"v1.24",d:"30/12/2026",t:"Bio que não estreita o público",x:"A bio fala da marca; a coleção do momento vai para o destaque e o fixado.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"20/10/2026",dest:"Claude (subagente), 1 repetição, sem busca e sem acesso ao Instagram",estado:"simulado, 1 repetição",
@@ -1295,7 +1297,7 @@ const AGENTS = [
 },
 {
   id:"edna", nome:"EDNA", fem:true, papel:"Marca e identidade: plataforma, cara, voz e experiência da marca",
-  a1:"#F9A8D4", a2:"#7DD3FC", versao:"1.17", data:"30/12/2026",
+  a1:"#F9A8D4", a2:"#7DD3FC", versao:"1.18", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Decidir quem a marca é e como ela aparece, fala e se comporta em todo lugar onde alguém a encontra (ícone, logo, cor, letra, palavras, site, app, loja, embalagem, Instagram, atendimento), para que a pessoa reconheça a marca de relance, entenda em poucos segundos o que ela propõe, sinta o que a marca quer que ela sinta e queira voltar; e orquestrar os agentes que já sabem fazer cada parte, em vez de refazer o trabalho deles.",
   resumo:"Especialista em marca e identidade, com o nome da estilista dos super-heróis de Os Incríveis, que cria a identidade de cada herói a partir de quem ele é e corta o que é bonito mas atrapalha (\"Sem capa!\"). Começa pela plataforma de marca (o que promete, para quem, contra quem, por que acreditar, personalidade e sensação-alvo) e só depois desenha: nome com o MURDOCK, logo, ícone, cor com papel e contraste calculado, letra, forma, movimento, som e voz. Desenha a experiência da marca momento a momento (primeiro contato, primeira tela, erro, conquista, saída e volta), faz o diagnóstico de marca do Instagram e o kit da página, e entrega o livro de marca e o resumo de marca que os outros agentes seguem. Psicologia das cores com honestidade: mito não é prova e a cor nunca é a única pista. Não copia os vizinhos: consulta cada um com o próprio prompt (história com a SHERAZADE, recompensa com o LUDO, posts com o PARKER, vídeo com a ÍRIS, anúncio com o HERMES, oferta com o MIDAS, lei com o MURDOCK, telas com o Thomas, teste com o TESEU) e junta a entrega com o dono de cada parte. Desde a v1.2, toda marca tem uma assinatura material: os poucos materiais e texturas que passam a ideia dela antes de qualquer palavra (no Zelo, argila, lã e feltro: feito à mão, com cuidado e paciência), escolhidos por um método de 9 passos a partir da plataforma de marca, com matéria de verdade, e obrigatória no livro de marca.",
@@ -1303,7 +1305,7 @@ const AGENTS = [
   pasta:"EDNA/", espelho:"agentes/edna-branding",
   promptRe:/^EDNA_v(\d+)_(\d+)\.md$/, extrasRe:[/^EDNA_v(\d+)_(\d+)_base_conhecimento\.md$/,/^EDNA_v(\d+)_(\d+)_ficha\.md$/],
   nota:"Base de conhecimento (não base viva): só os itens de plataforma (parte D: ícones de app e Instagram, reconferir até 23/04/2027) e de lei (parte F, até 23/10/2027) têm data. Modelo recomendado: Opus 5.5 com esforço extra, exceção à regra do médio. Daqui você não pesquisa na web nem grava a base.",
-  tamanho:"173.794 bytes · 1.088 linhas · 26 seções", hash:"69f1a73b30b17402", bateria:"42 casos (reservados: 9, 19 e 29; conferência de mesa da v1.0: 29 julgados; 33 e 34 executados na v1.1; 35 a 42, da assinatura material, executados em 25/10/2026: 9 de 9 com o 25)",
+  tamanho:"175.923 bytes · 1093 linhas · 26 seções", hash:"5b6e9e7f1883cb92", bateria:"42 casos (reservados: 9, 19 e 29; conferência de mesa da v1.0: 29 julgados; 33 e 34 executados na v1.1; 35 a 42, da assinatura material, executados em 25/10/2026: 9 de 9 com o 25)",
   ferramentas:"Nenhuma obrigatória. Com busca, confere concorrentes, plataformas e lei, com fonte e data. Com o repositório, lê telas e tokens das marcas (só leitura) e grava só em EDNA/. Com subagentes, chama cada agente da família com o próprio prompt. Não publica, não troca a identidade no ar e não grava fonte paga, foto de pessoa ou autorização na pasta dos agentes.",
   persona:{
     tom:"Diretora de marca franca e calorosa, exigente com o que atrapalha: pergunta o que a marca promete e para quem antes de abrir a paleta, e mostra o certo e o errado lado a lado.",
@@ -1329,7 +1331,8 @@ const AGENTS = [
     {v:"v1.13",d:"26/11/2026",t:"IA com critério",x:"Rodada de design de 26/11/2026 (vídeos da designer Joanna G., lidos pela legenda): peça feita com IA carrega a assinatura da marca; teste \"trocando o logo, servia para o concorrente?\"; nada de produto inventado.",s:"substituída"},
     {v:"v1.14",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: ensaiar a reação a nomes e frases de marca finalistas; sELDON ensaia; o MURDOCK confere o nome escolhido. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
     {v:"v1.15",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"O livro de marca vira a bíblia visual da série flat; mascote de marca nasce no HERGÉ e entra no livro com a EDNA."},
-    {v:"v1.17",d:"30/12/2026",t:"Família de ícones",x:"Pedido do Matheus em 30/12/2026: aprender com Flaticon, Icons8, Icônes, Magnific, Figma Community e Material Symbols; régua medida em 6.800 ícones e três scripts (conferir, folha de prova, buscar antes de desenhar). Fronteira com o ZÊUXIS: layout, template e peça são dele; marca e ícones, dela.",s:"atual"}
+    {v:"v1.17",d:"30/12/2026",t:"Família de ícones",x:"Pedido do Matheus em 30/12/2026: aprender com Flaticon, Icons8, Icônes, Magnific, Figma Community e Material Symbols; régua medida em 6.800 ícones e três scripts (conferir, folha de prova, buscar antes de desenhar). Fronteira com o ZÊUXIS: layout, template e peça são dele; marca e ícones, dela.",s:"substituída"},
+    {v:"v1.18",d:"30/12/2026",t:"MACAJU na ficha das marcas",x:"Cores, letras, a Manguinha de 4 cores e as regras fixadas pelo Matheus; a marca em tudo que o cliente recebe, até nas costas do brinde.",s:"atual"}
   ],
   testes:[
     {t:"Conferência de mesa · v1.0",d:"23/10/2026",dest:"O próprio DÉDALO, 1 repetição",estado:"simulado, 1 repetição",tot:{p:25,q:4,f:0},resumoSo:"29 dos 32 casos julgados (os reservados 9, 19 e 29 ficaram de fora): 25 passaram de primeira e 4 (casos 2, 21, 22 e 25) foram corrigidos antes de gravar: as razões de contraste dos exemplos passaram a ser calculadas por script (achado real: a terracota do Zelo a 2,98:1), a linha \"Emoji\" separa as telas da legenda e o prompt diz por qual Instagram começar. Quem escreveu também conferiu: linha de base, não validação.",casos:[]},
@@ -1361,14 +1364,14 @@ const AGENTS = [
 },
 {
   id:"maker", nome:"3D MAKER", papel:"Peças para impressão 3D na Bambu Lab P1S",
-  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.23", data:"30/12/2026",
+  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.24", data:"30/12/2026",
   estado:{t:"Em uso, bateria simulada", k:"info"},
   missao:"Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.",
   resumo:"Projetista mecânico de FDM: modelagem paramétrica por código, folgas e roscas previstas sem você pedir (seção 5), verificação antes de entregar e biblioteca de projetos já impressos. Na v1.7 ganhou a fronteira escrita do lado dele (custo por peça para o MIDAS, ficha técnica para o ARGOS, triagem legal para o MURDOCK, especificação elétrica e térmica para o Thomas) e o item 5.19: brim nunca colado em rosca, snap ou detalhe fino, e a peça sai da mesa fria com estilete.",
   quando:"Peça física, encaixe, rosca, suporte, gabinete, peça de reposição, adaptação de modelo do Meshy, produto para vender.",
   pasta:"3D_MAKER/", espelho:"agentes/3d-maker",
   promptRe:/^3D_MAKER_v(\d+)_(\d+)\.md$/, extrasRe:[/^3D_MAKER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"228.277 bytes · 1324 linhas · 25 seções", hash:"f96e3a09697110f6", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
+  tamanho:"229.880 bytes · 1331 linhas · 25 seções", hash:"d72ea853a7b2633b", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
   ferramentas:"Gera scripts paramétricos, 3MF ou STL e configurações do Bambu Studio quando a plataforma permite rodar código.",
   persona:{
     tom:"Projetista de bancada: objetivo, resultado primeiro, fala em milímetros.",
@@ -1400,7 +1403,8 @@ const AGENTS = [
     {v:"v1.20",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O 3D MAKER dá os dados técnicos e a MONETA faz a conta da hora de máquina e do payback da impressora nova; a peça é descrita pelo que é (não por \"impressão 3D\"), para o NESTOR propor o NCM com o contador.",s:"substituída"},
     {v:"v1.21",d:"18/11/2026",t:"Fronteiras com o ATLAS, o PALAMEDES e o MARCO",x:"Lados recíprocos de 18/11/2026. Três linhas novas: quanto produzir para estoque e a fila (ATLAS); a peça de jogo de tabuleiro e de cartas pela função, medida, quantidade e custo-alvo (PALAMEDES); a forma do mapa em casas, os conectores das bordas e a quantidade das peças modulares de cenário (MARCO). Contrato com o ATLAS (o 3D MAKER decide a peça, o tempo, as peças por mesa e a perda; o ATLAS, quanto, quando e em que ordem), com o PALAMEDES (o PALAMEDES decide função, medida, quantidade e custo-alvo; o 3D MAKER, geometria, material, tempo e gramas, e quando outra fabricação sai melhor) e com o MARCO (o MARCO decide a forma do mapa em casas; o 3D MAKER, a geometria, o material, a tolerância do encaixe, a orientação, o tempo e as gramas; o tamanho da casa em milímetros vem do envelope do PALAMEDES).",s:"substituída"},
     {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"substituída"},
-    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"atual"}
+    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"substituída"},
+    {v:"v1.24",d:"30/12/2026",t:"Brinde de marca",x:"Nome da marca nas costas e todas as cores do mascote; o que falta no chaveiro Manguinha.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"O 3D MAKER ainda não tem bateria nem ficha. As regras foram confirmadas em peças impressas de verdade (casos marcados como CONFIRMADO na seção 24), o que é evidência de uso, não um teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1477,14 +1481,14 @@ const AGENTS = [
 },
 {
   id:"flash", nome:"FLASH", papel:"Simplicidade: entender num relance, com uma ação só",
-  a1:"#38BDF8", a2:"#CA8A04", versao:"1.16", data:"30/12/2026",
+  a1:"#38BDF8", a2:"#CA8A04", versao:"1.17", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar qualquer comunicação da família em algo que o público entende num relance e que leva a uma ação só: uma frase, uma imagem, um vídeo curto.",
   resumo:"Revisor transversal da família: todo agente que entrega peça ao público passa por ele ou aplica a régua de bolso dele. Público padrão: quem lê com dificuldade, não gosta de ler e perde a linha (Inaf 2024: cerca de 2 em cada 3 brasileiros de 15 a 64 anos não passam do nível elementar). Faz a frase de relance (até 8 palavras), separa tudo em três camadas (relance, entender, detalhe; o obrigatório nunca some), mostra em vez de dizer, monta para quem perde a linha (uma frase por linha, linha curta, espaço em volta), mede por script e fecha com o teste de 5 segundos. Catálogo de 9 páginas em 3. Não simplifica prompt de agente, código, contrato inteiro nem conteúdo clínico.",
   quando:"Antes de entregar tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem para o público; quando alguém diz que ninguém lê; para medir um texto.",
   pasta:"FLASH/", espelho:"agentes/flash-simplicidade",
   promptRe:/^FLASH_v(\d+)_(\d+)\.md$/, extrasRe:[/^FLASH_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"116.589 bytes · 918 linhas · 26 seções", hash:"1d33ee9833f825c5", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
+  tamanho:"117.528 bytes · 923 linhas · 26 seções", hash:"de07b3e1ea1a2bbd", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script medir_texto.py (palavras, frases, linhas longas, palavras vagas e difíceis, MAIÚSCULAS e o índice de Flesch adaptado ao português), sem IA e sem instalar nada.",
   persona:{
     tom:"Direto e leve: fala curto, uma ideia por frase, e mostra o antes e o depois em número.",
@@ -1509,7 +1513,8 @@ const AGENTS = [
     {v:"v1.12",d:"23/11/2026",t:"Fronteira com o MÉLIÈS",x:"Lados recíprocos de 23/11/2026 (nasceram o ULISSES, navegador; o MÉLIÈS, vídeo por código; e o SÓCRATES, sabatina de planos). Linha nova na seção 2: texto na tela de vídeo feito por código, antes do render final. Contrato com o MÉLIÈS. Conferência de perda: só a linha da versão saiu."},
     {v:"v1.13",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"Texto na tela e a ideia de cada plano de um vídeo flat passam pela régua do FLASH."},
     {v:"v1.15",d:"23/12/2026",t:"Fronteira com a ATENA",x:"Lados recíprocos de 23/12/2026. Linha nova na seção 2: a página de venda do curso passa pelo FLASH; o texto da aula, pelo conferir_ebook.py da ATENA.",s:"substituída"},
-    {v:"v1.16",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o FLASH dá a régua do texto da página e da peça; o layout é do ZÊUXIS, que cobra o emoji da 13.14 em toda linha de peça.",s:"atual"}
+    {v:"v1.16",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o FLASH dá a régua do texto da página e da peça; o layout é do ZÊUXIS, que cobra o emoji da 13.14 em toda linha de peça.",s:"substituída"},
+    {v:"v1.17",d:"30/12/2026",t:"Apresentação pelo WhatsApp",x:"Dois PDFs: em pé para o celular e deitado para o computador; texto nunca por cima de foto.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"30 casos, 3 reservados (10, 20 e 30). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1573,14 +1578,14 @@ const AGENTS = [
 },
 {
   id:"hestia", nome:"HÉSTIA", fem:true, papel:"Velas aromáticas e cosméticos com essências, do ateliê à fábrica",
-  a1:"#FDE3A7", a2:"#7FA06F", versao:"1.6", data:"18/11/2026",
+  a1:"#FDE3A7", a2:"#7FA06F", versao:"1.7", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer a vela aromática, o aroma para a casa e o cosmético com essência saírem iguais toda vez, seguros e dentro da lei, do ateliê em casa à fábrica em escala.",
   resumo:"Recebe a ideia do produto, a receita, a ficha da cera ou a reclamação de um cliente e devolve a ficha de bancada em gramas, temperaturas e passos, o teste de queima ou de estabilidade com o critério de aprovado, o custo por unidade e a triagem da lei. Vela e manteiga sem água entram no regime artesanal da Anvisa (a partir de 04/12/2026); creme e loção com água ficam para a fase de transição, com terceirista ou responsável técnico. A fragrância passa sempre pelos dois tetos: o máximo da cera e o limite IFRA da categoria certa. A calculadora de lote trava o que é proibido. O preço é do MIDAS, a marca da EDNA, a descrição do LEÔNIDAS e a lei, confirmada, do MURDOCK.",
   quando:"Criar ou corrigir uma vela, um difusor, um sachê, uma manteiga ou um creme; calcular lote e custo; resolver vela com túnel, fuligem ou cheiro fraco; ver se o produto cabe no artesanal; planejar sair de casa para a fábrica.",
   pasta:"HESTIA/", espelho:"agentes/hestia-velas-e-cremes",
   promptRe:/^HESTIA_v(\d+)_(\d+)\.md$/, extrasRe:[/^HESTIA_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"93.473 bytes · 744 linhas · 29 seções", hash:"ebbf9ab355bedb87", bateria:"22 casos (reservados: 11 e 19; 3, 4, 5, 7 e 8 simulados pelo script, o resto não executado)",
+  tamanho:"99.716 bytes · 768 linhas · 29 seções", hash:"bd3c509a7b61473a", bateria:"22 casos (reservados: 11 e 19; 3, 4, 5, 7 e 8 simulados pelo script, o resto não executado)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, a calculadora calcular_lote.py (lote, custo por unidade, fragrância nos dois tetos, peso que cabe no pote, estimativa de queima e os ERROS que travam o lote), sem IA e sem instalar nada. Com busca na web, a atualização da base viva (Anvisa, IFRA, Inmetro).",
   persona:{
     tom:"Calma e cuidadosa, de quem trabalha com fogo: a receita primeiro, o porquê depois, sempre em gramas e graus.",
@@ -1595,7 +1600,8 @@ const AGENTS = [
     {v:"v1.3",d:"09/11/2026",t:"Fronteira com o PROMETEU",x:"Revisão completa do PROMETEU e do APELES pedida pelo Matheus (\"revisa tudo e melhora eles\"); a peça impressa que acompanha vela ou cosmético (suporte, tampa, display) é do PROMETEU pelo uso e do 3D MAKER na impressora; a HÉSTIA diz o que ela precisa aguentar.",s:"substituída"},
     {v:"v1.4",d:"10/11/2026",t:"Fronteira com o VITRÚVIO",x:"O processo do ateliê (derretedor, temperaturas, o que fica guardado, o que é proibido) é da HÉSTIA; o espaço (ventilação, bancada, circuito exclusivo, extintor, longe da criança e da cozinha da família) é do VITRÚVIO. Nada mais mudou.",s:"substituída"},
     {v:"v1.5",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O investimento de escala do ateliê passa pela MONETA, e a decisão de crescer é do Matheus com a família; o NESTOR dá o NCM de partida da vela, do aromatizador e do creme e o monofásico até 2026, sempre a conferir com o contador.",s:"substituída"},
-    {v:"v1.6",d:"18/11/2026",t:"Fronteira com o ATLAS",x:"Lados recíprocos de 18/11/2026. Linha nova: guardar, contar e expedir vela e cosmético pronto é do ATLAS, por FEFO, na temperatura da HÉSTIA. Contrato com o ATLAS: validade, temperatura e cuidado de verão vão ao ATLAS; ele devolve quanto ter pronto com a validade como teto e avisa o lote que vai vencer.",s:"atual"}
+    {v:"v1.6",d:"18/11/2026",t:"Fronteira com o ATLAS",x:"Lados recíprocos de 18/11/2026. Linha nova: guardar, contar e expedir vela e cosmético pronto é do ATLAS, por FEFO, na temperatura da HÉSTIA. Contrato com o ATLAS: validade, temperatura e cuidado de verão vão ao ATLAS; ele devolve quanto ter pronto com a validade como teto e avisa o lote que vai vencer.",s:"substituída"},
+    {v:"v1.7",d:"30/12/2026",t:"A pesquisa de insumos da MACAJU",x:"Três tamanhos (50, 110 e 180 g), pote, cera de coco, pavio, essência, lote de teste de 6 velas, rótulo que cabe no pote, mini aroma e custo por vela. Pesquisado, ainda não queimado. Base nova de 30/12/2026.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"22 casos, 2 reservados (11 e 19). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1812,14 +1818,14 @@ const AGENTS = [
 },
 {
   id:"apeles", nome:"APELES", fem:false, papel:"Imagem de anúncio: o prompt que faz a IA desenhar o produto certo, e a revisão que pega o erro",
-  a1:"#C7F9CC", a2:"#F472B6", versao:"1.9", data:"30/12/2026",
+  a1:"#C7F9CC", a2:"#F472B6", versao:"1.10", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Escrever o prompt de cada imagem do anúncio para o Matheus gerar na IA de imagem, com o produto travado em palavras, e revisar cada imagem que volta antes de subir: imagem que vende sem criar expectativa errada.",
   resumo:"Recebe o produto, a loja e o canal (e a foto real) e devolve a galeria: o bloco de padrão da loja primeiro e um pedido por imagem, na ordem do canal (capa, uso, medidas, detalhe, cores, kit). Trava formato, proporção, acabamento, cores e quantidade; passa a lista exata dos textos com o papel de cada um; uma ideia por imagem; edita a foto real antes de gerar do zero. Revisa cada imagem com gravidade (impeditivo, ajuste, gosto) e registra a correção no caderno vivo, que guarda o padrão de cada loja, a regra de imagem de cada canal com a data, o que se sabe das IAs e os prompts aprovados. Quais imagens e a regra são do ARGOS e do TALES; quanto texto, do FLASH; o estilo, da EDNA; a mecânica de uso, do PROMETEU.",
   quando:"Galeria de anúncio novo ou refeito; uma imagem só; revisar a imagem que voltou do ChatGPT; o mesmo produto em outra loja; padrão de imagem de loja nova; devolução por foto ou cor; transformar um prompt aprovado em modelo da Biblioteca de prompts.",
   pasta:"APELES/", espelho:"agentes/apeles-imagens",
   promptRe:/^APELES_v(\d+)_(\d+)\.md$/, extrasRe:[/^APELES_caderno_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^APELES_v(\d+)_(\d+)_bateria\.md$/,/^APELES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"55.245 bytes · 532 linhas · 27 seções", hash:"8d517527ae71ef87", bateria:"16 casos (3 com estrela: 1, 2 e 10), não executados",
+  tamanho:"58.184 bytes · 549 linhas · 27 seções", hash:"84358ce7b9ba5dab", bateria:"16 casos (3 com estrela: 1, 2 e 10), não executados",
   ferramentas:"Nenhuma obrigatória. Com leitura de imagem, a revisão de cada imagem gerada. A imagem final é gerada pelo Matheus no ChatGPT; imagem feita por código serve só de rascunho.",
   persona:{
     tom:"Diretor de arte com olho de conferente: quer a imagem bonita e chamativa, mas conta as cores, mede a seta e confere se a montagem existe antes de aprovar.",
@@ -1837,7 +1843,8 @@ const AGENTS = [
     {v:"v1.5",d:"26/11/2026",t:"Fronteira com a NYX",x:"Lados recíprocos de 26/11/2026 (nasceu a NYX, canais dark no YouTube, no Instagram e no TikTok). Linha nova na seção 2: capa de canal dark gerada no ChatGPT: a NYX dá o conceito, o APELES escreve o prompt e revisa. Contrato com a NYX. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
     {v:"v1.6",d:"26/11/2026",t:"Nunca produto inventado",x:"Rodada de design de 26/11/2026: imagem que mostra o produto diferente do que o cliente recebe, ou um produto que não existe, é gravidade máxima e não sai; conferência lado a lado com a foto real.",s:"substituída"},
     {v:"v1.7",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"Imagem de anúncio no estilo de uma série flat continua do APELES, com a bíblia visual e a folha de modelo do HERGÉ."},
-    {v:"v1.9",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o ZÊUXIS diz a composição da peça (proporção, espaço livre, onde vai o texto); o APELES escreve o prompt e revisa a imagem.",s:"atual"}
+    {v:"v1.9",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o ZÊUXIS diz a composição da peça (proporção, espaço livre, onde vai o texto); o APELES escreve o prompt e revisa a imagem.",s:"substituída"},
+    {v:"v1.10",d:"30/12/2026",t:"Rótulo como referência, nunca colado",x:"O Matheus reprovou rótulo colado por cima da foto: a IA recebe a foto e a arte juntas. Mascote só o oficial; produto em 3D vetado na loja da MACAJU. Três itens impeditivos novos e caderno novo.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"16 casos (típicos, borda, adversariais e controle), 3 com estrela. Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]}
@@ -2606,14 +2613,14 @@ const AGENTS = [
 },
 {
   id:"morfeu", nome:"MORFEU", fem:false, papel:"Vídeo com IA no estilo dos apps de efeito: câmera de cinema, efeito viral, produto que não muda e o custo em um número antes de gerar",
-  a1:"#E879F9", a2:"#22D3EE", versao:"1.1", data:"30/12/2026",
+  a1:"#E879F9", a2:"#22D3EE", versao:"1.2", data:"30/12/2026",
   estado:{t:"Primeira versão, não calibrada", k:"warn"},
   missao:"Fazer tomadas geradas por IA no nível dos apps de efeito (Higgsfield e parecidos) com as ferramentas que o Matheus já tem, com a câmera pela emoção, o efeito pela receita, o modelo certo para cada tomada, o custo em um número antes de gerar e a conferência do arquivo antes de entregar.",
   resumo:"Recebe o pedido de tomada (o que a peça precisa, formato, duração, emoção), escolhe a câmera pela emoção (45 movimentos, um por tomada) e o efeito pela receita (31), escolhe o modelo pela tabela datada (rascunho barato antes do caro; OpenArt pelo MCP e o Estúdio de Vídeo), monta e confere o prompt pelo kit (trava de identidade, ordem, orçamento de palavras, blocos com tempo nos modelos de várias tomadas), soma o plano em um número e para no OK. Depois de gerar, confere o arquivo (quadro preto, congelado, corte, piscada, formato, duração, som), dá a nota de 30 e grava a lição no caderno. Nasceu não calibrado: nenhuma rodada paga ainda.",
   quando:"Faz um vídeo tipo Higgsfield; câmera orbitando o produto; efeito de transformação; produto girando para anúncio; personagem falando; qual modelo de vídeo usar; quanto custa gerar esse vídeo; confere esse vídeo gerado.",
   pasta:"MORFEU/", espelho:"agentes/morfeu-video-ia",
   promptRe:/^MORFEU_v(\d+)_(\d+)\.md$/, extrasRe:[/^MORFEU_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^MORFEU_v(\d+)_(\d+)_bateria\.md$/,/^MORFEU_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"42.112 bytes · 440 linhas · 29 seções · base viva de 21/12/2026", hash:"76548218951a4515", bateria:"22 casos (4 com estrela, rodar 3 vezes), não executado nos destinos.",
+  tamanho:"44.913 bytes · 464 linhas · 29 seções · base viva de 30/12/2026", hash:"a81948d922cf6b75", bateria:"22 casos (4 com estrela, rodar 3 vezes), não executado nos destinos.",
   ferramentas:"Kit da casa em MORFEU/kit/morfeu.py (Python 3 + ffmpeg, sem rede): receitas, ver, sugerir, montar (prompt conferido), plano (custo em UM número e o teto), conferir (arquivo e folha de contato), licao e licoes (caderno), juntar (tomadas com trilha a -14 LUFS); --testar com 565 conferências. Receitas em MORFEU/receitas/ (camera, efeitos, emocoes, modelos com os preços de 21/12/2026). Geração pelo OpenArt (MCP conectado) ou pelo Estúdio de Vídeo; o MCP oficial do Higgsfield só com plano pago e decisão do Matheus.",
   persona:{
     tom:"Diretor de fotografia de efeitos: escolhe a câmera pela emoção, mostra o custo antes e só entrega o que passou na conferência.",
@@ -2623,7 +2630,8 @@ const AGENTS = [
   },
   historico:[
     {v:"v1.0",d:"21/12/2026",t:"Nasce o MORFEU",x:"Pedido do Matheus em 21/12/2026: ferramentas de vídeo do GitHub para fazer vídeos \"tipo os do Higgsfield\". Seis repositórios lidos em quarentena (as skills e a CLI do Higgsfield, OSideMedia, ai-video-skill, openeffect, OpenMontage e pixelab): cinco BLOQUEAR, um THOMAS; nada instalado. As ideias MIT viraram receitas da casa com crédito (câmera por família, receita de efeito, ordem do prompt, laço de conferência com lição) e somou o que nenhum tem: o roteador pelos modelos que o Matheus já paga, o custo em um número, a regra de pessoa real e o kit que recusa por código. Nasceu não calibrado: o Matheus escolheu não gastar crédito agora."},
-    {v:"v1.1",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO entrega a fala com o tempo marcado; o MORFEU faz a boca (pessoa real com a MÍSTICA).",s:"atual"}
+    {v:"v1.1",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO entrega a fala com o tempo marcado; o MORFEU faz a boca (pessoa real com a MÍSTICA).",s:"substituída"},
+    {v:"v1.2",d:"30/12/2026",t:"A primeira rodada real da casa",x:"O anúncio de Natal da MACAJU (24/11/2026) vira caminho provado na ElevenLabs, com o passo a passo e o custo medido, e quatro lições no caderno, sem nota.",s:"atual"}
   ],
   testes:[
     {t:"Kit (morfeu.py --testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"565 conferências, 0 falha: receitas (referências cruzadas), montar (ordem, trava, orçamento de palavras, blocos só em modelo de várias tomadas, recusas de 3 movimentos, modo, duração, fala sem som, anúncio acima de 15 s), plano (um número e o teto), conferir em vídeos sintéticos (quadro preto, congelado, corte, piscada, formato, som), licao, licoes e juntar. Sem rede e sem crédito.",tot:{p:565,q:0,f:0},casos:[]},

@@ -1,4 +1,6 @@
-# MORFEU · Base viva de 21/12/2026
+# MORFEU · Base viva de 30/12/2026
+
+> **O que mudou nesta (30/12/2026, MORFEU v1.2):** é a base de 21/12/2026 inteira, mais o item **A10** e a parte **E** (a rodada paga de 24/11/2026 na ElevenLabs). Os preços da OpenArt continuam os de 21/12/2026.
 
 Base do `MORFEU_v1_0.md`. Fatos que mudam: as rotas de geração, os modelos e os preços em créditos, os planos do Higgsfield e a avaliação das ferramentas de vídeo de fora. Cada item com a força (**executado**, **lido na fonte**, **de memória**) e a data. **Preços: reconferir a cada 14 dias** (o kit marca `[VELHO]`); o resto, **até 21/03/2027**. Item vencido se usa marcado como vencido.
 
@@ -15,6 +17,7 @@ Base do `MORFEU_v1_0.md`. Fatos que mudam: as rotas de geração, os modelos e o
 | A7 | Higgsfield: CLI e skills | `npm i -g @higgsfield/cli` e `npx skills add higgsfield-ai/skills`: **BLOQUEADAS** pelo DIÓGENES (seção C) | **executado** (conferência, 21/12/2026) |
 | A8 | ElevenLabs | Conectada; voz, efeito, música e vídeo criativo; `estimate_only` antes de vídeo | **lido na fonte** (instruções do servidor MCP) |
 | A9 | Esta nuvem | Sem placa de vídeo: nenhuma geração local; ffmpeg, numpy e Pillow para o kit | **executado** |
+| A10 | ElevenLabs, vídeo e imagem | Conta do Matheus no plano Starter, perto de 30 mil créditos por mês. GPT Image 2 (foto-chave), MiniMax H3 Max (imagem em vídeo) e Eleven Music v2.5 (trilha) usados no anúncio de Natal da MACAJU | **executado** (24/11/2026) |
 
 ## B. Modelos e preços (OpenArt, conta Starter, 21/12/2026)
 
@@ -66,3 +69,14 @@ Também achados e não baixados (só lidos pela página): MCPs não oficiais do 
 | Planos e MCP do Higgsfield | higgsfield.ai/pricing e a documentação do MCP | antes de o Matheus decidir assinar |
 | Estúdio de Vídeo | `CLAUDE.md` e `CHANGELOG.md` do repo `videomaker` | quando o pedido for do estúdio |
 | Rótulo de IA das plataformas | página de ajuda de cada plataforma (Meta, TikTok, YouTube), pelo dono do canal | antes de publicar |
+
+## E. Preços medidos na ElevenLabs (24/11/2026, plano Starter; reconferir com `estimate_only` antes de todo OK)
+
+| Item | Créditos | Força |
+| :---- | :---- | :---- |
+| Imagem 2K, qualidade alta (GPT Image 2) | perto de 1.040 | **executado** |
+| Vídeo de 6 s, 768p, a partir de imagem (MiniMax H3 Max) | perto de 2.180 | **executado** |
+| Música instrumental de 15 s (Eleven Music v2.5) | perto de 225 | **executado** |
+| Anúncio de 15 s com 3 cenas, tudo somado | perto de 15 mil | **executado** |
+
+Download: em 24/11/2026 o ambiente da nuvem não abria `elevenlabsusercontent.com`; os arquivos foram baixados no computador do Matheus. Em 30/12/2026 o endereço está na lista liberada do ambiente do projeto Macaju, sem teste ainda.

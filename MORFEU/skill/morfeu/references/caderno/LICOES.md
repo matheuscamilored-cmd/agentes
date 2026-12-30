@@ -18,6 +18,9 @@ Não apague lição de base. Se a prática contrariar uma, grave outra que a sub
 Estado em 21/12/2026: **não calibrado**. As lições de base abaixo vêm do estudo, não de clipe nosso; a primeira
 rodada real (com crédito liberado pelo Matheus) grava as primeiras lições da casa.
 
+Estado em 30/12/2026: entraram as primeiras lições da casa, do anúncio de Natal da MACAJU (24/11/2026). O vídeo foi feito
+antes de o MORFEU nascer e **não recebeu nota de 30**, por isso saem "sem nota". A nota média da casa ainda não existe.
+
 ## Lições de base (do estudo; crédito no fim)
 
 - 2026-12-21 · todos · todas · nota 0/30 (base)
@@ -65,3 +68,15 @@ OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em q
 
 ## Lições da casa (gravadas pela conferência; a mais nova embaixo)
 
+- 2026-11-24 · minimax-h3-max · imagem2video · sem nota
+  LIÇÃO: vela acesa com a tampa fechada na foto-chave -> a chama fica falsa e o vídeo repete o erro; escrever "lids off, resting beside the jars" ou consertar a foto antes de animar.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · todos · imagem2video · sem nota
+  LIÇÃO: texto, preço e logo feitos em código por cima do clipe -> mudar frase ou formato (9:16 e 4:5) sai de graça; nunca regerar vídeo por causa de letra.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · minimax-h3-max · imagem2video · sem nota
+  LIÇÃO: prompt de vídeo com "no music" e trilha gerada à parte -> a música atravessa os cortes e as 3 cenas parecem um filme só.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
+- 2026-11-24 · todos · imagem2video · sem nota
+  LIÇÃO: orçar só as cenas que dão certo -> 3 cenas somavam perto de 10 mil créditos e o gasto foi perto de 15 mil; dar o número com folga e refazer a foto, não o vídeo.
+  PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
