@@ -40,7 +40,11 @@ iguais). A receita está na seção 8.3 do prompt. Os modelos de frase:
 - `profundidade.py mapa` em cada foto (4 a 9 KB por mapa) e `encaixe` no par noite e amanhecer: 0,9 px.
 - `camera.js` com três fotos num voo só. A segunda começa no tamanho em que a primeira termina, e o cliente fica no
   mesmo ponto da tela na troca da segunda para a terceira: sem isso aparece um "fantasma" dele.
-- O relógio dá o ritmo, não a roda: a primeira versão andava colada na rolagem por três telas e meia, e ele estranhou.
+- O relógio dá o ritmo, não a roda: a primeira versão andava colada na rolagem por três telas e meia, e ele estranhou. A
+  segunda soltou só a câmera; a loja que se monta no celular ainda deslizava atrás da rolagem, e ele achou "bugado". Na
+  terceira, toda cena toca inteira sozinha: a abertura em 3 s a partir do primeiro movimento, a loja em 3,4 s, a dona em
+  2,6 s, os celulares em 1,6 s e a cidade acesa em 3 s.
+- Com a cena tocando até o fim, apareceu um rasgo na borda do saco de pão: `avanca` baixou de 0,16 para 0,11 (0,14 no celular).
 
 ## Conferido
 
