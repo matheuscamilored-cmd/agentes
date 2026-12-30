@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.50 — acompanha `THOMAS_v6_50_unificado.md` (mesmo número)
+## Versão 6.51 — acompanha `THOMAS_v6_51_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -94,6 +94,8 @@
 > **Nota de calibragem (v6.2, 2026-10-19):** nenhuma mudança de conteúdo. Este arquivo é a v6.1 da biblioteca com o número 6.2, para andar junto com `THOMAS_v6_2_unificado.md` (34.0), que ganhou a DEMÉTER no mapa dos agentes (seção 39).
 
 > **Nota de calibragem (v6.1, 2026-10-19):** nenhuma mudança de conteúdo. Este arquivo é a v6.0 da biblioteca com o número 6.1, para andar junto com `THOMAS_v6_2_unificado.md` (34.0), que ganhou a TÊMIS no mapa dos agentes (seção 39).
+
+> **Nota de calibragem (v6.51, 2026-12-21):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (HEIMDALL, confiabilidade dos sistemas, no mapa da seção 39 e na seção 22).
 
 ---
 
