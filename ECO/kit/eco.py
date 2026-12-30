@@ -263,10 +263,24 @@ def _distancia(a, b):
     return ant[-1]
 
 
+FALADO = {'pra': 'para', 'pras': 'para as', 'pro': 'para o', 'pros': 'para os', 'tá': 'está', 'tô': 'estou',
+          'cê': 'você', 'né': 'não é'}
+
+
+def _comparavel(t, dicionario=None):
+    """Mesmo jeito de escrever dos dois lados: o Whisper devolve "39,90 reais", "3:17", "whatsapp" e "pra",
+    e nada disso é erro de leitura. (v1.1, achado no primeiro ensaio da rodada 1)"""
+    t = re.sub(r'(?<!\$)(?<!\$ )\b(\d[\d.]*(?:,\d{1,2})?) (?:reais|real)\b', r'R$ \1', t)
+    t = re.sub(r'\b(\d{1,2})(?::| h | horas e )(\d{2})\b', r'\1h\2', t)
+    t = normalizar(t, dicionario).lower()
+    t = normalizar(t, {k.lower(): v for k, v in (dicionario or {}).items() if len(k) > 2 and not k.startswith('_')})
+    return [q for p in _palavras(t) for q in FALADO.get(p, p).split()]
+
+
 def conferir(alvo, ouvido, dicionario=None):
     """WER e CER entre o texto pedido (normalizado do mesmo jeito) e a transcrição do Whisper."""
-    a = _palavras(normalizar(ETIQUETA.sub('', alvo), dicionario))
-    o = _palavras(normalizar(ouvido, dicionario))
+    a = _comparavel(ETIQUETA.sub('', alvo), dicionario)
+    o = _comparavel(ouvido, dicionario)
     wer = _distancia(a, o) / max(1, len(a))
     ca, co = ''.join(a), ''.join(o)
     cer = _distancia(list(ca), list(co)) / max(1, len(ca))
@@ -438,6 +452,13 @@ def _testar():
     assert ' '.join(f['texto'] for f in p['falas']).replace(' ', '') == normalizar(longa).replace(' ', ''), 'corte perdeu texto'; ok[0] += 1
     c = conferir('Custa R$ 9,90.', 'custa nove reais e noventa centavos')
     eq(c['wer'], 0.0, 'conferir com moeda')
+    d = {'WhatsApp': 'uótsap', 'PIX': 'píquis', 'g': 'gramas'}
+    for alvo, ouvido in (('Custa R$ 39,90 e chega em 3 dias.', 'Custa 39,90 reais e chega em três dias.'),
+                         ('São 3h17 da manhã.', 'São 3:17 da manhã.'), ('Me chama no WhatsApp.', 'Me chama no whatsapp.'),
+                         ('Me chama no uótsap.', 'me chama no WhatsApp'), ('Dá para pagar no PIX.', 'Dá pra pagar no Pix.'),
+                         ('Custa R$ 12,90.', 'Custa R$ 12,90.')):
+        eq(conferir(alvo, ouvido, d)['wer'], 0.0, 'conferir jeito de escrever: ' + ouvido)
+    eq(conferir('Custa R$ 39,90.', 'custa 29,90 reais', d)['wer'] > 0, True, 'conferir ainda pega preço errado')
     c = conferir('O gato subiu no telhado.', 'o gato subiu no telhado')
     eq(c['wer'], 0.0, 'pontuação não conta')
     c = conferir('O gato subiu no telhado.', 'o rato subiu telhado')
