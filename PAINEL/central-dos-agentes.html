@@ -1361,14 +1361,14 @@ const AGENTS = [
 },
 {
   id:"maker", nome:"3D MAKER", papel:"Peças para impressão 3D na Bambu Lab P1S",
-  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.22", data:"20/11/2026",
+  a1:"#6EE7C8", a2:"#0F9C8C", versao:"1.23", data:"30/12/2026",
   estado:{t:"Em uso, bateria simulada", k:"info"},
   missao:"Transformar qualquer pedido em arquivos prontos para fatiar e imprimir que saem da P1S encaixando, aguentando e funcionando na primeira tentativa.",
   resumo:"Projetista mecânico de FDM: modelagem paramétrica por código, folgas e roscas previstas sem você pedir (seção 5), verificação antes de entregar e biblioteca de projetos já impressos. Na v1.7 ganhou a fronteira escrita do lado dele (custo por peça para o MIDAS, ficha técnica para o ARGOS, triagem legal para o MURDOCK, especificação elétrica e térmica para o Thomas) e o item 5.19: brim nunca colado em rosca, snap ou detalhe fino, e a peça sai da mesa fria com estilete.",
   quando:"Peça física, encaixe, rosca, suporte, gabinete, peça de reposição, adaptação de modelo do Meshy, produto para vender.",
   pasta:"3D_MAKER/", espelho:"agentes/3d-maker",
   promptRe:/^3D_MAKER_v(\d+)_(\d+)\.md$/, extrasRe:[/^3D_MAKER_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"184.629 bytes · 1108 linhas · 25 seções", hash:"ea836b86ba5ae51c", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
+  tamanho:"228.120 bytes · 1324 linhas · 25 seções", hash:"e09d2f78790d44e3", bateria:"21 casos (reservados: 2; conferência de mesa: 17 passaram, 2 parciais)",
   ferramentas:"Gera scripts paramétricos, 3MF ou STL e configurações do Bambu Studio quando a plataforma permite rodar código.",
   persona:{
     tom:"Projetista de bancada: objetivo, resultado primeiro, fala em milímetros.",
@@ -1399,7 +1399,8 @@ const AGENTS = [
     {v:"v1.19",d:"10/11/2026",t:"Fronteira com o HEFESTO",x:"O HEFESTO decide o que a bancada de conserto de celular precisa (suporte do aparelho aberto, organizador de parafusos, gabarito de prensa da tela); o 3D MAKER decide a peça; nada impresso perto da bateria aquecida nem do soprador.",s:"substituída"},
     {v:"v1.20",d:"11/11/2026",t:"Fronteira com a MONETA e o NESTOR",x:"O 3D MAKER dá os dados técnicos e a MONETA faz a conta da hora de máquina e do payback da impressora nova; a peça é descrita pelo que é (não por \"impressão 3D\"), para o NESTOR propor o NCM com o contador.",s:"substituída"},
     {v:"v1.21",d:"18/11/2026",t:"Fronteiras com o ATLAS, o PALAMEDES e o MARCO",x:"Lados recíprocos de 18/11/2026. Três linhas novas: quanto produzir para estoque e a fila (ATLAS); a peça de jogo de tabuleiro e de cartas pela função, medida, quantidade e custo-alvo (PALAMEDES); a forma do mapa em casas, os conectores das bordas e a quantidade das peças modulares de cenário (MARCO). Contrato com o ATLAS (o 3D MAKER decide a peça, o tempo, as peças por mesa e a perda; o ATLAS, quanto, quando e em que ordem), com o PALAMEDES (o PALAMEDES decide função, medida, quantidade e custo-alvo; o 3D MAKER, geometria, material, tempo e gramas, e quando outra fabricação sai melhor) e com o MARCO (o MARCO decide a forma do mapa em casas; o 3D MAKER, a geometria, o material, a tolerância do encaixe, a orientação, o tempo e as gramas; o tamanho da casa em milímetros vem do envelope do PALAMEDES).",s:"substituída"},
-    {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"atual"}
+    {v:"v1.22",d:"20/11/2026",t:"Fronteira com o GEPETO",x:"Lados recíprocos de 20/11/2026. Seção 1.1, linha nova na tabela (conceito 3D: GEPETO) e o contrato com o GEPETO: a ficha de conceito é o pedido; o 3D MAKER diz se e como imprime; mudança que mata o truque volta ao GEPETO; a mesa do GEPETO vale até o fatiamento; nomes por pessoa em lote, direto do cliente.",s:"substituída"},
+    {v:"v1.23",d:"30/12/2026",t:"As lições das peças do projeto Modelos 3D",x:"Fusão com a linha paralela que cresceu nas conversas das peças: itens 5.21 a 5.31 novos (fatiar antes de entregar, mexer só no pedido, casca de 1 linha, tempo, camada pelo degrau, modo vaso, pausa para ímã, alívio, figura, objeto real, suporte), A1 confirmada, conta do snap-fit, ferramentas de conferência na pasta e casos novos. O que não foi impresso está marcado.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"O 3D MAKER ainda não tem bateria nem ficha. As regras foram confirmadas em peças impressas de verdade (casos marcados como CONFIRMADO na seção 24), o que é evidência de uso, não um teste do prompt.",tot:{p:0,q:0,f:0},casos:[]},
@@ -1410,7 +1411,7 @@ const AGENTS = [
   pontos:[
     ["Validar o 5.19 na cápsula","Folga brim-objeto 0,1 ou 0,2 e anel liso 0,5 ou 1 mm com brim do lado oposto ao filete","Matheus imprime; 3D MAKER grava","A combinação que sair limpa vira CONFIRMADO","aberto"],
     ["Bico da P1S","Inox de fábrica ou aço endurecido · 24/10/2026: bico de fábrica inox 0,4 mm confirmado no wiki oficial; falta saber se foi trocado","Matheus","Resposta libera ou não filamento com fibra","aberto"],
-    ["Tem AMS? Existe uma A1 além da P1S?","Suposição desde a v1.0","Matheus","Responder para virar CONFIRMADO","aberto"],
+    ["Tem AMS? Existe uma A1 além da P1S?","A P1S não tem AMS (25/10/2026); a A1 existe (20/10/2026)","Matheus","Respondido e gravado na v1.23","fechado"],
     ["PLA fosco","Marca e densidade (1,32 se Bambu Matte)","Matheus","Resposta vai para a seção 11","aberto"],
     ["Inserto M3 e M4","Marca e cupom 3,9 / 4,0 / 4,1 (caso 2 parcial)","Matheus","Cupom medido entra na tabela 10","aberto"],
     ["Custo por hora de máquina e de acabamento","A fronteira com o MIDAS pede e o prompt não tem (caso 14 parcial)","Matheus com o MIDAS","Números definidos e gravados","aberto"],
