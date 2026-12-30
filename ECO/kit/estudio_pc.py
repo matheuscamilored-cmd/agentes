@@ -6,7 +6,7 @@ Só biblioteca padrão, sem rede para fora e sem mexer no programa dele: usa a m
   python estudio_pc.py guardar <id> <ref.wav> <ficha.json>          põe uma voz inventada na lista do Estúdio
   python estudio_pc.py vigia                                        mede o PC: folgado ou lento
   python estudio_pc.py falar <id> <roteiro.txt> [--motor chatterbox|qwen] [--tomadas 2] [--saida pasta] [--emocao 0.5]
-        prepara o roteiro com o eco.py (número, moeda, sigla, pausa), pede cada fala, mede o sotaque e grava tomadas.json e escolhas.json.
+        prepara o roteiro com o eco.py (número, moeda, sigla, pausa, blocos de ideia), pede cada fala, mede o sotaque e grava tomadas.json e escolhas.json.
         Antes de cada fala olha o PC. Lento em duas medidas seguidas: para e deixa o resto em falta_kaggle.json.
 """
 import ctypes, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
@@ -78,7 +78,7 @@ def falar(ident, roteiro, motor='chatterbox', tomadas=2, saida='.', emocao=None)
     voz = next((v for v in liga()['vozes'] if v['id'] == ident), None)
     if not voz:
         raise SystemExit('voz que o Estúdio não tem: ' + ident)
-    plano = eco.preparar(Path(roteiro).read_text(encoding='utf-8'), 'qwen3' if motor == 'qwen' else 'chatterbox', eco._carregar('pronuncia.json'))
+    plano = eco.preparar(Path(roteiro).read_text(encoding='utf-8'), 'qwen3' if motor == 'qwen' else 'chatterbox', eco._carregar('pronuncia.json'), juntar_ate=170)
     saida = Path(saida); saida.mkdir(parents=True, exist_ok=True); T, falta = [], []
     for a in plano['avisos']:
         print('aviso:', a)
@@ -101,7 +101,7 @@ def falar(ident, roteiro, motor='chatterbox', tomadas=2, saida='.', emocao=None)
                 if time.time() - t > 900:
                     raise SystemExit('passou de 15 minutos numa fala só')
             arq = saida / ('f%02d_t%d.wav' % (f['i'], k)); shutil.copy(RAIZ / 'audios' / a['arquivo'], arq)
-            T.append({'frase': f['i'], 'arquivo': str(arq), 'texto': f['texto'], 'dur': a['dur'], 'dur_esperada': f['segundos_esperados'], 'pausa_depois': f['pausa_depois'], 'levou': round(time.time() - t, 1)})
+            T.append({'frase': f['i'], 'arquivo': str(arq), 'texto': f['texto'], 'dur': a['dur'], 'dur_esperada': f['segundos_esperados'], 'pausa_depois': f['pausa_depois'], 'pausas_soltas': eco.pausas_soltas(str(arq), f['texto'])[0], 'levou': round(time.time() - t, 1)})
             print('fala %d, tomada %d: %.1f s de voz em %.0f s' % (f['i'], k, a['dur'], T[-1]['levou']), flush=True)
     grava = lambda n, d: (saida / n).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
     grava('tomadas.json', T)

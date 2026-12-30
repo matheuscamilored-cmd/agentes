@@ -13,7 +13,7 @@ Faz a parte que não precisa de placa de vídeo nem de ouvido:
   fundo      quantos dB a voz fica acima do ruído (WAV de 16 bits); referência boa: 38 ou mais
   --testar   roda as conferências internas
 
-Uso: python3 eco.py preparar roteiro.txt --motor chatterbox [--ritmo 15.5] [--dicionario ../receitas/pronuncia.json]
+Uso: python3 eco.py preparar roteiro.txt --motor chatterbox [--ritmo 15.5] [--bloco 170, 0 = frase por frase] [--dicionario ../receitas/pronuncia.json]
 """
 import json, os, re, sys, unicodedata
 
@@ -185,9 +185,11 @@ def _cortar(frase, teto):
     return _cortar(frase[:c].strip(), teto) + _cortar(frase[c:].strip(), teto)
 
 
-def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=CARACTERES_POR_SEGUNDO):
+def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=CARACTERES_POR_SEGUNDO, juntar_ate=0):
     """Devolve a lista de falas: texto que vai ao motor, instrução de estilo, parâmetros, pausa depois.
-    ritmo: caracteres por segundo DA VOZ (letras da referência / segundos de fala dela); 14 só sem referência."""
+    ritmo: caracteres por segundo DA VOZ (letras da referência / segundos de fala dela); 14 só sem referência.
+    juntar_ate: junta as frases que andam juntas até esse tanto de letras (170 na narração, seção 9.1): frase curta gerada
+    sozinha sai toda com a mesma melodia. [pausa] e etiqueta separam os blocos. 0 = frase por frase."""
     if motor not in TETO_MOTOR:
         raise ValueError('motor desconhecido: %s (conheço: %s)' % (motor, ', '.join(sorted(TETO_MOTOR))))
     etiquetas = etiquetas if etiquetas is not None else _carregar('etiquetas.json')
@@ -246,6 +248,18 @@ def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=C
                 falas[-1]['pausa_depois'] = max(falas[-1]['pausa_depois'], 0.26)
         if falas and pausa:
             falas[-1]['pausa_depois'] = pausa
+    if juntar_ate:
+        juntas = []
+        for f in falas:
+            a = juntas[-1] if juntas else None
+            solta = lambda x: not x['texto'].startswith(('(', '['))
+            if a and a['pausa_depois'] == 0.26 and solta(a) and solta(f) and (a['instrucao'], a['params']) == (f['instrucao'], f['params']) \
+                    and len(a['texto']) + 1 + len(f['texto']) <= min(juntar_ate, TETO_MOTOR[motor]):
+                a.update(texto=a['texto'] + ' ' + f['texto'], pausa_depois=f['pausa_depois'],
+                         segundos_esperados=round(a['segundos_esperados'] + f['segundos_esperados'], 1))
+            else:
+                juntas.append(f)
+        falas = [dict(f, i=k, pausa_depois=0.6 if f['pausa_depois'] == 0.26 else f['pausa_depois']) for k, f in enumerate(juntas, 1)]
     if falas:
         falas[-1]['pausa_depois'] = 0.0
     return {'motor': motor, 'falas': falas, 'avisos': avisos}
@@ -321,6 +335,10 @@ def nota_tomada(t):
         pontos += 15 * max(0.0, min(1.0, t['sotaque'] / 100.0)); peso += 15
         if t['sotaque'] < PISOS['sotaque']:
             motivos.append('sotaque de Portugal (%d de 100)' % t['sotaque'])
+    if t.get('pausas_soltas') is not None:
+        pontos += 10 * max(0.0, 1 - t['pausas_soltas'] / 2.0); peso += 10
+        if t['pausas_soltas'] > 1:
+            motivos.append('%d pausas no meio da frase' % t['pausas_soltas'])
     if t.get('dur') and t.get('dur_esperada'):
         razao = t['dur'] / t['dur_esperada']
         pontos += 10 * max(0.0, 1 - abs(1 - razao) / 0.5); peso += 10
@@ -346,18 +364,44 @@ def escolher(tomadas):
     return saida
 
 
-def fundo(arquivo):
-    """Quantos dB a voz fica acima do som de fundo (WAV PCM de 16 bits). Referência boa: 38 ou mais.
-    Rodada 1: descrição com "gravado no celular" ou "perto do fogão" trouxe o ruído junto (21 a 35 dB) para toda tomada."""
+def _energia(arquivo):
+    """Força do som em dB a cada 20 ms (WAV PCM de 16 bits)."""
     import array, math, wave
     with wave.open(arquivo, 'rb') as w:
         if w.getsampwidth() != 2:
             raise ValueError('preciso de WAV PCM de 16 bits')
         x = array.array('h', w.readframes(w.getnframes())); canais, taxa = w.getnchannels(), w.getframerate()
     x = x[::canais]; n = max(1, int(0.02 * taxa))
-    e = sorted(10 * math.log10(sum(v * v for v in x[i:i + n]) / n / 2 ** 30 + 1e-12) for i in range(0, len(x) - n + 1, n))
+    e = [10 * math.log10(sum(v * v for v in x[i:i + n]) / n / 2 ** 30 + 1e-12) for i in range(0, len(x) - n + 1, n)]
     if not e:
         raise ValueError('áudio vazio')
+    return e
+
+
+def pausas_soltas(arquivo, texto, minimo=0.25):
+    """Silêncios de dentro da tomada que sobram depois de dar um para cada pontuação do texto. Foi o que o Matheus recusou na
+    primeira narração do Curso ("as pausas dele são pessimas"). WAV PCM de 16 bits. Devolve (sobrando, silêncios em segundos)."""
+    e = _energia(arquivo); fala = sorted(e)[int(0.9 * len(e))]; mudo = [x < fala - 32 for x in e]
+    while mudo and mudo[0]:
+        mudo.pop(0)
+    while mudo and mudo[-1]:
+        mudo.pop()
+    vaos, n = [], 0
+    for m in mudo + [False]:
+        if m:
+            n += 1
+        elif n:
+            if n * 0.02 >= minimo:
+                vaos.append(round(n * 0.02, 2))
+            n = 0
+    pontos = len(re.findall(r'[,.;:!?…—]+(?=\s)', texto.strip()))
+    return max(0, len(vaos) - pontos), vaos
+
+
+def fundo(arquivo):
+    """Quantos dB a voz fica acima do som de fundo (WAV PCM de 16 bits). Referência boa: 38 ou mais.
+    Rodada 1: descrição com "gravado no celular" ou "perto do fogão" trouxe o ruído junto (21 a 35 dB) para toda tomada."""
+    e = sorted(_energia(arquivo))
     return round(e[int(0.9 * (len(e) - 1))] - e[int(0.05 * (len(e) - 1))])
 
 
@@ -515,6 +559,16 @@ def _testar():
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(x.tobytes())
         eq(fundo(os.path.join(d, 'limpo.wav')) >= PISOS['fundo_referencia'], True, 'referência limpa')
         eq(fundo(os.path.join(d, 'sujo.wav')) < PISOS['fundo_referencia'], True, 'referência com ruído')
+        with wave.open(os.path.join(d, 'pausas.wav'), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000)
+            w.writeframes(array.array('h', [0 if 8000 <= k < 11200 or 20000 <= k < 23200 else int(9000 * math.sin(k / 3)) for k in range(32000)]).tobytes())
+        eq(pausas_soltas(os.path.join(d, 'pausas.wav'), 'Um, dois, três.')[0], 0, 'duas pausas, duas vírgulas')
+        eq(pausas_soltas(os.path.join(d, 'pausas.wav'), 'Um dois três.')[0], 2, 'duas pausas soltas')
+    eq(nota_tomada({'wer': 0, 'pausas_soltas': 2})['passou'], False, 'pausa no meio da frase não passa')
+    b = preparar('Oi, gente. Tudo bem com vocês? Hoje eu trouxe uma coisa. [pausa 1] [medo] Escuta isso. Ouviu?', 'chatterbox', juntar_ate=170)['falas']
+    eq([f['texto'] for f in b], ['Oi, gente. Tudo bem com vocês? Hoje eu trouxe uma coisa.', 'Escuta isso.', 'Ouviu?'], 'bloco de ideia junta frases e respeita pausa e etiqueta')
+    eq((b[0]['pausa_depois'], b[1]['pausa_depois'], b[2]['pausa_depois']), (1.0, 0.6, 0.0), 'pausas entre blocos')
+    eq([f['i'] for f in b], [1, 2, 3], 'blocos numerados de novo')
     esc = escolher([{'frase': 1, 'arquivo': 'a.wav', 'wer': 0.2, 'sim': 0.9, 'mos': 4.4},
                     {'frase': 1, 'arquivo': 'b.wav', 'wer': 0.0, 'sim': 0.85, 'mos': 4.0},
                     {'frase': 2, 'arquivo': 'c.wav', 'wer': 0.5, 'sim': 0.6, 'mos': 2.8}])
@@ -553,15 +607,17 @@ def main(argv):
             i = args.index(nome); v = args[i + 1]; del args[i:i + 2]; return v
         return padrao
     if cmd == 'preparar':
-        motor, ritmo = opc('--motor', 'chatterbox'), opc('--ritmo', CARACTERES_POR_SEGUNDO)
+        motor, ritmo, bloco = opc('--motor', 'chatterbox'), opc('--ritmo', CARACTERES_POR_SEGUNDO), int(opc('--bloco', 170))
         dic_arq = opc('--dicionario', os.path.join(RECEITAS, 'pronuncia.json'))
         with open(dic_arq, encoding='utf-8') as f:
             dic = json.load(f)
         with open(args[0], encoding='utf-8') as f:
-            plano = preparar(f.read(), motor, dic, ritmo=float(ritmo))
+            plano = preparar(f.read(), motor, dic, ritmo=float(ritmo), juntar_ate=bloco)
         print(json.dumps(plano, ensure_ascii=False, indent=1)); return 0
     if cmd == 'conferir':
         print(json.dumps(conferir(args[0], args[1], _carregar('pronuncia.json')), ensure_ascii=False)); return 0
+    if cmd == 'pausas':
+        n, v = pausas_soltas(args[0], args[1]); print('%d pausa(s) fora da pontuação; silêncios de dentro: %s' % (n, v)); return 0
     if cmd == 'fundo':
         d = fundo(args[0]); print('%d dB: %s' % (d, 'limpa' if d >= PISOS['fundo_referencia'] else 'com ruído de fundo, refaça a referência')); return 0
     if cmd == 'escolher':

@@ -37,4 +37,4 @@ Qwen3-TTS falando: naturalidade 4,0 a 4,3 (a maior), sotaque 0 no narrador, 78 n
 
 - Chatterbox pelo kit: 8,8 s de voz em 36 s de trabalho, com o modelo já aberto (cerca de 4 s por segundo de voz em frase curta; 2,9 s em texto longo).
 - Sotaque das 15 amostras da biblioteca (todas nascidas no Qwen): Silas, Damião, Duda, A Moça e Teco 0; Seu Anselmo 1; Helena 16; Caio 25; Clara 37; Álvaro 50; Regina e Dona Zélia 60; Brutus 67; Lara 75; Bia 80.
-- Silas, cena de 63 s no Chatterbox: sotaque 37, com trechos inteiros em 0 e outros em 100. Frases de até 6 s: 5 de 8 tomadas em 100.
+- Silas, cena de 63 s no Chatterbox: sotaque 37, com trechos inteiros em 0 e outros em 100. Frases de até 6 s: 5 de 8 tomadas em 100 (as outras 50, 50 e 0).

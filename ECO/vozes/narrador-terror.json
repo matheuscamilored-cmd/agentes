@@ -1,0 +1,13 @@
+{
+ "nome": "Narrador do terror",
+ "id": "narrador-terror",
+ "tipo": "inventada",
+ "uso": "narrador dos vídeos de terror",
+ "descricao": "homem vilão (voz 3 dos testes do VoxCPM2)",
+ "motor_criacao": "VoxCPM2 (projeto \"Imagens e videos\")",
+ "referencia": "pasta do projeto \"Imagens e videos\": estudio-voz/vozes/narrador-terror (FORA do repositório)",
+ "licenca": "Apache-2.0",
+ "rotulo_ia": true,
+ "aprovada_de_ouvido": "30/12/2026, às 16h45, no lugar do Silas",
+ "criada": "2026-12-30"
+}

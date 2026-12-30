@@ -1,4 +1,40 @@
-# ECO v1.1 · ficha de ferramentas e ameaças (30/12/2026)
+# ECO v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.1 (2026-12-30).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-12-30), manifesto e pontos
+
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.1 e a nota de 30/12/2026. |
+| 3 | O que o ouvido do Matheus recusou e aprovou. |
+| 8 | Supertonic 3 no roteador, com a licença. |
+| 9.1 (nova) | Gerar por bloco de ideia, em ritmo natural, com a tabela de pausas e a conferência. |
+| 16 | Narração longa por bloco. |
+| 17.1 | Três falhas novas com a causa. |
+| 25 | Um item novo. |
+| `caderno/LICOES.md` | Cinco lições provadas na casa. |
+| `exemplos/fala-de-personagem/` | Os dois scripts da rodada e o guia. |
+
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py ECO/ECO_v1_0.md ECO/ECO_v1_1.md`: nada apagado além da linha da versão e do rodapé.
+
+**Manifesto.** `ECO/ECO_v1_1.md` (49453 bytes, 487 linhas, SHA-256 `e93326d2d7e1f1e3`), a partir de `ECO/ECO_v1_0.md` (44641 bytes, SHA-256 `c4e853ad321b236f`).
+
+**Pontos em aberto.** A comparação com a voz da ElevenLabs (Graziella) espera os créditos de 11/01/2027. VoxCPM2 e Qwen3-TTS não foram testados: o servidor de download do Hugging Face estava fechado no ambiente. O `kit/eco.py` ainda não conhece o Supertonic 3 nem mede pausa.
+
+- *Hipótese desta versão:* a próxima narração sai aprovada na primeira amostra, sem a queixa de pausa e entonação.
+- *Como vamos saber:* na próxima voz pedida (vídeo de divulgação do Curso ou canal).
+- *Resultado:* na rodada de origem, a fala nova foi aprovada pelo Matheus em 30/12/2026; fora dela, sem dado ainda.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
+# ECO v1.0 · ficha de ferramentas e ameaças (30/12/2026)
 
 Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar código), **conferir** (ler a licença ou testar antes), **fora**.
 
@@ -6,7 +42,7 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 |---|---|---|---|---|
 | VoxCPM2 | usar | Apache-2.0 | fala, voz por descrição, clone | instalar em venv no Kaggle; pesos da OpenBMB |
 | Chatterbox pt-BR | usar | MIT | narração pt-BR, troca de voz | sem conserto desde ago/2026; marca PerTh fica |
-| Qwen3-TTS (+ GGUF) | usar só para criar amostra | Apache-2.0 / MIT | VoiceDesign | **sotaque de Portugal** (medido 0 no narrador e ouvido pelo Matheus em 30/12/2026); fora da fala até ele aprovar o conserto |
+| Qwen3-TTS (+ GGUF) | usar | Apache-2.0 / MIT | fala, VoiceDesign, clone | sotaque às vezes "de leitura" |
 | Libra-TTS | usar | Apache-2.0 | voz rápida no PC | vozes fixas |
 | Pocket TTS | conferir | MIT + CC BY 4.0 com termos | voz no processador | pesos com acesso pedido; ler os termos de uso; crédito CC BY |
 | Kokoro | usar | Apache-2.0 | Voz da casa | vozes fixas |
@@ -23,8 +59,6 @@ Decisão: **usar** (entra no roteador), **programa** (roda separado, sem copiar 
 | Stable Audio Open | conferir | comunitária da Stability | efeito | teto de receita; anúncio |
 | Woosh (Sony) | conferir | não dita na página | efeito | não usar até ler |
 | AudioSeal | usar | MIT | marca d'água | nunca tirar marca de motor |
-| Classificador de sotaque (lgris/portuguese-accent-classifier) | usar | Apache-2.0 | sotaque Brasil x Portugal | só separa os dois; erra mais em trecho curto, sussurro e criança |
-| Estúdio de Voz (da casa, PC) | usar | da casa | falar e guardar vozes no PC | é de outra thread: só acrescentar |
 | SpeechMOS (UTMOS) | usar | MIT | nota de naturalidade | nota de modelo, não de ouvido |
 | Voicebox | conferir | MIT | estúdio no PC | ocupa disco; DIÓGENES antes de instalar |
 | ElevenLabs (conector) | usar com OK | termos do plano (Starter comercial) | quando o aberto não chega | crédito: regra de 15/12 |

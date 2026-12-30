@@ -1,11 +1,12 @@
 # Kit do ECO
 
-`python3 eco.py --testar` (149 conferências, sem rede). Python 3.8+ da biblioteca padrão; o ffmpeg só para rodar os
+`python3 eco.py --testar` (155 conferências, sem rede). Python 3.8+ da biblioteca padrão; o ffmpeg só para rodar os
 comandos que ele monta. Lê as receitas em `../receitas/`.
 
 Fluxo de uma voz:
 
-1. `python3 eco.py preparar roteiro.txt --motor chatterbox > plano.json`
+1. `python3 eco.py preparar roteiro.txt --motor chatterbox > plano.json` (junta as frases em blocos de ideia de até 170
+   letras; `--bloco 0` volta ao frase por frase)
 2. Gerar 3 a 5 tomadas de cada fala do plano (Kaggle, PC, Space ou conector), nomeadas `f<i>_t<k>.wav`.
 3. Transcrever cada tomada com o faster-whisper e medir semelhança, UTMOS e sotaque (`sotaque.py --json`); montar `tomadas.json`
    (`[{"frase": 1, "arquivo": "f1_t1.wav", "wer": 0.0, "sim": 0.83, "mos": 4.1, "sotaque": 100, "dur": 3.2, "dur_esperada": 3.0}]`;

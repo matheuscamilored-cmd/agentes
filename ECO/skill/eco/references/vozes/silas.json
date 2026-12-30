@@ -1,7 +1,7 @@
 {
  "nome": "Silas",
  "tipo": "inventada",
- "uso": "narrador dos vídeos de terror",
+ "uso": "personagem de suspense e terror (foi o narrador do terror até 30/12/2026, 16h45)",
  "descricao_en": "A sinister Brazilian man, about 40, speaking very close to the microphone in a low, cold, breathy, almost whispered voice. Menacing, slow, controlled, cruel. Native Brazilian Portuguese accent.",
  "motor_criacao": "Qwen3-TTS 1.7B VoiceDesign (projeto \"Imagens e videos\")",
  "motor_fala": "chatterbox pt-BR, exaggeration 0,7",
