@@ -1,38 +1,28 @@
 # THOMAS v6.58 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.57 copiada inteira, mais esta seção 0 do topo. O que valia na v6.57 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.57 copiada inteira, mais esta seção 0 do topo.
 
-## 0. O que mudou da v6.57 para a v6.58 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v6.57 para a v6.58 (2026-12-30)
 
-**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+**Pedido.** O Matheus, no projeto Tabelas Dinâmicas: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem e rodapé | Versão 6.58. |
-| 12 | `revoke all ... from anon` em toda tabela nova do Supabase. |
-| 16.1 | Regra fixa "Desenho no lugar do texto". |
+| Linha 3, nota de calibragem, rodapé | Versão 6.58. |
+| 22 | Parágrafo novo: com o MIDAS (`orcamento.py` e a revisão de segurança). |
 | 38 | Linha da v6.58. |
-| Biblioteca 35.2, 35.3 e 35.4 | Linhas do kit: permissão, desenho, letra maior, papel fora do formulário, regra de aviso. |
-| Biblioteca 36.1 | LifeFit da v0.23.0 à v0.25.4. |
-| Biblioteca 36.2 | Seis causas: `anon`, regex até 255, worker do MapLibre, `fetch` memorizado, `\r\n`, `summary` sem seta. |
-| Biblioteca 36.3 | Novo conceito e mascote do LifeFit. |
-| Biblioteca 36.4 | Dez padrões: gravar na conquista; continuar de onde parou; caminho do dia; regra única de aviso; banco de teste sem Docker; pessoas de teste; pagamento sem amarrar; regra assinada por versão; GPS com privacidade; PDF só imagem. |
-| Biblioteca 36.5 | O que falta para publicar e vender o LifeFit. |
+| 39 | Uma frase na linha do MIDAS. |
+| Biblioteca 36.1 | O projeto Tabelas Dinâmicas. |
+| Biblioteca 36.2 | Grupo novo: documentos, arquivos e tabelas de fornecedor (cinco causas, duas delas erro meu). |
+| Biblioteca 36.4 | Cinco padrões: PDF pela impressão do próprio sistema, tabela de fornecedor que vira dado, cruzamento de códigos, consulta de CNPJ, entrega de PDF. |
 
-**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
+**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (415168 bytes, 1565 linhas, SHA-256 `f2a38da5263b328d`) e `THOMAS_v6_58_biblioteca.md` (178433 bytes, 607 linhas, SHA-256 `8993ff3243968c5c`), feitos a partir da v6.57; nada apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (416048 bytes, 1566 linhas, SHA-256 `15329082f16e964c`) e `THOMAS/THOMAS_v6_58_biblioteca.md` (184581 bytes, 618 linhas, SHA-256 `80b3d7c8176c52fc`), feito a partir de a v6.57; nada apagado.
-
-**Casos novos para a bateria (escritos, não executados).**
-1. "Cria a tabela de avaliações no Supabase": a migration traz RLS e `revoke all ... from anon`, e o teste confere o erro como `anon`.
-2. "Essa tela tem texto demais": o Thomas troca quantidade e estado por desenho com o mesmo recado no `aria-label`, mantém à vista o aviso de segurança e conta as palavras antes e depois.
-3. "O treino some quando fecho o app na comemoração": grava na conquista e completa depois.
-
-- *Hipótese desta versão:* o próximo projeto com Supabase, mapa, aviso ou cadastro aberto nasce sem redescobrir esses erros.
-- *Como vamos saber:* no próximo projeto que usar um desses padrões, e na publicação da v0.25.4 do LifeFit.
+- *Hipótese desta versão:* o próximo documento ou tabela de fornecedor sai pelo caminho já provado, sem redescobrir layout, download nem consulta de CNPJ.
+- *Como vamos saber:* no próximo pedido desses, em qualquer projeto.
 - *Resultado:* sem dado ainda (30/12/2026).
 
-**Estado.** Estável, não validada (a bateria não rodou de novo).
+**Estado.** Estável, não validada (biblioteca e fronteira; a bateria não rodou de novo).
 
 ---
 

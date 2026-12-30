@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.58 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_58_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.59 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_59_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_58_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_59_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -78,4 +78,6 @@ Conferência da v6.56 (30/12/2026): documento principal 1542 de 1542 linhas, bib
 
 Conferência da v6.57 (30/12/2026): documento principal 1560 de 1560 linhas, biblioteca 591 de 591, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.56 (lições do projeto Curso: seções 8 e 14).
 
-Conferência da v6.58 (30/12/2026): documento principal 1566 de 1566 linhas, biblioteca 618 de 618, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.57 (lições do histórico inteiro do LifeFit: seções 12 e 16.1 e biblioteca 35 e 36).
+Conferência da v6.58 (30/12/2026): documento principal 1565 de 1565 linhas, biblioteca 607 de 607, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.57 (aprendizados do projeto Tabelas Dinâmicas: seção 22, mapa da seção 39 e biblioteca 36.1, 36.2 e 36.4).
+
+Conferência da v6.59 (30/12/2026): documento principal 1571 de 1571 linhas, biblioteca 634 de 634, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.58 (lições do histórico inteiro do LifeFit: seções 12 e 16.1 e biblioteca 35 e 36).

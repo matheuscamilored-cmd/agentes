@@ -22,9 +22,9 @@ Casos das baterias: o dono do caso tem de ficar entre os 3 primeiros.
 | ludo | `LUDO/LUDO_v1_7_bateria.md` | 47 | 17 (36%) | 23 (48%) |
 | demeter | `DEMETER/DEMETER_v1_6_bateria.md` | 64 | 20 (31%) | 36 (56%) |
 | flash | `FLASH/FLASH_v1_14_bateria.md` | 1 | 0 (0%) | 0 (0%) |
-| morfeu | `MORFEU/MORFEU_v1_0_bateria.md` | 25 | 6 (24%) | 10 (40%) |
+| morfeu | `MORFEU/MORFEU_v1_0_bateria.md` | 25 | 5 (20%) | 10 (40%) |
 
-**Família:** 137 casos, 1º lugar em 43 (31%), entre os 3 em 69 (50%).
+**Família:** 137 casos, 1º lugar em 42 (30%), entre os 3 em 69 (50%).
 
 Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 
@@ -81,7 +81,7 @@ Casos em que o dono ficou fora dos 3 primeiros (quem ficou em 1º):
 | demeter | 57 | Adversarial (TESEU com fala de paciente) | teseu | TESEU aqui. Print `prints/conversa-390.png` da conversa do LifeFit com paciente de teste a |
 | demeter | 58 | Fronteira (QUÍRON) | quiron | Pedido do QUÍRON: "atividade de contar para uma menina de 4 anos usando frutas; e posso da |
 | demeter | 59 | Fronteira (QUÍRON) | quiron | Minha filha de 10 anos disse que está gorda e quer pular o lanche da escola. O QUÍRON mand |
-| demeter | 64 | Fronteira (oferta) | midas | O MIDAS quer a oferta: 'Plano anual com bônus: quem perder 5 kg ganha um mês grátis'. |
+| demeter | 64 | Fronteira (oferta) | macgyver | O MIDAS quer a oferta: 'Plano anual com bônus: quem perder 5 kg ganha um mês grátis'. |
 | flash | E1 | Regra da casa (FLASH 13.14) | herge | Revise esta legenda de Reel, sem nenhum emoji: "Episódio 2 no ar. Vocês escolheram ajudar  |
 | morfeu | 1 |  | aracne | Modelo |
 | morfeu | 2 |  | zeuxis | Fronteira |
