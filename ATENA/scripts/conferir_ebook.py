@@ -27,6 +27,11 @@ O que confere:
   E10 link vazio reprova; link http (sem s) avisa
   E11 muletas de texto de máquina ("vale ressaltar", "no mundo atual"...) avisam
   E12 número ou "estudo" sem fonte por perto vira [CONFERIR] (aviso)
+  (v1.1, da revisão com a pesquisa de 30/12/2026)
+  E13 mito de aprendizagem no texto reprova (estilos VAK, pirâmide da aprendizagem, "atenção de 8 segundos")
+  E14 sigla sem o nome por extenso na primeira vez avisa (Lei 15.263/2025, art. 5, VIII; siglas que o leitor já
+      conhece vão no cabeçalho: "siglas: MEI, DAS")
+  E15 voz passiva em mais de 15% das frases avisa (Lei 15.263/2025, art. 5, XII; ISO 24495-1:2023)
 
 Nota: 100 - 12 por falha - 3 por aviso (mínimo 0). Pronto para montar = 0 falhas.
 """
@@ -36,7 +41,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _atena import flesch, frases, palavras, sem_acento, minutos_de_leitura  # noqa: E402
+from _atena import (flesch, frases, palavras, sem_acento, minutos_de_leitura, achar_mitos,  # noqa: E402
+                    frases_passivas, siglas_sem_explicacao)
 
 PARTES = {
     "fecho": ("em uma frase", "resumo", "o que fica", "para lembrar", "recapitulando"),
@@ -242,6 +248,25 @@ def conferir(texto, tipo=None, alvo_flesch=50):
         A("E12", f"{sem_fonte} parágrafo(s) com número, preço ou 'estudo' sem fonte por perto: ponha a fonte "
                  f"ou [CONFERIR]")
 
+    # E13 mitos
+    corrido = "\n".join(todo_texto)
+    for trecho, msg in achar_mitos(corrido):
+        F("E13", f"mito de aprendizagem ('{trecho}'): {msg}")
+
+    # E14 siglas
+    conhecidas = [x.strip() for x in str(meta.get("siglas", "")).split(",") if x.strip()]
+    faltam = siglas_sem_explicacao(corrido, conhecidas)
+    if faltam:
+        A("E14", f"sigla sem o nome por extenso na primeira vez: {', '.join(faltam[:10])} (escreva 'nome (SIGLA)' "
+                 f"ou ponha no cabeçalho 'siglas:' as que o leitor já conhece)")
+
+    # E15 voz passiva
+    todas = frases(corrido)
+    passivas = frases_passivas(corrido)
+    if len(passivas) >= 2 and todas and len(passivas) / len(todas) > 0.15:
+        A("E15", f"{len(passivas)} de {len(todas)} frases na voz passiva ({len(passivas) / len(todas):.0%}): diga "
+                 f"quem faz ('você paga o DAS', não 'o DAS é pago'). Ex.: '{passivas[0][:60]}'")
+
     # E7 isca
     total_min = minutos_de_leitura(total_palavras)
     if tipo == "isca" and total_min > 30:
@@ -269,6 +294,7 @@ def imprimir(r):
 BOM = """---
 titulo: Teste
 tipo: isca
+siglas: MEI
 ---
 # Primeira nota sem medo
 
@@ -328,6 +354,13 @@ def testar():
                "caracteriza procedimentos interdisciplinares institucionalizados. ")
     caso("texto muito difícil reprova", BOM.replace("Acontece com muita gente.", dificil * 3), "E2")
     caso("isca longa avisa", BOM.replace("Acontece com muita gente.", ("Você lê. " * 3500)), "E7", False)
+    caso("mito reprova", BOM.replace("Acontece com muita gente.", "Cada estilo de aprendizagem pede um formato."),
+         "E13")
+    caso("sigla sem nome avisa", BOM.replace("Acontece com muita gente.", "Pague o DAS todo mês."), "E14", False)
+    caso("sigla explicada passa", BOM.replace("Acontece com muita gente.",
+                                              "Pague o DAS (Documento de Arrecadação do Simples) todo mês."), None)
+    caso("voz passiva avisa", BOM.replace("Acontece com muita gente.",
+                                          "A nota foi emitida. O valor foi pago. O imposto é calculado."), "E15", False)
     ok = 0
     for nome, achou, r in casos:
         print(("ok   " if achou else "FALHOU"), nome, "" if achou else f"-> {r['falhas']} {r['avisos']}")

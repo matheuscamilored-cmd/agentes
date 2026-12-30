@@ -1,0 +1,6 @@
+ATENA · conferir_curso · Abrir MEI sem contador (desenho da v1.1)
+nota 94/100 · 0 falha(s) · 2 aviso(s) · PRONTO PARA GRAVAR
+  aviso  [C18] análise de tarefa em rascunho: falta conferir os passos, as decisões e os erros com quem faz bem
+  aviso  [C19] teste com gente planejado e ainda não feito: grave só a aula 1 até passar pelas 3 a 5 pessoas
+  · objetivos por nível de Bloom: lembrar 1, aplicar 5, avaliar 1
+  · duração somada: 50 min em 10 aulas e 4 módulos

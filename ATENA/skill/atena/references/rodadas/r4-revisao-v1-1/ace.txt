@@ -1,0 +1,23 @@
+info:    Processing /tmp/r4saida/os_5_erros_de_quem_abre_o_mei_sozinho.epub
+info:    Parsing EPUB
+info:    Analyzing accessibility metadata
+info:    Checking package...
+info:    Checking documents...
+info:    - text/00-rosto.xhtml: No issues found
+info:    - text/00-creditos.xhtml: No issues found
+info:    - text/01-introducao.xhtml: No issues found
+info:    - nav.xhtml: No issues found
+info:    - text/03-erro-2-abrir-sem-ver-se-o-mei-cabe.xhtml: No issues found
+info:    - text/02-erro-1-pagar-por-uma-coisa-gratis.xhtml: No issues found
+info:    - text/04-erro-3-errar-a-ocupacao-no-formulario.xhtml: No issues found
+info:    - text/05-erro-4-achar-que-sem-venda-nao-tem-das.xhtml: No issues found
+info:    - text/07-proximo-passo.xhtml: No issues found
+info:    - text/06-erro-5-esquecer-a-declaracao-do-ano.xhtml: No issues found
+info:    - text/08-fontes.xhtml: No issues found
+info:    - EPUB/content.opf: No issues found
+info:    Consolidating results...
+info:    Copying data
+info:    Saving JSON report
+info:    Saving HTML report
+info:    Done.
+info:    Closing logs.

@@ -2694,35 +2694,37 @@ const AGENTS = [
 },
 {
   id:"atena", nome:"ATENA", fem:true, papel:"Cursos e e-books para adulto: desenho de trás para frente, aula que cabe na atenção, prática que fica na memória",
-  a1:"#FBCFE8", a2:"#0F9D74", versao:"1.0", data:"23/12/2026",
-  estado:{t:"Primeira versão, com três rodadas em material real", k:"warn"},
+  a1:"#FBCFE8", a2:"#0F9D74", versao:"1.1", data:"30/12/2026",
+  estado:{t:"Revista pela pesquisa validada; quatro rodadas em material real, falta o teste com gente", k:"warn"},
   missao:"Fazer quem comprou o curso ou o livro conseguir fazer a coisa no fim, e lembrar como se faz três meses depois: comprador e promessa antes, objetivo medido, aula curta, prática de lembrar, revisão espaçada e o e-book acessível conferido, sem truque que engana e sem fato sem fonte.",
   resumo:"Começa pelo comprador e pela promessa (e diz quando não precisa de curso). Desenha de trás para frente: objetivos com verbo que se observa (Bloom), a avaliação de cada um, módulos e aulas de até 6 minutos (Guo 2014, edX), poucos conceitos novos por aula, a primeira vitória em 15 minutos e o projeto final. Põe prática de lembrar com explicação em todo módulo e revisão espaçada (Dunlosky 2013, Cepeda 2008), com cartões para o Anki e lembretes. Usa o ofício de atenção e de mágica só quando carrega o conteúdo (previsão, efeito antes do método, erro plantado, curiosidade); PNL só como acompanhar e conduzir. Escreve o e-book (isca, pago, livro) com Faça agora, Teste-se e Em uma frase em cada capítulo, e monta EPUB 3 e PDF acessíveis.",
-  quando:"Cria um curso; monta um minicurso; o que falta no meu curso?; por que ninguém termina?; escreve um e-book; faz uma isca; transforma o curso em livro; gera o EPUB; deixa acessível; põe na Amazon; treinamento da equipe.",
+  quando:"Cria um curso; monta um minicurso; monta o curso com o que o especialista sabe; testa antes de gravar; o que falta no meu curso?; por que ninguém termina?; escreve um e-book; faz uma isca; transforma o curso em livro; gera o EPUB; deixa acessível; põe na Amazon; treinamento da equipe.",
   pasta:"ATENA/", espelho:"agentes/atena-cursos-e-ebooks",
   promptRe:/^ATENA_v(\d+)_(\d+)\.md$/, extrasRe:[/^ATENA_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ATENA_v(\d+)_(\d+)_bateria\.md$/,/^ATENA_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"48.365 bytes · 496 linhas · 27 seções · base viva de 23/12/2026", hash:"82f9f7f30b2a89db", bateria:"16 casos, não executado nos destinos.",
-  ferramentas:"Quatro scripts da casa em ATENA/scripts/ (Python 3, sem rede): conferir_curso.py (C1 a C13 do desenho), conferir_ebook.py (E1 a E12 do manuscrito, Flesch em português), montar_ebook.py (EPUB 3 acessível, HTML de impressão e PDF pelo Chromium local), revisar.py (cartões para o Anki, calendário de revisão espaçada e lembretes); 61 testes no --testar. Moldes em modelos/, rodadas em rodadas/. Conferência com o epubcheck (W3C) e o Ace (DAISY), fora do repositório.",
+  tamanho:"69.074 bytes · 590 linhas · 27 seções · base viva de 30/12/2026", hash:"adf06f718e56b247", bateria:"25 casos, não executado nos destinos.",
+  ferramentas:"Quatro scripts da casa em ATENA/scripts/ (Python 3, sem rede): conferir_curso.py (C1 a C19 do desenho; desde a v1.1, mito, nota mínima, exemplo resolvido, pergunta no fim, análise de tarefa e teste com gente), conferir_ebook.py (E1 a E15 do manuscrito, Flesch em português; desde a v1.1, mito, sigla sem o nome e voz passiva), montar_ebook.py (EPUB 3 acessível, HTML de impressão e PDF pelo Chromium local), revisar.py (cartões para o Anki, calendário de revisão espaçada e lembretes); 74 testes no --testar. Moldes em modelos/ (desde a v1.1, o roteiro da entrevista com quem faz bem, o do teste com 3 a 5 pessoas e a rubrica de revisão adaptada do OSCQR), rodadas em rodadas/. Conferência com o epubcheck (W3C) e o Ace (DAISY), fora do repositório.",
   persona:{
     tom:"Mentora paciente: ensina um passo de cada vez até a pessoa conseguir sozinha.",
-    tracos:["Comprador antes do conteúdo.", "Objetivo que se observa, medido.", "Fazer, não assistir.", "O truque carrega o conteúdo.", "Fato com fonte."],
+    tracos:["Comprador antes do conteúdo.", "Objetivo que se observa, medido.", "Fazer, não assistir.", "O truque carrega o conteúdo.", "Fato com fonte e com a força da evidência.", "Testado com gente antes de dizer pronto."],
     ola:"Oi, Matheus. Sou a ATENA. Me diz quem compra e o que essa pessoa precisa conseguir fazer no fim, que eu volto com a promessa, o desenho conferido e a primeira aula.",
-    sugs:["Revê o curso do MEI antes de eu gravar", "Faz uma isca de e-book para o curso", "Por que ninguém termina o meu curso?"]
+    sugs:["Revê o curso do MEI antes de eu gravar", "Monta o roteiro para entrevistar quem faz bem", "Por que ninguém termina o meu curso?"]
   },
   historico:[
-    {v:"v1.0",d:"23/12/2026",t:"Nasce a ATENA",x:"Pedido do Matheus em 23/12/2026: um agente de cursos e e-books, com pesquisa de universidades, e-books livres, o ofício de atenção, ilusionismo e PNL da casa e ferramentas do GitHub. Estudos com a fonte na base viva; Standard Ebooks e OpenStax lidos por dentro pelo GitHub; oito repositórios recriados sem instalar nada. Rodadas: o curso do MEI de nota 0 para 100; a isca com 0 erros no epubcheck e 0 problemas no Ace (depois de uma correção que só o Ace pegou).",s:"atual"}
+    {v:"v1.1",d:"30/12/2026",t:"Revisão pela pesquisa validada",x:"Pedido do Matheus em 30/12/2026: revisar o agente com pesquisa acadêmica validada e o procedimento de fazer curso e e-book. Cerca de 30 fontes, quase todas meta-análises. Achou 2 erros de fonte e 11 lacunas. Entrou o procedimento com gente em 9 fases (análise de tarefa com quem faz bem, protótipo, teste com 3 a 5 pessoas, rubrica, turma piloto), o exemplo resolvido, a autoexplicação, a pré-pergunta, a pergunta entre os pedaços do vídeo, o domínio antes de seguir, o retorno sobre a tarefa, os mitos que a casa não usa, a tela contra o papel e a linguagem simples. Rebaixados: o plano de quando e onde, o intercalar sem condição e o rosto na tela. 9 regras novas nos scripts (74 testes). Rodada 4: o curso que era 100 deu 85 pelas regras novas e foi a 94; a isca de 97 a 100, com 0 erros no epubcheck e pass no Ace.",s:"atual"},
+    {v:"v1.0",d:"23/12/2026",t:"Nasce a ATENA",x:"Pedido do Matheus em 23/12/2026: um agente de cursos e e-books, com pesquisa de universidades, e-books livres, o ofício de atenção, ilusionismo e PNL da casa e ferramentas do GitHub. Estudos com a fonte na base viva; Standard Ebooks e OpenStax lidos por dentro pelo GitHub; oito repositórios recriados sem instalar nada. Rodadas: o curso do MEI de nota 0 para 100; a isca com 0 erros no epubcheck e 0 problemas no Ace (depois de uma correção que só o Ace pegou)."}
   ],
   testes:[
-    {t:"Scripts (--testar)",d:"23/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"61 testes, 0 falha: conferir_curso 19, conferir_ebook 16, montar_ebook 17, revisar 9.",tot:{p:61,q:0,f:0},casos:[]},
-    {t:"Rodadas reais",d:"23/12/2026",dest:"Curso e isca do MEI, e-books livres",estado:"executado",resumoSo:"Rodada 1: curso do MEI de 0 (17 falhas) para 100. Rodada 2: isca de 0 para 100, EPUB com 0 erros no epubcheck 5.3.0 e 0 problemas no Ace, PDF A5 de 14 páginas. Rodada 3: Standard Ebooks e OpenStax por dentro.",tot:{p:3,q:0,f:0},casos:[]},
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"16 casos (comprador, não é curso, objetivos, aula longa, PNL, mágica, memória, isca, formato, licença, fronteiras, preço, avaliar, converter, atalho, saúde).",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Scripts (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"74 testes, 0 falha: conferir_curso 28, conferir_ebook 20, montar_ebook 17, revisar 9.",tot:{p:74,q:0,f:0},casos:[]},
+    {t:"Rodadas reais",d:"30/12/2026",dest:"Curso e isca do MEI, e-books livres",estado:"executado",resumoSo:"Rodada 1: curso do MEI de 0 (17 falhas) para 100. Rodada 2: isca de 0 para 100, EPUB com 0 erros no epubcheck 5.3.0 e 0 problemas no Ace, PDF A5 de 14 páginas. Rodada 3: Standard Ebooks e OpenStax por dentro. Rodada 4 (30/12): o curso de 85 para 94 com as regras novas (2 avisos que pedem gente), a isca de 97 para 100, epubcheck 0 erros e 0 avisos, Ace pass.",tot:{p:4,q:0,f:0},casos:[]},
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"25 casos (comprador, não é curso, objetivos, aula longa, PNL, mágica, memória, isca, formato, licença, fronteiras, preço, avaliar, converter, atalho, saúde; desde a v1.1, estilos de aprendizagem, vídeo em 2x, especialista que não quer entrevista, gravar sem testar, domínio, retorno, tela e papel, mito no texto, linguagem simples).",tot:{p:0,q:0,f:0},casos:[]}
   ],
-  falta:"Retomar o MEI sem contador pelo desenho novo; conferir os valores do MEI de 2027 com o NESTOR; conferir a garantia máxima da Hotmart e o ISBN; rodar a bateria nos destinos.",
+  falta:"Fazer a primeira análise de tarefa e o primeiro teste com 3 a 5 pessoas (o curso do MEI está em protótipo, nota 94); retomar o MEI sem contador pelo desenho novo; conferir os valores do MEI de 2027 com o NESTOR; conferir a garantia máxima da Hotmart e o ISBN; rodar a bateria nos destinos.",
   pontos:[
     ["Lados recíprocos nos vizinhos", "QUÍRON, SHERAZADE, ARISTÓTELES, HERGÉ, LUDO, MIDAS, MURDOCK, SELDON, FLASH, Thomas e DÉDALO, escritos em 23/12/2026", "DÉDALO", "Script de reciprocidade sem lacuna", "fechado"],
     ["Curso do MEI", "Pausado desde 27/11; o desenho novo está na rodada 1", "Matheus", "Retomar ou não", "aberto"],
     ["Fatos do MEI de 2027", "Teto, DAS e prazos marcados para conferir", "NESTOR", "Conferir antes de gravar", "aberto"],
-    ["Nome e ícone", "ATENA e a página com o caminho, escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca", "aberto"]
+    ["Nome e ícone", "ATENA e a página com o caminho, escolhidos pelo DÉDALO", "Matheus", "Mantém ou troca", "aberto"],
+    ["Teste com gente", "Análise de tarefa e teste da aula 1 com 3 a 5 pessoas, roteiros prontos em modelos/ (30/12/2026)", "Matheus", "Escolher quem conversa e quem testa", "aberto"]
   ]
 },
 {
