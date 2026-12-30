@@ -84,7 +84,19 @@ estável usada de memória, sem reler nesta rodada; **[CONFERIR]** regra que mud
 - **Behance (imobiliária):** letra de vitrine enorme e fina sobre foto, contador "03/09", tira de miniaturas, abas por
   ambiente, palavra gigante em contorno atrás. [LIDO]
 
-## H. Origem e créditos
+## H. Imagem da cena (acrescentado na v1.1, 30/12/2026)
+
+| Fato | Detalhe | Etiqueta |
+| :-- | :-- | :-- |
+| GPT do Matheus no Chrome | Onze fotos numa tarde, uma por vez, sem cobrança por imagem; a mesma conversa mantém loja e pessoa iguais | [LIDO] (rodada 7) |
+| Ponte GPT (Codex no PC) | Sem cobrança por imagem; para em 90% do limite e não compra crédito; PC ligado | [LIDO] |
+| Limite de imagens do plano grátis | Muda sem aviso | [CONFERIR] no dia |
+| Depth Anything V2 Small | Mapa de profundidade, Apache-2.0, ONNX de 99 MB | [LIDO] |
+| Depth Anything V2 Base e Large | CC BY-NC 4.0: não entram em trabalho pago | [LIDO] |
+| Peso na página | Foto de cena em WebP de 130 a 210 KB; mapa de 4 a 9 KB; sequência de 47 quadros, 1,1 MB | [LIDO] (rodadas 6 e 7) |
+| Roda do mouse | Cada giro anda uns 100 px de uma vez: efeito colado nela dá tranco | [LIDO] (rodada 7) |
+
+## I. Origem e créditos
 
 - Formato DESIGN.md: `google-labs-code/design.md` (Apache-2.0); o `design_md.py` é recriação da casa (nenhum código
   copiado), com a mistura de transparência que o oficial não faz.

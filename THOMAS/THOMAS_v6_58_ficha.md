@@ -1,34 +1,60 @@
 # THOMAS v6.58 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo. O que valia na v6.56 continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.57 copiada inteira, mais esta seção 0 do topo.
 
-## 0. O que mudou da v6.56 para a v6.58 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v6.57 para a v6.58 (2026-12-30)
 
-**Pedido.** O Matheus pediu em 30/12/2026: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* "Aqui" é o projeto das lojas da Shopee (13/10 a 30/12/2026): foram relidas as notas e as conversas do projeto e comparadas com o que cada agente já dizia; entrou só o que faltava.
+**Pedido.** O Matheus, no projeto Tabelas Dinâmicas: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3, nota de calibragem e rodapé | Versão 6.58. |
-| 8 | Pontos 11 (arquivo em partes), 12 (fonte nova não refaz as outras) e 13 (conta não encontrada). |
-| 21 | Item 9: uma mudança de cada vez em produção, medida. |
-| 25 | Item 47. |
+| Linha 3, nota de calibragem, rodapé | Versão 6.58. |
+| 22 | Parágrafo novo: com o MIDAS (`orcamento.py` e a revisão de segurança). |
 | 38 | Linha da v6.58. |
-| Biblioteca 36.2 | Quatro causas confirmadas: soma acima de 4,5 MB, versão que olhava tudo, "R$29,69" sem espaço, cabeçalho que muda de linha. |
-| Biblioteca 36.4 | "Envio em partes" e "Leitor local só leitura". |
-| Biblioteca 36.5 | Pendências da Central em 30/12/2026. |
+| 39 | Uma frase na linha do MIDAS. |
+| Biblioteca 36.1 | O projeto Tabelas Dinâmicas. |
+| Biblioteca 36.2 | Grupo novo: documentos, arquivos e tabelas de fornecedor (cinco causas, duas delas erro meu). |
+| Biblioteca 36.4 | Cinco padrões: PDF pela impressão do próprio sistema, tabela de fornecedor que vira dado, cruzamento de códigos, consulta de CNPJ, entrega de PDF. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_56_unificado.md THOMAS/THOMAS_v6_58_unificado.md`: só o cabeçalho e o rodapé (o número da versão) saiu; o resto da versão anterior está inteiro. `DEDALO/scripts/reciprocidade.py`: 0 lacunas (nenhuma fronteira mudou nesta versão). Nenhum dado de comprador, chave, senha, CNPJ ou faturamento entrou.
+**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (415168 bytes, 1565 linhas, SHA-256 `f2a38da5263b328d`) e `THOMAS_v6_58_biblioteca.md` (178433 bytes, 607 linhas, SHA-256 `8993ff3243968c5c`), feitos a partir da v6.57; nada apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (413458 bytes, 1553 linhas, SHA-256 `975c9fca81069343`), feita a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, 1542 linhas, SHA-256 `f6837dc793623f8d`); a ficha (esta); a skill regerada. Biblioteca `THOMAS/THOMAS_v6_58_biblioteca.md` (176556 bytes, 597 linhas, SHA-256 `cf8b3fd16271bd51`), a partir da v6.56. Bateria sem mudança.
-
-**Estado.** Estável, não validada (a bateria não rodou de novo; as regras vêm do uso real, com a força dita em cada uma).
-
-**Ciclo desta versão (DÉDALO 15.3).**
-- *Hipótese desta versão:* com o limite único, a versão por fonte e a publicação uma por vez, a próxima plataforma nova entra sem derrubar tela e sem precisar voltar versão.
-- *Como vamos saber:* a próxima fonte nova na Central de Lojas e o número de voltas de versão em janeiro/2027.
+- *Hipótese desta versão:* o próximo documento ou tabela de fornecedor sai pelo caminho já provado, sem redescobrir layout, download nem consulta de CNPJ.
+- *Como vamos saber:* no próximo pedido desses, em qualquer projeto.
 - *Resultado:* sem dado ainda (30/12/2026).
 
-**Pontos novos em aberto.** (1) O leitor das impressoras nunca rodou no PC da fábrica. (2) Next.js 16.4.5 ou mais novo na Central.
+**Estado.** Estável, não validada (biblioteca e fronteira; a bateria não rodou de novo).
+
+---
+
+# THOMAS v6.57 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v6.57 (2026-12-30).** É a ficha da v6.56 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v6.56 para a v6.57 (2026-12-30), manifesto e pontos
+
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 6.57 e a nota de 30/12/2026. |
+| 8 | Hospedagem para cliente leigo que vai vender pela página; registro.br. |
+| 14 | Venda em plataforma de fora com acesso no site próprio (Hotmart); página-modelo que o cliente edita. |
+| 38 | Linha da v6.57. |
+| Biblioteca | Só o número, para acompanhar. |
+
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_56_unificado.md THOMAS/THOMAS_v6_57_unificado.md`: nada apagado além da linha da versão e do rodapé.
+
+**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (413241 bytes, 1560 linhas, SHA-256 `3bce9c3459be4666`) e `THOMAS/THOMAS_v6_57_biblioteca.md` (173798 bytes, 591 linhas, SHA-256 `30588f45dfa1281e`), a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, SHA-256 `f6837dc793623f8d`).
+
+**Pontos em aberto.** Primeiro aviso de verdade da Hotmart; Cloudflare Drop com conta real e celular de verdade; varredura do HawkScan no site do Curso (sem chave).
+
+- *Hipótese desta versão:* o próximo site que vender por plataforma de fora nasce com a conta pelo aviso de compra e as devoluções tratadas.
+- *Como vamos saber:* na primeira venda de verdade do Curso.
+- *Resultado:* sem dado ainda.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
