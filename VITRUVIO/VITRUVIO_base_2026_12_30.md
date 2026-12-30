@@ -1,4 +1,8 @@
-# VITRÚVIO · Base viva de 10/11/2026
+# VITRÚVIO · Base viva de 30/12/2026
+
+> **O que mudou nesta base (30/12/2026):** é a de 10/11/2026 inteira, mais a **parte H** (aluguel, frete, defeito na compra, lava-louças, cadeira de alimentação, onde pesquisar bairro), do projeto Buscador de casa. O item **A2** (bandeira de novembro) venceu em 30/11/2026 e está `[VELHO]`. O resto não foi reconferido e segue com a data que tinha.
+
+## Texto da base de 10/11/2026
 
 Arquivo `VITRUVIO_base_2026_11_10.md`: a **primeira base** do VITRÚVIO, feita pelo DÉDALO v1.24 na criação do agente (prompt `VITRUVIO_v1_0.md`, seções 7.1 e 28), com a pesquisa de 10/11/2026 (o que cada página aberta disse, com a data, está na parte F).
 
@@ -17,7 +21,7 @@ Arquivo `VITRUVIO_base_2026_11_10.md`: a **primeira base** do VITRÚVIO, feita p
 | id | Fato | Fonte | Força | Conferido | Reconferir até |
 | :- | :- | :- | :- | :- | :- |
 | A1 | **Tarifa média residencial do Brasil, sem impostos:** a ANEEL estimou **R$ 0,851/kWh para dezembro de 2026** (era R$ 0,786 em dezembro de 2025), alta média de **8,6%** em 2026, com alívio de até 5,8% no Norte e no Nordeste. A tarifa da conta é maior: entram ICMS, PIS/Cofins, bandeira e iluminação pública | Movimento Econômico, 12/06/2026, citando o infoTARIFA nº 5 da ANEEL | [SECUNDÁRIA] | 10/11/2026 | 08/02/2027 |
-| A2 | **Bandeira de novembro de 2026: verde**, o segundo mês seguido. Na amarela, o acréscimo é de **R$ 1,885 a cada 100 kWh** | Economic News Brasil, 31/10/2026 | [SECUNDÁRIA] | 10/11/2026 | 30/11/2026 (muda todo mês) |
+| A2 | `[VELHO]` **Bandeira de novembro de 2026: verde**, o segundo mês seguido. Na amarela, o acréscimo é de **R$ 1,885 a cada 100 kWh** | Economic News Brasil, 31/10/2026 | [SECUNDÁRIA] | 10/11/2026 | 30/11/2026 (muda todo mês) |
 | A3 | **Tarifa de verdade da casa** = valor total da conta ÷ kWh consumidos no mês (já com impostos, bandeira e iluminação pública). É ela que entra no script; sem a conta, o script usa R$ 1,00/kWh marcado como estimativa (A1 mais impostos de uns 20 a 30%, conforme o estado) | Conta (prompt, seção 14.1) | [ESTIMATIVA] | 10/11/2026 | 08/02/2027 |
 | A4 | **Energia solar, Lei 14.300 (Fio B):** quem pede ligação depois de 07/01/2023 paga uma parte crescente do "Fio B" sobre a energia que injeta na rede: **15% em 2023, 30% em 2024, 45% em 2025 e 60% em 2026**; depois de 2029 a regra ainda não foi definida. Sistemas homologados até 07/01/2023 ficam isentos até 2045. Por isso a conta de luz **não zera** com placa solar | Canal Solar, publicado 02/01/2026, atualizado 30/09/2026 | [SECUNDÁRIA] | 10/11/2026 | 08/02/2027 |
 | A5 | **Consumo de um aparelho:** kWh/mês = potência (W) × horas por dia × dias ÷ 1000. Chuveiro de 5.500 W, 40 minutos por dia, 30 dias = 110 kWh/mês (conta do script) | Física; o script confere | [OFICIAL] (conta) | 10/11/2026 | — |
@@ -139,6 +143,7 @@ Arquivo `VITRUVIO_base_2026_11_10.md`: a **primeira base** do VITRÚVIO, feita p
 
 | Data | O que mudou | Quem |
 | :- | :- | :- |
+| 30/12/2026 | Parte H nova; A2 marcado `[VELHO]`; prompt v1.1 | Sessão do projeto Buscador de casa |
 | 10/11/2026 | Primeira base, com o prompt v1.0; a parte E5 (Feng Shui) entrou no mesmo dia, a pedido do Matheus | DÉDALO v1.24 |
 
 ## G. O QUE O SCRIPT LÊ (JSON)
@@ -148,7 +153,7 @@ Os padrões de `VITRUVIO/scripts/calcular_casa.py` (seção 20 do prompt). Quem 
 <!-- JSON_VITRUVIO_INICIO -->
 ```json
 {
-  "base_data": "2026-11-10",
+  "base_data": "2026-12-30",
   "tarifa_kwh": 1.00,
   "tarifa_nota": "estimativa: média nacional sem impostos perto de R$ 0,85/kWh (ANEEL, dez/2026) mais impostos e bandeira; use o total da conta dividido pelos kWh do mês",
   "btu": {"por_m2": 600, "por_pessoa_extra": 600, "por_aparelho": 600, "sol_fator": 0.15,
@@ -169,3 +174,55 @@ Os padrões de `VITRUVIO/scripts/calcular_casa.py` (seção 20 do prompt). Quem 
 }
 ```
 <!-- JSON_VITRUVIO_FIM -->
+
+## H. ONDE MORAR, ALUGUEL, MUDANÇA E COMPRA (nova em 30/12/2026)
+
+### H1. Aluguel residencial (Lei 8.245/1991, texto compilado do Planalto, aberto em 30/12/2026)
+
+| id | Fato | Fonte | Força | Conferido | Reconferir até |
+| :- | :- | :- | :- | :- | :- |
+| H1.1 | Garantias: caução, fiador, seguro-fiança ou cessão de quotas de fundo; **mais de uma no mesmo contrato é nula** | Art. 37 e parágrafo único | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H1.2 | Caução em dinheiro: **até 3 meses de aluguel**, em caderneta de poupança; o rendimento é do inquilino | Art. 38, § 2º | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H1.3 | Aluguel antecipado só na temporada e no contrato **sem nenhuma garantia** (até o sexto dia útil do mês que começa) | Arts. 20 e 42 | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H1.4 | Cobrar além do aluguel e encargos, exigir mais de uma garantia ou cobrar adiantado fora do H1.3 é contravenção | Art. 43 | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H1.5 | São do proprietário: taxa de administração e intermediação, com a consulta de cadastro; impostos e seguro contra fogo, **salvo se o contrato disser o contrário**; despesa extraordinária de condomínio. Condomínio comum, luz, água e gás são do inquilino | Arts. 22 e 23 | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H1.6 | O inquilino pode sair antes do prazo pagando a multa **proporcional** ao tempo que falta; mudança de cidade pelo empregador, com aviso escrito de 30 dias, dispensa a multa | Art. 4º | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+
+### H2. Frete de mudança (estimativa da casa para uma casa de 2 a 3 quartos, caminhão baú 3/4 e 2 ajudantes, sem embalar; outubro e novembro de 2026)
+
+| id | Distância | Faixa | Força | Reconferir até |
+| :- | :- | :- | :- | :- |
+| H2.1 | Até cerca de 100 km | R$ 900 a 2.500 (carreto); R$ 1.800 a 3.500 (empresa, com embalagem de móveis, montagem e seguro) | [NÃO CONFIRMADO] | 30/01/2027 |
+| H2.2 | 130 a 150 km | R$ 1.800 a 3.500 | [NÃO CONFIRMADO] | 30/01/2027 |
+| H2.3 | 300 a 500 km | R$ 3.000 a 6.000 | [NÃO CONFIRMADO] | 30/01/2027 |
+| H2.4 | Mais de 1.000 km | R$ 6.000 a 10.000 ou mais | [NÃO CONFIRMADO] | 30/01/2027 |
+
+Nenhuma dessas faixas foi confirmada com orçamento fechado: servem para reservar dinheiro, e o orçamento com a lista de itens vence.
+
+### H3. Compra com defeito (Código de Defesa do Consumidor, texto compilado do Planalto, aberto em 30/12/2026)
+
+| id | Fato | Fonte | Força | Conferido | Reconferir até |
+| :- | :- | :- | :- | :- | :- |
+| H3.1 | Compra fora da loja física (internet): **7 dias** para desistir, contados da assinatura ou do **recebimento**, com devolução do que foi pago | Art. 49 | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H3.2 | Defeito: o fornecedor tem até **30 dias** para resolver; depois, o consumidor escolhe troca, dinheiro de volta ou abatimento. Escolha imediata se o produto é essencial ou se trocar a peça compromete o produto | Art. 18, §§ 1º e 3º | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+| H3.3 | Prazo para reclamar de defeito em produto durável: **90 dias** da entrega; no defeito oculto, de quando ele aparece | Art. 26 | [OFICIAL] | 30/12/2026 | 30/12/2027 |
+
+### H4. Lava-louças de 8 serviços: um manual lido como exemplo (Brastemp BLF08, versão digital, 30/12/2026)
+
+Vale para aquele modelo; em outro, abra o manual dele. `[SECUNDÁRIA]` (fabricante). Tomada de 20 A, três pinos, aterrada, com circuito e disjuntor só dela; **extensão, T, benjamim e adaptador proibidos**; não é bivolt; torneira com rosca de 3/4"; pressão de 20 a 800 kPa; cano de saída com pelo menos 5 cm de diâmetro e a ponta da mangueira a **no máximo 19 cm** de altura, senão a água usada volta. O manual não diz o comprimento da mangueira nem do cabo e não traz tabela de luzes: as duas coisas se perguntam à assistência **antes** de comprar. A altura da saída muda de modelo para modelo, e alguns pedem altura mínima.
+
+### H5. Cadeira de alimentação infantil
+
+Certificação e registro no Inmetro **obrigatórios** (Portaria 168/2021, em vigor desde 03/05/2021; carga de referência de 23 kg na cadeira alta e 15 kg na de encaixar na mesa). Fonte: ABCP Certificação, lida em 30/12/2026. `[SECUNDÁRIA]`; a portaria não foi aberta. Reconferir até 30/12/2027.
+
+### H6. Onde pesquisar cidade e bairro (o que abriu e o que não abriu entre outubro e dezembro de 2026, no ambiente de nuvem)
+
+| Para quê | Abriu | Não abriu (pedir à pessoa que abra; nunca contornar) |
+| :- | :- | :- |
+| Crime | crimebrasil.com.br, páginas de cidade e de bairro (dados da SSP) | ssp.sp.gov.br |
+| Anúncio | Listagens da OLX e da Mitula; sites das imobiliárias locais | ZAP, VivaReal, Imovelweb, página individual da OLX, Facebook (pede login) |
+| Escola | escol.as; QEdu só para número de matrículas | download.inep.gov.br; a nota do Ideb no QEdu |
+| Mapa e CEP | Endereço e coordenada citados em página pública | OpenStreetMap e Overpass, ViaCEP, BrasilAPI: a distância a pé fica `[MEDIR no mapa]` |
+| Alagamento | Imprensa local e site da prefeitura, com busca pelo nome da rua e do córrego | |
+
+Fontes desta parte: https://planalto.gov.br/ccivil_03/leis/L8245compilado.htm · https://planalto.gov.br/ccivil_03/leis/L8078compilado.htm · https://whirlpool.vteximg.com.br/arquivos/Brastemp_Lava_loucas_BLF08BS_Manual_Vers%C3%A3o_Digital.pdf · https://abcpcertificacao.com.br/blog/portaria-inmetro-168-2021-cadeiras-alimentacao-criancas/
