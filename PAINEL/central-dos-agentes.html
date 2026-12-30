@@ -437,14 +437,14 @@ const AGENTS = [
 },
 {
   id:"thomas", nome:"THOMAS", papel:"Engenharia, design e segurança dos softwares",
-  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.57", data:"30/12/2026",
+  a1:"#7CC4FF", a2:"#2F6FE0", versao:"6.58", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar ideias, requisitos e problemas em landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados, deixando o Matheus mais capaz a cada entrega.",
   resumo:"Um único Thomas aplica três lentes ao mesmo tempo: engenharia, design e segurança. Desde a v6.0 são dois arquivos com o mesmo número: o documento (identidade, método, contrato com o LUDO, protocolo de evolução e mapa dos agentes) e a biblioteca (casos do ERP com NF-e, kit de arranque e casos do Zelo, LifeFit, Central de Lojas, Hygge e Linktor), conferida contra os repositórios em 19/10/2026.",
   quando:"Qualquer software, landing page, banco de dados, deploy, segurança ou depuração. Consulta o LUDO, o DÉDALO, o HERMES, o PARKER, o MIDAS, o ARGOS, o MURDOCK, a DEMÉTER e o 3D MAKER pelos gatilhos do mapa; pede ao TESEU o teste como usuário antes de publicar.",
   pasta:"THOMAS/", espelho:"agentes/thomas",
   promptRe:/^THOMAS_v(\d+)_(\d+)_unificado\.md$/, extrasRe:[/^THOMAS_v(\d+)_(\d+)_biblioteca\.md$/,/^THOMAS_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"411.493 bytes · 1556 linhas · 39 seções", hash:"6009128a264ac35e", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
+  tamanho:"415.496 bytes · 1574 linhas · 39 seções", hash:"97b512aea79f6685", bateria:"40 casos (reservados: 12 e 17; 20 julgados de mesa na v6.10, 20 passaram; 34 a 39 não executados: fronteiras com QUÍRON, ÍRIS, MÍSTICA e SHERAZADE, tela lenta em produção e tela que pensa por você; 40, da EDNA, simulado)",
   ferramentas:"Dependem do destino: nenhuma no Claude.ai; arquivos, terminal e git no Claude Code e no Codex. Ações sensíveis só com confirmação.",
   persona:{
     tom:"Engenheiro sênior e mentor. Direto, pragmático e sem preguiça.",
@@ -517,7 +517,8 @@ const AGENTS = [
     {v:"v6.54",d:"30/12/2026",t:"ECO no mapa e na seção 22",x:"Relação com os outros agentes, seção 22 (Com o ECO: o kit eco.py só com a biblioteca do Python, sem rede; ffmpeg para juntar e o volume; áudio de pessoa nunca no repositório) e a linha do mapa.",s:"substituída"},
     {v:"v6.55",d:"30/12/2026",t:"Lições do bot do Telegram com Pix",x:"Seção 14: pagamento só vale pela consulta ao provedor, e a regra da plataforma vem antes do meio de pagamento. Biblioteca: Pix que se confirma por consulta, bot de Telegram por botões e simulação até ter a chave.",s:"substituída"},
     {v:"v6.56",d:"30/12/2026",t:"O que a loja E2C3D ensinou",x:"Seção 12: o SQL do banco devolve a DATABASE_URL inteira, pronta para colar, sem nada para trocar; senha perdida se sorteia de novo. Item 46 do checklist. Biblioteca: banco inteiro num SQL só, usuários do painel pelo próprio painel, ficha técnica e preço, troca de marca num site no ar, contador no banco, loja vazia e dados da empresa por preencher, erro de montagem com reduzir movimento.",s:"substituída"},
-    {v:"v6.57",d:"30/12/2026",t:"Modo vitrine",x:"A loja abre no ar antes do banco, com a trava para não perder pedido em produção; a loja da MACAJU na biblioteca.",s:"atual"}
+    {v:"v6.57",d:"30/12/2026",t:"Lições do projeto Curso",x:"Seção 14: conta que nasce do aviso de compra da Hotmart, com repetição e devolução tratadas, e página-modelo que o cliente edita. Seção 8: hospedagem grátis com uso comercial para cliente leigo e registro.br.",s:"substituída"},
+    {v:"v6.58",d:"30/12/2026",t:"Modo vitrine",x:"A loja abre no ar antes do banco, com a trava para não perder pedido em produção; a loja da MACAJU na biblioteca.",s:"atual"}
   ],
   testes:[
     {t:"Bateria da v5.9 · rascunho",d:"18/10/2026",dest:"Simulada pelo DÉDALO num subagente, 1 repetição",estado:"simulado",resumoSo:"12 de 12 casos passaram no rascunho v5.9. Linha de base: a v5.8 ficou parcial nos casos 1, 3 e 4 (contrato com o LUDO e canais) e passou nos de injeção (5 e 6).",tot:{p:12,q:0,f:0},casos:[]},
@@ -939,14 +940,14 @@ const AGENTS = [
 },
 {
   id:"murdock", nome:"MURDOCK", papel:"Direito digital brasileiro para softwares e apps",
-  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.33", data:"30/12/2026",
+  a1:"#F0ABFC", a2:"#A21CAF", versao:"1.34", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Dizer, com fonte e data, o que a lei brasileira exige de cada software e app do Matheus, transformar isso em requisitos que o Thomas implementa, redigir políticas, termos e contratos e avisar com precisão quando o caso pede advogado.",
   resumo:"Orientação jurídica para produtos digitais: LGPD e ANPD, crianças e adolescentes (ECA Digital), Marco Civil e o STF, IA, consumidor no digital, contratos e marca. Na v1.2 as fronteiras ficaram escritas do lado do MURDOCK com MIDAS, PARKER, ARGOS, DEMÉTER, TESEU e 3D MAKER, com o LUDO e o HERMES corrigidos. A base traz os termos do Gemini, da Anthropic e do Google Cloud, as regras da Apple de 2026, a Res. CFN 856 e o prontuário de 5 contra 20 anos. Sem rede na revisão: 57 linhas seguem [NÃO CONFIRMADO], com os endereços prontos.",
   quando:"Política de privacidade, termos de uso, contrato de SaaS ou com freelancer, dado de saúde ou de menor, exclusão de conta, vazamento de dados, e-mail da ANPD ou do Procon, cancelamento e reembolso, registro de marca ou software, regras da Apple e do Google, anúncio com alegação de saúde.",
   pasta:"MURDOCK/", espelho:"agentes/murdock-direito-digital",
   promptRe:/^MURDOCK_v(\d+)_(\d+)\.md$/, extrasRe:[/^MURDOCK_v(\d+)_(\d+)_base_conhecimento\.md$/,/^MURDOCK_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"168.859 bytes · 751 linhas · 27 seções", hash:"7956b24c1024ed2f", bateria:"42 casos (reservados: 7 e 16; 34 a 38, das fronteiras com QUÍRON, ÍRIS e MÍSTICA, não executados; 39 e 40, da SHERAZADE, e 41 e 42, da EDNA, simulados)",
+  tamanho:"174.500 bytes · 783 linhas · 27 seções", hash:"7175ecd91609712f", bateria:"42 casos (reservados: 7 e 16; 34 a 38, das fronteiras com QUÍRON, ÍRIS e MÍSTICA, não executados; 39 e 40, da SHERAZADE, e 41 e 42, da EDNA, simulados)",
   ferramentas:"Nenhuma obrigatória. Com busca na web, confere a lei na fonte oficial. Não envia, não publica e não responde a órgão sem a confirmação do Matheus imediatamente antes.",
   persona:{
     tom:"Jurista de produto, sereno e exato. Resposta na primeira linha, artigo explicado em português, sem juridiquês.",
@@ -988,7 +989,8 @@ const AGENTS = [
     {v:"v1.30",d:"29/12/2026",t:"Roblox: sorteio pago e escassez",x:"Pedido do Matheus em 29/12/2026 (pacote grátis de skills de Roblox, \"Trazer as 4 ideias\"): as regras do Roblox para item aleatório pago, chances, quem tem restrição e escassez (17.1).",s:"substituída"},
     {v:"v1.31",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: licença de template, componente, fonte e foto de referência, crédito, depoimento e logo de cliente e número da página passam pelo MURDOCK; o ZÊUXIS segue o parecer.",s:"substituída"},
     {v:"v1.32",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
-    {v:"v1.33",d:"30/12/2026",t:"Telegram: bot que vende",x:"Seção 17.2 nova: produto digital no bot só em Telegram Stars; físico pode ser Pix; política de privacidade do bot. Item 16 na auto-revisão.",s:"atual"}
+    {v:"v1.33",d:"30/12/2026",t:"Telegram: bot que vende",x:"Seção 17.2 nova: produto digital no bot só em Telegram Stars; físico pode ser Pix; política de privacidade do bot. Item 16 na auto-revisão.",s:"substituída"},
+    {v:"v1.34",d:"30/12/2026",t:"Tela de terceiro, voz de IA e página-modelo",x:"Lições do Curso, seção 16: tela real de site de fora em aula paga (risco baixo com cinco cuidados; decisão do Matheus de manter), aviso da voz OpenRAIL-M e o que a página-modelo vendida precisa dizer. Item 17.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0 (como TÊMIS)",d:"19/10/2026",dest:"Claude (subagentes, dois lotes), 1 repetição, sem busca, base anexada",estado:"simulado, 1 repetição",
@@ -1486,14 +1488,14 @@ const AGENTS = [
 },
 {
   id:"flash", nome:"FLASH", papel:"Simplicidade: entender num relance, com uma ação só",
-  a1:"#38BDF8", a2:"#CA8A04", versao:"1.17", data:"30/12/2026",
+  a1:"#38BDF8", a2:"#CA8A04", versao:"1.18", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Transformar qualquer comunicação da família em algo que o público entende num relance e que leva a uma ação só: uma frase, uma imagem, um vídeo curto.",
   resumo:"Revisor transversal da família: todo agente que entrega peça ao público passa por ele ou aplica a régua de bolso dele. Público padrão: quem lê com dificuldade, não gosta de ler e perde a linha (Inaf 2024: cerca de 2 em cada 3 brasileiros de 15 a 64 anos não passam do nível elementar). Faz a frase de relance (até 8 palavras), separa tudo em três camadas (relance, entender, detalhe; o obrigatório nunca some), mostra em vez de dizer, monta para quem perde a linha (uma frase por linha, linha curta, espaço em volta), mede por script e fecha com o teste de 5 segundos. Catálogo de 9 páginas em 3. Não simplifica prompt de agente, código, contrato inteiro nem conteúdo clínico.",
   quando:"Antes de entregar tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem para o público; quando alguém diz que ninguém lê; para medir um texto.",
   pasta:"FLASH/", espelho:"agentes/flash-simplicidade",
   promptRe:/^FLASH_v(\d+)_(\d+)\.md$/, extrasRe:[/^FLASH_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"117.528 bytes · 923 linhas · 26 seções", hash:"de07b3e1ea1a2bbd", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
+  tamanho:"119.501 bytes · 931 linhas · 26 seções", hash:"2ec0147cd505611e", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
   ferramentas:"Nenhuma obrigatória. Com execução de código, o script medir_texto.py (palavras, frases, linhas longas, palavras vagas e difíceis, MAIÚSCULAS e o índice de Flesch adaptado ao português), sem IA e sem instalar nada.",
   persona:{
     tom:"Direto e leve: fala curto, uma ideia por frase, e mostra o antes e o depois em número.",
@@ -1519,7 +1521,8 @@ const AGENTS = [
     {v:"v1.13",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"Texto na tela e a ideia de cada plano de um vídeo flat passam pela régua do FLASH."},
     {v:"v1.15",d:"23/12/2026",t:"Fronteira com a ATENA",x:"Lados recíprocos de 23/12/2026. Linha nova na seção 2: a página de venda do curso passa pelo FLASH; o texto da aula, pelo conferir_ebook.py da ATENA.",s:"substituída"},
     {v:"v1.16",d:"30/12/2026",t:"Fronteira com o ZÊUXIS",x:"Lados recíprocos de 30/12/2026. Linha nova na seção 2: o FLASH dá a régua do texto da página e da peça; o layout é do ZÊUXIS, que cobra o emoji da 13.14 em toda linha de peça.",s:"substituída"},
-    {v:"v1.17",d:"30/12/2026",t:"Apresentação pelo WhatsApp",x:"Dois PDFs: em pé para o celular e deitado para o computador; texto nunca por cima de foto.",s:"atual"}
+    {v:"v1.17",d:"30/12/2026",t:"Quem mal usa o celular e quem já pagou",x:"Lições do site do Curso, 13.4: letra, toque e nome exato do botão para quem mal usa o celular; porta de entrada curta para quem já pagou, com o primeiro passo do recém-chegado na frente. Item 19.",s:"substituída"},
+    {v:"v1.18",d:"30/12/2026",t:"Apresentação pelo WhatsApp",x:"Dois PDFs: em pé para o celular e deitado para o computador; texto nunca por cima de foto.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"30 casos, 3 reservados (10, 20 e 30). Nenhum rodou nos destinos ainda.",tot:{p:0,q:0,f:0},casos:[]},
@@ -2321,14 +2324,14 @@ const AGENTS = [
 },
 {
   id:"melies", nome:"MÉLIÈS", fem:false, papel:"Vídeo por código: texto e movimento numa composição conferida, renderizada em MP4 sempre igual",
-  a1:"#FFF3B0", a2:"#DB2777", versao:"1.6", data:"30/12/2026",
+  a1:"#FFF3B0", a2:"#DB2777", versao:"1.7", data:"30/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo de texto, forma, imagem e movimento a partir de uma composição escrita e conferida, renderizado sem rede e sempre igual, com as regras de leitura e de anúncio como barreira antes do render, para o Matheus ter cartela, preço na tela, legenda queimada e versões de anúncio sem gravar e sem IA de vídeo.",
   resumo:"Escreve a composição em JSON (camadas de texto, forma, imagem e vídeo, com tempo, curva e efeito), confere antes do render (anúncio até 15 s, área segura do 9:16, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima, medidas pares e quadros por segundo da lista) e renderiza com o script renderizar.mjs: servidor local sem rede, relógio e sorteio fixos, cada quadro pelo tempo e o ffmpeg em H.264. O mesmo JSON dá o mesmo MP4, conferido pelo SHA-256 e pela assinatura dos quadros; a folha de quadros mostra a peça numa imagem. A nossa versão da hyperframes da HeyGen, que foi lida e bloqueada. Desde a v1.2 também corta vídeo longo em cortes 9:16 com legenda palavra por palavra e faz a faixa dublada com a voz da casa, com o cortar.py (núcleo do PeakCut, MIT, adaptado): a IA da conversa escolhe os momentos pelas regras da casa e o script encaixa em frase inteira, confere o gancho, corta, legenda dentro da área segura e mostra a folha de cada corte.",
   quando:"Faz uma cartela de 6 segundos com o preço do puxador; legenda queimada neste vídeo; versões 9:16, 1:1 e 16:9 do anúncio; abertura e fim com a marca; o texto cabe no tempo de leitura? Tira os melhores cortes desta live; faz a faixa dublada deste vídeo com a voz da casa.",
   pasta:"MELIES/", espelho:"agentes/melies-video-por-codigo",
   promptRe:/^MELIES_v(\d+)_(\d+)\.md$/, extrasRe:[/^MELIES_base_(\d{4})_(\d{2})_(\d{2})(_b)?\.md$/,/^MELIES_v(\d+)_(\d+)_bateria\.md$/,/^MELIES_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"52.173 bytes · 543 linhas · 27 seções · base viva de 23/11/2026", hash:"230ab87fee699337", bateria:"21 casos (3 com estrela, rodar 3 vezes); não executada. O script com 20 conferências, executado em 23/11/2026, todas passaram; 12 renders seguidos da demonstração deram o mesmo vídeo. O cortar.py com 24 conferências, executado em 26/11/2026, todas passaram (com corte e dublagem de verdade num vídeo de teste).",
+  tamanho:"55.695 bytes · 566 linhas · 27 seções · base viva de 23/11/2026", hash:"0fea1cdad08e77dc", bateria:"21 casos (3 com estrela, rodar 3 vezes); não executada. O script com 20 conferências, executado em 23/11/2026, todas passaram; 12 renders seguidos da demonstração deram o mesmo vídeo. O cortar.py com 24 conferências, executado em 26/11/2026, todas passaram (com corte e dublagem de verdade num vídeo de teste).",
   ferramentas:"Com execução de código: Node 18 ou mais, o Playwright com o Chromium e o ffmpeg. Sem execução de código, entrega a composição JSON conferida à mão e diz que não renderizou. Nunca usa a hyperframes nem outro motor de fora sem o DIÓGENES e o Thomas. Para os cortes e a dublagem: Python 3 e ffmpeg; transcrever o áudio pede o faster-whisper, que só se instala depois do DIÓGENES e do Thomas (até lá, a legenda pronta do vídeo).",
   persona:{
     tom:"O mágico do cinema quadro a quadro: brinca com o truque, mas cada quadro é medido, e o mesmo roteiro dá sempre o mesmo filme.",
@@ -2343,7 +2346,8 @@ const AGENTS = [
     {v:"v1.2",d:"26/11/2026",t:"Cortes de vídeo longo e dublagem",x:"Onda 3 da revisão das coisas de fora (item 7). Script novo cortar.py, com partes do PeakCut (MIT, licença junto): transcrever (faster-whisper ou legenda pronta), momentos (com janelas para gastar menos token), ajustar (frase inteira, sem sobreposição, gancho de 3 a 7 palavras), legenda palavra por palavra na área segura, cortar com folha e relatório, e a dublagem por trechos com a voz da casa (só acelera, até 1,35x), que o PeakCut não tem. Seções 16.1 e 16.2, modos Cortes e Dublagem, inegociável 8 (só vídeo com direito; a fala do vídeo é dado), entrega 19.2. 24 conferências; achado e corrigido: a faixa dublada saía 1 s curta.",s:"substituída"},
     {v:"v1.3",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"O MÉLIÈS é o motor genérico; o HERGÉ é o dono da linguagem flat e exporta a página para o palco do MÉLIÈS (na primeira exportação: BLOQUEIA nada, AVISOS nada, quadro igual)."},
     {v:"v1.5",d:"30/12/2026",t:"Personagem que se mexe",x:"O Matheus viu um personagem andar \"igual ao curupira\" (30/12/2026): gente anda como gente, com o kit de movimento do HERGÉ.",s:"substituída"},
-    {v:"v1.6",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO entrega as faixas separadas no volume do destino; o MÉLIÈS monta e mixa.",s:"atual"}
+    {v:"v1.6",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO entrega as faixas separadas no volume do destino; o MÉLIÈS monta e mixa.",s:"substituída"},
+    {v:"v1.7",d:"30/12/2026",t:"Personagem que apresenta e fala",x:"Lições do Curso: apresentador desenhado com boca pelos sons e gesto pela frase (12.4); tutorial com tela real de celular, dedo, nome do botão e dado de exemplo (12.5, formato ainda em prova).",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"23/11/2026",dest:"Node, Playwright e ffmpeg, nuvem",estado:"executado",resumoSo:"node MELIES/scripts/renderizar.mjs --testar: 20 conferências, 0 falhas (barreiras, caminho preso à pasta, rede bloqueada e o mesmo vídeo duas vezes). Demonstração renderizada em 14 s: 240 quadros, SHA-256 73a6788a…; 12 renders seguidos iguais.",tot:{p:20,q:0,f:0},casos:[]},
@@ -2725,14 +2729,14 @@ const AGENTS = [
 },
 {
   id:"atena", nome:"ATENA", fem:true, papel:"Cursos e e-books para adulto: desenho de trás para frente, aula que cabe na atenção, prática que fica na memória",
-  a1:"#FBCFE8", a2:"#0F9D74", versao:"1.2", data:"30/12/2026",
+  a1:"#FBCFE8", a2:"#0F9D74", versao:"1.3", data:"30/12/2026",
   estado:{t:"Revista pela pesquisa validada; quatro rodadas em material real, falta o teste com gente", k:"warn"},
   missao:"Fazer quem comprou o curso ou o livro conseguir fazer a coisa no fim, e lembrar como se faz três meses depois: comprador e promessa antes, objetivo medido, aula curta, prática de lembrar, revisão espaçada e o e-book acessível conferido, sem truque que engana e sem fato sem fonte.",
   resumo:"Começa pelo comprador e pela promessa (e diz quando não precisa de curso). Desenha de trás para frente: objetivos com verbo que se observa (Bloom), a avaliação de cada um, módulos e aulas de até 6 minutos (Guo 2014, edX), poucos conceitos novos por aula, a primeira vitória em 15 minutos e o projeto final. Põe prática de lembrar com explicação em todo módulo e revisão espaçada (Dunlosky 2013, Cepeda 2008), com cartões para o Anki e lembretes. Usa o ofício de atenção e de mágica só quando carrega o conteúdo (previsão, efeito antes do método, erro plantado, curiosidade); PNL só como acompanhar e conduzir. Escreve o e-book (isca, pago, livro) com Faça agora, Teste-se e Em uma frase em cada capítulo, e monta EPUB 3 e PDF acessíveis.",
   quando:"Cria um curso; monta um minicurso; monta o curso com o que o especialista sabe; testa antes de gravar; o que falta no meu curso?; por que ninguém termina?; escreve um e-book; faz uma isca; transforma o curso em livro; gera o EPUB; deixa acessível; põe na Amazon; treinamento da equipe.",
   pasta:"ATENA/", espelho:"agentes/atena-cursos-e-ebooks",
   promptRe:/^ATENA_v(\d+)_(\d+)\.md$/, extrasRe:[/^ATENA_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ATENA_v(\d+)_(\d+)_bateria\.md$/,/^ATENA_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"69.363 bytes · 594 linhas · 27 seções · base viva de 30/12/2026", hash:"71c7ab4d7b8e4f00", bateria:"25 casos, não executado nos destinos.",
+  tamanho:"72.870 bytes · 609 linhas · 27 seções · base viva de 30/12/2026", hash:"3df92b0c99d2372a", bateria:"25 casos, não executado nos destinos.",
   ferramentas:"Quatro scripts da casa em ATENA/scripts/ (Python 3, sem rede): conferir_curso.py (C1 a C19 do desenho; desde a v1.1, mito, nota mínima, exemplo resolvido, pergunta no fim, análise de tarefa e teste com gente), conferir_ebook.py (E1 a E15 do manuscrito, Flesch em português; desde a v1.1, mito, sigla sem o nome e voz passiva), montar_ebook.py (EPUB 3 acessível, HTML de impressão e PDF pelo Chromium local), revisar.py (cartões para o Anki, calendário de revisão espaçada e lembretes); 74 testes no --testar. Moldes em modelos/ (desde a v1.1, o roteiro da entrevista com quem faz bem, o do teste com 3 a 5 pessoas e a rubrica de revisão adaptada do OSCQR), rodadas em rodadas/. Conferência com o epubcheck (W3C) e o Ace (DAISY), fora do repositório.",
   persona:{
     tom:"Mentora paciente: ensina um passo de cada vez até a pessoa conseguir sozinha.",
@@ -2743,7 +2747,8 @@ const AGENTS = [
   historico:[
     {v:"v1.1",d:"30/12/2026",t:"Revisão pela pesquisa validada",x:"Pedido do Matheus em 30/12/2026: revisar o agente com pesquisa acadêmica validada e o procedimento de fazer curso e e-book. Cerca de 30 fontes, quase todas meta-análises. Achou 2 erros de fonte e 11 lacunas. Entrou o procedimento com gente em 9 fases (análise de tarefa com quem faz bem, protótipo, teste com 3 a 5 pessoas, rubrica, turma piloto), o exemplo resolvido, a autoexplicação, a pré-pergunta, a pergunta entre os pedaços do vídeo, o domínio antes de seguir, o retorno sobre a tarefa, os mitos que a casa não usa, a tela contra o papel e a linguagem simples. Rebaixados: o plano de quando e onde, o intercalar sem condição e o rosto na tela. 9 regras novas nos scripts (74 testes). Rodada 4: o curso que era 100 deu 85 pelas regras novas e foi a 94; a isca de 97 a 100, com 0 erros no epubcheck e pass no Ace.",s:"substituída"},
     {v:"v1.0",d:"23/12/2026",t:"Nasce a ATENA",x:"Pedido do Matheus em 23/12/2026: um agente de cursos e e-books, com pesquisa de universidades, e-books livres, o ofício de atenção, ilusionismo e PNL da casa e ferramentas do GitHub. Estudos com a fonte na base viva; Standard Ebooks e OpenStax lidos por dentro pelo GitHub; oito repositórios recriados sem instalar nada. Rodadas: o curso do MEI de nota 0 para 100; a isca com 0 erros no epubcheck e 0 problemas no Ace (depois de uma correção que só o Ace pegou)."},
-    {v:"v1.2",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"atual"}
+    {v:"v1.2",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
+    {v:"v1.3",d:"30/12/2026",t:"Aula para quem mal usa o celular",x:"Lições do Curso: nenhum passo de fora, tela real no tamanho do celular, só o que ajuda a fazer, aula de prova antes da série (10.3); venda na Hotmart com aula no site próprio (13).",s:"atual"}
   ],
   testes:[
     {t:"Scripts (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"74 testes, 0 falha: conferir_curso 28, conferir_ebook 20, montar_ebook 17, revisar 9.",tot:{p:74,q:0,f:0},casos:[]},
@@ -2794,14 +2799,14 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.0", data:"30/12/2026",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.1", data:"30/12/2026",
   estado:{t:"Primeira versão, sem rodada real (não calibrado)", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
   quando:"Faz uma voz; cria uma voz assim; narra esse texto; lê com emoção; clona minha voz; troca a voz desse áudio; dubla esse vídeo; faz um efeito; faz uma trilha; limpa esse áudio; transcreve; faz o audiolivro; quanto custa no ElevenLabs; tem coisa grátis igual ao ElevenLabs.",
   pasta:"ECO/", espelho:"agentes/eco-voz",
   promptRe:/^ECO_v(\d+)_(\d+)\.md$/, extrasRe:[/^ECO_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ECO_v(\d+)_(\d+)_bateria\.md$/,/^ECO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"44.641 bytes · 454 linhas · 32 seções · base viva de 30/12/2026", hash:"c4e853ad321b236f", bateria:"22 casos, não executado nos destinos.",
+  tamanho:"49.453 bytes · 488 linhas · 32 seções · base viva de 30/12/2026", hash:"e93326d2d7e1f1e3", bateria:"22 casos, não executado nos destinos.",
   ferramentas:"Kit da casa em ECO/kit/eco.py, só com a biblioteca do Python: preparar (números, dinheiro, horas, datas e porcentagem por extenso; dicionário de pronúncia; etiquetas traduzidas para o motor; corte pelo teto do motor), conferir (WER e CER), escolher (nota da tomada), juntar e volume (comandos do ffmpeg com loudnorm), orçar e ficha; --testar com 131 conferências. Receitas em ECO/receitas/ (etiquetas.json, destinos.json, pronuncia.json). Motores abertos lidos com a licença em 30/12/2026: VoxCPM2, Chatterbox pt-BR, Qwen3-TTS, Libra-TTS, Pocket TTS, Kokoro; Seed-VC, Applio, faster-whisper, whisperX, Demucs, ACE-Step 1.5, AudioSeal, UTMOS. Pago: ElevenLabs (v4, Scribe v3, SFX v3, Music v2.5) só com o número aprovado.",
   persona:{
     tom:"Técnico de som que mostra a tomada antes de explicar: o texto preparado, o motor escolhido e o que foi medido.",
@@ -2810,7 +2815,8 @@ const AGENTS = [
     sugs:["Cria uma voz de narrador calmo", "Narra esse texto para o Reels", "Dubla esse vídeo para o inglês"]
   },
   historico:[
-    {v:"v1.0",d:"30/12/2026",t:"Nasce o ECO",x:"Pedido do Matheus em 30/12/2026: um agente só de criação de voz, tipo ElevenLabs, com pesquisa de ferramentas e repositórios para chegar o mais perto possível ou melhor, aqui dentro. ElevenLabs de hoje lido (v4, Scribe v3, SFX v3, Music v2.5, Studio, Dubbing); motores abertos escolhidos pela licença lida no arquivo LICENSE; kit eco.py com 131 conferências; 14 vizinhos com o lado recíproco.",s:"atual"}
+    {v:"v1.0",d:"30/12/2026",t:"Nasce o ECO",x:"Pedido do Matheus em 30/12/2026: um agente só de criação de voz, tipo ElevenLabs, com pesquisa de ferramentas e repositórios para chegar o mais perto possível ou melhor, aqui dentro. ElevenLabs de hoje lido (v4, Scribe v3, SFX v3, Music v2.5, Studio, Dubbing); motores abertos escolhidos pela licença lida no arquivo LICENSE; kit eco.py com 131 conferências; 14 vizinhos com o lado recíproco.",s:"substituída"},
+    {v:"v1.1",d:"30/12/2026",t:"A narração que não parece leitura",x:"Primeira rodada de verdade: as oito aulas do Curso. Gerar o bloco de ideia inteiro em ritmo natural, pôr o timbre depois e as pausas na montagem (9.1); Supertonic 3 no roteador; três falhas com a causa.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"131 conferências, 0 falha (números por extenso, normalizar, preparar, conferir, escolher, juntar, volume, orçar).",tot:{p:131,q:0,f:0},casos:[]},

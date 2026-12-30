@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.57 — acompanha `THOMAS_v6_57_unificado.md` (mesmo número)
+## Versão 6.58 — acompanha `THOMAS_v6_58_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -106,8 +106,10 @@
 > **Nota de calibragem (v6.55, 2026-12-30):** aprendizados do bot do Telegram com Pix (v1.0.0, 28/12/2026). Entraram: 36.1 (o projeto), 36.4 (padrões "Pix que se confirma por consulta", "Bot de Telegram por botões" e "Simulação até ter a chave") e 36.5 (pendências). Limites do Telegram lidos na página oficial em 30/12/2026.
 
 > **Nota de calibragem (v6.56, 2026-12-30):** aprendizados da loja online E2C3D (antes "Vértice") das versões 1.3.0 e 1.5.0 a 1.7.0, pedidos pelo Matheus em 30/12/2026 (documento principal, nota da v6.56). Entrou: 35.2 (contador de abuso e de tentativa no banco), 35.5 (a loja vazia e os dados da empresa por preencher), 36.1 (a loja, atualizada), 36.2 (seis itens, um deles "(erro meu)"), 36.4 (quatro padrões: usuários do painel pelo próprio painel, ficha técnica e preço, banco inteiro num SQL só, troca de marca) e 36.5 (pendências da loja 1.7.0; as da 1.4.0 ficam, com o que mudou ao lado). A linha final do arquivo, que tinha ficado em v6.37, passou a dizer o número certo.
+>
+> **Nota de calibragem (v6.57, 2026-12-30):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (lições do projeto Curso, seções 8 e 14).
 
-> **Nota de calibragem (v6.57, 2026-12-30):** 36.1, linha nova: a loja da MACAJU.
+> **Nota de calibragem (v6.58, 2026-12-30):** 36.1, linha nova: a loja da MACAJU.
 
 ---
 

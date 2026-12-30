@@ -4,26 +4,29 @@
 
 ## 0. O que mudou da v6.56 para a v6.57 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto Curso (curso pronto para leigo pôr uma página no ar, vendido pela Hotmart): *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 6.57 e a nota de 30/12/2026. |
-| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
-| 38 e rodapé | Linha e número da v6.57. |
-| Biblioteca, 36.1 | A loja da MACAJU. |
+| 8 | Hospedagem para cliente leigo que vai vender pela página; registro.br. |
+| 14 | Venda em plataforma de fora com acesso no site próprio (Hotmart); página-modelo que o cliente edita. |
+| 38 | Linha da v6.57. |
+| Biblioteca | Só o número, para acompanhar. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1556 e 592 linhas, 0 faltando.
+**De onde veio.** Conversas, código e memória do projeto Curso, relidos em 30/12/2026. Entrou como regra o que o Matheus decidiu ou aprovou; o que ainda está em prova está marcado no texto.
 
-**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (411493 bytes, 1556 linhas, SHA-256 `6009128a264ac35e`), feita a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, 1542 linhas, SHA-256 `f6837dc793623f8d`); `THOMAS/THOMAS_v6_57_biblioteca.md` (174205 bytes, 592 linhas, SHA-256 `86f56958f7a200cc`). Nenhum arquivo de versão anterior apagado.
+**Conferência.** `DEDALO/scripts/conferir_perda.py THOMAS/THOMAS_v6_56_unificado.md THOMAS/THOMAS_v6_57_unificado.md`: nada apagado além da linha da versão e do rodapé.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Manifesto.** `THOMAS/THOMAS_v6_57_unificado.md` (413241 bytes, 1560 linhas, SHA-256 `3bce9c3459be4666`) e `THOMAS/THOMAS_v6_57_biblioteca.md` (173798 bytes, 591 linhas, SHA-256 `30588f45dfa1281e`), a partir de `THOMAS/THOMAS_v6_56_unificado.md` (409238 bytes, SHA-256 `f6837dc793623f8d`).
 
-- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
-- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
+**Pontos em aberto.** Primeiro aviso de verdade da Hotmart; Cloudflare Drop com conta real e celular de verdade; varredura do HawkScan no site do Curso (sem chave).
+
+- *Hipótese desta versão:* o próximo site que vender por plataforma de fora nasce com a conta pelo aviso de compra e as devoluções tratadas.
+- *Como vamos saber:* na primeira venda de verdade do Curso.
 - *Resultado:* sem dado ainda.
 
-**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
