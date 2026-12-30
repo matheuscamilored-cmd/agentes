@@ -1,27 +1,26 @@
 # FLASH v1.18 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.18 (2026-12-30).** É a ficha da v1.17 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.18 (2026-12-30).** É a ficha da v1.17 copiada inteira, mais esta seção 0 do topo. O que valia na v1.17 continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.17 para a v1.18 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** Pedido do Matheus em 30/12/2026, no projeto do LifeFit: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.18 e a nota de 30/12/2026. |
-| 13.15 (nova) | Dois PDFs, em pé para o celular e deitado para o computador; texto fora da foto. |
+| 10 | Três linhas na tabela: copos, medidor e trilha. |
+| 13.4 | Receita para tela que já existe e está cheia de texto, com o caso medido. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 1 linha(s) reescrita(s) de propósito: a linha 3; nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
+**De onde veio.** Histórico do LifeFit da v0.10.0 à v0.25.4 (memória do projeto, `CLAUDE.md`, mensagens dos commits e código do ramo `claude/revisao-geral`, lidos em 30/12/2026). A produção está na v0.22.0: o que nasceu da v0.23.0 em diante foi testado, mas ainda não foi usado por paciente de verdade, e por isso entra como [REFERÊNCIA].
 
-**Manifesto.** `FLASH/FLASH_v1_18.md` (119501 bytes, 931 linhas, SHA-256 `2ec0147cd505611e`), feita a partir de `FLASH/FLASH_v1_17.md` (118579 bytes, 925 linhas, SHA-256 `3335ab7ae852956b`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `FLASH/FLASH_v1_18.md` (120698 bytes, 939 linhas, SHA-256 `057e644dfc3d74d6`), feito a partir de `FLASH/FLASH_v1_17.md`; nada apagado.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+- *Hipótese desta versão:* a próxima tela cheia de texto é refeita com a contagem antes e depois, sem esconder aviso obrigatório.
+- *Como vamos saber:* na próxima tela que passar pelo FLASH.
+- *Resultado:* sem dado ainda (30/12/2026).
 
-- *Hipótese desta versão:* com as duas versões entregues de primeira, o Matheus não pede a outra.
-- *Como vamos saber:* nas próximas 3 apresentações, contar os pedidos de refazer em outro formato.
-- *Resultado:* sem dado ainda.
-
-**Pontos em aberto.** Nenhum novo.
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

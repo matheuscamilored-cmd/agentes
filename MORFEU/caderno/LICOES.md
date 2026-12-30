@@ -17,9 +17,8 @@ Não apague lição de base. Se a prática contrariar uma, grave outra que a sub
 
 Estado em 21/12/2026: **não calibrado**. As lições de base abaixo vêm do estudo, não de clipe nosso; a primeira
 rodada real (com crédito liberado pelo Matheus) grava as primeiras lições da casa.
-
-Estado em 30/12/2026: entraram as primeiras lições da casa, do anúncio de Natal da MACAJU (24/11/2026). O vídeo foi feito
-antes de o MORFEU nascer e **não recebeu nota de 30**, por isso saem "sem nota". A nota média da casa ainda não existe.
+Estado em 2026-12-30 (v1.2): **começou a calibrar**. As lições da casa, no fim, vêm de clipes entregues, ainda sem a nota de 30
+(por isso "0/30 (sem nota)"): valem mais que as de base e menos que uma lição com nota.
 
 ## Lições de base (do estudo; crédito no fim)
 
@@ -62,21 +61,55 @@ antes de o MORFEU nascer e **não recebeu nota de 30**, por isso saem "sem nota"
 - 2026-12-21 · todos · imagem2video · nota 0/30 (base)
   LIÇÃO: foto inicial ruim vira vídeo ruim -> faça 2 ou 3 fotos baratas (10 créditos cada) e escolha antes de pagar o vídeo.
   PROVA: estudo (ai-video-skill, MIT)
+- 2026-10-18 · veo3-1 · corpo · nota 0/30 (base)
+  LIÇÃO: o modelo puxa o corpo para o padrão dele -> corpo na primeira linha, antes do rosto, e as proporções repetidas no que se mantém; câmera em 3/4, porque de perfil some.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: demonstração com 1 s parado no começo não emenda -> começar na posição inicial, só repetições inteiras e iguais, último quadro igual ao primeiro.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · laço · nota 0/30 (base)
+  LIÇÃO: personagem acena, anda ou mexe no cabelo no meio do exercício -> bloco LOOP: a ação única primeiro, depois a lista curta do que fica de fora.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · todos · duração · nota 0/30 (base)
+  LIÇÃO: movimento alternado dos dois lados não cabe em 8 s -> um lado só, dito no texto.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
+- 2026-10-18 · byte-plus-seedance-2 · referências · nota 0/30 (base)
+  LIÇÃO: repetir a descrição do corpo com foto de referência briga com a foto -> começar por "The woman from the reference image" e descrever só o movimento.
+  PROVA: vídeos de exercício do LifeFit, avaliados pelo Matheus (sem nota de 30)
 
 Crédito: as lições de base foram estudadas em 0xadvait/ai-video-skill (MIT, LESSONS.md e reference/failure-modes.md) e em
 OSideMedia/higgsfield-ai-prompt-skill (MIT, skill higgsfield-camera), lidos em quarentena em 21/12/2026, e reescritas na casa.
 
 ## Lições da casa (gravadas pela conferência; a mais nova embaixo)
 
-- 2026-11-24 · minimax-h3-max · imagem2video · sem nota
+- 2026-12-21 · kling-3-0 · transicao-de-roupa · nota 0/30 (sem nota)
+  LIÇÃO: segunda foto feita com a primeira como referência -> quarto e luz iguais nos dois clipes, e o corte some; nunca gerar as duas fotos soltas.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-21 · kling-3-0 · coreografia · nota 0/30 (sem nota)
+  LIÇÃO: ação contada por segundo no prompt -> movimento certo e mãos boas na primeira geração; escrever o que acontece em cada segundo.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-21 · todos · corte · nota 0/30 (sem nota)
+  LIÇÃO: palma cobrindo a lente no fim de um clipe e no começo do outro -> emenda invisível; pedir a palma nos dois prompts.
+  PROVA: transição de roupa entregue em 21/12/2026 (MORFEU 16.1 A)
+- 2026-12-30 · todos · filmagem-real · nota 0/30 (sem nota)
+  LIÇÃO: guia desenhada fora da cena -> perspectiva e luz não batem com a filmagem; fazer a guia sobre um quadro real e travar a câmera.
+  PROVA: MORFEU 16.1 B
+- 2026-12-30 · todos · objeto-parado · nota 0/30 (sem nota)
+  LIÇÃO: gerar vídeo para trocar um objeto parado -> caro e treme; editar uma foto e colar por máscara custou 12 créditos.
+  PROVA: MORFEU 16.1 C
+- 2026-12-30 · todos · custo · nota 0/30 (sem nota)
+  LIÇÃO: cotar sem a foto de referência -> o preço real vem maior (12 virou 16); cotar com a referência anexada e deixar folga.
+  PROVA: MORFEU 11
+
+- 2026-11-24 · minimax-h3-max · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: vela acesa com a tampa fechada na foto-chave -> a chama fica falsa e o vídeo repete o erro; escrever "lids off, resting beside the jars" ou consertar a foto antes de animar.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
-- 2026-11-24 · todos · imagem2video · sem nota
+- 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: texto, preço e logo feitos em código por cima do clipe -> mudar frase ou formato (9:16 e 4:5) sai de graça; nunca regerar vídeo por causa de letra.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
-- 2026-11-24 · minimax-h3-max · imagem2video · sem nota
+- 2026-11-24 · minimax-h3-max · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: prompt de vídeo com "no music" e trilha gerada à parte -> a música atravessa os cortes e as 3 cenas parecem um filme só.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)
-- 2026-11-24 · todos · imagem2video · sem nota
+- 2026-11-24 · todos · imagem2video · nota 0/30 (sem nota)
   LIÇÃO: orçar só as cenas que dão certo -> 3 cenas somavam perto de 10 mil créditos e o gasto foi perto de 15 mil; dar o número com folga e refazer a foto, não o vídeo.
   PROVA: anúncio de Natal da MACAJU, 15 s, 24/11/2026 (arquivos no projeto Macaju)

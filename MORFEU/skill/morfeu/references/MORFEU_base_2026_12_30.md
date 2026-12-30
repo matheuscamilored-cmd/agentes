@@ -1,6 +1,6 @@
 # MORFEU · Base viva de 30/12/2026
 
-> **O que mudou nesta (30/12/2026, MORFEU v1.2):** é a base de 21/12/2026 inteira, mais o item **A10** e a parte **E** (a rodada paga de 24/11/2026 na ElevenLabs). Os preços da OpenArt continuam os de 21/12/2026.
+> **O que mudou nesta (30/12/2026, MORFEU v1.4):** é a base de 21/12/2026 inteira, mais o item **A10** e a parte **E** (a rodada paga de 24/11/2026 na ElevenLabs). Os preços da OpenArt continuam os de 21/12/2026.
 
 Base do `MORFEU_v1_0.md`. Fatos que mudam: as rotas de geração, os modelos e os preços em créditos, os planos do Higgsfield e a avaliação das ferramentas de vídeo de fora. Cada item com a força (**executado**, **lido na fonte**, **de memória**) e a data. **Preços: reconferir a cada 14 dias** (o kit marca `[VELHO]`); o resto, **até 21/03/2027**. Item vencido se usa marcado como vencido.
 

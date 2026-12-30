@@ -1,29 +1,28 @@
 # THOMAS v6.58 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.57 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v6.58 (2026-12-30).** É a ficha da v6.57 copiada inteira, mais esta seção 0 do topo.
 
-## 0. O que mudou da v6.57 para a v6.58 (2026-12-30), manifesto e pontos
+## 0. O que mudou da v6.57 para a v6.58 (2026-12-30)
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** O Matheus, no projeto Tabelas Dinâmicas: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."*, 30/12/2026.
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 6.58 e a nota de 30/12/2026. |
-| 20.4 (nova) | Modo vitrine, a trava para a produção e a conferência do deploy pelo status do commit. |
-| 38 e rodapé | Linha e número da v6.58. |
-| Biblioteca, 36.1 | A loja da MACAJU. |
+| Linha 3, nota de calibragem, rodapé | Versão 6.58. |
+| 22 | Parágrafo novo: com o MIDAS (`orcamento.py` e a revisão de segurança). |
+| 38 | Linha da v6.58. |
+| 39 | Uma frase na linha do MIDAS. |
+| Biblioteca 36.1 | O projeto Tabelas Dinâmicas. |
+| Biblioteca 36.2 | Grupo novo: documentos, arquivos e tabelas de fornecedor (cinco causas, duas delas erro meu). |
+| Biblioteca 36.4 | Cinco padrões: PDF pela impressão do próprio sistema, tabela de fornecedor que vira dado, cruzamento de códigos, consulta de CNPJ, entrega de PDF. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o rodapé (números); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `THOMAS/skill/conferir_skill.py`: 1574 e 594 linhas, 0 faltando.
+**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (415168 bytes, 1565 linhas, SHA-256 `f2a38da5263b328d`) e `THOMAS_v6_58_biblioteca.md` (178433 bytes, 607 linhas, SHA-256 `8993ff3243968c5c`), feitos a partir da v6.57; nada apagado.
 
-**Manifesto.** `THOMAS/THOMAS_v6_58_unificado.md` (415496 bytes, 1574 linhas, SHA-256 `97b512aea79f6685`), feita a partir de `THOMAS/THOMAS_v6_57_unificado.md` (413241 bytes, 1560 linhas, SHA-256 `3bce9c3459be4666`); `THOMAS/THOMAS_v6_58_biblioteca.md` (174379 bytes, 594 linhas, SHA-256 `d5a8ad8e737c828e`). Nenhum arquivo de versão anterior apagado.
+- *Hipótese desta versão:* o próximo documento ou tabela de fornecedor sai pelo caminho já provado, sem redescobrir layout, download nem consulta de CNPJ.
+- *Como vamos saber:* no próximo pedido desses, em qualquer projeto.
+- *Resultado:* sem dado ainda (30/12/2026).
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
-
-- *Hipótese desta versão:* o Matheus vê a loja nova no ar no mesmo dia, sem configurar banco.
-- *Como vamos saber:* na próxima loja, contar os passos dele até abrir o link (alvo: importar e publicar).
-- *Resultado:* sem dado ainda.
-
-**Pontos em aberto.** Pôr a trava da 20.4 na loja da MACAJU antes de vender (hoje ela entra em vitrine sozinha se `DATABASE_URL` sumir).
+**Estado.** Estável, não validada (biblioteca e fronteira; a bateria não rodou de novo).
 
 ---
 

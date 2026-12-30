@@ -10,7 +10,7 @@ Uso:
 --final: marcadores ([PREENCHER], [CONFERIR], TODO, {{ }}) viram FALHA.   --autonomo: nenhum arquivo de fora.
 
 Nota = 100 − 15 por FALHA − 4 por AVISO (mínimo 0). Pronto para entregar = 0 FALHA.
-O que confere (T1 a T24):
+O que confere (T1 a T26):
   T1  <html lang>                         T13 "cara de IA": frase pronta, degradê roxo-azul, texto em degradê
   T2  viewport (sem travar o zoom)        T14 marcadores esquecidos
   T3  um h1 só                            T15 campo de formulário sem rótulo
@@ -24,6 +24,12 @@ O que confere (T1 a T24):
   T11 arquivos de fora e http sem s       T22 target=_blank sem rel="noopener"
   T12 formulário mandando por http        T23 número de vitrine sem fonte (99%, 10x, +500)
                                           T24 depoimento sem data-real="sim" (depoimento inventado não entra)
+  T25 visual genérico: rótulo em caixa alta espaçada, numeração 01/02/03, palavra colorida no título (v1.1)
+  T26 site ou peça sem imagem com profundidade (foto, imagem gerada hiper-realista, vídeo, sequência em <canvas>);
+      desenho chapado em SVG e lugar de foto vago não contam
+      (v1.1). Com --final é FALHA; página que não pede imagem escreve o motivo em <meta name="zeuxis:imagem" content="...">
+A nota é PISO, não aprovação: 100 quer dizer que nada básico falhou, não que ficou bonito. Quem aprova é o olho, com a
+folha lado a lado (lado_a_lado.mjs) contra duas referências.
 Pares de contraste: <meta name="zeuxis:pares" content="var(--tinta)/var(--fundo); grande:#fff/var(--marca)">
 ("grande:" = letra de 24 px ou mais, ou 19 px em negrito: basta 3:1). Biblioteca padrão do Python, sem rede.
 """
@@ -323,6 +329,28 @@ def conferir(html, tipo="site", final=False, autonomo=False, pasta="."):
     for x in todas("form"):
         if x.get("action", "").startswith("http://"):
             f("T12", "formulário manda por http sem s (dado da pessoa vai aberto)")
+    # T25 (v1.1): os sinais do visual genérico que a rodada 5 tirou
+    for sel, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        esp = re.search(r"letter-spacing\s*:\s*(-?[\d.]+)(em|px)", corpo)
+        largo = esp and float(esp.group(1)) >= (0.08 if esp.group(2) == "em" else 1.2)
+        if largo and re.search(r"text-transform\s*:\s*uppercase", corpo):
+            a("T25", f"rótulo em caixa alta espaçada ({sel.strip()[:40]}): use frase normal, ou tire o rótulo")
+            break
+    zeros = [x.strip()[:20] for x in L.textos if re.match(r"\s*0\d\s*(?:$|[/.·|–-])", x)]
+    if zeros or "decimal-leading-zero" in css:
+        a("T25", f"numeração 01/02/03 ({zeros[0] if zeros else 'contador do CSS'}): só numere o que tem ordem de verdade, e com 1, 2, 3")
+    for sel, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if re.search(r"(?:\bh1|\bh2|\.titulo)\b[^,{]*\s(?:strong|em|b|i|span)\b", sel) and re.search(r"(?:^|;|\s)color\s*:", corpo):
+            a("T25", f"palavra colorida no título ({sel.strip()[:40]}): título de uma cor só; o destaque vem do peso")
+            break
+    # T26 (v1.1)
+    if tipo in ("site", "post"):
+        motivo = next((m.get("content", "").strip() for m in todas("meta") if m.get("name", "").lower() == "zeuxis:imagem"), "")
+        fundo_foto = re.search(r"url\(\s*[\"']?(?!data:image/svg)[^)\"']+\.(?:jpe?g|png|webp|avif)", css + " ".join(x.get("style", "") for _, x in tags), re.I)
+        fotos = [x for x in todas("img") if not re.search(r"^data:image/svg|\.svg$", x.get("src", "").lower().split("?")[0])]
+        if not (fotos or todas("canvas") or todas("video") or fundo_foto or motivo):
+            (f if final else a)("T26", "nenhuma imagem com profundidade (foto, imagem gerada hiper-realista ou vídeo): desenho chapado em SVG "
+                                       "não segura a primeira tela; ponha a foto da cena (receita 8.3 do prompt) ou escreva o motivo em <meta name=\"zeuxis:imagem\">")
     # T13
     baixo = texto.lower()
     achados = [c for c in CLICHES if c in baixo]
@@ -425,7 +453,7 @@ input{font-size:16px}
 
 POST = """<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Carrossel</title>
 <meta name="zeuxis:pares" content="#ffffff/#111111"></head><body>
-<section class="slide"><h2>🛍️ Seu site em 7 dias</h2><p>👉 Chame no WhatsApp</p><p data-sem-emoji>@digitalowl</p></section>
+<section class="slide"><img src="https://exemplo.com/cena.webp" alt="Loja acesa à noite"><h2>🛍️ Seu site em 7 dias</h2><p>👉 Chame no WhatsApp</p><p data-sem-emoji>@digitalowl</p></section>
 </body></html>"""
 
 
@@ -478,6 +506,21 @@ def testar():
     caso("depoimento sem data-real avisa", BOM.replace("</main>", "<blockquote>Ótimo</blockquote></main>"), "T24", False)
     caso("depoimento com aspas e nome avisa", BOM.replace("</main>", "<p>\"Melhor coisa que fiz\" — João S.</p></main>"), "T24", False)
     caso("depoimento real passa", BOM.replace("</main>", '<blockquote data-real="sim">Ótimo</blockquote></main>'), None)
+    ESTILO = "body{"
+    caso("caixa alta espaçada avisa", BOM.replace(ESTILO, ".rot{text-transform:uppercase;letter-spacing:.16em}body{", 1), "T25", False)
+    caso("caixa alta sem espaço passa", BOM.replace(ESTILO, ".rot{text-transform:uppercase;letter-spacing:.02em}body{", 1), None)
+    caso("numeração 01 avisa", BOM.replace("<p>Você fala", "<b>01</b><p>Você fala"), "T25", False)
+    caso("contador com zero avisa", BOM.replace(ESTILO, "li::before{content:counter(p, decimal-leading-zero)}body{", 1), "T25", False)
+    caso("horário no texto não é numeração", BOM.replace("Você fala", "Às 08h você fala"), None)
+    caso("palavra colorida no título avisa", BOM.replace(ESTILO, ".hero h1 strong{font-weight:900;color:#7be3b5}body{", 1), "T25", False)
+    caso("peso no título passa", BOM.replace(ESTILO, ".hero h1 strong{font-weight:900}body{", 1), None)
+    SEM_FOTO = BOM.replace('<img src="https://exemplo.com/a.webp" alt="Loja no celular">', '<svg role="img" aria-label="Loja"></svg>')
+    caso("só SVG chapado avisa", SEM_FOTO, "T26", False)
+    caso("só SVG chapado reprova no --final", SEM_FOTO, "T26", final=True)
+    caso("cena em canvas passa", SEM_FOTO.replace("<svg role=", "<canvas></canvas><svg role="), None)
+    caso("lugar de foto vago (SVG embutido) avisa", BOM.replace("https://exemplo.com/a.webp", "data:image/svg+xml,%3Csvg/%3E"), "T26", False)
+    caso("motivo escrito passa", SEM_FOTO.replace("</head>", '<meta name="zeuxis:imagem" content="página de termos, só texto"></head>'), None, final=True)
+    caso("foto de fundo no CSS passa", SEM_FOTO.replace(ESTILO, ".topo{background:url(loja.webp)}body{", 1), None)
     ruins = [n for n, ok, _ in casos if not ok]
     for n, ok, r in casos:
         print(("ok    " if ok else "FALHA ") + n + ("" if ok else f"  -> {r['falhas'] + r['avisos']}"))

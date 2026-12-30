@@ -4,28 +4,27 @@
 
 ## 0. O que mudou da v1.1 para a v1.2 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** O Matheus, em 30/12/2026, no projeto de vídeos: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Foram relidos a memória do projeto, as conversas e os arquivos de 16 a 30/12/2026; aqui entra só o que faltava neste agente.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.2 e a nota de 30/12/2026. |
-| 14.1 | Duas falhas novas: chama impossível e cenas que não conversam. |
-| 16 | A rota da ElevenLabs passa a ter caminho provado para vídeo de produto. |
-| 16.1 (nova) | Passo a passo e conta do anúncio de Natal de 24/11/2026. |
-| 18 | Contar a tentativa no número do orçamento. |
-| caderno/LICOES.md | Quatro lições da casa, sem nota. |
+| 11 | Cotar com a referência anexada. |
+| 14.1 | Duas falhas novas (emenda da transição, coisa flutuando). |
+| 16.1 (nova) | Receitas provadas: transição de roupa, coisa na filmagem real, objeto parado, fala em boca existente; o que está em teste. |
+| 18 | Itens 7 e 8: pedido não é OK de gasto; baixar sem gerar de novo. |
+| 22 | Item 13. |
+| `caderno/LICOES.md` | Seis lições da casa e o estado do caderno. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e a linha da ElevenLabs na tabela de rotas (o texto antigo só admitia vídeo nela em último caso); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros. `MORFEU/kit/morfeu.py --testar`: 565 conferências, 0 falhas.
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.1 para a v1.2: só a linha da versão saiu.
 
-**Manifesto.** `MORFEU/MORFEU_v1_2.md` (44913 bytes, 464 linhas, SHA-256 `a81948d922cf6b75`), feita a partir de `MORFEU/MORFEU_v1_1.md` (42112 bytes, 439 linhas, SHA-256 `76548218951a4515`); `MORFEU/MORFEU_base_2026_12_30.md` (9343 bytes, 82 linhas, SHA-256 `969e4095f3e5714a`); `MORFEU/caderno/LICOES.md` (5915 bytes, 82 linhas, SHA-256 `2319641ecd3b18b9`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `MORFEU/MORFEU_v1_2.md` (45987 bytes, 469 linhas, SHA-256 `ca7218926f0a8cb8`), feita a partir de `MORFEU/MORFEU_v1_1.md` (42112 bytes, SHA-256 `76548218951a4515`); nada apagado.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Prova.** `kit/morfeu.py --testar` passou depois da mudança do caderno. As receitas A a C vêm de vídeos entregues; o número de créditos é o medido na conta, nas datas ditas.
 
-- *Hipótese desta versão:* com o caminho e o custo da rodada real escritos, o próximo anúncio de produto sai dentro do primeiro número aprovado.
-- *Como vamos saber:* comparar o número aprovado com o gasto no próximo anúncio.
-- *Resultado:* sem dado ainda.
+**Pontos em aberto.** (1) Os clipes de dezembro não receberam a nota de 30 pela ficha da seção 14: as lições dizem "sem nota". (2) Preços de 21/12/2026 vencem em 14 dias. (3) FLUX 3 Klein: licença e uso em vídeo por conferir.
 
-**Pontos em aberto.** Dar nota de 30 ao próximo clipe, para calibrar; testar o download da ElevenLabs direto da nuvem; pôr os modelos da ElevenLabs em `receitas/modelos.json` depois de reconferir os nomes e preços pelo formulário.
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 

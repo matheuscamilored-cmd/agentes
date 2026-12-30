@@ -4,24 +4,27 @@
 
 ## 0. O que mudou da v1.23 para a v1.24 (2026-12-30), manifesto e pontos
 
-**Pedido.** *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). As lições vieram das conversas e dos arquivos do projeto Macaju, de 24/10 a 30/12/2026.
+**Pedido.** O Matheus, em 30/12/2026, no projeto de vídeos: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* Foram relidos a memória do projeto, as conversas e os arquivos de 16 a 30/12/2026; aqui entra só o que faltava neste agente.
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.24 e a nota de 30/12/2026. |
-| 9, item 4 | A bio fala da marca, não da coleção do momento; teste e exemplo. |
+| 9.1 | Fixados v2 (proposta), bio que só promete o que cumpre, poucas séries por vez. |
+| Antes da 10.6 | Quando chamar a PÍTIA para prever um Reel, e o limite dela. |
+| 12.1 | Fixado que pede para seguir, 1ª linha como premissa com a medição, 3 hashtags, "comenta 1 ou 2" em aberto, envio. |
+| 18 | Rótulo de IA: quando precisa e o que faz no alcance. |
+| 20 | Item 23. |
+| `scripts/kit_instagram.py` | `legenda --fixado`: cobra o pedido de seguir no comentário fixado; 4 conferências novas. |
 
-**Conferência.** `DEDALO/scripts/conferir_perda.py`: 2 linha(s) reescrita(s) de propósito: a linha 3 e o item 4 da seção 9 (a frase antiga continua inteira, a nova entrou no fim da linha); nenhuma outra linha perdida. `DEDALO/scripts/reciprocidade.py`: 0 lacunas. `_skills/avaliar.py estrutura`: 0 erros.
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.23 para a v1.24: só a linha da versão saiu.
 
-**Manifesto.** `PARKER/PARKER_v1_24.md` (208010 bytes, 1041 linhas, SHA-256 `843ad7d99d6f1048`), feita a partir de `PARKER/PARKER_v1_23.md` (207027 bytes, 1039 linhas, SHA-256 `89e665e3bf3ddcfc`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `PARKER/PARKER_v1_24.md` (212614 bytes, 1064 linhas, SHA-256 `1e1a4e52580fdc2f`), feita a partir de `PARKER/PARKER_v1_23.md` (207027 bytes, SHA-256 `89e665e3bf3ddcfc`); nada apagado.
 
-**Estado.** Estável, não validada: a bateria não foi executada de novo; o que entrou vem de uso real, com o limite dito em cada item.
+**Prova.** `kit_instagram.py --testar`: 0 falha.
 
-- *Hipótese desta versão:* bio com a promessa larga não volta por "direcionar para um público só".
-- *Como vamos saber:* nas próximas 3 bios, contar as devoluções por esse motivo.
-- *Resultado:* sem dado ainda.
+**Pontos em aberto.** (1) O Matheus ainda não aprovou os fixados v2 nem a bio nova. (2) "Comenta 1 ou 2": risco de isca contra a mecânica da série. (3) Os números próprios da página ficam nos arquivos do projeto, não aqui, porque este repositório pode ser lido por outros. (4) A PÍTIA ainda não é agente da família no repositório; só skill da conta dele.
 
-**Pontos em aberto.** Nenhum novo.
+**Estado.** Estável, não validada (a bateria não rodou de novo).
 
 ---
 
