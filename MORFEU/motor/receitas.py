@@ -1,0 +1,167 @@
+# -*- coding: utf-8 -*-
+"""Receitas do Motor do DEDALO: cada funcao devolve o pedido pronto do ComfyUI (sem tela) para um modelo.
+MODELOS[receita] = arquivos que ela usa: (pasta, repo do Hugging Face, caminho no repo, GB)."""
+HF = {}
+CO = "Comfy-Org/"
+MODELOS = {
+    "flux3": [("diffusion_models", "ml-resources/flux-3-image-klein-comfy", "diffusion_models/flux3-image-klein-int8-convrot.safetensors", 5.83),
+              ("text_encoders", "ml-resources/flux-3-image-klein-comfy", "text_encoders/qwen3vl_4b_int8_convrot.safetensors", 4.86),
+              ("vae", "ml-resources/flux-3-image-klein-comfy", "vae/flux2-vae.safetensors", .34)],
+    "krea2": [("diffusion_models", CO + "Krea-2", "diffusion_models/krea2_turbo_int8_convrot.safetensors", 13.49),
+              ("text_encoders", CO + "Krea-2", "text_encoders/qwen3vl_4b_fp8_scaled.safetensors", 5.24),
+              ("vae", CO + "Krea-2", "vae/qwen_image_vae.safetensors", .25)],
+    "zimage": [("diffusion_models", CO + "Z-Image-Turbo", "split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors", 6.2),
+               ("text_encoders", CO + "Z-Image-Turbo", "split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors", 5.63),
+               ("vae", CO + "Z-Image-Turbo", "split_files/vae/ae.safetensors", .34)],
+    "moss": [("diffusion_models", CO + "MOSS-Image", "diffusion_models/moss_image_sft_int8_convrot.safetensors", 5.41),
+             ("text_encoders", CO + "MOSS-Image", "text_encoders/qwen3.5_9b_int8_convrot.safetensors", 9.75),
+             ("vae", CO + "MOSS-Image", "vae/flux2-vae_small.safetensors", .25)],
+    "ming": [("diffusion_models", CO + "Ming-Image", "diffusion_models/ming_image_0.2_design_int8_convrot.safetensors", 6.18),
+             ("text_encoders", CO + "Ming-Image", "text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors", 12.81),
+             ("vae", CO + "Ming-Image", "vae/ming_image_vae_bf16.safetensors", .25)],
+    "ampliar": [("diffusion_models", "kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot", "Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors", 4.0),
+                ("vae", CO + "Z-Image-Turbo", "split_files/vae/ae.safetensors", .34)],
+    "wan": [("diffusion_models", CO + "Wan-2.2", "split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors", 14.3),
+            ("diffusion_models", CO + "Wan-2.2", "split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors", 14.3),
+            ("loras", CO + "Wan-2.2", "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors", 1.23),
+            ("loras", CO + "Wan-2.2", "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors", 1.23),
+            ("text_encoders", CO + "Wan-2.1", "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", 6.74),
+            ("vae", CO + "Wan-2.2", "split_files/vae/wan_2.1_vae.safetensors", .25)],
+}
+NEG_WAN = ("色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，"
+           "画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走")
+
+
+def no(t, **e):
+    return {"class_type": t, "inputs": e}
+
+
+def nome(r, i):
+    return MODELOS[r][i][2].rsplit("/", 1)[-1]
+
+
+def carrega(r, tipo):
+    return {"m": no("UNETLoader", unet_name=nome(r, 0), weight_dtype="default"),
+            "c": no("CLIPLoader", clip_name=nome(r, 1), type=tipo, device="default"),
+            "v": no("VAELoader", vae_name=nome(r, 2))}
+
+
+def fecha(g, p, amostra):
+    g["d"] = no("VAEDecode", samples=amostra, vae=["v", 0])
+    g["s"] = no("SaveImage", filename_prefix=p["id"], images=["d", 0])
+    return g
+
+
+def base(p, passos):
+    return p.get("larg", 832), p.get("alt", 1472), p.get("semente", 7), p.get("passos", passos)
+
+
+def flux3(p):
+    L, A, S, N = base(p, 16)
+    g = carrega("flux3", "flux3")
+    g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    pos, neg, lat = ["pos", 0], ["neg", 0], ["lat", 0]
+    g["lat"] = no("EmptyFlux2LatentImage", width=L, height=A, batch_size=1)
+    g["neg"] = no("ConditioningZeroOut", conditioning=["pos", 0])
+    if p.get("refs"):
+        g["ref"] = no("ReferenceMultiLatent", positive=pos, negative=neg, vae=["v", 0], resolution="resize", **{"resolution.megapixels": 1})
+        for i, r in enumerate(p["refs"]):
+            g[f"img{i}"] = no("LoadImage", image=r)
+            g["ref"]["inputs"][f"images.image{i}"] = [f"img{i}", 0]
+        pos, neg = ["ref", 0], ["ref", 1]
+    g["k"] = no("KSampler", seed=S, steps=N, cfg=1, sampler_name="euler", scheduler="simple", denoise=1, model=["m", 0],
+                positive=pos, negative=neg, latent_image=lat)
+    return fecha(g, p, ["k", 0])
+
+
+def krea2(p):
+    L, A, S, N = base(p, 8)
+    g = carrega("krea2", "krea2")
+    g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    g["neg"] = no("ConditioningZeroOut", conditioning=["pos", 0])
+    g["lat"] = no("EmptyLatentImage", width=L, height=A, batch_size=1)
+    g["k"] = no("KSampler", seed=S, steps=N, cfg=1, sampler_name="euler", scheduler="simple", denoise=1, model=["m", 0],
+                positive=["pos", 0], negative=["neg", 0], latent_image=["lat", 0])
+    return fecha(g, p, ["k", 0])
+
+
+def zimage(p):
+    L, A, S, N = base(p, 8)
+    g = carrega("zimage", "lumina2")
+    g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    g["neg"] = no("ConditioningZeroOut", conditioning=["pos", 0])
+    g["lat"] = no("EmptySD3LatentImage", width=L, height=A, batch_size=1)
+    g["ms"] = no("ModelSamplingAuraFlow", shift=3, sampling="flow", model=["m", 0])
+    g["k"] = no("KSampler", seed=S, steps=N, cfg=1, sampler_name="res_multistep", scheduler="simple", denoise=1, model=["ms", 0],
+                positive=["pos", 0], negative=["neg", 0], latent_image=["lat", 0])
+    return fecha(g, p, ["k", 0])
+
+
+def moss(p):
+    L, A, S, N = base(p, 25)
+    g = carrega("moss", "moss_image")
+    g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    g["neg"] = no("CLIPTextEncode", text="nsfw, worst quality, bad anatomy, watermark, jpeg artifact", clip=["c", 0])
+    g["lat"] = no("EmptyFlux2LatentImage", width=L, height=A, batch_size=1)
+    g["k"] = no("KSampler", seed=S, steps=N, cfg=2.5, sampler_name="er_sde", scheduler="simple", denoise=1, model=["m", 0],
+                positive=["pos", 0], negative=["neg", 0], latent_image=["lat", 0])
+    return fecha(g, p, ["k", 0])
+
+
+def ming(p):
+    L, A, S, N = base(p, 12)
+    g = carrega("ming", "qwen_image")
+    g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    g["lat"] = no("EmptyLatentImage", width=L, height=A, batch_size=1)
+    g["ms"] = no("ModelSamplingFlux", max_shift=1.15, base_shift=.5, width=L, height=A, model=["m", 0])
+    g["sig"] = no("BasicScheduler", scheduler="simple", steps=N, denoise=1, model=["ms", 0])
+    g["sam"] = no("KSamplerSelect", sampler_name="euler")
+    g["ru"] = no("RandomNoise", noise_seed=S)
+    g["gui"] = no("BasicGuider", model=["ms", 0], conditioning=["pos", 0])
+    g["k"] = no("SamplerCustomAdvanced", noise=["ru", 0], guider=["gui", 0], sampler=["sam", 0], sigmas=["sig", 0], latent_image=["lat", 0])
+    return fecha(g, p, ["k", 0])
+
+
+def ampliar(p):
+    """Kandinsky ImageSR 2.0 (MIT): aumenta a imagem e refaz o detalhe, por pedacos de 1024 para caber na T4"""
+    e = float(p.get("escala", 2))
+    g = {"i": no("LoadImage", image=p["imagem"]), "m": no("UNETLoader", unet_name=nome("ampliar", 0), weight_dtype="default"),
+         "v": no("VAELoader", vae_name=nome("ampliar", 1)),
+         "sig": no("KandinskyImageSRScheduler", scale=e, creativity=p.get("criatividade", 2)),
+         "g": no("ImageScaleBy", upscale_method="bicubic", scale_by=e, image=["i", 0]),
+         "t": no("SplitImageToTileList", tile_width=1024, tile_height=1024, overlap=192, image=["g", 0]),
+         "tam": no("GetImageSize", image=["g", 0]), "vz": no("ConditioningEmpty"),
+         "sam": no("KSamplerSelect", sampler_name="euler"), "lat": no("VAEEncode", pixels=["t", 0], vae=["v", 0]),
+         "gui": no("BasicGuider", model=["m", 0], conditioning=["vz", 0]), "ru": no("DisableNoise"),
+         "k": no("SamplerCustomAdvanced", noise=["ru", 0], guider=["gui", 0], sampler=["sam", 0], sigmas=["sig", 0], latent_image=["lat", 0]),
+         "d": no("VAEDecode", samples=["k", 0], vae=["v", 0]),
+         "j": no("ImageMergeTileList", final_width=["tam", 0], final_height=["tam", 1], overlap=192, image_list=["d", 0]),
+         "cor": no("ColorTransfer", method="wavelet", source_stats="per_frame", strength=1, image_target=["j", 0], image_ref=["i", 0]),
+         "s": no("SaveImage", filename_prefix=p["id"], images=["cor", 0])}
+    return g
+
+
+def wan(p):
+    """Wan 2.2 14B de foto para video, 4 passos (Apache 2.0). 16 quadros por segundo."""
+    L, A, S, _ = base(p, 4)
+    q = int(p.get("segundos", 5) * 16) // 4 * 4 + 1
+    g = {"i": no("LoadImage", image=p["imagem"]),
+         "c": no("CLIPLoader", clip_name=nome("wan", 4), type="wan", device="default"), "v": no("VAELoader", vae_name=nome("wan", 5)),
+         "pos": no("CLIPTextEncode", text=p["texto"], clip=["c", 0]), "neg": no("CLIPTextEncode", text=NEG_WAN, clip=["c", 0]),
+         "w": no("WanImageToVideo", width=L, height=A, length=q, batch_size=1, positive=["pos", 0], negative=["neg", 0], vae=["v", 0], start_image=["i", 0])}
+    for k, i, j in (("a", 0, 2), ("b", 1, 3)):
+        g["m" + k] = no("UNETLoader", unet_name=nome("wan", i), weight_dtype="default")
+        g["l" + k] = no("LoraLoaderModelOnly", lora_name=nome("wan", j), strength_model=1.0, model=["m" + k, 0])
+        g["s" + k] = no("ModelSamplingSD3", shift=5.0, model=["l" + k, 0])
+    com = dict(steps=4, cfg=1, sampler_name="euler", scheduler="simple", positive=["w", 0], negative=["w", 1])
+    g["k1"] = no("KSamplerAdvanced", add_noise="enable", noise_seed=S, start_at_step=0, end_at_step=2, return_with_leftover_noise="enable",
+                 model=["sa", 0], latent_image=["w", 2], **com)
+    g["k2"] = no("KSamplerAdvanced", add_noise="disable", noise_seed=0, start_at_step=2, end_at_step=4, return_with_leftover_noise="disable",
+                 model=["sb", 0], latent_image=["k1", 0], **com)
+    g["d"] = no("VAEDecodeTiled", samples=["k2", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
+    g["vid"] = no("CreateVideo", images=["d", 0], fps=16)
+    g["s"] = no("SaveVideo", video=["vid", 0], filename_prefix=p["id"], format="mp4", codec="h264")
+    return g
+
+
+RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan)}
