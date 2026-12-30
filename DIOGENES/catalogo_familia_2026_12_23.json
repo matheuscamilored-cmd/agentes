@@ -1,12 +1,12 @@
 {
- "data": "2026-12-21",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_51_unificado.md (seção 39)",
+ "data": "2026-12-23",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_52_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.42",
+   "versao": "1.43",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.51",
+   "versao": "6.52",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -48,7 +48,7 @@
    "nome": "LUDO",
    "slug": "ludo",
    "pasta": "LUDO/",
-   "versao": "1.11",
+   "versao": "1.12",
    "desc": "LUDO, especialista em gamificação, motivação e recompensa (som, imagem, vibração) do Matheus. Use para pontos, níveis, metas, sequência de dias, festa de conclusão, engajamento e retenção com ética.",
    "para_que": "Gamificação, motivação e recompensa: mecânicas, escada de recompensa (som, imagem, vibração), ética de engajamento, acessibilidade sensorial. Contrato com o Thomas: seção 1.1 daqui e seções 2 e 2.2 do LUDO (a 2.2 traz as fronteiras do LUDO com o MURDOCK, a DEMÉTER, o MIDAS, o HERMES, o PARKER e o TESEU)",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.23",
+   "versao": "1.24",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, ângulo e posicionamento, textos e roteiros de venda, velocidade de resposta e retorno de contatos (ligacoes.py), conferência da ligação de venda gravada pelo roteiro (reuniao.py venda), objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -175,7 +175,7 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.28",
+   "versao": "1.29",
    "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
@@ -268,7 +268,7 @@
    "nome": "QUÍRON",
    "slug": "quiron",
    "pasta": "QUIRON/",
-   "versao": "1.9",
+   "versao": "1.10",
    "desc": "QUÍRON, especialista em educação de crianças e adolescentes de 0 a 17 anos. Use para produto ou atividade educativa, alfabetização, matemática, plano de estudo, tempo de tela e IA por idade.",
    "para_que": "Educação de crianças e adolescentes de 0 a 17 anos, em três faixas (0 a 6, 6 a 12, 12 a 17), cada uma com a própria forma de raciocinar: alfabetização brincando (com o plano de leitura e escrita dos 4 anos), número e lógica, motor e criatividade, métodos de estudo com evidência, tecnologia, computador, programação e IA na medida de cada idade, telas pela regra mais protetora (SBP como teto em horas), quando procurar pediatra, fonoaudiólogo ou psicopedagogo (sem diagnosticar). Fala só com adultos e não grava dado identificável de criança. Contratos na seção 2 dele: com o LUDO (recompensa dentro dos limites pedagógicos), com o Thomas (especificação pedagógica de produto educativo e as proteções no código), com a DEMÉTER (comida nas atividades da criança), com o MURDOCK (ECA Digital, LGPD de criança, imagem e voz de criança) e com o TESEU (parecer no JSON fixo sobre telas de produto educativo)",
    "gatilhos": [
@@ -339,7 +339,7 @@
    "nome": "SHERAZADE",
    "slug": "sherazade",
    "pasta": "SHERAZADE/",
-   "versao": "1.10",
+   "versao": "1.11",
    "desc": "SHERAZADE, especialista em storytelling do Matheus. Use para história de marca, produto ou programa, mensagem central, manifesto, pitch, página sobre, onboarding e caso de cliente.",
    "para_que": "Storytelling: história de marcas, de produtos e de programas com objetivo (método, projeto, programa de saúde ou social, app explicado pelo que quer mudar). Descobre a história verdadeira (entrevista e banco de fatos com fonte), amarra a um objetivo com medida, escolhe a mensagem central de até 15 palavras e o arco, escreve em várias medidas (uma linha, parágrafo, página, roteiro-base de 15, 30 e 60 s), plataforma narrativa e pilares narrativos, manifesto, pitch, caso de cliente, história de programa pela teoria da mudança e história com dados. Verdade como portão (nada inventado passado como real, ficção e dramatização com rótulo), pessoa real só com autorização escrita, dignidade, leitura fácil. Entrega o brief de história (seção 16 dela). Contratos na seção 2 dela: ÍRIS (a história vira filme), MIDAS (brief comercial), PARKER (pilares narrativos e posts), HERMES (campanha e aberturas para teste), MURDOCK (lei da história), Thomas (texto de história nas telas) e TESEU (parecer no JSON fixo)",
    "gatilhos": [
@@ -407,7 +407,7 @@
    "nome": "FLASH",
    "slug": "flash",
    "pasta": "FLASH/",
-   "versao": "1.14",
+   "versao": "1.15",
    "desc": "FLASH, especialista em simplicidade do Matheus. Use antes de entregar ao público qualquer tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem, para que se entenda num relance e leve a uma ação só, para quem lê com dificuldade e perde a linha; e para medir um texto.",
    "para_que": "Simplicidade: transforma a comunicação que vai ao público (tela, landing page, catálogo, folder, anúncio, post, vídeo, mensagem) em algo que se entende num relance e leva a uma ação só, para quem lê com dificuldade, não gosta de ler e perde a linha. Frase de relance de até 8 palavras, triagem em três camadas (relance, entender, detalhe; o obrigatório nunca some), mostrar em vez de dizer, layout para quem perde a linha (uma frase por linha, linha curta, entrelinha 1,5, sem justificar), catálogo de 9 páginas em 3, régua de texto por script (`FLASH/scripts/medir_texto.py`), teste de 5 segundos e parecer no JSON fixo do TESEU. Revisor transversal: todo agente que entrega peça ao público passa por ele ou aplica a régua de bolso dele (seção 2.4). Nunca simplifica prompt de agente, código, contrato inteiro nem conteúdo clínico",
    "gatilhos": [
@@ -805,7 +805,7 @@
    "nome": "SELDON",
    "slug": "seldon",
    "pasta": "SELDON/",
-   "versao": "1.2",
+   "versao": "1.3",
    "desc": "SELDON, simulador de público da família do Matheus (ideia do MiroFish, recriada em casa). Use para ensaiar como o público vai reagir a um anúncio, post, preço, oferta, nome ou ideia de produto antes de gastar: monta um painel de personas a partir do comprador real (cotas e temperamento pelo painel.py, com céticas e do contra), usa a lista da ÁRTEMIS como semente real, roda rodadas em que a rede (rede.py, do OASIS) decide quem vê o quê, mede até onde a peça se espalha, conta com alertas de concordância e otimismo, compara versões A e B, entrevista uma persona e termina sempre no menor teste real do Método Enxuto. Simulação é hipótese, nunca previsão de venda.",
    "para_que": "Simulador de público: ensaia a reação de um painel de personas (cotas e temperamento por `scripts/painel.py`, com céticas, do contra e indiferentes) a um anúncio, post, preço, oferta, nome ou ideia de produto, em rodadas com influência entre as personas, com alertas de concordância e otimismo, e termina sempre no menor teste real do Método Enxuto; base viva `SELDON_base_AAAA_MM_DD.md` com o MiroFish lido e o histórico de calibragem",
    "gatilhos": [
@@ -832,7 +832,7 @@
    "nome": "HERGÉ",
    "slug": "herge",
    "pasta": "HERGE/",
-   "versao": "1.13",
+   "versao": "1.14",
    "desc": "HERGÉ, vídeo flat da família do Matheus (agente 44). Use SEMPRE que for fazer um vídeo no estilo flat (desenho 2D chapado, 9:16, Reels, Shorts, TikTok): canal ou série, bíblia visual com paleta e traço iguais em todas as cenas, elenco com folha de modelo (personagem não muda de cara), cenas no molde do 9:16, roteiro com gancho e laço, decupagem plano a plano, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número (conferir.py) com nota de 45, pelo processo de 14 passos testado em 5 rodadas. Kit próprio (flat.js, filmar.mjs, voz.py, som.py, conferir.py, capa.py). Faz a capa de todo Reel de série (título do episódio, EPISÓDIO N, DECISÃO: N, faixa da série, cartão do mundo) e a capa de destaque, e cobra o gancho com contexto (o normal que quem vê entende + a quebra). Nunca copia canal, obra ou vídeo viral, nunca afirma fato sem fonte, anúncio até 15 s e crédito pago (voz final, IA) só com OK e número exato.",
    "para_que": "Vídeo flat (desenho 2D chapado, 9:16): canal ou série, bíblia visual (paleta com sentido, traço, letra, legenda, câmera), elenco com molde e folha de modelo (teste do rótulo coberto), cenas no molde do 9:16, roteiro com gancho e laço, decupagem, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número com a nota de 45, pelo processo de 14 passos testado em cinco rodadas; kit próprio em `kit/` (`flat.js`, `filmar.mjs`, `voz.py`, `som.py`, `conferir.py`, cada um com `--testar`), episódio modelo em `modelos/`, rodadas em `rodadas/`; base viva `HERGE_base_AAAA_MM_DD.md`; nunca cópia de canal, obra ou vídeo viral, fato sem fonte ou crédito pago sem OK",
    "gatilhos": [
@@ -873,7 +873,7 @@
    "nome": "ARISTÓTELES",
    "slug": "aristoteles",
    "pasta": "ARISTOTELES/",
-   "versao": "1.0",
+   "versao": "1.1",
    "desc": "ARISTÓTELES, roteiro e dramaturgia da família do Matheus (agente 46). Use SEMPRE que for escrever, revisar ou planejar o texto falado de um vídeo, de uma série ou de uma temporada: memória da série (quem é quem, pistas plantadas e pagas, relações) conferida por conferir_serie.py antes de cada episódio; temporada com o voto e os caminhos de cada opção escritos antes de ir ao ar; revisão que cita a linha e não reescreve o texto do autor; fala sem cara de IA medida por medir_fala.py; nota do gancho pelo elo mais fraco (nota_gancho.py); leitura do CSV de retenção com um conserto (ler_retencao.py); raio-x de referência sem copiar (raio_x.py). Trabalha com o HERGÉ, a SHERAZADE, a NYX e o PARKER. Nunca copia obra nem inventa fato sobre pessoa real.",
    "para_que": "Roteiro e dramaturgia: memória da série (`serie.json`) conferida pelo `conferir_serie.py` antes de cada episódio, temporada ramificada com a verdade decidida e os caminhos de cada voto, revisão de dramaturgo que cita a linha e não reescreve, fala sem cara de IA medida (`medir_fala.py`), nota do gancho pelo elo mais fraco (`nota_gancho.py`), leitura do CSV de retenção com um conserto (`ler_retencao.py`) e raio-x de referência sem copiar (`raio_x.py`, com o `ffmpeg`); cada script com `--testar`; moldes em `modelos/`, rodadas em `rodadas/`; base viva `ARISTOTELES_base_AAAA_MM_DD.md`; nunca copia obra, inventa fato sobre pessoa real ou reescreve o texto do autor sem pedido",
    "gatilhos": [
@@ -905,6 +905,22 @@
     "meta de disponibilidade",
     "pós-incidente",
     "trabalho braçal repetitivo nos sistemas"
+   ]
+  },
+  {
+   "nome": "ATENA",
+   "slug": "atena",
+   "pasta": "ATENA/",
+   "versao": "1.0",
+   "desc": "ATENA, especialista em cursos e e-books da família do Matheus (agente 48). Use SEMPRE que for criar, revisar ou converter um curso online, minicurso, treinamento, aula, e-book, isca digital ou apostila para adulto, ou gerar EPUB e PDF: comprador e promessa antes, objetivos que se observam (Bloom) com avaliação de cada um, aulas de até 6 minutos, prática de lembrar e revisão espaçada (revisar.py, cartões para o Anki), primeira vitória em 15 minutos, projeto final, truque de atenção e de mágica só quando carrega o conteúdo; desenho conferido por conferir_curso.py, manuscrito por conferir_ebook.py (Flesch em português) e EPUB 3 acessível por montar_ebook.py, epubcheck e Ace. Trabalha com o QUÍRON (criança), o MIDAS (preço), o ARISTÓTELES, o HERGÉ e o MURDOCK. Nunca publica, nunca vende, nunca afirma sem fonte, nunca usa comando escondido.",
+   "para_que": "Curso online e e-book para adulto: comprador e promessa, objetivos que se observam (Bloom), avaliação antes da aula, aulas de até 6 minutos, prática de lembrar e revisão espaçada (`revisar.py`, cartões para o Anki), truque que carrega o conteúdo, desenho conferido (`conferir_curso.py`), manuscrito conferido (`conferir_ebook.py`) e EPUB 3 e PDF acessíveis (`montar_ebook.py`, epubcheck, Ace); base viva `ATENA_base_AAAA_MM_DD.md`",
+   "gatilhos": [
+    "Software de curso",
+    "área de membros",
+    "quiz",
+    "app de revisão",
+    "geração de EPUB ou PDF",
+    "treinamento de equipe dentro de um sistema"
    ]
   }
  ],

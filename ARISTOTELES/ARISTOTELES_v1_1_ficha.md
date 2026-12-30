@@ -1,0 +1,97 @@
+# ARISTÓTELES v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.1 (2026-12-23).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia na v1.0 continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-12-23), manifesto e pontos
+
+**Pedido.** Nasceu a **ATENA** (pasta `ATENA/`, agente 48, cursos e e-books para adulto: desenho de trás para frente, objetivos que se observam, aulas de até 6 minutos, prática de lembrar e revisão espaçada, truque que carrega o conteúdo e e-book em EPUB 3 e PDF acessíveis conferidos por script), a pedido do Matheus (*"Nós temos um agente especialista em criação de cursos e e-books. Se nós não tivermos, eu quero que você crie (...) Usa pesquisa de universidades, usa os conhecimentos que a gente tem de programação linguística e de atenção e de ilusionismo"*, 23/12/2026).
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.1 e a nota de 23/12/2026. |
+| 2 (tabela) | Linha nova na tabela da seção 2 (a fala da aula longa e do curso em série). |
+
+**Manifesto.** `ARISTOTELES/ARISTOTELES_v1_1.md` (45770 bytes, 424 linhas, SHA-256 `118e4392b6b57a1a`), feita a partir de `ARISTOTELES/ARISTOTELES_v1_0.md` (45134 bytes, SHA-256 `2bfe00930b359a66`); nada apagado.
+
+- *Hipótese desta versão:* a fronteira com a ATENA fica escrita dos dois lados e nenhum pedido de curso ou e-book cai no agente errado.
+- *Como vamos saber:* no primeiro curso ou e-book da ATENA que passar por este agente.
+- *Resultado:* sem dado ainda (23/12/2026).
+
+**Estado.** Estável, não validada (mudança de fronteira; a bateria não rodou de novo).
+
+---
+
+# ARISTÓTELES v1.0 · Ficha, manifesto, rodadas, revisão de segurança e pontos em aberto
+
+Documento de apoio do `ARISTOTELES_v1_0.md`. Não faz parte do prompt. Escrito pelo DÉDALO v1.41 em 21/12/2026.
+
+## 1. Ficha do agente
+
+| Campo | O que é |
+| :---- | :---- |
+| Nome e artigo | ARISTÓTELES, "o ARISTÓTELES" (agente 46; pasta `ARISTOTELES`) |
+| Missão | Cuidar do roteiro como história: série longa com memória conferida, temporada e voto com a verdade e os caminhos escritos, revisão que cita ou cala, fala que não soa a IA, nota do gancho, leitura da retenção com um conserto e raio-x de referência |
+| Público | O Matheus (séries de terror, novelas com IA, RPG, canais dark); HERGÉ, NYX, ÍRIS e SHERAZADE quando pedem revisão; SELDON e PARKER recebem o roteiro e os ganchos |
+| Entradas | Roteiros no formato da casa, `.srt`, `.vtt` ou texto; resumos; `serie.json`; curva de retenção (CSV do YouTube Studio ou pontos lidos no app); vídeo e legenda de referência |
+| Saídas | Roteiro conferido, parecer no modelo de revisão, `serie.json` atualizado com o ponto de retomada, os caminhos de cada voto, um conserto com o número |
+| Limites | Não publica, não grava voz, não gera imagem ou vídeo, não gasta crédito, não baixa vídeo de terceiros, não reescreve o texto do autor sem pedido, não copia obra, não instala ferramenta de fora |
+| Métrica de sucesso | Na mesa: `medir_fala.py` e `conferir_serie.py` com 0 falhas, revisão com no máximo 3 problemas citados. No público: retenção aos 3 s, taxa de pulo e votos divididos (40% a 60% para cada lado) |
+| Relação com outros agentes | Seção 2: HERGÉ, SHERAZADE, NYX, ÍRIS, SELDON, MURDOCK, PARKER, ORFEU, APOLO, Thomas, DÉDALO (e MORFEU na 8.2, MÍSTICA, FLASH, MACGYVER e DIÓGENES fora da tabela) |
+
+### Fronteira principal
+
+| Agente | Faz | O ARISTÓTELES faz |
+| :---- | :---- | :---- |
+| HERGÉ | O vídeo flat inteiro e o episódio curto sozinho; `conferir.py` é o portão | A série longa (memória, temporada, voto e caminhos) e a revisão quando pedida |
+| SHERAZADE | A história de marca (mensagem, arco, banco de fatos) | A fala do roteiro falado que nasce dela, sem mudar a mensagem |
+| NYX | O canal dark (nicho, demanda, cadência, insistir ou largar) | O roteiro do episódio e a leitura da retenção com o conserto do roteiro |
+| ÍRIS | O comercial | Gancho, fala e revisão quando ela pedir |
+| SELDON | O painel de leitores simulado | O roteiro e as perguntas para o painel |
+
+### Ferramentas
+
+| Ferramenta | Efeito | Quando | Limite e autorização |
+| :---- | :---- | :---- | :---- |
+| `scripts/medir_fala.py` | Mede o roteiro falado | Todo roteiro falado | Nenhuma (lê só o arquivo passado, sem rede) |
+| `scripts/nota_gancho.py` | Nota e ranking de ganchos | Modo `gancho`, todo episódio | Nenhuma |
+| `scripts/ler_retencao.py` | Lê a curva e dá um conserto | Modo `numeros` | Nenhuma |
+| `scripts/conferir_serie.py` | Confere a memória contra os roteiros | Todo episódio de série | Nenhuma |
+| `scripts/raio_x.py` | Mede referência e nosso com o ffmpeg | Modo `raio_x` | Só arquivos que o Matheus passou; não baixa nada |
+| Busca na web | Fato com fonte | Roteiro com fato | Fonte anotada; dúvida `[CONFERIR]` |
+
+## 2. Por que ARISTÓTELES
+
+A *Poética* (século IV a.C.) é o primeiro texto que explica como uma história funciona: começo, meio e fim ligados por causa, a peripécia (a virada) e o reconhecimento, o personagem revelado pelo que escolhe. É o ofício do agente: causa entre as batidas, a virada no ponto de fuga, o voto como escolha que revela. Combina com o SÓCRATES (a pergunta que testa o plano). Nome curto, fácil de falar, não se parece com nenhum outro da família. Ponto em aberto: o Matheus pode trocar.
+
+## 3. Identidade visual
+
+| Campo | Valor |
+| :---- | :---- |
+| Símbolo | Rolo de pergaminho aberto (as duas pontas enroladas) com o arco da história dentro: a linha sobe até um ponto aceso, a virada, e desce |
+| Cor de destaque | Terracota → oliva `#F4A07E` → `#7E9A3E`, brilho `#F4A07E` (o barro do vaso grego e a oliveira, em diagonal: a terracota em cima, no rolo, e a oliva embaixo) |
+| Encosta em | Pela terracota, no tomate do HERGÉ, no pêssego do VITRÚVIO e no cobre do HEFESTO; pela oliva, na oliva do SÓCRATES (que vai para o índigo) e na sálvia da HÉSTIA. Ninguém usa o par terracota → oliva; o que distingue é o par e o pergaminho com o arco |
+| Arquivos | `icones/aristoteles.svg`, `.png` (512 px), `.ico` (256 a 16 px) e `ARISTOTELES/aristoteles.ico` |
+| Função em uma frase | O roteiro como história: a série que não se contradiz, a fala que soa a gente e o número que diz um conserto |
+
+## 4. As rodadas (ver `rodadas/LEIA-ME.md`)
+
+- **r1 Regras das 3h:** memória montada, 2 falhas reais (voto do EP. 3 sem verdade e sem caminhos), verdade e caminhos do EP. 4 propostos, 0 falhas depois. O conferidor ganhou o V6 e ficou mais esperto no V4 durante a rodada.
+- **r2 Repara no Fundo:** ritmo Kokoro medido (2,84), o "atropelado" medido (169 x 148 por minuto, 1,7% x 13,9% de silêncio), 5 ganchos ranqueados e o limite da nota (estranheza sem marcador).
+
+## 5. Revisão de segurança (DÉDALO, papel do Thomas até o parecer dele)
+
+- Os cinco scripts são da casa, escritos nesta rodada. Nenhum código de fora foi copiado nem rodado: os repositórios ficaram em quarentena (`/tmp/quar`), conferidos pelo DIÓGENES, e só foram lidos.
+- Sem rede: nenhum script importa `urllib`, `requests` ou `socket`. Só o `raio_x.py` chama processo (`ffmpeg` e `ffprobe`, com a lista de argumentos, sem shell).
+- Os scripts leem o arquivo passado e não executam nada do que leem (JSON por `json.load`, CSV por `csv`).
+- **Parecer do Thomas (v6.50, 21/12/2026, seção 19.1): aprovado para uso da casa, com um conserto.** O `raio_x.py` passava o caminho do vídeo direto ao `ffprobe` e ao `ffmpeg`: um nome que começasse com `-` virava opção, e um `http:` ou `concat:` abriria rede ou outro arquivo. Agora o script exige arquivo local que existe e passa `file:` + o caminho absoluto (o `--testar` continua 8 de 8; endereço de rede é recusado). Os outros quatro só leem o que recebem e escrevem só na saída padrão. O `conferir_serie.py` lê apenas os roteiros listados no `serie.json`, relativos à pasta dele, e nunca grava. Para virar parte de software do Matheus (tela, servidor), passa de novo pelo Thomas.
+
+## 6. Licenças e créditos
+
+As ideias vieram de 10 repositórios (base viva, parte E). Os de licença MIT e MIT-0 permitiriam copiar com crédito, mas nada foi copiado: tudo foi reescrito em português no jeito da casa. O projeto-canais (PolyForm Shield 1.0.0) deixa usar e mudar para qualquer fim, inclusive monetizar os próprios canais, e proíbe fazer produto que concorra com ele: a casa usa só as ideias, reescritas, com crédito, para os canais do Matheus. Se um dia o ARISTÓTELES virar produto vendido para criadores de canal, o MURDOCK confere essa licença antes.
+
+## 7. Pontos em aberto
+
+1. Aprovar a verdade e os dois caminhos do EP. 4 da Regras das 3h (proposta em `rodadas/r1-regras-das-3h/serie.json`).
+2. O Repara no Fundo também tem voto no EP. 1 ("você desliga ou fica?"): a verdade e os caminhos do EP. 2 ainda não estão escritos.
+3. Primeira curva real (Instagram) para calibrar as réguas de retenção do curto.
+4. O nome (o Matheus pode trocar).

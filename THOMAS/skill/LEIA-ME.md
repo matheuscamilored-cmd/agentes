@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.51 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_51_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.52 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_52_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_51_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** Configurações > Recursos (Capabilities) > Skills > Enviar skill (Upload skill), e escolha o `thomas_v6_52_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -65,3 +65,5 @@ Conferência da v6.49 (21/12/2026): documento principal 1487 de 1487 linhas, bib
 Conferência da v6.50 (21/12/2026): documento principal 1491 de 1491 linhas, biblioteca 559 de 559, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.49 (ARISTÓTELES, roteiro e dramaturgia, no mapa da seção 39 e na relação com os agentes; revisão 19.1 dos scripts dele e do `partir_pacote.py`).
 
 Conferência da v6.51 (21/12/2026): documento principal 1497 de 1497 linhas, biblioteca 561 de 561, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.50 (HEIMDALL, confiabilidade dos sistemas, no mapa da seção 39, na relação com os agentes e na seção 22).
+
+Conferência da v6.52 (23/12/2026): documento principal 1503 de 1503 linhas, biblioteca 563 de 563, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.51 (ATENA, cursos e e-books, no mapa da seção 39, na relação com os agentes e na seção 22).
