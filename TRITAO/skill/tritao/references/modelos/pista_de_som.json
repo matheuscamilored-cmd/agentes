@@ -1,0 +1,14 @@
+{
+ "video": "episodio.mp4",
+ "voz": "voz.wav",
+ "duracao": 60.0,
+ "pedido": {"ambiente": false, "trilha": false},
+ "cenas": [{"de": 0, "ate": 20, "sala": "sala"}, {"de": 20, "ate": 60, "sala": "corredor"}],
+ "silencios": [{"de": 19.4, "ate": 20.1, "motivo": "antes do susto"}],
+ "sons": [
+  {"t": 4.0, "acao": "a mão gira a maçaneta", "arquivo": "sons/000001.wav", "nivel": -8, "de": 0.4, "dura": 0.6, "agudos_de": 150, "frase": "a door handle turning"},
+  {"t": 20.1, "acao": "a porta bate", "arquivo": "sons/000002.wav", "nivel": 4, "papel": "susto", "alinhar": "batida", "grupo": "porta", "frase": "a heavy door slamming shut"},
+  {"t": 20.1, "acao": "a porta bate (o peso)", "arquivo": "sons/000003.wav", "nivel": -5, "dura": 0.9, "sai": 0.6, "graves_ate": 1500, "papel": "susto", "grupo": "porta"},
+  {"t": 33.0, "acao": "alguém respira atrás dela", "arquivo": "sons/000004.wav", "nivel": -4, "tom": -3, "limpa": true, "longe": 0.3, "entra": 0.2, "sai": 0.5, "papel": "presenca", "frase": "a person breathing out slowly"}
+ ]
+}

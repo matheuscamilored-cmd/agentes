@@ -91,3 +91,5 @@ Conferência da v6.62 (30/12/2026): documento principal 1653 de 1653 linhas, bib
 Conferência da v6.63 (30/12/2026): documento principal 1660 de 1660 linhas, biblioteca 729 de 729, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.62 (lições dos projetos na biblioteca 36.6, ronda dos repositórios na 13 e o Claude do plano na 14).
 
 Conferência da v6.65 (30/12/2026): documento principal 1703 de 1703 linhas, biblioteca 731 de 731, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.63 (ataques e defesas: 13.1, conferências 12 a 17 e os dois arquivos novos da `auditoria/`).
+
+Conferência da v6.66 (30/12/2026): documento principal 1709 de 1709 linhas, biblioteca 733 de 733, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.65 (TRITÃO, sonoplastia, no mapa da seção 39, na relação com os agentes e na seção 22).

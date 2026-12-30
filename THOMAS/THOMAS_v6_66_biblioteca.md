@@ -1,6 +1,6 @@
 # THOMAS — BIBLIOTECA (seções 34, 35 e 36)
 
-## Versão 6.65 — acompanha `THOMAS_v6_65_unificado.md` (mesmo número)
+## Versão 6.66 — acompanha `THOMAS_v6_66_unificado.md` (mesmo número)
 
 > **O que é:** a parte do Thomas que guarda o que já foi aprendido nos projetos reais do usuário: a biblioteca do ERP com NF-e (34), o kit de arranque de todo projeto novo (35) e a biblioteca de SaaS e apps (36). O documento principal (`THOMAS_v6_11_unificado.md`) diz quem o Thomas é e como trabalha; este arquivo diz o que ele já sabe. **Os dois juntos são o Thomas inteiro** e andam sempre com o mesmo número de versão. Como usar: seção 34.0 do documento principal.
 
@@ -120,6 +120,8 @@
 > **Nota de calibragem (v6.63, 2026-12-30):** seção **36.6** nova, com as lições dos projetos de novembro e dezembro de 2026 (rotina do Claude, ramos ao mesmo tempo, página com parte secreta, tempo real, medição sem cookie, segurança, navegador, serviços de fora e testes). Nada apagado.
 
 > **Nota de calibragem (v6.65, 2026-12-30):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (ataques e defesas, 13.1 e `auditoria/ATAQUES-E-DEFESAS.md`).
+
+> **Nota de calibragem (v6.66, 2026-12-30):** sem mudança de conteúdo; só o número, para acompanhar o documento principal (TRITÃO no mapa).
 
 ---
 
@@ -728,4 +730,4 @@ Vindas do Holofote, do Estúdio de Vídeo, da Marmiteca, do painel de mesa, da f
 
 ---
 
-*Fim da biblioteca do THOMAS v6.65.*
+*Fim da biblioteca do THOMAS v6.66.*
