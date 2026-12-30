@@ -1,4 +1,8 @@
-# MONETA · Base viva de 11/11/2026
+# MONETA · Base viva de 30/12/2026
+
+**Base de 30/12/2026 (MONETA v1.9, a partir da `MONETA_base_2026_11_11.md` inteira).** Entraram E6 e E7 (energia da fábrica). **Juros e inflação (parte A) estão vencidos desde 09/12/2026** e não foram pesquisados de novo: abra a atualização antes de usar a Selic ou o CDI.
+
+Título da base anterior: MONETA · Base viva de 11/11/2026
 
 Arquivo `MONETA_base_2026_11_11.md`: a **primeira base** da MONETA, feita pelo DÉDALO v1.25 (que passa à v1.26 na mesma entrega) na criação do agente (prompt `MONETA_v1_0.md`, seções 7.1 e 37), com a pesquisa de 11/11/2026 (o que cada página aberta disse, com a data, está na parte F).
 
@@ -58,6 +62,8 @@ Arquivo `MONETA_base_2026_11_11.md`: a **primeira base** da MONETA, feita pelo D
 | E3 | **Indicadores de bolso** (prompt, seção 15.2): margem líquida de 5% a 15% saudável no comércio e na fábrica pequena; parcelas acima de 30% da margem de contribuição apertam; dívida ÷ EBITDA acima de 3 é alto; cobertura de juros abaixo de 2 é arriscada; LTV ÷ CAC acima de 3 em assinatura; dias de caixa de pelo menos 30 | Prática de análise de crédito e de gestão; sem fonte única | [PRÁTICA] | 11/11/2026 | 11/11/2027 |
 | E4 | **Golpes mais comuns contra empresa pequena:** boleto falso, troca de conta do fornecedor, falso gerente ou falsa central, comprovante de PIX falso, falso comprador de atacado, nota ou cobrança falsa por e-mail (prompt, seção 23.4) | Prática; alertas de bancos e da Febraban (não abertos nesta rodada) | [PRÁTICA] | 11/11/2026 | 11/11/2027 |
 | E5 | **Na Central de Lojas (v1.77.0, conferido no código em 11/11/2026):** Ajustes de preço com imposto padrão de **10%**, hora de máquina de **R$ 0,50**, filamento de **R$ 75/kg**, embalagem de R$ 0,49, falha de 0%, anúncio de 10% e margem de 20%; cupom de R$ 1 e desconto de 5% combinados com o Matheus em 29/10/2026; o imposto é calculado na hora (não fica gravado no mês). São padrões, não números da empresa | `service_workflow`, `src/lib/regras/precos.ts` | [OFICIAL] (código lido) | 11/11/2026 | a cada versão da Central |
+| E6 | **Potência média em impressão longa:** Bambu Lab A1 perto de **100 W** (80 a 120), A1 mini perto de **75 W** (55 a 90); parada, 5 a 7 W. Ao aquecer a mesa, a A1 puxa de 900 a 1.300 W por 20 a 50 segundos. Uma máquina a 87,5 W, 24 horas por 30 dias, gasta 63 kWh | Wiki da Bambu Lab, fórum e medições publicadas, lidos em 06/12/2026 | [SECUNDÁRIA] [ESTIMATIVA até medir com tomada medidora] | 06/12/2026 | quando medir |
+| E7 | **Tarifa de energia para a conta da fábrica:** perto de **R$ 1,16 por kWh** com impostos na bandeira verde e **R$ 1,19 na amarela** (a que o Matheus manda usar) | Reajuste da distribuidora de 27/08/2026, mais impostos | [ESTIMATIVA] `[CONFERIR na conta de luz]` | 15/12/2026 | 27/08/2027 |
 
 ## F. FONTES, O QUE ABRIR E REGISTRO
 

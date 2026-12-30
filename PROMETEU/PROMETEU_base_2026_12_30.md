@@ -1,4 +1,8 @@
-# PROMETEU · Base viva de 09/11/2026
+# PROMETEU · Base viva de 30/12/2026
+
+**Base de 30/12/2026 (a partir da `PROMETEU_base_2026_11_09.md` inteira; prompt v1.8 sem mudança).** Entrou a parte B5, com as devoluções de novembro e dezembro por produto.
+
+Título da base anterior: PROMETEU · Base viva de 09/11/2026
 
 Base viva do PROMETEU (DÉDALO 10.1). **Não faz parte do prompt**; o prompt manda abrir a de data maior na pasta. Atualizar = arquivo novo com a data no nome, nunca por cima deste; não muda o número do prompt. Cada item tem fonte, data, força e quando reconferir.
 
@@ -175,6 +179,21 @@ Forças: **[DADO]** (relatório ou sistema do Matheus), **[TEXTO]** (o que o com
 
 ---
 
+**B5. Novembro e dezembro de 2026 (acrescentado em 30/12/2026).** Três lojas da Shopee (AGELUX, Escudeiro 3D e Hygge), devoluções abertas de 01/11 a 01/12: **149, das quais 56 por culpa da loja**. Causas da loja: cor diferente da foto 15, faltou peça 12, trocado 8, quebra 5, parafuso 3. O maior motivo geral continua sendo tamanho (51). [DADO: Retornos da Shopee, classificados pela leitura do comentário] · reconferir em 30/03/2027.
+
+| Código | O que apareceu | Força | O que pedir ao dono |
+| :- | :- | :- | :- |
+| 10222 (chave gato) | 5 de 16 chegaram **quebrados** | [DADO] | 3D MAKER: parte fina e orientação; embalagem com teste de queda |
+| 10063, 10064, 10095 (rosa bebê) | Continua chegando **pink**: igual a outubro, então D4 **não foi resolvido** | [CONFIRMADO] | Foto com o rolo atual ou tirar a cor até chegar o rolo certo |
+| 10129 (botão de fogão) | Volta por **encaixe**: 3 na primeira semana de dezembro; D5 ganha força | [PROVÁVEL] | Lista de fogões testados no anúncio |
+| 10146 e 10147 (ampulheta, cone) | **Parafuso** fino que passa direto; mais 2 casos em dezembro (D7) | [CONFIRMADO] | Trocar o parafuso ou o furo-guia; conferir a caixa do fornecedor |
+| 10058 e 10076 (alças) | **Quebram na emenda** | [DADO], poucos casos | 3D MAKER: orientação e parede na emenda |
+| 10210 (alça) | Comprador diz que o anúncio fala em **alumínio** | [CONFERIR] | ARGOS e LEÔNIDAS: ler o anúncio; material errado sai hoje |
+
+**Faltou peça (12)** é da bancada (ATLAS), não do produto, mas o gabarito de contagem do kit é daqui.
+
+---
+
 ## C. Referências de medida e de fixação
 
 | Item | Valor | Fonte e força | Reconferir |
@@ -216,3 +235,4 @@ Forças: **[DADO]** (relatório ou sistema do Matheus), **[TEXTO]** (o que o com
 | Data | O que entrou | Por quem |
 | :---- | :---- | :---- |
 | 09/11/2026 | Base inicial: catálogo de 17/10, 308 devoluções de agosto a outubro, textos dos compradores, referências, 8 casos | DÉDALO v1.22, na revisão do PROMETEU v1.1 |
+| 30/12/2026 | B5: devoluções de novembro e dezembro por produto; D4, D5 e D7 com casos novos | Projeto das lojas, revisão de 30/12/2026 |
