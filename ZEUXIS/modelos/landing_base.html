@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[PREENCHER: marca] · [PREENCHER: o que faz, em 5 palavras]</title>
+<meta name="description" content="[PREENCHER: a promessa e como funciona, até 155 letras]">
+<meta name="theme-color" content="#0c1210">
+<!-- ZÊUXIS · landing_base v1.0 (30/12/2026). Nasceu da rodada 1 (Digital Owl, nota 100 nas duas conferências).
+     Como usar: troque os tokens do :root pelos do DESIGN.md, preencha cada [PREENCHER] (data-campo diz o que é),
+     troque a cena pelo desenho da ideia da página e rode conferir_template.py --final e provar_template.mjs.
+     Seções com data-opcional podem sair inteiras. -->
+<meta name="zeuxis:pares" content="var(--tinta)/var(--fundo); var(--tinta-2)/var(--fundo); var(--tinta)/var(--fundo-2); var(--tinta-2)/var(--fundo-2); var(--sobre-destaque)/var(--destaque); var(--destaque)/var(--fundo)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;900&display=swap">
+<style>
+/* ZÊUXIS · tokens. Troque pelos do DESIGN.md do projeto (design_md.py css DESIGN.md) e mantenha os nomes. */
+:root{
+  color-scheme: dark;
+  --fundo:#0c1210; --fundo-2:#121b18; --fundo-3:#18241f;
+  --tinta:#eef6f2; --tinta-2:#a8bab2; --linha:rgba(238,246,242,.12);
+  --destaque:#7be3b5; --destaque-forte:#a6f0cf; --sobre-destaque:#06130e; --acento:#ffd166;
+  --f-titulo:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-dado: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --raio:20px; --linha-forte:#2a3a34; --raio-p:12px;
+  --largura: 1180px;
+  /* mola.py --preset padrao e firme */
+  --mola-padrao: linear(0, 0.0058 1.08%, 0.0203 2.15%, 0.0449 3.36%, 0.08 4.70%, 0.1563 7.12%, 0.3652 13.04%, 0.4638 15.99%, 0.5603 19.22%, 0.6404 22.31%, 0.7112 25.54%, 0.7721 28.90%, 0.8249 32.53%, 0.8678 36.29%, 0.9048 40.59%, 0.9347 45.43%, 0.9574 50.81%, 0.9745 57.12%, 0.9856 64.11%, 0.9929 72.58%, 1);
+  --mola-padrao-dur: 744ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.6 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* textura discreta: grão em SVG, sem arquivo de fora */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+a{color:var(--destaque)} a:hover{color:var(--destaque-forte)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:8px}
+img,svg{display:block;max-width:100%}
+.envoltorio{width:min(100% - 40px, var(--largura));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular:focus{position:fixed;left:16px;top:12px;width:auto;height:auto;clip:auto;z-index:60;padding:12px 18px;border-radius:999px;background:var(--acento);color:var(--sobre-destaque);font-weight:600}
+.rotulo{font:600 12.5px/1.2 var(--f-dado);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2);display:flex;gap:10px;align-items:center}
+.rotulo b{color:var(--destaque);font-weight:600}
+.rotulo::after{content:"";height:1px;width:48px;background:var(--linha)}
+h1,h2,h3{font-family:var(--f-titulo);line-height:1.04;margin:0;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(30px,4.2vw,52px);letter-spacing:-.02em}
+h3{font-weight:600;font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.marca{font-family:var(--f-titulo);font-size:20px;letter-spacing:-.02em;color:var(--tinta);text-decoration:none;display:inline-flex;gap:2px;align-items:center;min-height:44px}
+.marca span:first-child{font-weight:300}
+.marca span:last-child{font-weight:900;color:var(--destaque)}
+.marca:hover{color:var(--tinta)}
+
+/* botões com mola */
+.botao{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--f-texto);text-decoration:none;border:1px solid transparent;
+  transition:transform var(--mola-padrao-dur) var(--mola-padrao), background-color .2s, color .2s}
+.botao svg{width:20px;height:20px;flex:none}
+.botao-principal{background:var(--destaque);color:var(--sobre-destaque);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--destaque) 60%,transparent)}
+.botao-principal:hover{background:var(--destaque-forte);color:var(--sobre-destaque);transform:translateY(-2px)}
+.botao-segundo{border-color:var(--linha);color:var(--tinta)}
+.botao-segundo:hover{border-color:var(--destaque);color:var(--tinta);transform:translateY(-2px)}
+
+/* barra de progresso da leitura: rolagem guia (CSS) ou JS como reserva */
+.progresso{position:fixed;inset:0 0 auto;height:3px;background:var(--destaque);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40}
+@supports (animation-timeline: scroll()){
+  .progresso{animation:encher linear both;animation-timeline:scroll(root)}
+  @keyframes encher{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* cabeçalho */
+.topo{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--fundo) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.topo .envoltorio{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.topo nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.topo nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--tinta-2);text-decoration:none;font-size:15px;border-radius:999px}
+.topo nav a:hover{color:var(--tinta);background:var(--fundo-3)}
+.topo .botao{min-height:44px;padding:0 18px;font-size:15px;flex:none}
+.topo .marca{min-width:0;overflow:hidden}
+@media (max-width: 860px){.topo nav{display:none}}
+@media (max-width: 420px){.topo .botao span{display:none}.topo .botao{width:48px;padding:0;justify-content:center}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero .envoltorio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero h1{font-weight:300;font-size:clamp(40px,5.6vw,76px);letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 strong{font-weight:900;color:var(--destaque)}
+.hero h1 em{font-style:normal;padding-bottom:.08em;background:linear-gradient(var(--acento),var(--acento)) no-repeat 0 100% / 100% .085em;animation:sublinhar 1s .9s var(--mola-padrao) both}
+@keyframes sublinhar{from{background-size:0% .085em}to{background-size:100% .085em}}
+.hero .apoio{font-size:clamp(17px,1.6vw,20px);color:var(--tinta-2);max-width:34ch}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .nota{margin-top:22px;font:500 13px/1.4 var(--f-dado);color:var(--tinta-2);display:flex;gap:8px;align-items:center}
+.hero .nota svg{width:16px;height:16px;color:var(--destaque)}
+.entra{animation:entrar .9s var(--mola-padrao) both}
+.entra:nth-child(2){animation-delay:.08s}.entra:nth-child(3){animation-delay:.16s}.entra:nth-child(4){animation-delay:.24s}.entra:nth-child(5){animation-delay:.32s}
+@keyframes entrar{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* a vitrine: camadas que acendem com a rolagem */
+.cena{position:relative;aspect-ratio:1/1;border-radius:28px;background:radial-gradient(120% 80% at 70% 0%, color-mix(in srgb,var(--destaque) 9%,var(--fundo-2)) 0%, var(--fundo-2) 55%, var(--fundo) 100%);border:1px solid var(--linha);overflow:hidden;isolation:isolate}
+.cena > svg{position:absolute;inset:0;width:100%;height:100%}
+.cena .luz-janela{opacity:var(--acesa,.15);transition:opacity .6s}
+.cena .brilho{opacity:calc(var(--acesa,.15) * .9);transition:opacity .6s}
+.cena .letreiro{opacity:var(--acesa,.15);transition:opacity .4s}
+.celular{position:absolute;right:7%;bottom:8%;width:34%;aspect-ratio:9/18.5;border-radius:22px;background:var(--fundo);border:2px solid var(--linha-forte);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 6px color-mix(in srgb,var(--tinta) 3%,transparent);padding:8px;transform:translateY(calc((1 - var(--acesa,.15)) * 26px)) rotate(-4deg);transition:transform .6s var(--mola-padrao)}
+.celular .tela{height:100%;border-radius:15px;background:linear-gradient(180deg,var(--fundo-2),var(--fundo));padding:12% 10%;display:flex;flex-direction:column;gap:7%}
+.celular .tela i{display:block;border-radius:6px;background:var(--fundo-3)}
+.celular .tela i:nth-child(1){height:9%;width:55%;background:var(--destaque)}
+.celular .tela i:nth-child(2){height:30%;background:linear-gradient(135deg,var(--fundo-3),var(--fundo-3))}
+.celular .tela i:nth-child(3){height:6%;width:80%}
+.celular .tela i:nth-child(4){height:6%;width:60%}
+.celular .tela i:nth-child(5){height:12%;width:70%;border-radius:999px;background:var(--destaque);margin-top:auto}
+.aviso-pedido{position:absolute;left:6%;top:9%;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--fundo-2) 92%,transparent);border:1px solid var(--linha);font-size:13.5px;line-height:1.3;opacity:var(--acesa,.15);transform:translateY(calc((1 - var(--acesa,.15)) * -12px));transition:opacity .5s,transform .6s var(--mola-padrao)}
+.aviso-pedido svg{width:22px;height:22px;color:var(--destaque);flex:none}
+.aviso-pedido small{display:block;color:var(--tinta-2);font-family:var(--f-dado);font-size:11.5px}
+@supports (animation-timeline: view()){
+  .cena{animation:acender linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+  @property --acesa{syntax:"<number>";inherits:true;initial-value:.15}
+  @keyframes acender{from{--acesa:.15}to{--acesa:1}}
+}
+/* a coruja pisca */
+.olho{transform-box:fill-box;transform-origin:center;animation:piscar 5s infinite}
+@keyframes piscar{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+/* antes e depois */
+.secao{padding:96px 0}
+.secao-cabeca{display:grid;gap:16px;max-width:760px;margin-bottom:44px}
+.secao-cabeca p{color:var(--tinta-2);font-size:18px;max-width:56ch}
+.comparar{position:relative;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/8;min-height:300px;background:var(--fundo-2)}
+.comparar .lado{position:absolute;inset:0;display:grid;align-items:center;padding:24px 6%}
+.comparar .sem{justify-items:end}
+.comparar .com{justify-items:start}
+.comparar .sem{background:repeating-linear-gradient(135deg,var(--fundo) 0 14px,var(--fundo-2) 14px 28px)}
+.comparar .com{background:radial-gradient(90% 90% at 30% 30%,color-mix(in srgb,var(--destaque) 16%,var(--fundo-2)) 0%,var(--fundo-2) 60%,var(--fundo) 100%);clip-path:inset(0 calc(100% - var(--corte,50%)) 0 0)}
+.placa{display:grid;gap:10px;max-width:min(30ch,40%)}
+.sem .placa{justify-items:end;text-align:right}
+.placa svg{width:56px;height:56px}
+.placa strong{font-family:var(--f-titulo);font-size:clamp(20px,2.6vw,30px);font-weight:600}
+.placa span{color:var(--tinta-2);font-size:15px}
+.sem .placa svg{color:var(--tinta-2)}
+.com .placa svg{color:var(--destaque)}
+.linha-corte{position:absolute;top:0;bottom:0;left:var(--corte,50%);width:2px;background:var(--acento);transform:translateX(-1px);pointer-events:none}
+.linha-corte::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--acento);box-shadow:0 0 0 6px color-mix(in srgb,var(--acento) 18%,transparent)}
+.comparar input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.comparar input[type=range]:focus-visible + .linha-corte::after{outline:3px solid var(--tinta);outline-offset:3px}
+.legenda-comparar{display:flex;justify-content:space-between;margin-top:12px;font:500 13px/1.3 var(--f-dado);color:var(--tinta-2)}
+
+/* passos: título preso à esquerda no computador */
+.passos{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.passos .fixo{position:sticky;top:110px;display:grid;gap:16px}
+.passos .fixo p{color:var(--tinta-2);font-size:18px}
+.passos ol{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:passo}
+.passo{position:relative;padding:28px 28px 28px 96px;border-radius:var(--raio);background:var(--fundo-2);border:1px solid var(--linha);counter-increment:passo}
+.passo::before{content:counter(passo, decimal-leading-zero);position:absolute;left:28px;top:26px;font:600 15px/1 var(--f-dado);color:var(--destaque);letter-spacing:.1em}
+.passo h3{margin-bottom:8px}
+.passo p{color:var(--tinta-2)}
+.passo .icone{position:absolute;left:26px;top:58px;width:34px;height:34px;color:var(--tinta-2)}
+
+/* aparece ao rolar (com reserva sem JS) */
+.revela{opacity:1}
+.js .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform var(--mola-padrao-dur) var(--mola-padrao)}
+.js .revela.visto{opacity:1;transform:none}
+
+/* o que entra */
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cartao{position:relative;display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:var(--raio);background:var(--fundo-2);border:1px solid var(--linha);transition:transform var(--mola-padrao-dur) var(--mola-padrao), border-color .2s}
+.cartao:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--destaque) 45%,transparent)}
+.cartao .icone{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--fundo-3);color:var(--destaque)}
+.cartao p{color:var(--tinta-2)}
+.cartao ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.cartao li{display:flex;gap:10px;align-items:flex-start}
+.cartao li svg{width:18px;height:18px;margin-top:4px;color:var(--destaque);flex:none}
+.cartao .para{margin-top:auto;font:500 13px/1.4 var(--f-dado);color:var(--tinta-2);border-top:1px solid var(--linha);padding-top:14px}
+.cartao.destaque{background:linear-gradient(180deg,color-mix(in srgb,var(--destaque) 7%,var(--fundo-2)),var(--fundo-2));border-color:color-mix(in srgb,var(--destaque) 35%,transparent)}
+.selo{position:absolute;top:20px;right:20px;font:600 12px/1 var(--f-dado);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:var(--destaque);color:var(--sobre-destaque)}
+
+/* sempre vem */
+.sempre{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.sempre div{background:var(--fundo);padding:26px 22px;display:grid;gap:10px}
+.sempre svg{width:26px;height:26px;color:var(--destaque)}
+.sempre strong{font-size:16.5px}
+.sempre span{color:var(--tinta-2);font-size:15px}
+
+/* perguntas */
+.perguntas{display:grid;gap:12px;max-width:860px}
+.perguntas details{border:1px solid var(--linha);border-radius:var(--raio-p);background:var(--fundo-2)}
+.perguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 20px;font-weight:600;font-size:17px}
+.perguntas summary::-webkit-details-marker{display:none}
+.perguntas summary svg{width:22px;height:22px;flex:none;color:var(--destaque);transition:transform var(--mola-padrao-dur) var(--mola-padrao)}
+.perguntas details[open] summary svg{transform:rotate(45deg)}
+.perguntas details p{padding:0 20px 20px;color:var(--tinta-2);max-width:64ch}
+
+/* chamada final */
+.final{padding:110px 0 120px;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:40%;width:720px;height:720px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--destaque) 16%,transparent),transparent);pointer-events:none}
+.final h2{font-weight:300;font-size:clamp(36px,5.6vw,72px);letter-spacing:-.03em}
+.final h2 strong{font-weight:900;color:var(--destaque)}
+.final p{color:var(--tinta-2);margin:18px auto 32px;max-width:46ch;font-size:18px}
+.final .numero{display:block;margin-top:18px;font:500 14px/1.4 var(--f-dado);color:var(--tinta-2)}
+.rodape{border-top:1px solid var(--linha);padding:28px 0;color:var(--tinta-2);font-size:14px}
+.rodape .envoltorio{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+@media (max-width: 980px){
+  .hero .envoltorio,.passos{grid-template-columns:1fr}
+  .passos .fixo{position:static}
+  .grade{grid-template-columns:1fr}
+  .sempre{grid-template-columns:1fr 1fr}
+  .cena{max-width:520px}
+}
+@media (max-width: 560px){
+  .hero{padding-top:44px}
+  .secao{padding:72px 0}
+  .passo{padding:24px 22px 24px 22px}
+  .passo::before{position:static;display:block;margin-bottom:12px}
+  .passo .icone{display:none}
+  .sempre{grid-template-columns:1fr}
+  .comparar{aspect-ratio:auto;height:360px}
+  .placa{max-width:44%}
+  .placa svg{width:40px;height:40px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .cena{--acesa:1}
+  .js .revela{opacity:1;transform:none}
+}
+
+/* cena genérica: o que tem class="acende" vai de apagado a aceso com a rolagem (troque pelo desenho do produto) */
+.cena .acende{opacity:var(--acesa,.15);transition:opacity .6s}
+</style>
+</head>
+<body>
+<a class="sr-only pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="envoltorio">
+    <a class="marca" href="#topo" aria-label="[PREENCHER: marca], início" data-campo="marca"><span>[PREENCHER: marca</span><span>parte forte]</span></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#como">Como funciona</a></li>
+        <li><a href="#o-que-entra">O que entra</a></li>
+        <li><a href="#perguntas">Perguntas</a></li>
+      </ul>
+    </nav>
+    <a class="botao botao-principal" href="[PREENCHER: link da ação, ex. https://wa.me/55DDDNUMERO?text=...]" aria-label="[PREENCHER: ação principal]" data-campo="acao.link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      <span data-campo="acao.texto">[PREENCHER: ação principal]</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="topo">
+    <div class="envoltorio">
+      <div>
+        <p class="rotulo entra"><b>01</b> <span data-campo="hero.rotulo">[PREENCHER: o que é, em 4 a 6 palavras]</span></p>
+        <h1 class="entra" data-campo="hero.titulo">[PREENCHER: promessa em até 7 palavras, com <strong>uma</strong> <em>palavra destacada.</em>]</h1>
+        <p class="apoio entra" data-campo="hero.apoio">[PREENCHER: como funciona, em uma frase de até 25 palavras]</p>
+        <div class="acoes entra">
+          <a class="botao botao-principal" href="[PREENCHER: link da ação]" data-campo="acao.link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            [PREENCHER: ação principal]
+          </a>
+          <a class="botao botao-segundo" href="#como">Ver como funciona</a>
+        </div>
+        <p class="nota entra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> <span data-campo="hero.nota">[PREENCHER: a garantia ou o fato que tira a dúvida maior]</span></p>
+      </div>
+
+      <!-- A cena: o desenho da IDEIA da página (seção 10 do prompt). Troque este exemplo de camadas pelo do produto. -->
+      <div class="cena" role="img" aria-label="[PREENCHER: o que a cena mostra, para quem não vê]" data-campo="hero.cena">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <rect x="60" y="80" width="280" height="240" rx="18" fill="var(--fundo-3)" stroke="var(--linha-forte)" stroke-width="2"/>
+          <rect class="acende" x="84" y="108" width="140" height="18" rx="9" fill="var(--destaque)"/>
+          <rect x="84" y="142" width="232" height="96" rx="10" fill="var(--fundo-2)"/>
+          <rect class="acende" x="84" y="142" width="232" height="96" rx="10" fill="var(--acento)" opacity=".2"/>
+          <rect x="84" y="254" width="180" height="12" rx="6" fill="var(--linha-forte)"/>
+          <rect class="acende" x="84" y="282" width="110" height="22" rx="11" fill="var(--destaque)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opcional: comparar antes e depois. Apague a seção inteira se o produto não tem um "antes". -->
+  <section class="secao" aria-labelledby="t-comparar" data-opcional="comparar">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>02</b> Arraste e compare</p>
+        <h2 id="t-comparar" data-campo="comparar.titulo">[PREENCHER: o problema em uma frase]</h2>
+        <p data-campo="comparar.apoio">[PREENCHER: o que a pessoa vai ver ao puxar a linha]</p>
+      </div>
+      <div class="comparar revela" style="--corte:50%">
+        <div class="lado sem"><div class="placa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <strong data-campo="comparar.sem">[PREENCHER: sem o produto]</strong><span>[PREENCHER: o que acontece]</span>
+        </div></div>
+        <div class="lado com"><div class="placa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          <strong data-campo="comparar.com">[PREENCHER: com o produto]</strong><span>[PREENCHER: o que muda]</span>
+        </div></div>
+        <label class="sr-only" for="corte">Quanto aparece da versão com o produto (para a direita, mais)</label>
+        <input id="corte" type="range" min="0" max="100" value="50">
+        <div class="linha-corte" aria-hidden="true"></div>
+      </div>
+      <div class="legenda-comparar" aria-hidden="true"><span>Com</span><span>Sem</span></div>
+    </div>
+  </section>
+
+  <section class="secao" id="como" aria-labelledby="t-como">
+    <div class="envoltorio passos">
+      <div class="fixo revela">
+        <p class="rotulo"><b>03</b> Como funciona</p>
+        <h2 id="t-como" data-campo="como.titulo">[PREENCHER: o caminho em uma frase curta]</h2>
+        <p data-campo="como.apoio">[PREENCHER: o que a pessoa NÃO precisa saber ou fazer]</p>
+      </div>
+      <ol>
+        <li class="passo revela"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          <h3 data-campo="passo1.titulo">[PREENCHER: passo 1]</h3><p data-campo="passo1.texto">[PREENCHER: em uma frase]</p></li>
+        <li class="passo revela"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <h3 data-campo="passo2.titulo">[PREENCHER: passo 2]</h3><p data-campo="passo2.texto">[PREENCHER: em uma frase]</p></li>
+        <li class="passo revela"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <h3 data-campo="passo3.titulo">[PREENCHER: passo 3]</h3><p data-campo="passo3.texto">[PREENCHER: em uma frase]</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-entra" aria-labelledby="t-entra">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>04</b> O que entra</p>
+        <h2 id="t-entra" data-campo="entra.titulo">[PREENCHER: as opções em uma frase]</h2>
+      </div>
+      <div class="grade">
+        <article class="cartao revela"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+          <h3>[PREENCHER: opção 1]</h3><p>[PREENCHER: para que serve]</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[PREENCHER: o que vem]</li></ul>
+          <p class="para">[PREENCHER: para quem é]</p></article>
+        <article class="cartao destaque revela"><span class="selo">[PREENCHER: selo, só se for verdade]</span><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg>
+          <h3>[PREENCHER: opção 2]</h3><p>[PREENCHER: para que serve]</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[PREENCHER: o que vem]</li></ul>
+          <p class="para">[PREENCHER: para quem é]</p></article>
+        <article class="cartao revela"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+          <h3>[PREENCHER: opção 3]</h3><p>[PREENCHER: para que serve]</p>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[PREENCHER: o que vem]</li></ul>
+          <p class="para">[PREENCHER: para quem é]</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="envoltorio">
+      <div class="secao-cabeca revela">
+        <p class="rotulo"><b>05</b> Perguntas</p>
+        <h2 id="t-perguntas">O que todo mundo pergunta antes.</h2>
+      </div>
+      <div class="perguntas">
+        <details class="revela"><summary>[PREENCHER: pergunta de preço]<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>[PREENCHER: resposta verdadeira; sem número, diga quando ele sai]</p></details>
+        <details class="revela"><summary>[PREENCHER: pergunta de prazo]<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>[PREENCHER: resposta]</p></details>
+        <details class="revela"><summary>[PREENCHER: a dúvida que trava a compra]<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>[PREENCHER: resposta]</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="envoltorio revela">
+      <h2 id="t-final" data-campo="final.titulo">[PREENCHER: o convite, com <strong>a palavra forte</strong>]</h2>
+      <p data-campo="final.apoio">[PREENCHER: o que acontece depois do clique]</p>
+      <a class="botao botao-principal" href="[PREENCHER: link da ação]" data-campo="acao.link">[PREENCHER: ação principal]</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envoltorio">
+    <a class="marca" href="#topo" aria-label="Voltar ao início"><span>[PREENCHER: marca</span><span>parte forte]</span></a>
+    <span data-campo="rodape">[PREENCHER: o que faz · ano]</span>
+  </div>
+</footer>
+
+<script>
+  // Camada 2 do movimento: aparece ao rolar e a cena acende (reserva para navegador sem animation-timeline).
+  document.documentElement.classList.add('js');
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revelas = document.querySelectorAll('.revela');
+  if (calmo || !('IntersectionObserver' in window)) {
+    revelas.forEach((el) => el.classList.add('visto'));
+  } else {
+    const io = new IntersectionObserver((itens) => itens.forEach((i) => {
+      if (i.isIntersecting) { i.target.classList.add('visto'); io.unobserve(i.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    revelas.forEach((el) => io.observe(el));
+  }
+  const cena = document.querySelector('.cena');
+  const barra = document.querySelector('.progresso');
+  if (!CSS.supports('animation-timeline: view()') && !calmo) {
+    const medir = () => {
+      if (cena) {
+        const r = cena.getBoundingClientRect();
+        const t = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.9)));
+        cena.style.setProperty('--acesa', (0.15 + t * 0.85).toFixed(3));
+      }
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      barra.style.setProperty('--p', h > 0 ? (window.scrollY / h).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', medir, { passive: true });
+    medir();
+  }
+  // Camada 3: a faixa de comparar (se a seção existir)
+  const faixa = document.getElementById('corte');
+  if (faixa) {
+    const caixa = faixa.closest('.comparar');
+    const mover = () => { caixa.style.setProperty('--corte', faixa.value + '%'); faixa.setAttribute('aria-valuetext', faixa.value + '%'); };
+    faixa.addEventListener('input', mover);
+    mover();
+  }
+</script>
+</body>
+</html>

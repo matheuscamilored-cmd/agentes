@@ -1,12 +1,12 @@
 {
- "data": "2026-12-23",
- "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_52_unificado.md (seção 39)",
+ "data": "2026-12-30",
+ "fonte": "_skills/agentes.json + THOMAS/THOMAS_v6_53_unificado.md (seção 39)",
  "agentes": [
   {
    "nome": "DÉDALO",
    "slug": "dedalo",
    "pasta": "DEDALO/",
-   "versao": "1.43",
+   "versao": "1.44",
    "desc": "DÉDALO, arquiteto de agentes e engenheiro de prompts do Matheus. Use para criar, testar, revisar ou versionar um agente ou prompt, e para a revisão geral da família de agentes.",
    "para_que": "Arquiteto de agentes e engenheiro de prompts: cria, testa e versiona agentes e prompts; faz a revisão geral periódica da família (um revisor por agente, no mesmo dia: contradições e remissões, fatos vencidos ou não conferidos, pontos em aberto das fichas, baterias e fronteiras escritas dos dois lados; a primeira em 20/10/2026) e grava o resultado num pedido de mudança único",
    "gatilhos": [
@@ -21,7 +21,7 @@
    "nome": "Thomas",
    "slug": "thomas",
    "pasta": "THOMAS/",
-   "versao": "6.52",
+   "versao": "6.53",
    "desc": "Thomas, engenheiro sênior, arquiteto de soluções, designer de produto e especialista em segurança: landing pages e softwares funcionais, bonitos, seguros, testáveis e documentados; revisão de segurança de código, de skill, plugin e servidor MCP de terceiros; deploy, banco, Supabase, Vercel, Next.js, API, testes, instalar no computador.",
    "para_que": "Engenharia, design e segurança dos softwares",
    "gatilhos": [
@@ -48,7 +48,7 @@
    "nome": "LUDO",
    "slug": "ludo",
    "pasta": "LUDO/",
-   "versao": "1.12",
+   "versao": "1.13",
    "desc": "LUDO, especialista em gamificação, motivação e recompensa (som, imagem, vibração) do Matheus. Use para pontos, níveis, metas, sequência de dias, festa de conclusão, engajamento e retenção com ética.",
    "para_que": "Gamificação, motivação e recompensa: mecânicas, escada de recompensa (som, imagem, vibração), ética de engajamento, acessibilidade sensorial. Contrato com o Thomas: seção 1.1 daqui e seções 2 e 2.2 do LUDO (a 2.2 traz as fronteiras do LUDO com o MURDOCK, a DEMÉTER, o MIDAS, o HERMES, o PARKER e o TESEU)",
    "gatilhos": [
@@ -99,7 +99,7 @@
    "nome": "PARKER",
    "slug": "parker",
    "pasta": "PARKER/",
-   "versao": "1.21",
+   "versao": "1.22",
    "desc": "PARKER, especialista em Instagram comercial do Matheus. Use para perfil, bio, conteúdo orgânico, calendário de posts, legendas, Direct, metas de seguidores e quais posts turbinar, e para o kit de Instagram (kit_instagram.py): gancho com as 26 fórmulas e nota, folha de tempos do Reels, checagem da legenda, texto sem cara de máquina, nota do perfil de 0 a 100, o que bombou no nicho, e o padrão de página de série que faz visita virar seguidor (nome com o gênero, bio com quando sai e por onde começar, destaques, 3 fixados com o Comece aqui, capa de série) com o funil de duas taxas (funil) e a conferência da página (pagina).",
    "para_que": "Instagram comercial: posicionamento e perfil (nome, bio, destaques, fixados, link), linha editorial e calendário com posts prontos (roteiro, legenda, texto alternativo, chamada), comunidade e captação no Direct, metas de seguidores em cenários com o investimento, quais posts turbinar no botão do app, com quanto e quando parar, parcerias com criadores e ações comerciais na página (lançamento, live, concurso dentro da lei), e o caminho da página até o anúncio da Shopee (link na bio e nos Stories, com o link marcado, a campanha e as regras vindos do ARGOS). Pede ao MIDAS o brief comercial (oferta, preço, roteiro de venda), passa ao HERMES o que precisa do Gerenciador de Anúncios, devolve ao ARGOS os cliques e as vendas atribuídas e responde ao TESEU com parecer em JSON sobre o que é da página",
    "gatilhos": [
@@ -119,7 +119,7 @@
    "nome": "MIDAS",
    "slug": "midas",
    "pasta": "MIDAS/",
-   "versao": "1.24",
+   "versao": "1.25",
    "desc": "MIDAS, estrategista comercial do Matheus. Use para oferta, preço, pacotes, margem, custo máximo por cliente, ângulo e posicionamento, textos e roteiros de venda, velocidade de resposta e retorno de contatos (ligacoes.py), conferência da ligação de venda gravada pelo roteiro (reuniao.py venda), objeções, negociação e pós-venda.",
    "para_que": "Estratégia comercial: oferta, posicionamento, preço e pacotes, conta da margem de contribuição e do custo máximo por cliente, psicologia da venda e da comunicação, textos e roteiros de venda em qualquer canal (WhatsApp, Direct, telefone, e-mail, proposta), objeções, negociação, pós-venda, recompra e indicação, sempre pelo \"lucro que fica, sem dar problema\": nada de escassez ou urgência falsa, custo escondido até o fim, obstrução para cancelar ou avaliação falsa (linha vermelha dele). Entrega o brief comercial ao HERMES e ao PARKER; a regra legal é do MURDOCK. Desde 20/10/2026: dá parecer em JSON ao TESEU sobre telas de preço, checkout, cupom, parcelamento, assinatura e cancelamento; usa o custo por peça do 3D MAKER (seção 8.11 dele); divide com o LUDO: o LUDO decide a recompensa de progresso, o MIDAS decide cupom, desconto e promoção comercial",
    "gatilhos": [
@@ -175,8 +175,8 @@
    "nome": "MURDOCK",
    "slug": "murdock",
    "pasta": "MURDOCK/",
-   "versao": "1.29",
-   "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps.",
+   "versao": "1.31",
+   "desc": "MURDOCK, especialista em direito digital brasileiro para softwares do Matheus. Use para LGPD, termos de uso, política de privacidade, ECA Digital, consumidor, contratos, marca e regras das lojas de apps. Inclui as regras do Roblox para sorteio pago e escassez, somadas ao ECA Digital.",
    "para_que": "Direito digital brasileiro para softwares e aplicativos: LGPD e ANPD, Marco Civil e conteúdo de usuários, ECA Digital, CDC no digital e assinaturas, termos de uso, política de privacidade, contratos SaaS e com freelancers, propriedade intelectual de software e marca, regras das lojas de apps, setores regulados (saúde, psicologia, imóveis). Orienta e redige minutas; diz quando precisa de advogado. Desde 20/10/2026 tem a fronteira escrita com todos os agentes da família (seção 2 dele): a lei do anúncio (HERMES), da mecânica para menor (LUDO), da promoção e do sorteio (MIDAS, PARKER), da peça impressa (3D MAKER, ARGOS) e do motor de alimentação (DEMÉTER) passa por ele, e ele responde ao TESEU no JSON fixo. Até 19/10/2026 se chamava TÊMIS (pasta `TEMIS/`)",
    "gatilhos": [
     "Dado pessoal novo ou sensível",
@@ -360,8 +360,8 @@
    "nome": "EDNA",
    "slug": "edna",
    "pasta": "EDNA/",
-   "versao": "1.16",
-   "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca e diagnóstico de marca do Instagram.",
+   "versao": "1.17",
+   "desc": "EDNA, especialista em marca e identidade do Matheus. Use para marca nova, nome, logo, ícone, paleta, tipografia, voz e tom, livro de marca, diagnóstico de marca do Instagram e família de ícones (ícone de app e de interface na régua medida, com busca nas coleções abertas, conferência por script e folha de prova).",
    "para_que": "Marca e identidade (branding): plataforma de marca (promessa, público, posicionamento, personalidade, sensação-alvo), mapa da categoria, sistema de identidade (nome com o MURDOCK, logo, ícone de app e favicon, cor com papéis e contraste calculado, tipografia, forma, movimento, som e toque como direção, voz e tom), assinatura material (os materiais e as texturas do mundo da marca, como a argila, a lã e o algodão do Zelo; obrigatória em todo livro de marca, seção 10.8 dela), experiência de marca (mapa de momentos, teste dos 5 segundos e das três palavras, princípios de comportamento), diagnóstico de marca do Instagram e kit da página, livro de marca, resumo de marca (18 campos, seção 13.2 dela), tokens de marca e auditoria de coerência. Orquestra a família: a história com a SHERAZADE, a recompensa com o LUDO, a página com o PARKER, o vídeo com a ÍRIS, o anúncio com o HERMES, a oferta com o MIDAS, a lei com o MURDOCK e a tela com o Thomas. Contratos na seção 2 dela, inclusive o com o Thomas (tokens de marca dela; semânticos e de componente daqui; Thomas vence em acessibilidade) e o com o TESEU (parecer no JSON fixo)",
    "gatilhos": [
     "Marca nova ou produto novo",
@@ -407,7 +407,7 @@
    "nome": "FLASH",
    "slug": "flash",
    "pasta": "FLASH/",
-   "versao": "1.15",
+   "versao": "1.16",
    "desc": "FLASH, especialista em simplicidade do Matheus. Use antes de entregar ao público qualquer tela, landing page, catálogo, folder, banner, anúncio, post, roteiro de vídeo ou mensagem, para que se entenda num relance e leve a uma ação só, para quem lê com dificuldade e perde a linha; e para medir um texto.",
    "para_que": "Simplicidade: transforma a comunicação que vai ao público (tela, landing page, catálogo, folder, anúncio, post, vídeo, mensagem) em algo que se entende num relance e leva a uma ação só, para quem lê com dificuldade, não gosta de ler e perde a linha. Frase de relance de até 8 palavras, triagem em três camadas (relance, entender, detalhe; o obrigatório nunca some), mostrar em vez de dizer, layout para quem perde a linha (uma frase por linha, linha curta, entrelinha 1,5, sem justificar), catálogo de 9 páginas em 3, régua de texto por script (`FLASH/scripts/medir_texto.py`), teste de 5 segundos e parecer no JSON fixo do TESEU. Revisor transversal: todo agente que entrega peça ao público passa por ele ou aplica a régua de bolso dele (seção 2.4). Nunca simplifica prompt de agente, código, contrato inteiro nem conteúdo clínico",
    "gatilhos": [
@@ -539,7 +539,7 @@
    "nome": "APELES",
    "slug": "apeles",
    "pasta": "APELES/",
-   "versao": "1.8",
+   "versao": "1.9",
    "desc": "APELES, diretor de imagem de anúncio do Matheus: escreve os prompts de imagem (capa, uso, medidas, cores, kits, instalação) para gerar no ChatGPT, com o padrão de cada loja e a regra de cada canal (Shopee, Mercado Livre), trava o produto em palavras e revisa cada imagem que volta com gravidade (cores, formato, texto com acento, seta de medida, montagem possível, imagem igual à de outra loja). Use para criar, corrigir, diferenciar ou revisar imagens de anúncio.",
    "para_que": "Prompt de imagem de anúncio (bloco de padrão por loja, galeria por família de produto, edição da foto real primeiro, um pedido por imagem, mecânica de uso, cenas técnicas, diferença entre lojas) e revisão de cada imagem gerada com gravidade, com o caderno vivo `APELES_caderno_AAAA_MM_DD.md` (padrão de cada loja, regra de cada canal com a data, correções, prompts aprovados). A regra das fotos é do ARGOS; quanto texto, do FLASH; estilo, da EDNA",
    "gatilhos": [
@@ -636,8 +636,8 @@
    "nome": "PALAMEDES",
    "slug": "palamedes",
    "pasta": "PALAMEDES/",
-   "versao": "1.1",
-   "desc": "PALAMEDES, designer de jogos de tabuleiro e de cartas do Matheus: do público e da promessa ao núcleo (a decisão do turno), protótipo e teste com gente (teste cego e ficha), equilíbrio com conta por script (dados, cartas, vantagem de quem começa, curva de custo e valor, duração), regra e manual, componentes que dá para fabricar (gráfica e impressão 3D da casa) e a conta de custo, tiragem, preço e financiamento coletivo, com base viva datada. Mapa e cenário são do MARCO; gamificação de aplicativo é do LUDO. Use para criar ou melhorar um jogo de tabuleiro ou de cartas, equilibrar, escrever o manual, planejar a produção e o lançamento, ou fazer jogo para criança aprender e para empresa.",
+   "versao": "1.2",
+   "desc": "PALAMEDES, designer de jogos de tabuleiro e de cartas do Matheus: do público e da promessa ao núcleo (a decisão do turno), protótipo e teste com gente (teste cego e ficha), equilíbrio com conta por script (dados, cartas, vantagem de quem começa, curva de custo e valor, duração), regra e manual, componentes que dá para fabricar (gráfica e impressão 3D da casa) e a conta de custo, tiragem, preço e financiamento coletivo, com base viva datada. Mapa e cenário são do MARCO; gamificação de aplicativo é do LUDO. Use para criar ou melhorar um jogo de tabuleiro ou de cartas, equilibrar, escrever o manual, planejar a produção e o lançamento, ou fazer jogo para criança aprender e para empresa. Também dá a nota de viabilidade de 0 a 100 de ideia de jogo digital (Roblox), com tetos por falha fatal (nota_jogo.py).",
    "para_que": "Jogos de tabuleiro e de cartas: público e promessa, núcleo e mecânicas, protótipo e teste com gente (teste cego, ficha anonimizada), equilíbrio com conta (dados, cartas, vantagem de quem começa, curva de custo e valor, duração; script `scripts/calcular_jogo.py`, com `--testar`), regra escrita e manual, arte e leitura na mesa, componentes, custo por tiragem, preço sugerido e campanha; base viva `PALAMEDES_base_AAAA_MM_DD.md`; nenhum dado de quem testou na pasta",
    "gatilhos": [
     "Versão digital de jogo de mesa",
@@ -687,7 +687,7 @@
    "nome": "DIÓGENES",
    "slug": "diogenes",
    "pasta": "DIOGENES/",
-   "versao": "1.5",
+   "versao": "1.6",
    "desc": "DIÓGENES, buscador de skills da família do Matheus (a nossa versão da find-skills). Acha a ferramenta certa para o que está sendo feito: primeiro um agente da casa (catálogo da família por script), depois o que já está instalado, o oficial e os conectores, e só por último skill de fora. Faz a triagem de toda skill, plugin ou servidor MCP de terceiro antes de instalar: lê inteira, varre por script (texto invisível, ordem escondida, baixar e rodar, chave, envio para fora, ficar rodando sozinha), guarda o manifesto sha256 e compara a cada atualização; o veredito de segurança é do Thomas. Use quando perguntarem se existe skill, plugin, conector ou agente para algo, qual agente faz isso, antes de instalar qualquer skill de fora, para conferir uma skill achada ou atualizada, ou para arrumar o que está instalado. Não faz o trabalho do assunto (aponta o dono), não instala sem o OK do Matheus, não cria agente (DÉDALO) nem decide quanto entra no contexto (MACGYVER).",
    "para_que": "Buscador de skills: acha a ferramenta certa para a tarefa na escada dele (fazer direto, o que já está instalado, os agentes da família, o oficial, os conectores, o catálogo aberto e, por último, criar na casa), com a família procurada por script (`DIOGENES/scripts/buscar_skills.py familia`, catálogo `DIOGENES/catalogo_familia_AAAA_MM_DD.json`, gerado de novo a cada agente novo); faz a triagem de toda skill, plugin ou servidor MCP de fora antes de instalar (leitura inteira, varredura `buscar_skills.py conferir` com veredito BLOQUEAR, THOMAS ou LER INTEIRA, manifesto sha256 e `comparar` a cada atualização); régua dos candidatos (`nota`); a lacuna vira pedido ao DÉDALO; base viva `DIOGENES_base_AAAA_MM_DD.md`, com as skills de fora aprovadas",
    "gatilhos": [
@@ -706,7 +706,7 @@
    "nome": "MACGYVER",
    "slug": "macgyver",
    "pasta": "MACGYVER/",
-   "versao": "1.10",
+   "versao": "1.11",
    "desc": "MACGYVER, especialista da família do Matheus em economizar tokens sem perder a qualidade da entrega. Mede onde o token vai (/usage, /context, Configurações > Uso, uso da API, medir_tokens.py), separa o corte sem risco (ler por partes, filtrar saída, /clear, script no lugar de conta) da troca que precisa de prova (modelo ou esforço menor, subagente, skill em camadas, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação), e prova com a bateria. No repositório dos agentes, acha o trecho certo sem abrir o arquivo inteiro com mapa.py (busca em 3 camadas, o que uma mudança afeta). Use quando o limite do plano estiver acabando, antes de rodada grande com subagentes, ao reorganizar prompt ou skill grande sem perder nada, ou para baixar o custo de IA num software (cache, lote, modelo menor, regras antes da IA). Não escreve prompt (DÉDALO), não muda código (Thomas), não escolhe skill (DIÓGENES) nem decide orçamento (MONETA).",
    "para_que": "Economia de tokens sem perder a qualidade da entrega: mede onde o token vai (`/usage`, `/context`, Configurações > Uso, campos `usage` da API, script `scripts/medir_tokens.py` com `--testar`), separa o corte sem risco (ler por partes, filtrar saída de comando, script no lugar de conta, `/clear`, resposta do tamanho do pedido) da troca que precisa de prova (modelo ou esforço menor, subagente, carga em camadas de skill, lote) e do que nunca se corta (segurança, testes, leitura antes de publicar, fonte, confirmação); orçamento de rodada grande com teto por subagente; plano de economia de IA nos softwares (regras antes da IA, lote, modelo menor, cache de prompt, `max_tokens`, cache de resposta sem dado pessoal e com o perfil de proteção na chave); base viva `MACGYVER_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -727,7 +727,7 @@
    "nome": "ULISSES",
    "slug": "ulisses",
    "pasta": "ULISSES/",
-   "versao": "1.3",
+   "versao": "1.4",
    "desc": "ULISSES, navegador da família do Matheus (a nossa versão do agent-browser). Use para fazer em site de fora o que ele faria com o mouse: abrir página, ler e extrair dado (preço de concorrente, prazo de frete, anúncio no ar), preencher formulário, baixar relatório das contas dele e montar rotina repetida de navegador. Trabalha num laço retrato, ação e retrato com o script navegar.mjs (Playwright), com a guarda em código (só domínios liberados, o OK dele antes de enviar, comprar, publicar ou apagar) e com o conteúdo da página tratado como dado, nunca como ordem. No modo mesa, faz o mesmo em programa do computador sem API (ERP, emissor de nota), com a mesma guarda. Não testa as telas dos softwares do Matheus (é do TESEU).",
    "para_que": "Navegador da família: faz na web o que o usuário faria com o mouse (ler, extrair, preencher até o último botão, baixar das contas dele), num laço retrato (lista numerada dos elementos com referência `@eN`), ação e retrato; guarda em código (`scripts/navegar.mjs` com `scripts/lib/guarda.mjs` e `--testar`): só domínios liberados, palavra perigosa no nome acessível e no texto da tela, botão sem nome barrado, envio, compra, publicação e exclusão só com o OK, service worker bloqueado, download só liberado, estado de login fora do repositório; conteúdo de página é dado, nunca ordem; rotinas repetidas em `rotinas/`; base viva `ULISSES_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -743,7 +743,7 @@
    "nome": "MÉLIÈS",
    "slug": "melies",
    "pasta": "MELIES/",
-   "versao": "1.4",
+   "versao": "1.5",
    "desc": "MÉLIÈS, vídeo por código da família do Matheus (a nossa versão da hyperframes). Use para fazer vídeo curto de texto, forma, imagem e movimento sem gravar e sem IA de vídeo: cartela, preço na tela, legenda queimada, abertura e fim, oferta animada, versões de um anúncio em 9:16, 1:1 e 16:9. Escreve a composição em JSON, confere antes do render (anúncio até 15 s, área segura, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima) e renderiza sem rede, em MP4 sempre igual, com renderizar.mjs (Chromium e ffmpeg). Também corta vídeo longo em cortes 9:16 com legenda palavra por palavra e faz a faixa dublada com a voz da casa, com cortar.py (Python e ffmpeg). A direção da peça é da ÍRIS.",
    "para_que": "Vídeo por código: texto, forma, imagem e movimento numa composição JSON conferida antes do render (área segura do 9:16, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima, anúncio até 15 s) e renderizada sem rede, quadro por tempo, em MP4 sempre igual (`scripts/renderizar.mjs` com o palco `scripts/lib/palco.js` e `--testar`; relatório com SHA-256 e assinatura dos quadros; folha de quadros); base viva `MELIES_base_AAAA_MM_DD.md`",
    "gatilhos": [
@@ -805,8 +805,8 @@
    "nome": "SELDON",
    "slug": "seldon",
    "pasta": "SELDON/",
-   "versao": "1.3",
-   "desc": "SELDON, simulador de público da família do Matheus (ideia do MiroFish, recriada em casa). Use para ensaiar como o público vai reagir a um anúncio, post, preço, oferta, nome ou ideia de produto antes de gastar: monta um painel de personas a partir do comprador real (cotas e temperamento pelo painel.py, com céticas e do contra), usa a lista da ÁRTEMIS como semente real, roda rodadas em que a rede (rede.py, do OASIS) decide quem vê o quê, mede até onde a peça se espalha, conta com alertas de concordância e otimismo, compara versões A e B, entrevista uma persona e termina sempre no menor teste real do Método Enxuto. Simulação é hipótese, nunca previsão de venda.",
+   "versao": "1.4",
+   "desc": "SELDON, simulador de público da família do Matheus (ideia do MiroFish, recriada em casa). Use para ensaiar como o público vai reagir a um anúncio, post, preço, oferta, nome ou ideia de produto antes de gastar: monta um painel de personas a partir do comprador real (cotas e temperamento pelo painel.py, com céticas e do contra), usa a lista da ÁRTEMIS como semente real, roda rodadas em que a rede (rede.py, do OASIS) decide quem vê o quê, mede até onde a peça se espalha, conta com alertas de concordância e otimismo, compara versões A e B, entrevista uma persona e termina sempre no menor teste real do Método Enxuto. Simulação é hipótese, nunca previsão de venda. Para jogo no Roblox, lê antes o mercado pelos números públicos do Roblox e a taxa de acerto das cópias (roblox_mercado.py).",
    "para_que": "Simulador de público: ensaia a reação de um painel de personas (cotas e temperamento por `scripts/painel.py`, com céticas, do contra e indiferentes) a um anúncio, post, preço, oferta, nome ou ideia de produto, em rodadas com influência entre as personas, com alertas de concordância e otimismo, e termina sempre no menor teste real do Método Enxuto; base viva `SELDON_base_AAAA_MM_DD.md` com o MiroFish lido e o histórico de calibragem",
    "gatilhos": [
     "Software que ensaie público",
@@ -832,8 +832,8 @@
    "nome": "HERGÉ",
    "slug": "herge",
    "pasta": "HERGE/",
-   "versao": "1.14",
-   "desc": "HERGÉ, vídeo flat da família do Matheus (agente 44). Use SEMPRE que for fazer um vídeo no estilo flat (desenho 2D chapado, 9:16, Reels, Shorts, TikTok): canal ou série, bíblia visual com paleta e traço iguais em todas as cenas, elenco com folha de modelo (personagem não muda de cara), cenas no molde do 9:16, roteiro com gancho e laço, decupagem plano a plano, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número (conferir.py) com nota de 45, pelo processo de 14 passos testado em 5 rodadas. Kit próprio (flat.js, filmar.mjs, voz.py, som.py, conferir.py, capa.py). Faz a capa de todo Reel de série (título do episódio, EPISÓDIO N, DECISÃO: N, faixa da série, cartão do mundo) e a capa de destaque, e cobra o gancho com contexto (o normal que quem vê entende + a quebra). Nunca copia canal, obra ou vídeo viral, nunca afirma fato sem fonte, anúncio até 15 s e crédito pago (voz final, IA) só com OK e número exato.",
+   "versao": "1.15",
+   "desc": "HERGÉ, vídeo flat da família do Matheus (agente 44). Use SEMPRE que for fazer um vídeo no estilo flat (desenho 2D chapado, 9:16, Reels, Shorts, TikTok): canal ou série, bíblia visual com paleta e traço iguais em todas as cenas, elenco com folha de modelo (personagem não muda de cara), cenas no molde do 9:16, roteiro com gancho e laço, decupagem plano a plano, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número (conferir.py) com nota de 45, pelo processo de 14 passos testado em 5 rodadas. Kit próprio (flat.js, filmar.mjs, voz.py, som.py, conferir.py, capa.py) e kit de movimento (andar, correr, sentar e pular pelas juntas, com fiscal). Faz a capa de todo Reel de série (título do episódio, EPISÓDIO N, DECISÃO: N, faixa da série, cartão do mundo) e a capa de destaque, e cobra o gancho com contexto (o normal que quem vê entende + a quebra). Nunca copia canal, obra ou vídeo viral, nunca afirma fato sem fonte, anúncio até 15 s e crédito pago (voz final, IA) só com OK e número exato.",
    "para_que": "Vídeo flat (desenho 2D chapado, 9:16): canal ou série, bíblia visual (paleta com sentido, traço, letra, legenda, câmera), elenco com molde e folha de modelo (teste do rótulo coberto), cenas no molde do 9:16, roteiro com gancho e laço, decupagem, voz-guia grátis, animação, sonoplastia a -14 LUFS e conferência por número com a nota de 45, pelo processo de 14 passos testado em cinco rodadas; kit próprio em `kit/` (`flat.js`, `filmar.mjs`, `voz.py`, `som.py`, `conferir.py`, cada um com `--testar`), episódio modelo em `modelos/`, rodadas em `rodadas/`; base viva `HERGE_base_AAAA_MM_DD.md`; nunca cópia de canal, obra ou vídeo viral, fato sem fonte ou crédito pago sem OK",
    "gatilhos": [
     "Vídeo flat",
@@ -921,6 +921,22 @@
     "app de revisão",
     "geração de EPUB ou PDF",
     "treinamento de equipe dentro de um sistema"
+   ]
+  },
+  {
+   "nome": "ZÊUXIS",
+   "slug": "zeuxis",
+   "pasta": "ZEUXIS/",
+   "versao": "1.0",
+   "desc": "ZÊUXIS, designer de templates, layouts e peças gráficas da família do Matheus (agente 49). Use SEMPRE que for fazer ou revisar site, landing, landing page, template, layout de tela, seção (hero, preço, formulário, rodapé), post, carrossel, story, banner, cardápio, folder, cartão de visita ou assinatura de e-mail; escrever o DESIGN.md e os tokens de um projeto; dar opções ou três caminhos visuais; fazer igual ou parecido com um site de referência (aura, Dribbble, 21st.dev, v0, Tailwind) sem copiar; guardar link de template no acervo: uma ideia por página, marca da EDNA, movimento em três camadas, piso de acessibilidade, licença e crédito em palavras; conferido por conferir_template.py, provar_template.mjs (390 e 1440 px, PNG até 2 MB) e design_md.py. Trabalha com a EDNA (logo e ícones), o Thomas (publica), o FLASH, o APELES, o PARKER, o MIDAS e o MURDOCK. Nunca publica, nunca compra, nunca inventa depoimento nem número de clientes.",
+   "para_que": "Templates de site e de landing page, layouts, peças gráficas (post, carrossel, story, banner, cardápio, folder, cartão, assinatura de e-mail), o DESIGN.md e os tokens do projeto, movimento (a mola em `linear()`), acervo de referências com a licença em palavras; scripts `conferir_template.py`, `provar_template.mjs`, `design_md.py`, `mola.py`, `acervo.py`; moldes em `modelos/`; base viva `ZEUXIS_base_AAAA_MM_DD.md`",
+   "gatilhos": [
+    "Tela nova",
+    "landing",
+    "site de cliente",
+    "padronizar o visual de um projeto",
+    "peça para rede ou impressão",
+    "três caminhos visuais"
    ]
   }
  ],
