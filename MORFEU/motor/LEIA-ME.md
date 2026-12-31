@@ -41,3 +41,5 @@ Para animar imagens prontas, `python cenas.py lista.json rodada.json` escreve os
 
 `MOTOR_ENSAIO=1 MOTOR_PLACAS=2 MOTOR_SAIDA=/tmp/x MOTOR_COMFY=<pasta do ComfyUI> python motor.py` roda o laço inteiro
 no processador; sem os modelos, os pedidos dão erro, mas a fila, as dependências e o desligar são os de verdade.
+
+`envio/` guarda só o último envio, já montado, para o computador que manda ao Kaggle baixar e conferir pelo SHA256.
