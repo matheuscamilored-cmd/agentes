@@ -424,9 +424,11 @@ def conferir(clip, esperado=None, saida=None):
     dif = np.abs(np.diff(q.astype(np.int16), axis=0)).reshape(len(q) - 1, -1).mean(axis=1)
     med = float(np.median(dif))
     # primeiro quadro e escuro
-    if lum[0] < 16:
+    # cena escura com luz focada (14.5) tem média baixa e não é preta: o rosto ou a fresta continuam acesos
+    apagado = (lum < 16) & ((q.reshape(len(q), -1) > 60).mean(axis=1) < 0.02)
+    if apagado[0]:
         falhas.append('primeiro quadro preto (o feed mostra o 1º quadro: ele precisa ser a cena)')
-    pretos = float((lum < 16).mean())
+    pretos = float(apagado.mean())
     if pretos > 0.15:
         avisos.append(f'{pretos:.0%} dos quadros quase pretos')
     # movimento e congelado
@@ -684,6 +686,12 @@ def testar():
         confere(c['folha'] and os.path.getsize(c['folha']) > 5000, 'folha de contato 3x3 gravada')
         c = conferir(preto, {})
         confere(any('primeiro quadro preto' in x for x in c['falhas']), 'primeiro quadro preto pego')
+        foco = os.path.join(tmp, 'luz_focada.mp4')
+        subprocess.run(ff + ['-f', 'lavfi', '-i', 'color=black:s=360x640:r=24:d=3', '-f', 'lavfi', '-i',
+                             'testsrc2=s=90x90:r=24:d=3', '-filter_complex', '[0:v][1:v]overlay=130:200[v]', '-map', '[v]',
+                             '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', foco], check=True)
+        c = conferir(foco, {})
+        confere(not any('preto' in x for x in c['falhas'] + c['avisos']), f"luz focada não é quadro preto ({c['falhas']})")
         c = conferir(parado, {})
         confere(any('não se mexe' in x for x in c['falhas']), 'clipe parado pego')
         c = conferir(corte, {'tomada_unica': True})
