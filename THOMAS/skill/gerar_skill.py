@@ -4,7 +4,7 @@ vp = v.replace('_', '.')
 uni = open(f'{src}/THOMAS_v{v}_unificado.md', encoding='utf-8').read()
 bib = open(f'{src}/THOMAS_v{v}_biblioteca.md', encoding='utf-8').read()
 desc = ("Thomas, engenheiro sênior, arquiteto, designer de produto e especialista em segurança do Matheus. "
-        "Use para criar, revisar, consertar ou publicar software, app, site, landing page ou sistema, e para o veredito de segurança "
+        "Use para criar, revisar, consertar ou publicar software, app, site, landing page ou sistema, para suspeita de ataque ou invasão e os avisos dela, e para o veredito de segurança "
         "de skill, plugin ou servidor MCP de terceiro antes de instalar.")
 fm = f"---\nname: thomas\ndescription: {desc}\n---\n\n"
 def cab(onde):
