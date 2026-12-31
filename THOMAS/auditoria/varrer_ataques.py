@@ -36,6 +36,8 @@ REGRAS = [
     ("8 Segredo", CODIGO, r"process\.env\.(?!NEXT_PUBLIC_)\w*(?:SECRET|SEGREDO|KEY|TOKEN|CHAVE)\w*\s*(?:\|\||\?\?)\s*['\"]", "sem a variável, libera ou recusa?"),
     ("8 CORS", CODIGO, r"Access-Control-Allow-Origin['\"]?\s*[,:][^\n]{0,80}['\"]\*['\"]", "qualquer site chama esta rota?"),
     ("12 Arquivo", CODIGO, r"\bgetPublicUrl\(", "é dado de cliente? então bucket privado e link curto"),
+    ("12 Arquivo", CODIGO, r"\b(?:inflateRaw|inflate|gunzip|unzip|brotliDecompress)(?:Sync)?\((?![^;\n]*maxOutputLength)", "abre comprimido sem teto do que sai: bomba de descompressão"),
+    ("12 Arquivo", CODIGO, r"(?:from\s+|require\(|import\()['\"](?:exceljs|xlsx|adm-zip|jszip|unzipper|yauzl|decompress|tar)['\"]", "tem limite do tamanho aberto? conferir a versão e o aviso de segurança dela"),
     ("13 IA", CODIGO, r"(?<![.$\w])(?:eval|new Function)\(", "o que executa aqui vem de fora?"),
 ]
 REGRAS = [(i, e, re.compile(r), p) for i, e, r, p in REGRAS]
@@ -119,6 +121,7 @@ def teste():
         (".sql", "grant insert on t to anon;", "4 Supabase"), (".ts", "hostname: '*.exemplo.com'", "5 Next"),
         (".js", "fetch(body.url)", "7 SSRF"), (".js", "process.env.AUTH_SECRET || ''", "8 Segredo"),
         (".js", "setHeader('Access-Control-Allow-Origin', o || '*')", "8 CORS"),
+        (".js", "const t = inflateRawSync(dados);", "12 Arquivo"), (".ts", "import ExcelJS from 'exceljs'", "12 Arquivo"),
     ]
     bom = [
         (".ts", "sql`select * from t where id = ${id}`"), (".js", "db.from('m').eq('a', u)"),
@@ -128,6 +131,7 @@ def teste():
         (".js", "const u = sessao.usuario;"), (".js", "`<b data-id=\"${esc(n)}\">`"),
         (".sql", "using (dono = auth.uid())"), (".ts", "hostname: 'abc.supabase.co'"),
         (".js", "if (!process.env.AUTH_SECRET) throw new Error('falta')"),
+        (".js", "inflateRawSync(dados, { maxOutputLength: teto })"), (".js", "import { inflateRawSync } from 'node:zlib'"),
     ]
     erros = [f"não pegou: {t}" for e, t, i in ruim if i not in [a[1] for a in olhar(t, e)]]
     erros += [f"alarme falso: {t}" for e, t in bom if olhar(t, e)]

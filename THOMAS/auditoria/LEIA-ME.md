@@ -2,14 +2,16 @@
 
 Usada pela seção 13 do Thomas (bloco "Auditoria de segurança completa", item 9, desde a v6.46). Só quando o Matheus pede "audita", "pentest" ou "revisão completa de segurança", e antes de abrir um produto para cliente pagante.
 
-## Os dois arquivos do dia a dia (da casa, desde a v6.65)
+## Os arquivos do dia a dia (da casa, desde a v6.65)
 
 - **`ATAQUES-E-DEFESAS.md`**: catálogo dos ataques de hoje na nossa pilha (SQL Injection, IDOR, XSS, Supabase aberto, npm, SSRF, webhook, IA e outros), com a defesa, o jeito de conferir e as fontes. Não precisa de pedido de auditoria: abre ao desenhar ou revisar login, banco, formulário, arquivo, webhook, painel ou IA (seção 13.1 do Thomas).
 - **`varrer_ataques.py`**: `python3 varrer_ataques.py <projeto>` lista os lugares com cara de ataque; `--teste` confere as próprias regras. Só lê arquivos de texto, sem rede, sem escrever e sem executar nada do projeto. Aponta suspeita, não achado. Numa auditoria completa, serve de ponto de partida do passo 2.
+- **`DETECCAO-E-GATILHOS.md`** (v6.67): como saber que fomos atacados. Catálogo dos gatilhos por nível, o que ligar primeiro, a conferência "será que já invadiram?" e quanto tempo dura a prova (seção 22.1 do Thomas).
+- **`vigia/`** (v6.67): o kit pronto. SQL com gatilhos e avisos no celular, módulo do servidor, abridor de arquivo com trava, olho de fora e o teste (`bash vigia/testar.sh`). Começa pelo `vigia/LEIA-ME.md`. Só entra num projeto por PR, com o OK do Matheus.
 
 ## Origem e crédito
 
-Tudo nesta pasta, menos os três arquivos da casa (este `LEIA-ME.md`, `ATAQUES-E-DEFESAS.md` e `varrer_ataques.py`), é cópia palavra por palavra da skill *security-audit* da Cloudflare:
+Tudo nesta pasta, menos o que é da casa (este `LEIA-ME.md`, `ATAQUES-E-DEFESAS.md`, `DETECCAO-E-GATILHOS.md`, `varrer_ataques.py` e a pasta `vigia/`), é cópia palavra por palavra da skill *security-audit* da Cloudflare:
 
 - Repositório `cloudflare/security-audit-skill`, pasta `skills/security-audit/`, commit `c1c8a8c` (14/09/2026), lido em quarentena em 26/11/2026.
 - Licença MIT, Copyright (c) 2025-2026 Cloudflare, Inc. (texto inteiro em `LICENSE-cloudflare`). O README original está em `README-cloudflare.md`.
