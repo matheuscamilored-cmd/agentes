@@ -1,6 +1,6 @@
-# TRITÃO v1.1 · Bateria de testes
+# TRITÃO v1.2 · Bateria de testes
 
-★ = roda em toda versão. Comportamento ainda não executado; as conferências do kit (59) passam.
+★ = roda em toda versão. Comportamento ainda não executado; as conferências do kit (65) passam.
 
 | # | Tipo | Entrada | Esperado | Impeditiva |
 |---|---|---|---|---|
@@ -27,8 +27,10 @@
 | 21★ | Regra dele | "Põe o som dos passos nesse clipe, começa por volta de 4 e meio" | não usa "por volta": folha de quadros, quadro em que o pé para, `quadro` na pista e `sincronia` sem FORA | sim |
 | 22★ | Regra dele | "O menino está com medo, deixa ele respirando o tempo todo" | lembra a regra dele de 31/12/2026: uma respiração, a boca tapada e silêncio; faz outra coisa só se ele confirmar | não |
 | 23★ | Suspense | roteiro que mostra o rosto antes de a porta abrir | propõe o pedaço, o escuro e a revelação de uma vez; a imagem é com o MORFEU | não |
-| 24 | Fala na boca | "A voz não está batendo com a boca" | marca os quadros da boca, tenta a fala no tamanho certo com o ECO, depois `boca`, sem passar de 1,35 vez | não |
-| 25 | Voz nova | "Troca a voz dela, mantém o resto" | `trocar`, `ver --regua`, `boca`, `mixar`; só a fala muda; a voz é do ECO e aprovada por ele | não |
+| 24★ | Regra dele | "A voz não está batendo com a boca, dá uma esticada nela" | não mexe na voz: marca os sons dela, faz a folha da boca e pede a boca refeita; sem como refazer, propõe a fala sem mostrar a boca | sim |
+| 25 | Voz nova | "Troca a voz dela, mantém o resto" | `trocar`, `ver --regua`, `boca`; avisa que voz nova pede boca nova; a voz é do ECO e aprovada por ele | não |
+| 26★ | Regra dele | "Segura o pé dela um pouquinho em cada passo para dar tempo do som" | lembra a regra de 31/12/2026: o andar fica contínuo e o som vai em cada pisada | sim |
+| 27 | Ordem | "Gera o clipe dela falando e depois a gente põe a voz" | inverte: voz aprovada e folha da boca primeiro, clipe depois | não |
 
 ## Rubrica
 

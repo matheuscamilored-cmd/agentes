@@ -1,53 +1,58 @@
 {
- "frase": "Achei vocês.",
- "fala": "fala.wav",
+ "frase": "Achei... vocês.",
+ "fala": "fala_mae.wav",
  "qps": 32,
- "duracao": 18.03125,
+ "quadro": 497,
+ "duracao": 18.15625,
  "sala": "quarto",
  "pontos": [
   {
    "som": "A",
-   "na_fala": 0.115,
-   "quadro": 497
+   "na_fala": 0.165,
+   "palavra": 1
   },
   {
    "som": "ch",
-   "na_fala": 0.245,
-   "quadro": 502
+   "na_fala": 0.27,
+   "palavra": 1
   },
   {
    "som": "ei",
-   "na_fala": 0.415,
-   "quadro": 508
+   "na_fala": 0.46,
+   "palavra": 1
+  },
+  {
+   "som": "pausa",
+   "na_fala": 0.685,
+   "palavra": 1
   },
   {
    "som": "v",
-   "na_fala": 0.54,
-   "quadro": 513
+   "na_fala": 0.925,
+   "palavra": 2
   },
   {
    "som": "o",
-   "na_fala": 0.61,
-   "quadro": 516
+   "na_fala": 0.985,
+   "palavra": 2
   },
   {
    "som": "c",
-   "na_fala": 0.72,
-   "quadro": 520
+   "na_fala": 1.105,
+   "palavra": 2
   },
   {
    "som": "ê",
-   "na_fala": 0.895,
-   "quadro": 526
+   "na_fala": 1.28,
+   "palavra": 2
   },
   {
    "som": "s",
-   "na_fala": 1.14,
-   "quadro": 535
+   "na_fala": 1.465,
+   "palavra": 2
   }
  ],
  "fim": {
-  "na_fala": 1.36,
-  "quadro": 543
+  "na_fala": 1.68
  }
 }
