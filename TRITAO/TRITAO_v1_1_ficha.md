@@ -1,3 +1,40 @@
+# TRITÃO v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.1 (2026-12-31).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.0 para a v1.1 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026, depois de ouvir o trecho do EP. 5 de "A Moça do Teto": *"só pedir quadro a quadro, eu quero que você torne isso uma regra, tá? Essa criação desse suspense, essa edição, essa diretoria do vídeo, tem que pensar nisso (...)"*. O som e a sincronia ficam aqui; a direção da cena fica no MORFEU (14.3).
+
+| Seção | Mudança |
+| :---- | :---- |
+| Título e nota de calibragem | Versão 1.1 e a primeira nota do ouvido dele. |
+| 3 | O que ele aprovou, a regra do suspense, a da sincronia e a do som demais, com as palavras dele. |
+| 4 | **Inegociável 7 reescrito** (a voz pronta pode ser esticada só para caber na boca, de 0,75 a 1,35 vez, com o original guardado) e inegociáveis 11 (quadro a quadro) e 12 (poucos sons no suspense). |
+| 6, 7.1 | Todos os quadros numerados em cada ação; o quadro certo é o do fim do movimento; limite de um quadro no arquivo final. |
+| 13.1 | A construção do susto pelo som, em nove passos. |
+| 16, 16.1, 16.2, 16.3 | Medidas; a fala na boca; o susto que soa forte sem estourar; a voz que pode mudar. |
+| 17, 19, 20, 22, 24, 27, 28, 29 | Falhas novas, comandos novos, conferência antes de entregar. |
+| `kit/tritao.py` | `quadros`, `sincronia`, `somar`, `boca`, `trocar`, `ver --regua`, `mixar --alvo`; a pista aceita `quadro`; `conferir` já traz a sincronia; `mixar` mede o MP4 e baixa o teto quando o AAC passa do pico; a ficha de licença guarda a digital do som, que não muda quando a pasta na nuvem põe metadado. `--testar`: 59 conferências, 0 falha (eram 46). |
+| `receitas/camadas.md`, `caderno/LICOES.md`, `modelos/`, `kit/LEIA-ME.md` | Sete receitas novas (três aprovadas por ele), treze lições, campos novos do pedido e da pista. |
+| `exemplos/moca-do-teto-ep5/` | O molde do suspense por quadro, sem áudio e sem vídeo. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 15 linhas reescritas de propósito (título, inegociável 7, passos 1 e 7 do ciclo, pico, sincronia, número de testes, `conferir`, economia, confiança média, passos 3 e 5 da inicialização, referências, regra final e fim); nenhuma outra linha perdida.
+
+**Manifesto.** `TRITAO/TRITAO_v1_1.md` (44074 bytes, 542 linhas, SHA-256 `f491d74cc1e06de1`), feita a partir de `TRITAO/TRITAO_v1_0.md` (34185 bytes, SHA-256 `e333fa06564e27b7`); nada apagado.
+
+**Prova.** O trecho de 18 s refeito e medido com o kit novo: batidas de +2 a +6 ms do quadro, rosto e boca a +20 e +19 ms, −14,7 LUFS, pico de −1,2 dB, nenhum erro. A troca de voz foi testada com três vozes sintéticas de teste.
+
+- *Hipótese desta versão:* com cada som no quadro e o rosto guardado, ele aprova o trecho sem pedir para mexer na sincronia.
+- *Como vamos saber:* a resposta dele ao trecho v1.2 e ao próximo episódio.
+- *Resultado:* sem dado ainda (31/12/2026).
+
+**Pontos em aberto.** 1. O ouvido dele no trecho v1.2. 2. A voz nova da mãe, que ele vai aprovar. 3. O `trocar` só foi testado com voz sintética limpa. 4. Clipe de IA mexe a boca sem dizer a frase: marcar poucos pontos claros. 5. A bateria não foi executada nos destinos.
+
+**Estado.** Em calibragem.
+
+---
+
 # TRITÃO v1.0 · Ficha, manifesto, ferramentas e pontos em aberto
 
 **Pedido (Matheus, 30/12/2026).** Agente especialista em sonoplastia, que coordena o som usando bibliotecas públicas. No mesmo dia: *"Eu quero efeitos sonoros mais realistas."*

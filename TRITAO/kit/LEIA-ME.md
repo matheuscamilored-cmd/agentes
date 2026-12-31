@@ -13,9 +13,21 @@ python3 tritao.py ouvir pista.json
 python3 tritao.py mixar pista.json saida/episodio.mp4
 python3 tritao.py conferir saida/episodio.mp4 pista.json
 python3 tritao.py creditos pista.json CREDITOS.md
+
+# desde a v1.1: quadro a quadro, susto e fala na boca
+python3 tritao.py quadros video.mp4 folha.png --de 8.7 --ate 9.2
+python3 tritao.py sincronia saida/episodio.mp4 pista.json
+python3 tritao.py somar pista.json susto sons/susto.wav --aperta 8
+python3 tritao.py ver fala.wav fala.png --regua
+python3 tritao.py boca boca.json voz.wav
+python3 tritao.py trocar boca.json nova.wav boca_nova.json
 ```
 
 - `t` é o segundo do vídeo em que o som acontece; `alinhar` diz qual ponto do som cai nele.
+- `quadro` é o número do quadro e vale no lugar de `t` (o kit lê os quadros por segundo do vídeo). `atraso_ms` só para a camada que vem depois da batida.
+- `falas: [{"de", "ate", "quadro", "texto"}]`: com `quadro`, a sincronia confere se a voz entra quando a boca abre.
+- `boca.json`: `{"fala", "video" ou "qps", "duracao", "sala", "pontos": [{"som", "na_fala", "quadro"}], "fim": {"na_fala", "quadro"}}`. `na_fala` em segundos dentro do WAV da fala.
+- `mixar --alvo -14.6` baixa um pouco o volume quando o susto pede folga no pico.
 - `nivel` é em dB contra a **fala** (não contra o máximo do arquivo): −6 fica atrás da voz, +4 é susto.
 - Todos os caminhos da pista são relativos à pasta da pista.
 - `mixar` para se a pista tiver erro (`--forcar` só para teste, nunca para entregar).

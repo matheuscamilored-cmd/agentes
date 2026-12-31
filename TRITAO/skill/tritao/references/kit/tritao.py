@@ -7,11 +7,16 @@
   trazer arq.wav --pasta sons/ --fonte sonniss --autor "..." --titulo "..." --link "..." --licenca "..."
                                                 som de outra biblioteca: passa pela trava de licença
   medir a.wav b.wav                             duração, volume, batida, brilho, chiado, estouro
-  ver a.wav saida.png                           desenho do som (onda e espectro) para conferir com os olhos
+  ver a.wav saida.png [--regua]                 desenho do som (onda e espectro); --regua põe os segundos embaixo
   pista pista.json                              confere a pista de som antes de mixar
   ouvir pista.json                              nota de máquina de cada som já tratado contra a frase dele
   mixar pista.json saida.(mp4|wav)              monta voz + efeitos + ambiente + trilha, em faixas separadas
   conferir saida.mp4 pista.json                 mede o arquivo final (volume, fala clara, celular, sincronia)
+  quadros v.mp4 folha.png --de 9 --ate 10.5     folha com o número de cada quadro, para marcar a ação [--cada 1]
+  sincronia saida.mp4 pista.json                cada som contra o quadro marcado na pista ("quadro": 290)
+  somar pista.json grupo saida.wav [--aperta 8] junta as camadas do susto num som só, mais cheio e sem passar do teto
+  boca boca.json voz.wav                        encaixa cada som da fala no quadro em que a boca muda
+  trocar boca.json nova.wav boca_nova.json      voz nova, mesma frase: acha os sons dela pela fala antiga
   creditos pista.json saida.md                  créditos e prova de licença de tudo que foi usado
   --testar                                      testa o kit com sons feitos na hora
 """
@@ -236,9 +241,21 @@ def _caderneta(pasta):
     return p, (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
 
 
+def digital(arq):
+    """Impressão digital do SOM (as amostras). Continua a mesma quando uma pasta na nuvem põe metadado no arquivo."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(arq), "-map", "0:a:0", "-c:a", "pcm_s32le", "-f", "hash", "-hash", "sha256", "-"],
+                       capture_output=True, text=True).stdout
+    return r.strip().rpartition("=")[2].lower()
+
+
+def mesmo_som(arq, ficha):
+    return ficha["sha256"] == hashlib.sha256(Path(arq).read_bytes()).hexdigest() or (ficha.get("digital") or "-") == digital(arq)
+
+
 def anotar(pasta, nome, dados):
     p, c = _caderneta(pasta)
     dados["sha256"] = hashlib.sha256((Path(pasta) / nome).read_bytes()).hexdigest()
+    dados["digital"] = digital(Path(pasta) / nome)
     dados["guardado_em"] = datetime.date.today().isoformat()
     c[nome] = dados
     p.write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -408,13 +425,27 @@ def emendar(x, dura):
 # ---------------------------------------------------------------- pista de som
 
 
+def qps(video):
+    """Quadros por segundo do vídeo."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(video)],
+                       capture_output=True, text=True).stdout.strip().strip(",")
+    a, _, b = r.partition("/")
+    if not a or not float(b or 1) or not float(a):
+        raise SystemExit(f"não li os quadros por segundo de {video}")
+    return float(a) / float(b or 1)
+
+
 def carregar(pista):
     if isinstance(pista, dict):
         return pista
     q = Path(pista)
     p = json.loads(q.read_text(encoding="utf-8"))
     p["_pasta"] = q.resolve().parent
+    if any("quadro" in s for s in p["sons"] + p.get("falas", [])):
+        p.setdefault("qps", qps(p["_pasta"] / p["video"]))
     for s in p["sons"]:
+        if "quadro" in s:                                   # o quadro manda; "atraso_ms" só para camada que entra depois
+            s["t"] = round(s["quadro"] / p["qps"] + s.get("atraso_ms", 0) / 1000, 4)
         s.setdefault("camada", "efeito")
         if "sala" not in s:
             s["sala"] = next((c["sala"] for c in p.get("cenas", []) if c["de"] <= s["t"] < c["ate"]), "seca")
@@ -459,7 +490,7 @@ def conferir_pista(pista):
             err.append(f"{nome}: sem licença anotada em creditos.json")
         elif trava(d["licenca"]):
             err.append(f'{nome}: {d["licenca"]}: {trava(d["licenca"])}')
-        elif d["sha256"] != hashlib.sha256(a.read_bytes()).hexdigest():
+        elif not mesmo_som(a, d):
             err.append(f"{nome}: o arquivo mudou depois da anotação da licença")
         if not 0 <= s["t"] <= dur:
             err.append(f"{nome}: fora do vídeo")
@@ -510,6 +541,18 @@ def conferir_pista(pista):
     for t in pontos:
         if not any(abs(q["ate"] - t) < 0.12 for q in p.get("silencios", [])):
             avi.append(f"susto em {t:.2f} s sem silêncio marcado antes dele")
+    for t in pontos:
+        z = p.get("suspense") or {}
+        if not (z.get("pedaco") and z.get("pergunta")):
+            avi.append(f"susto em {t:.2f} s: escreva em \"suspense\" o pedaço que aparece antes e a pergunta que a pessoa faz")
+            break
+    ar = {}
+    for s in efe:
+        if re.search(r"respir|f[oô]lego|puxa o ar|arfa|ofeg|suspir|breath|gasp|pant", f'{s.get("acao", "")} {s.get("frase", "")}'.lower()):
+            ar.setdefault(s.get("de_quem", "o personagem"), {})[s.get("grupo") or f'{s["t"]}'] = s["t"]
+    for quem, u in ar.items():
+        if len(u) > 1 and max(u.values()) - min(u.values()) < 60:
+            avi.append(f"{quem} respira {len(u)} vezes: uma vez só, com medo, e depois silêncio (regra de 31/12/2026)")
     if len(pontos) > max(1, dur / 30):
         avi.append(f"{len(pontos)} sustos em {dur:.0f} s: o público acostuma e para de se assustar")
     return {"erros": err, "avisos": avi, "sons": len(sons), "acoes": unidades, "por_segundo": round(dens, 2)}
@@ -566,12 +609,15 @@ def mixar(pista, saida, alvo=-14.0, teto=-1.5, forcar=False):
     soma = sum(faixas.values())
     with tempfile.TemporaryDirectory() as tmp:
         cru, wav = Path(tmp) / "cru.wav", Path(tmp) / "mix.wav"
-        g = 1.0
-        for _ in range(4):                                  # ganho único e limitador: não mexe no silêncio
+
+        def limitar(g, teto):
             gravar(soma * g * 0.25, cru)
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(cru), "-af",
                             f"volume=4.0,aresample=192000,alimiter=limit={10 ** (teto / 20):.4f}:level=false:attack=2:release=80,aresample={SR}",
                             "-c:a", "pcm_s24le", str(wav)], check=True)
+        g = 1.0
+        for _ in range(4):                                  # ganho único e limitador: não mexe no silêncio
+            limitar(g, teto)
             m = ebur(wav)
             if abs(m["lufs"] - alvo) < 0.15:
                 break
@@ -582,8 +628,15 @@ def mixar(pista, saida, alvo=-14.0, teto=-1.5, forcar=False):
         if saida.suffix == ".wav":
             os.replace(wav, saida) if wav.stat().st_dev == saida.parent.stat().st_dev else saida.write_bytes(wav.read_bytes())
         else:
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p["_pasta"] / p["video"]), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
-                            "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart", "-t", f'{p["duracao"]:.3f}', str(saida)], check=True)
+            for _ in range(4):                              # o AAC sobe o pico do estalo seco: mede o arquivo pronto e baixa o teto
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p["_pasta"] / p["video"]), "-i", str(wav), "-map", "0:v:0", "-map", "1:a:0",
+                                "-c:v", "copy", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart",
+                                "-t", f'{p["duracao"]:.3f}', str(saida)], check=True)
+                sobra = ebur(saida)["pico"] + 1.1
+                if sobra <= 0:
+                    break
+                teto -= sobra + 0.2
+                limitar(g, teto)
     return {"ganho_db": round(20 * math.log10(g), 1), **ebur(saida), "avisos": c["avisos"]}
 
 
@@ -636,8 +689,51 @@ def conferir(final, pista):
         if perde > 9:
             (err if any(s.get("papel") == "susto" for s in g) else avi).append(
                 f't={t0:.2f} {g[0]["acao"][:40]}: no alto-falante do celular some {perde:.0f} dB (some um som mais agudo junto)')
-    return {**m, "atraso_ms": round(at * 1000, 1), "fala_menos_fundo_min": round(min(fala), 1) if fala else None,
+    pior = None
+    for q, nome, dif, limite, _ in sincronia(p, d, at):
+        pior = max(pior or 0, abs(dif))
+        if abs(dif) > limite:
+            err.append(f"quadro {q}, {nome[:40]}: o som está {dif:+.0f} ms fora (limite {limite:.0f} ms)")
+    return {**m, "atraso_ms": round(at * 1000, 1), "pior_sincronia_ms": pior and round(pior), "fala_menos_fundo_min": round(min(fala), 1) if fala else None,
             "erros": err, "avisos": avi}
+
+
+def toque(x, t, antes=0.1, depois=0.1, queda=10):
+    """Instante em que o ouvido sente a batida: o primeiro a menos de `queda` dB do pico, perto do segundo t."""
+    k = int(0.005 * SR)
+    a, b = max(0, int((t - antes) * SR)), min(len(x) - k, int((t + depois) * SR))
+    if b <= a:
+        return None
+    e = np.array([np.sqrt(np.mean(x[i:i + k] ** 2)) for i in range(a, b, k // 5)])
+    if e.max() < 1e-5:
+        return None
+    return (a + int(np.argmax(e > e.max() * 10 ** (-queda / 20))) * (k // 5) + k) / SR
+
+
+def sincronia(p, faixas, atraso_s=0.0):
+    """Linhas (quadro, ação, diferença em ms, limite em ms, segundo do som). Batida: um quadro. Som que entra aos poucos: três."""
+    p, linhas, vistos = carregar(p), [], set()
+    um = 1000 / p["qps"] if p.get("qps") else 40
+    if (faixas / "efeito.wav").exists():
+        ef = ler(faixas / "efeito.wav")
+        for s in sorted(p["sons"], key=lambda s: (s.get("quadro", 0), s.get("alinhar") != "batida")):
+            if "quadro" not in s or s["camada"] != "efeito" or s["quadro"] in vistos or s.get("alinhar") == "fim":
+                continue
+            vistos.add(s["quadro"])
+            seco = s.get("alinhar") == "batida" or s.get("papel") == "susto"
+            t = s["quadro"] / p["qps"]
+            q = toque(ef, t) if seco else toque(ef, t, 0.03, 0.35, 20)
+            if q is not None:
+                linhas.append((s["quadro"], s["acao"], (q + atraso_s - t) * 1000, um if seco else 3 * um, q + atraso_s))
+    if (faixas / "voz.wav").exists():
+        vz = ler(faixas / "voz.wav")
+        for f in p.get("falas", []):
+            if "quadro" in f:
+                t = f["quadro"] / p["qps"]
+                q = toque(vz, t, 0.25, 0.25, 20)
+                if q is not None:
+                    linhas.append((f["quadro"], "a boca abre: " + f.get("texto", "fala"), (q + atraso_s - t) * 1000, um, q + atraso_s))
+    return sorted(linhas)
 
 
 def acoes(p):
@@ -674,7 +770,157 @@ def ouvir(pista):
 # ---------------------------------------------------------------- ver e testar
 
 
-def ver(arq, png):
+def quadros(video, png, de=0.0, ate=None, cada=1, colunas=8):
+    """Folha de quadros numerados. O quadro da ação é aquele em que o movimento TERMINA (o pé parou, a mão fechou, a boca abriu)."""
+    f = qps(video)
+    a = int(round(de * f))
+    b = int(round((de + 1.5 if ate is None else ate) * f))
+    n = (b - a) // cada + 1
+    if n > 96:
+        raise SystemExit(f"{n} quadros numa folha só: diminua o trecho ou use --cada {n // 96 + 1}")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf",
+                    f"select='between(n,{a},{b})*not(mod(n-{a},{cada}))',scale=-2:300,"
+                    f"drawtext=text='%{{eif\\:{a}+n*{cada}\\:d}}':x=6:y=6:fontsize=30:fontcolor=yellow:box=1:boxcolor=black@0.7:boxborderw=4,"
+                    f"tile={min(colunas, n)}x{math.ceil(n / colunas)}:padding=4", "-frames:v", "1", "-fps_mode", "passthrough", str(png)], check=True)
+    return {"quadros_por_segundo": round(f, 3), "de": a, "ate": b, "um_quadro_ms": round(1000 / f, 1)}
+
+
+def somar(pista, grupo, saida, aperta=8.0):
+    """Junta as camadas de um grupo num arquivo só, apertado (tanh). Sobe o corpo do susto sem subir o pico."""
+    p = carregar(pista)
+    g = [s for s in p["sons"] if s.get("grupo") == grupo]
+    if not g:
+        raise SystemExit(f"não achei o grupo {grupo} na pista")
+    saida, prontos = Path(saida), []
+    for s in g:                                             # sem sala: a sala da cena entra uma vez só, na mixagem
+        y, ponto = tratar({**s, "sala": "seca", "lado": 0}, p["_pasta"])
+        y = y.mean(1)
+        prontos.append((s["t"] - ponto, y * 10 ** ((s.get("nivel", -6) - nivel(y)) / 20)))
+    t0 = min(t for t, _ in prontos)
+    z = np.zeros(max(int((t - t0) * SR) + len(y) for t, y in prontos))
+    for t, y in prontos:
+        i = int((t - t0) * SR)
+        z[i:i + len(y)] += y
+    z = np.tanh(z / np.abs(z).max() * 10 ** (aperta / 20))
+    gravar(z * 0.9 / np.abs(z).max(), saida)
+    c = [_caderneta((p["_pasta"] / s["arquivo"]).parent)[1][Path(s["arquivo"]).name] for s in g]
+    ruim = [x["licenca"] for x in c if trava(x["licenca"])]
+    if ruim:
+        raise SystemExit(f"licença que não passa: {ruim[0]}")
+    anotar(saida.parent, saida.name, {"titulo": "soma de " + " + ".join(x["titulo"] for x in c), "autor": ", ".join(dict.fromkeys(x["autor"] for x in c)),
+                                      "fonte": c[0]["fonte"], "licenca": " + ".join(dict.fromkeys(x["licenca"] for x in c)),
+                                      "link": " ".join(x["link"] for x in c), "so_local": any(x.get("so_local") for x in c)})
+    return {"arquivo": str(saida), "camadas": len(g), "batida": round(batida(z), 3), "pico_sobre_volume": round(20 * math.log10(0.9) - nivel(z * 0.9 / np.abs(z).max()), 1)}
+
+
+# ---------------------------------------------------------------- a fala na boca
+
+
+def encaixar(x, de, para):
+    """Estica e aperta a fala para cada ponto `de` (s, na fala) cair em `para` (s, na saída), sem mudar o tom (WSOLA)."""
+    w = int(0.028 * SR) // 2 * 2
+    h, busca = w // 2, int(0.008 * SR)
+    n = int((para[-1] - para[0]) * SR)
+    X = np.concatenate([np.zeros(w), x, np.zeros(2 * w)])
+    jan = np.hanning(w + 1)[:w]
+    y, peso, ant = np.zeros(n + 2 * w), np.zeros(n + 2 * w), None
+    for k in range(0, n, h):
+        a = min(int(np.interp(para[0] + k / SR, para, de) * SR) + w - h, len(X) - w - busca - 1)
+        a = max(a, busca)
+        if ant is not None and ant + h + w <= len(X):       # procura o pedaço que emenda com o anterior
+            alvo = X[ant + h:ant + h + w]
+            c = [np.dot(alvo, X[a + d:a + d + w]) / (np.linalg.norm(X[a + d:a + d + w]) + 1e-6) for d in range(-busca, busca, 2)]
+            a += range(-busca, busca, 2)[int(np.argmax(c))]
+        y[k:k + w] += X[a:a + w] * jan
+        peso[k:k + w] += jan
+        ant = a
+    y = (y / np.maximum(peso, 0.3))[:n + h]
+    e, s = int(0.006 * SR), int(0.05 * SR)
+    y[:e] *= np.linspace(0, 1, e)
+    y[-s:] *= np.linspace(1, 0, s)
+    return y, h                                             # a saída começa h amostras antes de para[0]
+
+
+def boca(mapa, saida):
+    """boca.json: {"fala", "video" ou "qps", "duracao", "sala", "pontos": [{"som", "na_fala", "quadro"}], "fim": {"na_fala", "quadro"}}."""
+    q = Path(mapa)
+    m, pasta = json.loads(q.read_text(encoding="utf-8")), q.resolve().parent
+    f = m.get("qps") or qps(pasta / m["video"])
+    x = ler(pasta / m["fala"])
+    x = x - x.mean()
+    adia = m.get("depois_ms", 12) / 1000                    # o som sai um triz depois de a boca abrir, como na vida
+    de = [k["na_fala"] for k in m["pontos"]] + [m["fim"]["na_fala"]]
+    para = [k["quadro"] / f + adia for k in m["pontos"]] + [m["fim"]["quadro"] / f + adia]
+    if sorted(set(de)) != de or sorted(set(para)) != para:
+        raise SystemExit("os pontos da boca precisam estar em ordem, na fala e no vídeo")
+    fatores = [round((para[i + 1] - para[i]) / (de[i + 1] - de[i]), 2) for i in range(len(de) - 1)]
+    folga = 0.025                                           # o arzinho antes do primeiro som
+    y, h = encaixar(x, [max(0, de[0] - folga)] + de, [para[0] - folga] + para)
+    y = reverberar(np.stack([y, y], 1), m.get("sala", "seca"), 0).mean(1)
+    v = np.zeros(int(round(m["duracao"] * SR)))
+    i = max(0, int((para[0] - folga) * SR) - h)
+    y = y[:len(v) - i]
+    v[i:i + len(y)] += y
+    gravar(v, saida)
+    fora = [k["som"] for k, r in zip(m["pontos"], fatores) if not 0.75 <= r <= 1.35]
+    avisos = [f"esticada demais em {', '.join(fora)} (o bom é de 0,75 a 1,35): peça a fala com {para[-1] - para[0]:.1f} s, ou mude os quadros da boca"] if fora else []
+    return {"fala_de": round(para[0], 3), "ate": round(para[-1], 3), "esticada": dict(zip((k["som"] for k in m["pontos"]), fatores)), "avisos": avisos}
+
+
+def _tracos(x, passo=0.005):
+    """Desenho do timbre a cada 5 ms, já sem o tom geral da voz (serve para comparar duas pessoas)."""
+    n, k = int(0.025 * SR), int(passo * SR)
+    x = np.concatenate([np.zeros(n // 2), x, np.zeros(n)])
+    j = np.hanning(n)
+    e = np.abs(np.fft.rfft(np.stack([x[i:i + n] * j for i in range(0, len(x) - n, k)]), 2048)) ** 2
+    f = np.fft.rfftfreq(2048, 1 / SR)
+    mel = lambda hz: 2595 * np.log10(1 + hz / 700)
+    c = np.linspace(mel(120), mel(9000), 28)
+    banco = np.maximum(0, 1 - np.abs(mel(f)[None] - c[1:-1, None]) / (c[1] - c[0]))
+    d = np.log(e @ banco.T + 1e-7 * e.max())
+    vivo = d.mean(1) > d.mean(1).max() - 6
+    return (d - d[vivo].mean(0)) / (d[vivo].std(0) + 1e-6)
+
+
+def trocar(mapa, nova, saida):
+    """Voz nova com a mesma frase: alinha com a fala antiga e escreve o boca.json novo, com os mesmos quadros."""
+    q = Path(mapa)
+    m = json.loads(q.read_text(encoding="utf-8"))
+    a, b = ler(q.resolve().parent / m["fala"]), ler(nova)
+
+    def pontas(x):
+        t, v = curva(x, 0.03, 0.005)
+        soa = t[v > v.max() - 35]
+        return max(0.0, float(soa[0]) - 0.05), float(soa[-1]) + 0.05
+    (a0, a1), (b0, b1) = pontas(a), pontas(b)
+    A, B = _tracos(a[int(a0 * SR):int(a1 * SR)]), _tracos(b[int(b0 * SR):int(b1 * SR)])
+    d = np.sqrt(((A[:, None] - B[None]) ** 2).mean(2))
+    n, k = d.shape
+    c = np.full((n + 1, k + 1), np.inf)
+    c[0, 0] = 0
+    for i in range(1, n + 1):
+        for j in range(1, k + 1):
+            c[i, j] = d[i - 1, j - 1] + min(c[i - 1, j - 1], c[i - 1, j] + 0.15, c[i, j - 1] + 0.15)
+    i, j, par = n, k, {}
+    while i and j:
+        par.setdefault(i - 1, []).append(j - 1)
+        i, j = min(((i - 1, j - 1), (i - 1, j), (i, j - 1)), key=lambda z: c[z])
+    onde = lambda t: round(b0 + float(np.mean(par[min(n - 1, max(0, int(round((t - a0) / 0.005))))])) * 0.005, 3)
+    novo = {**m, "fala": os.path.relpath(Path(nova).resolve(), Path(saida).resolve().parent),
+            "pontos": [{**z, "na_fala": onde(z["na_fala"])} for z in m["pontos"]], "fim": {**m["fim"], "na_fala": round(b1 - 0.03, 3)}}
+    if m.get("video"):
+        novo["video"] = os.path.relpath((q.resolve().parent / m["video"]), Path(saida).resolve().parent)
+    for u, z in zip(novo["pontos"], novo["pontos"][1:]):
+        z["na_fala"] = round(max(z["na_fala"], u["na_fala"] + 0.02), 3)
+    Path(saida).write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {z["som"]: z["na_fala"] for z in novo["pontos"]}
+
+
+def ver(arq, png, regua=False):
+    if regua:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(arq), "-lavfi",
+                        "aformat=channel_layouts=mono,showspectrumpic=s=1400x500:legend=1:scale=log:stop=9000", "-frames:v", "1", str(png)], check=True)
+        return
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(arq), "-filter_complex",
                     "[0:a]aformat=channel_layouts=mono,asplit[a][b];[a]showwavespic=s=900x160:colors=0x22d3ee[w];"
                     "[b]showspectrumpic=s=900x360:legend=0:scale=log:fscale=log[e];[w][e]vstack", "-frames:v", "1", str(png)], check=True)
@@ -730,7 +976,7 @@ def testar():
         som("fundo.wav", r.standard_normal(2 * SR) * 0.1)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=gray:s=180x320:r=30:d=6", "-pix_fmt", "yuv420p", str(w / "v.mp4")], check=True)
         base = {"video": "v.mp4", "voz": "voz.wav", "duracao": 6.0, "cenas": [{"de": 0, "ate": 6, "sala": "sala"}],
-                "silencios": [{"de": 2.4, "ate": 3.0}],
+                "silencios": [{"de": 2.4, "ate": 3.0}], "suspense": {"pedaco": "só a mão na porta", "pergunta": "quem está ali?"},
                 "sons": [{"t": 1.0, "acao": "a mão toca a mesa", "arquivo": "sons/toque.wav", "nivel": -8},
                          {"t": 3.0, "acao": "o rosto aparece", "arquivo": "sons/susto.wav", "nivel": 5, "papel": "susto", "alinhar": "batida", "de": 0.38, "dura": 0.9}]}
         def pista(**m):
@@ -768,6 +1014,59 @@ def testar():
         t("acusa efeito que cobre a fala", any("coberta" in x for x in conferir(w / "alto.wav", w / "p.json")["erros"]))
         mixar(com({"t": 5.7, "acao": "x", "arquivo": "sons/grave.wav", "dura": 0.25}), w / "g.wav")
         t("avisa grave que o celular não toca", any("celular" in x for x in conferir(w / "g.wav", w / "p.json")["avisos"]))
+        t("avisa susto sem o pedaço e a pergunta", any("suspense" in x for x in conferir_pista(pista(suspense={}))["avisos"]))
+        ar = [{"t": z, "acao": "o menino respira com medo", "arquivo": "sons/toque.wav", "tom": z} for z in (0.4, 5.6)]
+        t("avisa respiração repetida", any("respira 2 vezes" in x for x in conferir_pista(pista(sons=base["sons"] + ar))["avisos"]))
+        c = json.loads((w / "sons" / "creditos.json").read_text())["toque.wav"]
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(w / "sons" / "toque.wav"), "-c", "copy", "-metadata", "title=marca da nuvem", str(w / "marca.wav")], check=True)
+        t("metadado novo no arquivo não derruba a prova", mesmo_som(w / "marca.wav", c) and not mesmo_som(w / "sons" / "susto.wav", c))
+        # quadro a quadro
+        porq = [{**base["sons"][0], "quadro": 30, "alinhar": "batida"}, {**base["sons"][1], "quadro": 90}]
+        for z in porq:
+            z.pop("t")
+        q = carregar(pista(sons=porq))
+        t("o quadro vira o tempo certo", [z["t"] for z in q["sons"]] == [1.0, 3.0])
+        mixar(w / "p.json", w / "q.mp4")
+        l = sincronia(w / "p.json", w / "faixas")
+        t(f"som no quadro marcado ({', '.join(f'{x[2]:+.0f}' for x in l)} ms)", len(l) == 2 and all(abs(x[2]) < 15 for x in l))
+        t("arquivo final passa com os quadros", not conferir(w / "q.mp4", w / "p.json")["erros"])
+        for z in porq:
+            z["quadro"] -= 2
+        t("acusa som dois quadros atrasado", sum("fora" in x for x in conferir(w / "q.mp4", pista(sons=porq))["erros"]) == 2)
+        f = quadros(w / "v.mp4", w / "f.png", 1, 2)
+        t("folha de quadros numerada", (f["de"], f["ate"]) == (30, 60) and (w / "f.png").stat().st_size > 2000)
+        # susto somado e estalo seco no AAC
+        g = [{"t": 3.0, "acao": "a tábua sai", "arquivo": "sons/susto.wav", "nivel": z, "grupo": "susto", "alinhar": "batida", "de": 0.38, "dura": 0.9, "tom": z / 3} for z in (0, -6)]
+        solto = somar(pista(sons=g), "susto", w / "sons" / "solto.wav", -30)["pico_sobre_volume"]
+        c = somar(w / "p.json", "susto", w / "sons" / "junto.wav")
+        t(f'camadas apertadas ficam mais cheias ({solto} para {c["pico_sobre_volume"]} dB)', c["pico_sobre_volume"] < solto - 2)
+        t("a soma guarda a prova das camadas", "soma de" in json.loads((w / "sons" / "creditos.json").read_text())["junto.wav"]["titulo"])
+        seco = np.zeros(SR)
+        for z in range(4800, SR - 4800, 4000):
+            seco[z:z + 60] = r.choice([-1, 1], 60) * np.exp(-np.arange(60) / 12)
+        som("estalo.wav", seco)
+        m = mixar(pista(sons=base["sons"] + [{"t": 4.0, "acao": "a madeira estala", "arquivo": "sons/estalo.wav", "nivel": 6, "de": 0}]), w / "e.mp4", forcar=True)
+        t(f'estalo seco não passa do pico no MP4 (deu {m["pico"]})', m["pico"] <= -1)
+        # a fala na boca
+        sil = [(0.10, 700), (0.35, 2500), (0.60, 1300)]
+        x = np.zeros(SR)
+        for a, hz in sil:
+            x[int(a * SR):int(a * SR) + SR // 5] += seno(hz, 0.2) * np.hanning(SR // 5) ** 0.3
+        gravar(x, w / "frase.wav")
+        mapa = {"fala": "frase.wav", "video": "v.mp4", "duracao": 6.0, "sala": "seca", "depois_ms": 0,
+                "pontos": [{"som": n, "na_fala": a, "quadro": z} for n, (a, _), z in zip("abc", sil, (60, 69, 75))], "fim": {"na_fala": 0.82, "quadro": 82}}
+        (w / "boca.json").write_text(json.dumps(mapa))
+        b = boca(w / "boca.json", w / "nova.wav")
+        y = ler(w / "nova.wav")
+        acha = lambda y, hz, lim=0.05: np.argmax(np.abs(passa_alta(passa_baixa(y, hz * 1.15, 6), hz / 1.15, 6)) > lim) / SR
+        dif = [1000 * (acha(y, hz) - z / 30) for (_, hz), z in zip(sil, (60, 69, 75))]
+        t(f"cada som da fala no quadro da boca ({', '.join(f'{z:+.0f}' for z in dif)} ms)", max(map(abs, dif)) < 15)
+        x2 = np.zeros(SR)
+        for a, hz in ((0.20, 720), (0.38, 2600), (0.70, 1350)):
+            x2[int(a * SR):int(a * SR) + int(0.17 * SR)] += seno(hz, 0.17) * np.hanning(int(0.17 * SR)) ** 0.3
+        gravar(x2, w / "outra.wav")
+        k = list(trocar(w / "boca.json", w / "outra.wav", w / "boca2.json").values())
+        t(f"voz nova: acha os sons dela ({k})", max(abs(u - v) for u, v in zip(k, (0.20, 0.38, 0.70))) < 0.045)
         t("créditos com licença e link", "CC0 1.0" in creditos(pista()) and "https://exemplo.org/1" in creditos(w / "p.json"))
         a, _ = tratar({"arquivo": "sons/toque.wav", "sala": "casa vazia", "longe": 0.8}, w)
         b, _ = tratar({"arquivo": "sons/toque.wav", "sala": "seca"}, w)
@@ -788,10 +1087,12 @@ def main():
     ap.add_argument("cmd")
     ap.add_argument("args", nargs="*")
     for o, tipo in (("en", str), ("frase", str), ("indice", str), ("pasta", str), ("fonte", str), ("autor", str), ("titulo", str),
-                    ("link", str), ("licenca", str), ("n", int), ("min", float), ("max", float), ("ouvir", int)):
+                    ("link", str), ("licenca", str), ("n", int), ("min", float), ("max", float), ("ouvir", int), ("de", float), ("ate", float),
+                    ("cada", int), ("aperta", float), ("alvo", float)):
         ap.add_argument("--" + o, type=tipo)
     ap.add_argument("--sintetico", action="store_true")
     ap.add_argument("--forcar", action="store_true")
+    ap.add_argument("--regua", action="store_true")
     a = ap.parse_args()
     mostra = lambda d: print(json.dumps(d, ensure_ascii=False, indent=1))
     if a.cmd == "buscar":
@@ -821,13 +1122,30 @@ def main():
         for x in a.args:
             print(json.dumps(ficha_som(x), ensure_ascii=False))
     elif a.cmd == "ver":
-        ver(*a.args[:2])
+        ver(*a.args[:2], regua=a.regua)
+    elif a.cmd == "quadros":
+        mostra(quadros(*a.args[:2], de=a.de or 0, ate=a.ate, cada=a.cada or 1))
+    elif a.cmd == "somar":
+        mostra(somar(*a.args[:3], aperta=8 if a.aperta is None else a.aperta))
+    elif a.cmd == "boca":
+        mostra(boca(*a.args[:2]))
+    elif a.cmd == "trocar":
+        mostra(trocar(*a.args[:3]))
+    elif a.cmd == "sincronia":
+        d = Path(a.args[0]).parent / "faixas"
+        tudo = ler(a.args[0])
+        soma = sum(np.pad(z, (0, max(0, len(tudo) - len(z))))[:len(tudo)] for z in map(ler, sorted(d.glob("*.wav"))))
+        fora = 0
+        for q, nome, dif, lim, t in sincronia(a.args[1], d, atraso(soma, tudo)):
+            fora += abs(dif) > lim
+            print(f"{'FORA ' if abs(dif) > lim else 'certo'} quadro {q:5} {t:8.3f}s {dif:+6.0f} ms (limite {lim:.0f})  {nome[:70]}")
+        sys.exit(bool(fora))
     elif a.cmd == "pista":
         c = conferir_pista(a.args[0])
         mostra(c)
         sys.exit(bool(c["erros"]))
     elif a.cmd == "mixar":
-        mostra(mixar(a.args[0], a.args[1], forcar=a.forcar))
+        mostra(mixar(a.args[0], a.args[1], alvo=-14.0 if a.alvo is None else a.alvo, forcar=a.forcar))
     elif a.cmd == "conferir":
         c = conferir(a.args[0], a.args[1])
         mostra(c)
