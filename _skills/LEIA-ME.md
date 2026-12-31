@@ -10,5 +10,5 @@ Cada agente tem a sua skill em `<PASTA>/skill/<slug>/`: `SKILL.md` (nome, descri
 
 1. Troque `prompt` (e `refs`, se a base mudou) do agente em `agentes.json`.
 2. `python3 _skills/gerar_skill.py <slug>`.
-3. Compacte a pasta `<PASTA>/skill/<slug>/` como `<slug>_vX_Y_skill.zip` (o zip não vai para o GitHub) e deixe na área de trabalho do Matheus, na pasta `Skills dos agentes`.
+3. Compacte a pasta `<PASTA>/skill/<slug>/` como `<slug>_vX_Y_skill.zip` (o zip não vai para o GitHub) e deixe no computador do Matheus, em `Projetos ativos\Skills dos agentes`.
 4. Ele envia em Configurações > Recursos > Skills > Enviar skill (substitui a anterior).
