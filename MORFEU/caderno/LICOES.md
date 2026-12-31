@@ -181,3 +181,12 @@ As nove abaixo são do motor e do trecho do EP. 5 na placa grátis (30 e 31/12/2
 - 2026-12-31 · todos · suspense · nota 0/30 (sem nota)
   LIÇÃO: a ameaça aparece de corpo inteiro antes da revelação -> o susto perde força; mostrar só os pés pela fresta, escurecer e revelar tudo de uma vez.
   PROVA: opinião do Matheus sobre o trecho do EP. 5, 31/12/2026
+- 2026-12-31 · flux3-klein · personagem · nota 0/30 (sem nota)
+  LIÇÃO: treinar LoRA antes de testar a referência -> 40 min de placa para um resultado igual ou pior; testar primeiro quatro cenas só com o desenho de referência.
+  PROVA: rodada da LoRA, quatro cenas com e sem treino
+- 2026-12-31 · flux3-klein · lora · nota 0/30 (sem nota)
+  LIÇÃO: quase todos os desenhos do treino no mesmo sótão -> o sótão aparece na cozinha e no quarto; variar o cenário do conjunto.
+  PROVA: rodada da LoRA, cenas mesa e costas
+- 2026-12-31 · todos · teste · nota 0/30 (sem nota)
+  LIÇÃO: a sonda de memória provou uma imagem e o treino juntava três -> metade do teste caiu por falta de memória; ensaiar o pior caso, não o primeiro.
+  PROVA: rodada da LoRA, lora_mae_512

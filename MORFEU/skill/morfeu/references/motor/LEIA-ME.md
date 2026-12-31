@@ -1,10 +1,10 @@
-# Motor da placa grátis · v1.3 (31/12/2026)
+# Motor da placa grátis · v1.4 (31/12/2026)
 
 Gera imagem e vídeo nas duas T4 grátis do Kaggle sem abrir o ComfyUI na tela. Baixa os modelos, trabalha a lista de
 pedidos, guarda tudo em `imagens/` com um `resumo.json` e desliga sozinho.
 
 **Pausado para imagem e vídeo em 31/12/2026**, por causa do tempo de vídeo (12 min por 5 s). O porquê e quando voltar estão
-na seção 16.4 do `MORFEU_v1_7.md`. A divisão da lista entre as duas placas (v1.3) só passou no ensaio sem placa.
+na seção 16.4 do `MORFEU_v1_8.md`. A divisão da lista entre as duas placas (v1.3) rodou no Kaggle em 31/12/2026.
 
 ## Usar
 
@@ -29,6 +29,7 @@ Para animar imagens prontas, `python cenas.py lista.json rodada.json` escreve os
 | `esteira()` | foto para vídeo de 5 s, 544x960, Wan 2.2 14B dividido nas duas placas | 12 min por cena |
 | `wan` | o mesmo numa placa só (reserva da esteira) | 21 min |
 | `hd` | vídeo para 1088x1920 e 32 quadros por segundo | 1,5 a 2 min |
+| `treina_flux3` | LoRA de personagem (`dedalo_treino.py`): `conjunto` com imagem e legenda, `passos`, `lado`, `rank`, `minutos`; a LoRA sai em `loras/` e entra no `flux3` por `"lora": "@id"` | 5,4 s por passo em 768 px |
 | `rapido` | Wan 5B em 4 passos: **não usar**, o rosto borra depois de 1 segundo | 7 min |
 
 ## Cuidados

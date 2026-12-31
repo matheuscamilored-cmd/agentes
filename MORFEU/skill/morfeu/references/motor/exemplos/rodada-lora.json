@@ -1,0 +1,273 @@
+{
+ "rodada": "rodada-lora-curta",
+ "horas": 1.6,
+ "conjuntos": [
+  "matheuscamilored/dedalo-motor-entradas"
+ ],
+ "pedidos": [
+  {
+   "id": "lora_mae_512",
+   "receita": "treina_flux3",
+   "conjunto": [
+    {
+     "img": "lm_1.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looks straight at us from the waist up through an opening between dark wooden boards, one bony hand holding the board, an amber lamp hanging behind her in the attic."
+    },
+    {
+     "img": "lm_1_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looks straight at us from the waist up through an opening between dark wooden boards, one bony hand holding the board, an amber lamp hanging behind her in the attic."
+    },
+    {
+     "img": "lm_2.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Close-up of the face of M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looking straight at us, warm rim light on her hair."
+    },
+    {
+     "img": "lm_2_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Close-up of the face of M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looking straight at us, warm rim light on her hair."
+    },
+    {
+     "img": "lm_3.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, from the forehead to the waist, smiling at us, one hand with long bony fingers holding a wooden board."
+    },
+    {
+     "img": "lm_4.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the middle of the attic, full body, head tilted, arms slightly open, seen from a dark hiding place, an amber lamp above her."
+    },
+    {
+     "img": "lm_4_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the middle of the attic, full body, head tilted, arms slightly open, seen from a dark hiding place, an amber lamp above her."
+    },
+    {
+     "img": "lm_5.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the attic, full body, arms at her sides, seen from a dark hiding place, trunks around her, an amber lamp above her."
+    },
+    {
+     "img": "lm_6.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the attic, full body, hands open, seen from a dark hiding place, trunks around her, an amber lamp above her."
+    },
+    {
+     "img": "lm_7.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Only the bony gray hand of M4E with long purple nails slides through the narrow gap between two dark wooden boards, amber light behind. Her face is not visible."
+    },
+    {
+     "img": "lm_mae_corre_1.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, runs barefoot straight toward us down a long dark attic corridor, full body, one long arm stretched to the camera, an ID badge pinned to her chest and long yellow nails."
+    }
+   ],
+   "passos": 500,
+   "lado": 512,
+   "rank": 32,
+   "taxa": 0.0001,
+   "pontos": [
+    250
+   ],
+   "minutos": 40,
+   "semente": 7
+  },
+  {
+   "id": "lora_mae_768",
+   "receita": "treina_flux3",
+   "conjunto": [
+    {
+     "img": "lm_1.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looks straight at us from the waist up through an opening between dark wooden boards, one bony hand holding the board, an amber lamp hanging behind her in the attic."
+    },
+    {
+     "img": "lm_1_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looks straight at us from the waist up through an opening between dark wooden boards, one bony hand holding the board, an amber lamp hanging behind her in the attic."
+    },
+    {
+     "img": "lm_2.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Close-up of the face of M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looking straight at us, warm rim light on her hair."
+    },
+    {
+     "img": "lm_2_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Close-up of the face of M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, looking straight at us, warm rim light on her hair."
+    },
+    {
+     "img": "lm_3.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, from the forehead to the waist, smiling at us, one hand with long bony fingers holding a wooden board."
+    },
+    {
+     "img": "lm_4.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the middle of the attic, full body, head tilted, arms slightly open, seen from a dark hiding place, an amber lamp above her."
+    },
+    {
+     "img": "lm_4_v.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the middle of the attic, full body, head tilted, arms slightly open, seen from a dark hiding place, an amber lamp above her."
+    },
+    {
+     "img": "lm_5.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the attic, full body, arms at her sides, seen from a dark hiding place, trunks around her, an amber lamp above her."
+    },
+    {
+     "img": "lm_6.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands barefoot in the attic, full body, hands open, seen from a dark hiding place, trunks around her, an amber lamp above her."
+    },
+    {
+     "img": "lm_7.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. Only the bony gray hand of M4E with long purple nails slides through the narrow gap between two dark wooden boards, amber light behind. Her face is not visible."
+    },
+    {
+     "img": "lm_mae_corre_1.jpg",
+     "legenda": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, runs barefoot straight toward us down a long dark attic corridor, full body, one long arm stretched to the camera, an ID badge pinned to her chest and long yellow nails."
+    }
+   ],
+   "passos": 500,
+   "lado": 768,
+   "rank": 32,
+   "taxa": 0.0001,
+   "pontos": [
+    250
+   ],
+   "minutos": 40,
+   "semente": 7
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "vela_a_referencia",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, walks along a dark hallway in side profile, holding a lit candle in front of her face with her bony hand, medium shot, the candle is the only light. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ]
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "vela_b_lora512",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, walks along a dark hallway in side profile, holding a lit candle in front of her face with her bony hand, medium shot, the candle is the only light. No text.",
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "vela_c_lora768",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, walks along a dark hallway in side profile, holding a lit candle in front of her face with her bony hand, medium shot, the candle is the only light. No text.",
+   "lora": "@lora_mae_768"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "vela_d_lora_e_ref",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, walks along a dark hallway in side profile, holding a lit candle in front of her face with her bony hand, medium shot, the candle is the only light. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "mesa_a_referencia",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, sits alone at a small kitchen table at night in front of an empty white plate, hands flat on the table, looking at us, medium shot, one amber lamp above the table. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ]
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "mesa_b_lora512",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, sits alone at a small kitchen table at night in front of an empty white plate, hands flat on the table, looking at us, medium shot, one amber lamp above the table. No text.",
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "mesa_c_lora768",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, sits alone at a small kitchen table at night in front of an empty white plate, hands flat on the table, looking at us, medium shot, one amber lamp above the table. No text.",
+   "lora": "@lora_mae_768"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "mesa_d_lora_e_ref",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, sits alone at a small kitchen table at night in front of an empty white plate, hands flat on the table, looking at us, medium shot, one amber lamp above the table. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "escada_a_referencia",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands at the top of a wooden staircase looking down at us, full body, low angle from the bottom step, amber light behind her. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ]
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "escada_b_lora512",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands at the top of a wooden staircase looking down at us, full body, low angle from the bottom step, amber light behind her. No text.",
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "escada_c_lora768",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands at the top of a wooden staircase looking down at us, full body, low angle from the bottom step, amber light behind her. No text.",
+   "lora": "@lora_mae_768"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "escada_d_lora_e_ref",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands at the top of a wooden staircase looking down at us, full body, low angle from the bottom step, amber light behind her. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "costas_a_referencia",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands with her back to us in the doorway of a child's bedroom and turns her head over her shoulder to look at us, medium shot, moonlight from the window. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ]
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "costas_b_lora512",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands with her back to us in the doorway of a child's bedroom and turns her head over her shoulder to look at us, medium shot, moonlight from the window. No text.",
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "costas_c_lora768",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands with her back to us in the doorway of a child's bedroom and turns her head over her shoulder to look at us, medium shot, moonlight from the window. No text.",
+   "lora": "@lora_mae_768"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "costas_d_lora_e_ref",
+   "texto": "Image 1 shows the character and the drawing style: keep exactly the same woman, face, hair, skin, dress and the same style, but in a new scene. 2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands with her back to us in the doorway of a child's bedroom and turns her head over her shoulder to look at us, medium shot, moonlight from the window. No text.",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "lora": "@lora_mae_512"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "mesa_e_250passos",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, sits alone at a small kitchen table at night in front of an empty white plate, hands flat on the table, looking at us, medium shot, one amber lamp above the table. No text.",
+   "lora": "@lora_mae_512_p250"
+  },
+  {
+   "receita": "flux3",
+   "semente": 21,
+   "id": "escada_e_250passos",
+   "texto": "2D animated horror film still with black ink outlines and cel shading. M4E, a gaunt gray-skinned mother with a messy high bun of black hair, round staring eyes with purple dark circles, a huge toothy grin and a dark purple dress, stands at the top of a wooden staircase looking down at us, full body, low angle from the bottom step, amber light behind her. No text.",
+   "lora": "@lora_mae_512_p250"
+  }
+ ]
+}
