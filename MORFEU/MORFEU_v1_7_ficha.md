@@ -10,13 +10,14 @@
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.7 e a nota de 31/12/2026. |
 | 16.1 e 16.3 | Uma remissão em cada, para a 16.4. |
+| 14.3 nova e item 14 da seção 22 | Direção de suspense: mostrar um pedaço, criar a dúvida, escurecer e revelar tudo de uma vez. Regra do Matheus de 31/12/2026. |
 | 16.4 nova | O motor da casa: o que é, tempo medido, por que pausou, quando voltar, cuidados. |
 | 16.5 nova | O traço de terror aprovado e o personagem que se repete. |
 | 16.6 nova | LoRA de personagem no FLUX 3 Klein: receita curta e completa, teste pendente. |
-| `caderno/LICOES.md` | Oito lições de 31/12/2026, sem nota. |
+| `caderno/LICOES.md` | Nove lições de 31/12/2026, sem nota. |
 | `motor/` | Entra nos arquivos da skill. |
 
-**Manifesto.** `MORFEU/MORFEU_v1_7.md` (63393 bytes, 604 linhas, SHA-256 `26e6b8e7a7c64037`), feita a partir de `MORFEU/MORFEU_v1_6.md` (56937 bytes, SHA-256 `48010333edf92829`); nada apagado.
+**Manifesto.** `MORFEU/MORFEU_v1_7.md` (66181 bytes, 622 linhas, SHA-256 `4ff990b51a4f1952`), feita a partir de `MORFEU/MORFEU_v1_6.md` (56937 bytes, SHA-256 `48010333edf92829`); nada apagado.
 
 **Estado.** Tempos da 16.4: **executado** (três rodadas no Kaggle, 30 e 31/12/2026). Traço: aprovado pelo Matheus. LoRA: **não testada**. Tempo na H100: **estimativa**.
 

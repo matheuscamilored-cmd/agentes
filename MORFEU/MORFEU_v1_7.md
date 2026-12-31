@@ -24,7 +24,7 @@
 
 > **Nota de calibragem (v1.6, 2026-12-30):** nasceu o **TRITÃO** (pasta `TRITAO/`, agente 51, sonoplastia: assiste à cena, acha gravação de verdade em biblioteca livre com licença comercial, desenha o som com silêncio e camadas, mistura com a voz e confere o arquivo final por número), a pedido do Matheus (*"Criei [crie] um agente para mim especialista em sonoplastia. Basicamente, ele vai pegar as bibliotecas (...) públicas de som, sonoplastia em geral, e ele vai ser especialista em coordenar sonoplastia usando bibliotecas e afins."*, 30/12/2026). Mudança aqui: 2 (relação): som do clipe gerado com o TRITÃO; 13: linha do pedido de som. Nada do resto mudou.
 
-> **Nota de calibragem (v1.7, 2026-12-31):** o Matheus pediu para eu operar a placa grátis sozinho, sem o ComfyUI na tela, e depois de quatro rodadas pausou a parte de imagem e vídeo por causa do tempo: *"a gente vai pausar esse projeto, deixar ele salvo, tá? Dentro de algum agente, tudo que a gente aprendeu, dentro de um GitHub também, para a gente poder ter essas informações no futuro"* (31/12/2026). Mudanças: **16.4 nova** (o motor da casa, com tempo medido), **16.5 nova** (o traço de terror que ele aprovou e o personagem que se repete), **16.6 nova** (LoRA de personagem), a linha do Kaggle em 16.3, a pasta `motor/` nos arquivos da skill e oito lições no caderno. Nada saiu.
+> **Nota de calibragem (v1.7, 2026-12-31):** o Matheus pediu para eu operar a placa grátis sozinho, sem o ComfyUI na tela, e depois de quatro rodadas pausou a parte de imagem e vídeo por causa do tempo: *"a gente vai pausar esse projeto, deixar ele salvo, tá? Dentro de algum agente, tudo que a gente aprendeu, dentro de um GitHub também, para a gente poder ter essas informações no futuro"* (31/12/2026). Mudanças: **16.4 nova** (o motor da casa, com tempo medido), **16.5 nova** (o traço de terror que ele aprovou e o personagem que se repete), **16.6 nova** (LoRA de personagem), **14.3 nova** (a direção de suspense, que ele pediu para virar regra), o item 14 da auto-revisão, a linha do Kaggle em 16.3, a pasta `motor/` nos arquivos da skill e nove lições no caderno. Nada saiu.
 
 ---
 
@@ -323,6 +323,22 @@ Crédito: tabela estudada em `0xadvait/ai-video-skill` (MIT, `reference/failure-
 - 12 a 25 fotos variadas. A nota de rosto subiu de 60 para 69 entre 1.800 e 2.800 passos, e as fotos originais entre si dão perto de 70: dali em diante treinar mais quase não ajuda.
 - Não treine com foto que a própria LoRA fez. Traço único (pinta, cicatriz) descrito em texto se espalha pelo rosto.
 
+### 14.3 Direção de suspense: o pedaço, a dúvida e a revelação (desde a v1.7; **regra do Matheus**)
+
+Vale para **todo** vídeo de suspense ou terror, seja qual for o gerador. Ele pediu assim (31/12/2026): *"tem que pensar em criar esse suspense, a pessoa ficar curiosa para entender o que vai vir e aí, pum, mostra diretamente tudo na tela com a intenção de assustar. Não um jump scare (...) a pessoa já sabia o que ia acontecer, mas ainda assim é um susto."*
+
+1. **Mostre só um pedaço.** Quem assiste vê o que o personagem consegue ver: pela fresta, só os pés; no corredor, só a sombra; na porta, só a mão. O rosto e o corpo inteiro ficam guardados.
+2. **Faça a pessoa perguntar.** Cada tomada antes da revelação responde a uma dúvida pequena e deixa uma maior: ouviu o passo, viu o pé, viu o pé parar. A ameaça chega **mais perto** a cada corte.
+3. **Escureça.** A mão entra, a luz some, e por um instante só existe o som.
+4. **Revele tudo de uma vez.** O corte vai direto para o rosto e o corpo, grandes na tela, já em ação. Nada de mostrar aos poucos nessa hora.
+5. **O susto é o esperado que chega.** A cena avisou que ela vinha. Barulho alto e rosto do nada, sem preparo, é jump scare, e ele não quer.
+
+**Na lista de tomadas**, escreva em cada uma *o que se vê*, *o que fica escondido* e *que pergunta a pessoa faz*. Tomada antes da revelação que já mostra o rosto sai da lista ou é recortada até sobrar o pedaço.
+
+**Exemplo aprovado por ele (EP. 5):** rangido → pela fresta, só os pés dela, que param → a mão entra na tábua → tudo escurece → o rosto e o corpo dela, sorrindo → a fala.
+
+**Na geração:** o pedaço também é uma imagem própria (*only her bare feet visible through the narrow gap, everything above the knee hidden by darkness*); recortar uma cena de corpo inteiro serve quando a resolução aguenta. Na tomada com fala, a boca começa a mexer num quadro conhecido: anote esse quadro para o som entrar nele. A sincronia quadro a quadro e a construção do som são do **TRITÃO**.
+
 ---
 
 ## 15. CADERNO DE LIÇÕES (`caderno/LICOES.md`)
@@ -432,8 +448,9 @@ O Matheus escolheu o **desenho novo**, não realista, para a série de terror (3
 2. **Duas referências, com papel dito no texto:** a imagem 1 dá só o traço; a imagem 2 dá só o personagem (*keep the same character, hair, clothes and colors, but redraw everything with the richer style*). Os quatro personagens estão assim em `motor/exemplos/rodada-4.json`.
 3. **Desenho oficial antes de cena:** cada personagem e cada lugar tem um desenho aprovado por ele. Cena nova é comparada com o oficial **antes** de animar. O que mais preocupa o Matheus é o personagem mudar no meio do vídeo.
 4. **No pedido do vídeo, só o que está na imagem.** Citar um rosto que não aparece, ou mandar abrir a passagem, faz o modelo inventar outra pessoa.
-5. **Passagem difícil não se anima:** a mão entra, a tela escurece com o som da ação e corta para o rosto. É mais barato, mais rápido e foi pedido dele (31/12/2026).
+5. **Passagem difícil não se anima:** a mão entra, a tela escurece com o som da ação e corta para o rosto (a cena inteira está em 14.3). É mais barato, mais rápido e foi pedido dele (31/12/2026).
 6. **Leia o roteiro e veja o episódio oficial antes de desenhar.** Na primeira tentativa eu troquei o nome de duas personagens.
+7. **Pelo GPT do computador dele** (Ponte GPT v1.2, por MCP, sem custo por imagem): o modo `referencia` cria cena nova com o mesmo traço e o mesmo personagem. Em 31/12/2026, duas cenas da mesma personagem saíram com rosto, cabelo e roupa iguais, em menos de 50 segundos cada. É a rota de imagem enquanto a placa grátis estiver pausada. O guia (`PONTE_GPT_v1_2.md`) fica na pasta do projeto, em `agentes/ponte-gpt/`. São duas cenas, ainda não um episódio.
 
 ### 16.6 LoRA de personagem no FLUX 3 Klein (desde a v1.7; pesquisa pronta, **teste pendente**)
 
@@ -523,6 +540,7 @@ Antes do OK, a resposta para em **Custo** e pede o OK. Em plano de várias tomad
 11. O rótulo "Feito com IA" está na entrega? Pessoa de IA não aparece como cliente real?
 12. Se escrevi texto ao público (legenda sugerida), segue a regra dos emojis (FLASH 13.14)?
 13. O caso cabe numa receita provada (16.1) ou numa saída mais barata (editar uma foto em vez de gerar vídeo)? A cotação foi feita com as referências anexadas (desde a v1.2)?
+14. É suspense ou terror? Cada tomada antes da revelação esconde alguma coisa, e o rosto só aparece depois de escurecer (14.3)?
 
 ---
 

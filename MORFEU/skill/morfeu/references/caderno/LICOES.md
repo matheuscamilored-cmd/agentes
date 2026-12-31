@@ -152,7 +152,7 @@ em 30/12/2026 (o script exige nota). Não contam como calibragem.
   LIÇÃO: traço único descrito em texto (pinta) -> se espalha; o traço vem da foto. E não treinar com foto feita pela própria LoRA.
   PROVA: personagem adulta criada por IA, 2.800 passos
 
-As oito abaixo são do motor na placa grátis (30 e 31/12/2026, 16.4 a 16.6 do prompt), sem a nota de 30.
+As nove abaixo são do motor e do trecho do EP. 5 na placa grátis (30 e 31/12/2026, 14.3 e 16.4 a 16.6 do prompt), sem a nota de 30.
 
 - 2026-12-31 · flux3-klein · imagem · nota 0/30 (sem nota)
   LIÇÃO: duas referências sem dizer o papel -> o traço e o personagem se misturam; escrever que a imagem 1 é só o traço e a imagem 2 é só o personagem.
@@ -178,3 +178,6 @@ As oito abaixo são do motor na placa grátis (30 e 31/12/2026, 16.4 a 16.6 do p
 - 2026-12-31 · todos · custo · nota 0/30 (sem nota)
   LIÇÃO: qualidade alta com 12 min por cena -> o Matheus pausou; dizer o tempo por minuto de vídeo pronto antes de montar o motor.
   PROVA: decisão dele em 31/12/2026
+- 2026-12-31 · todos · suspense · nota 0/30 (sem nota)
+  LIÇÃO: a ameaça aparece de corpo inteiro antes da revelação -> o susto perde força; mostrar só os pés pela fresta, escurecer e revelar tudo de uma vez.
+  PROVA: opinião do Matheus sobre o trecho do EP. 5, 31/12/2026
