@@ -190,3 +190,18 @@ As nove abaixo são do motor e do trecho do EP. 5 na placa grátis (30 e 31/12/2
 - 2026-12-31 · todos · teste · nota 0/30 (sem nota)
   LIÇÃO: a sonda de memória provou uma imagem e o treino juntava três -> metade do teste caiu por falta de memória; ensaiar o pior caso, não o primeiro.
   PROVA: rodada da LoRA, lora_mae_512
+
+As quatro abaixo são do teste de movimento que o Matheus aprovou (31/12/2026, 14.4 e 14.5 do prompt), sem a nota de 30.
+
+- 2026-12-31 · desenho parado · movimento · nota 0/30 (sem nota)
+  LIÇÃO: puxar e deformar a imagem para fingir vida -> ele odiou; corte entre planos, desenho em sequência e camada, sem deformar nada -> aprovado na primeira.
+  PROVA: teste de 13,8 s, 16 planos, 31/12/2026
+- 2026-12-31 · desenho parado · luz · nota 0/30 (sem nota)
+  LIÇÃO: cena toda visível -> pouco mistério; 1 a 4 focos e 23% da luz no resto, aplicados depois, sem redesenhar -> aprovado.
+  PROVA: 18 cenas do EP. 5 escurecidas com o mesmo desenho
+- 2026-12-31 · todos · fala · nota 0/30 (sem nota)
+  LIÇÃO: esticar a voz para caber na boca pronta -> reprovado, mesmo com a batida no quadro certo; a voz aprovada vem antes e a boca é feita para ela.
+  PROVA: trecho de 18 s do EP. 5 com a voz nova da mãe
+- 2026-12-31 · kit · conferência · nota 0/30 (sem nota)
+  LIÇÃO: medir quadro preto só pela média -> cena escura com o rosto aceso reprovada; olhar também se sobra algum ponto claro.
+  PROVA: `morfeu.py conferir` no teste aprovado

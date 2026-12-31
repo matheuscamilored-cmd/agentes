@@ -4,7 +4,7 @@ Gera imagem e vídeo nas duas T4 grátis do Kaggle sem abrir o ComfyUI na tela. 
 pedidos, guarda tudo em `imagens/` com um `resumo.json` e desliga sozinho.
 
 **Pausado para imagem e vídeo em 31/12/2026**, por causa do tempo de vídeo (12 min por 5 s). O porquê e quando voltar estão
-na seção 16.4 do `MORFEU_v1_8.md`. A divisão da lista entre as duas placas (v1.3) rodou no Kaggle em 31/12/2026.
+na seção 16.4 do `MORFEU_v1_9.md`. A divisão da lista entre as duas placas (v1.3) rodou no Kaggle em 31/12/2026.
 
 ## Usar
 

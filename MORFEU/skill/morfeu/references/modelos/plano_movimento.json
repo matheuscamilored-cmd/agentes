@@ -1,0 +1,15 @@
+{
+ "_leia": "Molde do movimento aprovado pelo Matheus em 31/12/2026 (MORFEU 14.4), com as medidas do teste. Troque os nomes dos desenhos, que ficam na pasta 'pasta'. Mascara: PNG em cinza, branco onde esta o personagem.",
+ "quadro": [1080, 1920], "fps": 30, "pasta": "desenhos", "poeira": 38,
+ "planos": [
+  {"nome": "geral", "tipo": "camadas", "imagem": "01-escondidos.png", "mascara": "01-escondidos-m.png", "quadros": 45, "zoom_frente": [1.03, 1.09], "zoom_fundo": [1.10, 1.05]},
+  {"nome": "detalhe", "tipo": "plano", "imagem": "02-nuca.png", "quadros": 16, "zoom": [1.5, 1.53], "centro": [0.95, 0.62]},
+  {"nome": "corrida", "tipo": "sequencia", "desenhos": [{"imagem": "03-passo.png", "centro": [0.35, 0.75]}, {"imagem": "03-passo.png", "espelho": true, "centro": [0.65, 0.75]}], "quadros_por_desenho": 8, "vezes": 5, "zoom": [1, 1.4], "avanco": 0.05, "batida": [14, -9, 5, -2]},
+  {"nome": "para", "tipo": "plano", "imagem": "04-pes.png", "quadros": 26, "zoom": [1.0, 1.02]},
+  {"nome": "para-close", "tipo": "plano", "imagem": "04-pes.png", "quadros": 22, "zoom": [1.5, 1.52], "centro": [0.5, 0.55], "falha": [4]},
+  {"nome": "maos", "tipo": "sequencia", "desenhos": ["05-fresta-vazia.png", "05-uma-mao.png", "05-duas-maos.png"], "quadros_por_desenho": 18, "vezes": 3, "zoom": [1.12, 1.12], "centro": [0.5, 0.42]},
+  {"nome": "escuro", "tipo": "preto", "quadros": 20},
+  {"nome": "rosto", "tipo": "camadas", "imagem": "06-rosto.png", "mascara": "06-rosto-m.png", "quadros": 46, "zoom_frente": [1.0, 1.10], "zoom_fundo": [1.10, 1.07], "chegada": 7, "tremida": [[0, 18], [-12, -10], [9, 6], [-5, -3], [2, 1]]},
+  {"nome": "corpo", "tipo": "plano", "imagem": "07-corpo-inteiro.png", "quadros": 24, "zoom": [1.06, 1.0], "falha": [9]}
+ ]
+}
