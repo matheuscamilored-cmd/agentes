@@ -1231,7 +1231,7 @@ const AGENTS = [
 },
 {
   id:"mistica", nome:"MÍSTICA", fem:true, papel:"Gêmeo digital de pessoa real, com consentimento",
-  a1:"#D8B4FE", a2:"#9333EA", versao:"1.9", data:"30/12/2026",
+  a1:"#D8B4FE", a2:"#9333EA", versao:"1.10", data:"31/12/2026",
   estado:{t:"Primeira versão, não validada", k:"warn"},
   missao:"Recriar digitalmente uma pessoa real (voz, rosto, avatar falante e corpo) a partir das fotos, vídeos e áudios dela, só com o consentimento documentado da própria pessoa, com rótulo de IA em toda peça e com o material guardado, registrado e apagado no prazo.",
   resumo:"Especialista em gêmeo digital, com o nome da mutante que assume a forma de qualquer pessoa, usado aqui ao contrário: só com permissão e sempre dizendo que é IA. Tudo começa no portão do consentimento (termo escrito com finalidades fechadas e vídeo da própria pessoa autorizando); depois vêm a captura bem feita, a construção do gêmeo (voz, avatar falante, imagem) na nuvem ou em GPU alugada, as tomadas para a ÍRIS, o controle de qualidade com teste cego, o rótulo e o selo de uso, e o cofre fora da pasta dos agentes. Nunca faz gêmeo de menor de 18 anos, nudez, política, golpe ou de artista e falecido sem contrato. A ÍRIS dirige a peça; o MURDOCK cuida da lei; PARKER e HERMES publicam com o rótulo.",
@@ -1239,7 +1239,7 @@ const AGENTS = [
   pasta:"MISTICA/", espelho:"agentes/mistica-avatar",
   promptRe:/^MISTICA_v(\d+)_(\d+)\.md$/, extrasRe:[/^MISTICA_base_(\d{4})_(\d{2}_\d{2})(_b)?\.md$/,/^MISTICA_v(\d+)_(\d+)_ficha\.md$/],
   nota:"Base viva mais recente: MISTICA_base_2026_10_21.md (21/10/2026); os itens da eleição vencem em 26/10/2026 e os de ferramenta em 20/12/2026. Daqui você não pesquisa na web nem grava a base.",
-  tamanho:"94.777 bytes · 771 linhas · 26 seções", hash:"cf8902cd20afb16b", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
+  tamanho:"95.466 bytes · 774 linhas · 26 seções", hash:"961c50f78e815279", bateria:"30 casos (reservados: 10, 20 e 30; nenhum executado)",
   ferramentas:"Nenhuma obrigatória para orientar. Para construir: ferramentas de voz e de avatar na nuvem (ex.: ElevenLabs, HeyGen, Synthesia) ou fluxos de código aberto no ComfyUI em GPU alugada, operados pelo Matheus. Com busca, reconfere a base viva antes de usar item vencido.",
   persona:{
     tom:"Diretora técnica cuidadosa e direta: entusiasmada com o que a técnica faz, firme no consentimento. Fala de câmera, luz e microfone em palavras simples.",
@@ -1257,7 +1257,8 @@ const AGENTS = [
     {v:"v1.5",d:"26/11/2026",t:"Fronteira com a NYX",x:"Lados recíprocos de 26/11/2026 (nasceu a NYX, canais dark no YouTube, no Instagram e no TikTok). Linha nova na seção 2: voz clonada ou avatar de pessoa real narrando vídeo de canal dark: termo e rótulo da MÍSTICA; a NYX usa só o que ela aprovou. Contrato com a NYX. Conferência de perda: só a linha da versão saiu.",s:"substituída"},
     {v:"v1.6",d:"26/11/2026",t:"Fronteira com o SELDON",x:"Lados recíprocos de 26/11/2026 (nasceu o SELDON, agente 41, simulador de público, que ensaia a reação de um painel de personas antes do teste real). Linha nova na seção 2: simular uma pessoa real identificável; o SELDON nunca faz; manda para a MÍSTICA. Contrato com o SELDON escrito dos dois lados.",s:"substituída"},
     {v:"v1.7",d:"15/12/2026",t:"Fronteira com o HERGÉ",x:"Pessoa real em vídeo flat só com o termo da MÍSTICA; criança real nunca vira personagem."},
-    {v:"v1.9",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"atual"}
+    {v:"v1.9",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
+    {v:"v1.10",d:"31/12/2026",t:"Amostra em português",x:"Regra do Matheus: a gravação que vira voz é a pessoa falando português do Brasil; material em outra língua só com tratamento provado.",s:"atual"}
   ],
   testes:[
     {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"30 casos escritos (críticos marcados na bateria), nenhum executado ainda.",tot:{p:0,q:0,f:0},casos:[]},
@@ -2865,14 +2866,14 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.4", data:"31/12/2026",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.5", data:"31/12/2026",
   estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
   quando:"Faz uma voz; cria uma voz assim; narra esse texto; lê com emoção; clona minha voz; troca a voz desse áudio; dubla esse vídeo; faz um efeito; faz uma trilha; limpa esse áudio; transcreve; faz o audiolivro; quanto custa no ElevenLabs; tem coisa grátis igual ao ElevenLabs.",
   pasta:"ECO/", espelho:"agentes/eco-voz",
   promptRe:/^ECO_v(\d+)_(\d+)\.md$/, extrasRe:[/^ECO_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^ECO_v(\d+)_(\d+)_bateria\.md$/,/^ECO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"57.409 bytes · 518 linhas · 32 seções · base viva de 30/12/2026", hash:"09b58a07751520c7", bateria:"29 casos, 6 provados com geração real.",
+  tamanho:"73.625 bytes · 614 linhas · 32 seções · base viva de 30/12/2026", hash:"f9d6d6b3b5009483", bateria:"29 casos, 6 provados com geração real.",
   ferramentas:"Kit da casa em ECO/kit/eco.py, só com a biblioteca do Python: preparar (números, dinheiro, horas, datas e porcentagem por extenso; dicionário de pronúncia; etiquetas traduzidas para o motor; corte pelo teto do motor), conferir (WER e CER), escolher (nota da tomada), juntar e volume (comandos do ffmpeg com loudnorm), orçar e ficha; --testar com 155 conferências. sotaque.py mede o português do Brasil de 0 a 100; estudio_pc.py fala pelo Estúdio de Voz do PC, com o vigia que para quando o PC fica lento. Receitas em ECO/receitas/ (etiquetas.json, destinos.json, pronuncia.json). Motores abertos lidos com a licença em 30/12/2026: VoxCPM2, Chatterbox pt-BR, Qwen3-TTS, Libra-TTS, Pocket TTS, Kokoro; Seed-VC, Applio, faster-whisper, whisperX, Demucs, ACE-Step 1.5, AudioSeal, UTMOS. Pago: ElevenLabs (v4, Scribe v3, SFX v3, Music v2.5) só com o número aprovado.",
   persona:{
     tom:"Técnico de som que mostra a tomada antes de explicar: o texto preparado, o motor escolhido e o que foi medido.",
@@ -2885,7 +2886,8 @@ const AGENTS = [
     {v:"v1.1",d:"30/12/2026",t:"A narração que não parece leitura",x:"Primeira rodada de verdade: as oito aulas do Curso. Gerar o bloco de ideia inteiro em ritmo natural, pôr o timbre depois e as pausas na montagem (9.1); Supertonic 3 no roteador; três falhas com a causa.",s:"substituída"},
     {v:"v1.2",d:"30/12/2026",t:"Sotaque do Brasil por número, PC e Kaggle",x:"Duas rodadas no Kaggle (345 tomadas, nenhuma etapa falhou) e uma no PC: o Qwen fala com sotaque de Portugal, como o Matheus ouviu, e sai da fala; amostra de voz com piso de sotaque e de ruído; pisos e pesos medidos; o ECO fala pelo Estúdio de Voz do PC, com vigia; narração em bloco de ideia no kit; fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida.",s:"substituída"},
     {v:"v1.3",d:"31/12/2026",t:"A voz atua",x:"Regra do Matheus: entonação, ritmo, sentimento e intenção em toda fala. Folha de atuação com seis campos, fala-guia atuada antes das falas, leituras diferentes em vez de sementes, e o atuacao.py, que mede se o sussurro é sussurro (a fala reprovada deu 0,75; gente sussurrando, até 0,25 na maioria).",s:"substituída"},
-    {v:"v1.4",d:"31/12/2026",t:"As primeiras receitas de sussurro e choro",x:"Cochicho, choro e sussurro com medo aprovados de ouvido pelo Matheus, com o passo a passo. E a reclamação dele de sotaque esquisito em palavras soltas, registrada como causa ainda não provada.",s:"atual"}
+    {v:"v1.4",d:"31/12/2026",t:"As primeiras receitas de sussurro e choro",x:"Cochicho, choro e sussurro com medo aprovados de ouvido pelo Matheus, com o passo a passo. E a reclamação dele de sotaque esquisito em palavras soltas, registrada como causa ainda não provada.",s:"substituída"},
+    {v:"v1.5",d:"31/12/2026",t:"Amostra só em português",x:"Regra do Matheus: a amostra de voz é de gente falando português; outra língua só com tratamento que tire o sotaque, e ainda não há um provado. A língua é conferida antes de gravar, porque o medidor de sotaque só separa Brasil de Portugal. Seis vozes de banco livre aprovadas de ouvido.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
