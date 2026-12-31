@@ -11,6 +11,9 @@ pedidos, guarda tudo em `imagens/` com um `resumo.json` e desliga sozinho.
 3. `kaggle kernels push -p saida --accelerator NvidiaTeslaT4 -t 10800` (CLI 2.2.6). Só no caderno `dedalo-motor`: versão
    nova de um caderno cancela a que está rodando.
 
+Para animar imagens prontas, `python cenas.py lista.json rodada.json` escreve os pedidos (vídeo e Full HD) a partir de `id`,
+`arquivo` e `movimento`.
+
 `"@id"` em `imagem`, `refs`, `cond` ou `latente` usa o resultado de outro pedido da mesma rodada.
 
 ## Receitas (tempos medidos na T4)
