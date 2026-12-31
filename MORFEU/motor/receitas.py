@@ -27,6 +27,8 @@ MODELOS = {
             ("loras", CO + "Wan-2.2", "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors", 1.23),
             ("text_encoders", CO + "Wan-2.1", "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", 6.74),
             ("vae", CO + "Wan-2.2", "split_files/vae/wan_2.1_vae.safetensors", .25)],
+    # o mesmo Wan em esteira: o texto, os 2 primeiros passos numa placa e os 2 ultimos na outra
+    "wan_t": [], "wan_a": [], "wan_b": [],
     # video em Full HD e movimento liso: FILM dobra os quadros, RelayVSR dobra o tamanho (Apache 2.0, 1 passo)
     "hd": [("diffusion_models", CO + "RelayVSR", "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors", 5.16),
            ("vae", CO + "RelayVSR", "vae/relayvsr_flash_vae_x2_fp32.safetensors", .13),
@@ -44,6 +46,11 @@ NEG_WAN = ("色调艳丽，过曝，静态，细节模糊不清，字幕，风�
 
 def no(t, **e):
     return {"class_type": t, "inputs": e}
+
+
+MODELOS["wan_t"] = MODELOS["wan"][4:]
+MODELOS["wan_a"] = [MODELOS["wan"][0], MODELOS["wan"][2]]
+MODELOS["wan_b"] = [MODELOS["wan"][1], MODELOS["wan"][3], MODELOS["wan"][5]]
 
 
 def nome_de(m):
@@ -155,27 +162,93 @@ def ampliar(p):
     return g
 
 
-def wan(p):
-    """Wan 2.2 14B de foto para video, 4 passos (Apache 2.0). 16 quadros por segundo."""
-    L, A, S, _ = base(p, 4)
-    q = int(p.get("segundos", 5) * 16) // 4 * 4 + 1
-    g = {"i": no("LoadImage", image=p["imagem"]),
-         "c": no("CLIPLoader", clip_name=nome("wan", 4), type="wan", device="default"), "v": no("VAELoader", vae_name=nome("wan", 5)),
-         "pos": no("CLIPTextEncode", text=p["texto"], clip=["c", 0]), "neg": no("CLIPTextEncode", text=NEG_WAN, clip=["c", 0]),
-         "w": no("WanImageToVideo", width=L, height=A, length=q, batch_size=1, positive=["pos", 0], negative=["neg", 0], vae=["v", 0], start_image=["i", 0])}
-    for k, i, j in (("a", 0, 2), ("b", 1, 3)):
-        g["m" + k] = no("UNETLoader", unet_name=nome("wan", i), weight_dtype="default")
-        g["l" + k] = no("LoraLoaderModelOnly", lora_name=nome("wan", j), strength_model=1.0, model=["m" + k, 0])
-        g["s" + k] = no("ModelSamplingSD3", shift=5.0, model=["l" + k, 0])
-    com = dict(steps=4, cfg=1, sampler_name="euler", scheduler="simple", positive=["w", 0], negative=["w", 1])
-    g["k1"] = no("KSamplerAdvanced", add_noise="enable", noise_seed=S, start_at_step=0, end_at_step=2, return_with_leftover_noise="enable",
-                 model=["sa", 0], latent_image=["w", 2], **com)
-    g["k2"] = no("KSamplerAdvanced", add_noise="disable", noise_seed=0, start_at_step=2, end_at_step=4, return_with_leftover_noise="disable",
-                 model=["sb", 0], latent_image=["k1", 0], **com)
-    g["d"] = no("VAEDecodeTiled", samples=["k2", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
+def quadros_wan(p):
+    return int(p.get("segundos", 5) * 16) // 4 * 4 + 1
+
+
+def _wan_entrada(p):
+    L, A, _, _ = base(p, 4)
+    return {"i": no("LoadImage", image=p["imagem"]),
+            "c": no("CLIPLoader", clip_name=nome("wan", 4), type="wan", device="default"), "v": no("VAELoader", vae_name=nome("wan", 5)),
+            "pos": no("CLIPTextEncode", text=p["texto"], clip=["c", 0]), "neg": no("CLIPTextEncode", text=NEG_WAN, clip=["c", 0]),
+            "w": no("WanImageToVideo", width=L, height=A, length=quadros_wan(p), batch_size=1, positive=["pos", 0], negative=["neg", 0], vae=["v", 0], start_image=["i", 0])}
+
+
+def _wan_passos(g, k, modelo, lora, S, de, ate, w, lat):
+    g["m" + k] = no("UNETLoader", unet_name=nome("wan", modelo), weight_dtype="default")
+    g["l" + k] = no("LoraLoaderModelOnly", lora_name=nome("wan", lora), strength_model=1.0, model=["m" + k, 0])
+    g["s" + k] = no("ModelSamplingSD3", shift=5.0, model=["l" + k, 0])
+    comeco = de == 0
+    g["k" + k] = no("KSamplerAdvanced", add_noise="enable" if comeco else "disable", noise_seed=S if comeco else 0, steps=4, cfg=1, sampler_name="euler", scheduler="simple",
+                    start_at_step=de, end_at_step=ate, return_with_leftover_noise="enable" if comeco else "disable",
+                    model=["s" + k, 0], positive=[w, 0], negative=[w, 1], latent_image=lat)
+
+
+def _wan_saida(g, p):
+    g["d"] = no("VAEDecodeTiled", samples=["kb", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
     g["vid"] = no("CreateVideo", images=["d", 0], fps=16)
     g["s"] = salva_video(p)
     return g
+
+
+def wan(p):
+    """Wan 2.2 14B de foto para video, 4 passos (Apache 2.0). 16 quadros por segundo. Uma placa so."""
+    g = _wan_entrada(p)
+    _wan_passos(g, "a", 0, 2, p.get("semente", 7), 0, 2, "w", ["w", 2])
+    _wan_passos(g, "b", 1, 3, 0, 2, 4, "w", ["ka", 0])
+    return _wan_saida(g, p)
+
+
+def wan_t(p):
+    g = _wan_entrada(p)
+    g["s"] = no("DedaloGuarda", filename_prefix=p["id"], positive=["w", 0], negative=["w", 1], latent=["w", 2])
+    return g
+
+
+def wan_a(p):
+    g = {"w": no("DedaloAbre", arquivo=p["cond"])}
+    _wan_passos(g, "a", 0, 2, p.get("semente", 7), 0, 2, "w", ["w", 2])
+    g["s"] = no("DedaloGuarda", filename_prefix=p["id"], latent=["ka", 0])
+    return g
+
+
+def wan_b(p):
+    g = {"w": no("DedaloAbre", arquivo=p["cond"]), "x": no("DedaloAbre", arquivo=p["latente"]), "v": no("VAELoader", vae_name=nome("wan", 5))}
+    _wan_passos(g, "b", 1, 3, 0, 2, 4, "w", ["x", 2])
+    return _wan_saida(g, p)
+
+
+def esteira(id, imagem, texto, semente=7, reserva=False, **k):
+    """os 3 pedidos de um video em esteira (o pronto se chama id_b); com reserva, o pedido `id` refaz numa placa so se a esteira falhar"""
+    r = [dict(id=id + "_t", receita="wan_t", imagem=imagem, texto=texto, **k), dict(id=id + "_a", receita="wan_a", cond="@" + id + "_t", semente=semente),
+         dict(id=id + "_b", receita="wan_b", cond="@" + id + "_t", latente="@" + id + "_a")]
+    return r + ([dict(id=id, receita="wan", imagem=imagem, texto=texto, semente=semente, reserva_de=id + "_b", **k)] if reserva else [])
+
+
+NO_DEDALO = '''import os, torch, folder_paths
+class DedaloGuarda:
+    @classmethod
+    def INPUT_TYPES(c):
+        return {"required": {"filename_prefix": ("STRING", {"default": "x"})}, "optional": {"positive": ("CONDITIONING",), "negative": ("CONDITIONING",), "latent": ("LATENT",)}}
+    RETURN_TYPES = (); FUNCTION = "faz"; OUTPUT_NODE = True; CATEGORY = "dedalo"
+    def faz(self, filename_prefix, positive=None, negative=None, latent=None):
+        def cpu(x):
+            if torch.is_tensor(x): return x.detach().cpu().clone()
+            if isinstance(x, dict): return {k: cpu(v) for k, v in x.items()}
+            if isinstance(x, (list, tuple)): return [cpu(v) for v in x]
+            return x
+        torch.save(cpu({"p": positive, "n": negative, "l": latent}), os.path.join(folder_paths.get_output_directory(), filename_prefix + ".pt"))
+        return {}
+class DedaloAbre:
+    @classmethod
+    def INPUT_TYPES(c):
+        return {"required": {"arquivo": ("STRING", {"default": "x.pt"})}}
+    RETURN_TYPES = ("CONDITIONING", "CONDITIONING", "LATENT"); FUNCTION = "faz"; CATEGORY = "dedalo"
+    def faz(self, arquivo):
+        d = torch.load(os.path.join(folder_paths.get_input_directory(), os.path.basename(arquivo)), map_location="cpu", weights_only=True)
+        return (d["p"], d["n"], d["l"])
+NODE_CLASS_MAPPINGS = {"DedaloGuarda": DedaloGuarda, "DedaloAbre": DedaloAbre}
+'''
 
 
 def salva_video(p):
@@ -217,4 +290,4 @@ def hd(p):
     return g
 
 
-RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan, rapido, hd)}
+RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan, wan_t, wan_a, wan_b, rapido, hd)}
