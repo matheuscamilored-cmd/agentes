@@ -1,0 +1,335 @@
+{
+ "video": "trecho.mp4",
+ "voz": "voz.wav",
+ "duracao": 18.0312,
+ "pedido": {
+  "ambiente": false,
+  "trilha": false
+ },
+ "cenas": [
+  {
+   "de": 0,
+   "ate": 18.13,
+   "sala": "quarto"
+  }
+ ],
+ "silencios": [
+  {
+   "de": 2.844,
+   "ate": 4.442,
+   "motivo": "boca tapada: ele não respira, e os pés dela estão parados na fresta"
+  },
+  {
+   "de": 8.294,
+   "ate": 8.943,
+   "motivo": "ela parou do outro lado: a fresta vazia"
+  },
+  {
+   "de": 12.97,
+   "ate": 13.23,
+   "motivo": "escuro: a tábua já saiu e nada acontece"
+  },
+  {
+   "de": 14.988,
+   "ate": 15.511,
+   "motivo": "ela só sorri"
+  },
+  {
+   "de": 17.411,
+   "ate": 18.021,
+   "motivo": "o olho arregala e a imagem apaga"
+  }
+ ],
+ "sons": [
+  {
+   "t": 1.0,
+   "acao": "Theo abre a boca e puxa o ar uma vez só, com medo",
+   "arquivo": "sons/235586.wav",
+   "nivel": -5.1,
+   "lado": -0.1,
+   "de": 1.12,
+   "dura": 0.96,
+   "tom": 1,
+   "limpa": true,
+   "graves_ate": 6000,
+   "agudos_de": 150,
+   "entra": 0.08,
+   "sai": 0.06,
+   "frase": "a scared child gasping, one frightened breath"
+  },
+  {
+   "t": 1.925,
+   "acao": "a sombra passa na fresta: a tábua range lá fora e ele tapa a boca",
+   "arquivo": "sons/248258.wav",
+   "nivel": -0.6,
+   "lado": 0.35,
+   "limpa": true,
+   "de": 0.3,
+   "dura": 0.55,
+   "longe": 0.3,
+   "agudos_de": 120,
+   "papel": "presenca",
+   "frase": "an old wooden floorboard creaking in another room"
+  },
+  {
+   "quadro": 146,
+   "acao": "passo 1: o pé pousa na tábua",
+   "arquivo": "sons/119914.wav",
+   "nivel": -5.6,
+   "de": 0.51,
+   "dura": 0.38,
+   "longe": 0.4,
+   "alinhar": "batida",
+   "tom": 0,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo1",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 146,
+   "atraso_ms": 20,
+   "acao": "a tábua cede no passo 1",
+   "arquivo": "sons/248258.wav",
+   "nivel": -4.6,
+   "de": 0.77,
+   "dura": 0.24,
+   "tom": 0,
+   "longe": 0.4,
+   "agudos_de": 150,
+   "limpa": true,
+   "grupo": "passo1"
+  },
+  {
+   "quadro": 167,
+   "acao": "passo 2: o pé pousa na tábua",
+   "arquivo": "sons/119914.wav",
+   "nivel": -5.1,
+   "de": 3.9,
+   "dura": 0.38,
+   "longe": 0.3,
+   "alinhar": "batida",
+   "tom": 0,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo2",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 190,
+   "acao": "passo 3: o pé pousa na tábua",
+   "arquivo": "sons/119914.wav",
+   "nivel": -4.1,
+   "de": 2.26,
+   "dura": 0.38,
+   "longe": 0.22,
+   "alinhar": "batida",
+   "tom": 0,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo3",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 190,
+   "atraso_ms": 20,
+   "acao": "a tábua cede no passo 3",
+   "arquivo": "sons/164494.wav",
+   "nivel": -3.6,
+   "de": 0.85,
+   "dura": 0.24,
+   "tom": -2,
+   "longe": 0.22,
+   "agudos_de": 150,
+   "limpa": true,
+   "grupo": "passo3"
+  },
+  {
+   "quadro": 212,
+   "acao": "passo 4: o pé pousa na tábua",
+   "arquivo": "sons/119913.wav",
+   "nivel": -3.1,
+   "de": 1.22,
+   "dura": 0.38,
+   "longe": 0.12,
+   "alinhar": "batida",
+   "tom": 0,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo4",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 234,
+   "acao": "passo 5: o pé pousa na tábua",
+   "arquivo": "sons/119914.wav",
+   "nivel": -1.1,
+   "de": 0.51,
+   "dura": 0.38,
+   "longe": 0.05,
+   "alinhar": "batida",
+   "tom": -1.5,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo5",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 251,
+   "acao": "passo 6: o pé pousa na tábua",
+   "arquivo": "sons/119914.wav",
+   "nivel": 2.9,
+   "de": 2.8,
+   "dura": 0.38,
+   "longe": 0.0,
+   "alinhar": "batida",
+   "tom": 0,
+   "agudos_de": 50,
+   "limpa": true,
+   "sai": 0.2,
+   "grupo": "passo6",
+   "frase": "a slow barefoot footstep on a creaky wooden floor"
+  },
+  {
+   "quadro": 251,
+   "atraso_ms": 20,
+   "acao": "a tábua cede no passo 6",
+   "arquivo": "sons/248258.wav",
+   "nivel": 0.9,
+   "de": 1.72,
+   "dura": 0.38,
+   "tom": -1,
+   "longe": 0.0,
+   "agudos_de": 150,
+   "limpa": true,
+   "grupo": "passo6"
+  },
+  {
+   "quadro": 290,
+   "acao": "os dedos pousam na tábua",
+   "arquivo": "sons/137085.wav",
+   "nivel": -1.6,
+   "lado": 0.2,
+   "de": 0.04,
+   "dura": 0.22,
+   "alinhar": "batida",
+   "frase": "a hand slamming hard against a wooden board"
+  },
+  {
+   "quadro": 318,
+   "acao": "as unhas raspam a tábua enquanto os dedos recuam",
+   "arquivo": "sons/104008.wav",
+   "nivel": -1.6,
+   "lado": 0.15,
+   "de": 0.17,
+   "dura": 0.54,
+   "tom": -1,
+   "agudos_de": 250,
+   "sai": 0.05,
+   "papel": "presenca",
+   "frase": "fingernails scratching slowly on wood"
+  },
+  {
+   "t": 11.2075,
+   "acao": "ela puxa a tábua e a madeira geme; a luz some",
+   "arquivo": "sons/215637.wav",
+   "nivel": -6.6,
+   "de": 0.3,
+   "dura": 1.24,
+   "tom": -4,
+   "agudos_de": 120,
+   "entra": 0.25,
+   "sai": 0.1,
+   "frase": "old wood creaking and groaning under heavy strain"
+  },
+  {
+   "t": 11.78,
+   "acao": "no escuro, a tábua começa a soltar, estalando",
+   "arquivo": "sons/400653.wav",
+   "nivel": -5.1,
+   "de": 5.68,
+   "dura": 0.92,
+   "tom": -4,
+   "agudos_de": 80,
+   "entra": 0.15,
+   "sai": 0.05,
+   "papel": "presenca",
+   "grupo": "abre",
+   "frase": "a wooden plank being pried off and breaking"
+  },
+  {
+   "t": 12.5625,
+   "acao": "a tábua quebra e sai",
+   "arquivo": "sons/109359.wav",
+   "nivel": -0.6,
+   "entra": 0.012,
+   "de": 1.015,
+   "dura": 0.45,
+   "tom": -2,
+   "sai": 0.2,
+   "alinhar": "batida",
+   "papel": "virada",
+   "grupo": "abre",
+   "frase": "a wooden plank snapping and breaking loudly"
+  },
+  {
+   "t": 12.5745,
+   "acao": "o estalo grosso da quebra",
+   "arquivo": "sons/183453.wav",
+   "nivel": 3.9,
+   "entra": 0.01,
+   "de": 0.05,
+   "dura": 0.5,
+   "tom": -3,
+   "sai": 0.25,
+   "alinhar": "batida",
+   "papel": "virada",
+   "grupo": "abre"
+  },
+  {
+   "quadro": 424,
+   "acao": "a luz volta de uma vez e o rosto está ali",
+   "arquivo": "sons/susto_183450_54850_430977.wav",
+   "nivel": 9.4,
+   "dura": 0.95,
+   "alinhar": "inicio",
+   "papel": "susto",
+   "frase": "a wooden board being ripped off with a loud crack"
+  },
+  {
+   "t": 14.3875,
+   "acao": "os dedos da outra mão fecham na madeira",
+   "arquivo": "sons/406658.wav",
+   "nivel": -5.6,
+   "lado": -0.3,
+   "de": 1.5,
+   "dura": 0.3,
+   "tom": -2,
+   "agudos_de": 150,
+   "limpa": true,
+   "frase": "fingernails tapping on wood"
+  }
+ ],
+ "falas": [
+  {
+   "de": 15.52,
+   "ate": 17.0,
+   "quadro": 497,
+   "texto": "Achei vocês."
+  }
+ ],
+ "suspense": {
+  "pedaco": "só os pés dela pela fresta, depois só a mão",
+  "pergunta": "quem está vindo, e ela sabe que ele está ali?",
+  "escuro": [
+   11.75,
+   13.25
+  ],
+  "revela": 424
+ }
+}

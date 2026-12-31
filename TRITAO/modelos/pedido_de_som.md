@@ -10,3 +10,5 @@
 - **Já reprovou:** (sons e jeitos que ele não gostou)
 - **Não pode:** (grito, sangue, som alto...)
 - **Quem vê:** (idade; criança muda tudo)
+- **Suspense:** o pedaço que aparece antes · a pergunta que a pessoa faz · o quadro da revelação
+- **Fala na tela:** o quadro em que a boca abre e fecha, ou a montagem aberta para mexer nos quadros · a voz ainda pode mudar?

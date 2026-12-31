@@ -1,0 +1,53 @@
+{
+ "frase": "Achei vocês.",
+ "fala": "fala.wav",
+ "qps": 32,
+ "duracao": 18.03125,
+ "sala": "quarto",
+ "pontos": [
+  {
+   "som": "A",
+   "na_fala": 0.115,
+   "quadro": 497
+  },
+  {
+   "som": "ch",
+   "na_fala": 0.245,
+   "quadro": 502
+  },
+  {
+   "som": "ei",
+   "na_fala": 0.415,
+   "quadro": 508
+  },
+  {
+   "som": "v",
+   "na_fala": 0.54,
+   "quadro": 513
+  },
+  {
+   "som": "o",
+   "na_fala": 0.61,
+   "quadro": 516
+  },
+  {
+   "som": "c",
+   "na_fala": 0.72,
+   "quadro": 520
+  },
+  {
+   "som": "ê",
+   "na_fala": 0.895,
+   "quadro": 526
+  },
+  {
+   "som": "s",
+   "na_fala": 1.14,
+   "quadro": 535
+  }
+ ],
+ "fim": {
+  "na_fala": 1.36,
+  "quadro": 543
+ }
+}

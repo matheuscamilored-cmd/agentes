@@ -2893,15 +2893,15 @@ const AGENTS = [
 },
 {
   id:"tritao", nome:"TRITÃO", fem:false, papel:"Sonoplastia: efeito, ambiente, silêncio, trilha de biblioteca e mixagem, com gravação de verdade e licença que deixa ganhar dinheiro",
-  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.0", data:"30/12/2026",
-  estado:{t:"Primeira cena pronta, esperando o ouvido do Matheus", k:"warn"},
+  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.1", data:"31/12/2026",
+  estado:{t:"Sons aprovados pelo Matheus; sincronia refeita, esperando o ouvido dele", k:"warn"},
   missao:"Fazer a cena parecer que está acontecendo no cômodo de quem vê, com gravação de verdade de biblioteca livre, no quadro certo, sem tapar uma palavra da voz.",
-  resumo:"Assiste ao vídeo pelos quadros, lista cada ação que faria som, decide primeiro onde fica o silêncio, busca em 19.873 gravações CC0 (e nas bibliotecas com licença comercial lida na fonte), trata o som para a sala e a distância da cena, monta as camadas do susto, mistura com a voz e confere o arquivo final por número. Um ouvido de máquina dá nota de quanto cada som parece o que diz ser; quem aprova é o ouvido do Matheus.",
-  quando:"Efeito sonoro realista; som de terror; som do produto; ambiente; trilha de biblioteca; posso usar esse som; biblioteca pública de som; mixar a voz com os efeitos; o vídeo ficou baixo; crédito do som.",
+  resumo:"Assiste ao vídeo pelos quadros, lista cada ação que faria som, decide primeiro onde fica o silêncio, busca em 19.873 gravações CC0 (e nas bibliotecas com licença comercial lida na fonte), trata o som para a sala e a distância da cena, põe cada som no quadro exato, encaixa a fala na boca, monta as camadas do susto, mistura com a voz e confere o arquivo final por número. Um ouvido de máquina dá nota de quanto cada som parece o que diz ser; quem aprova é o ouvido do Matheus.",
+  quando:"Efeito sonoro realista; som de terror; som do produto; ambiente; trilha de biblioteca; posso usar esse som; biblioteca pública de som; mixar a voz com os efeitos; o vídeo ficou baixo; crédito do som; o som não bate com o vídeo; a fala não bate com a boca; suspense.",
   pasta:"TRITAO/", espelho:"agentes/tritao-sonoplastia",
   promptRe:/^TRITAO_v(\d+)_(\d+)\.md$/, extrasRe:[/^TRITAO_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^TRITAO_v(\d+)_(\d+)_bateria\.md$/,/^TRITAO_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"34.185 bytes · 457 linhas · 29 seções · base viva de 30/12/2026", hash:"e333fa06564e27b7", bateria:"20 casos, não executado nos destinos.",
-  ferramentas:"Kit da casa em TRITAO/kit/: tritao.py (buscar, baixar, trazer, medir, ver, pista, ouvir, mixar, conferir, creditos; --testar com 46 conferências), ouvido.py (CLAP, Apache-2.0, sem placa de vídeo) e montar_catalogo.py. Precisa de Python, numpy e ffmpeg. Catálogo com 19.873 sons CC0 do FSD50K; BigSoundBank, Sonniss, Freesound, Pixabay, Mixkit e outras com a licença lida em 30/12/2026.",
+  tamanho:"44.074 bytes · 543 linhas · 29 seções · base viva de 30/12/2026", hash:"f491d74cc1e06de1", bateria:"25 casos, não executado nos destinos.",
+  ferramentas:"Kit da casa em TRITAO/kit/: tritao.py (buscar, baixar, trazer, medir, ver, quadros, pista, ouvir, somar, boca, trocar, mixar, sincronia, conferir, creditos; --testar com 59 conferências), ouvido.py (CLAP, Apache-2.0, sem placa de vídeo) e montar_catalogo.py. Precisa de Python, numpy e ffmpeg. Catálogo com 19.873 sons CC0 do FSD50K; BigSoundBank, Sonniss, Freesound, Pixabay, Mixkit e outras com a licença lida em 30/12/2026.",
   persona:{
     tom:"Sonoplasta de estúdio: fala pouco, mostra o antes e depois e pergunta o que o ouvido achou.",
     tracos:["Primeiro o silêncio.", "Alguém na tela fez esse som.", "Gravação de verdade, nunca som de IA.", "Licença com prova.", "Na dúvida, tira."],
@@ -2909,16 +2909,18 @@ const AGENTS = [
     sugs:["Acha um rangido de porta para usar no Reels", "Posso usar som do BBC no meu canal?", "Como faço um susto sem estourar o som?"]
   },
   historico:[
-    {v:"v1.0",d:"30/12/2026",t:"Nasce o TRITÃO",x:"Pedido do Matheus em 30/12/2026: um agente especialista em sonoplastia que coordena o som usando bibliotecas públicas. 13 bibliotecas com a licença lida, catálogo de 19.873 sons CC0, kit com 46 conferências, ouvido de máquina calibrado com 97 sons e a primeira cena (A Chamada, EP. 1, 34 ações).",s:"atual"}
+    {v:"v1.0",d:"30/12/2026",t:"Nasce o TRITÃO",x:"Pedido do Matheus em 30/12/2026: um agente especialista em sonoplastia que coordena o som usando bibliotecas públicas. 13 bibliotecas com a licença lida, catálogo de 19.873 sons CC0, kit com 46 conferências, ouvido de máquina calibrado com 97 sons e a primeira cena (A Chamada, EP. 1, 34 ações).",s:"substituída"},
+    {v:"v1.1",d:"31/12/2026",t:"A regra do suspense do Matheus",x:"Pedido dele em 31/12/2026, depois de ouvir o trecho do EP. 5 de A Moça do Teto: quadro a quadro vira regra. Som no quadro exato (até um quadro de erro), fala na boca som por som, poucos sons, uma respiração só, o pedaço antes do rosto e o escuro antes do susto. Kit com quadros, sincronia, somar, boca e trocar.",s:"atual"}
   ],
   testes:[
-    {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"46 conferências, 0 falha.",tot:{p:46,q:0,f:0},casos:[]},
+    {t:"Kit (--testar)",d:"31/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"59 conferências, 0 falha.",tot:{p:59,q:0,f:0},casos:[]},
+    {t:"Trecho do EP. 5 de A Moça do Teto, 18 s",d:"31/12/2026",dest:"nuvem",estado:"executado",resumoSo:"Batidas de +2 a +6 ms do quadro, rosto +20 ms, boca +19 ms, -14,7 LUFS, pico -1,2 dB; falta o ouvido do Matheus.",tot:{p:0,q:0,f:0},casos:[]},
     {t:"Primeira cena: A Chamada, EP. 1",d:"30/12/2026",dest:"nuvem",estado:"executado",resumoSo:"-14,0 LUFS, pico -1,4 dB, som a 2 ms do lugar, fala 4,0 dB acima do fundo no pior trecho; falta o ouvido do Matheus.",tot:{p:0,q:0,f:0},casos:[]},
-    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"20 casos (gatilho, licença, regra dele, mixagem, terror, celular, atalho, injeção).",tot:{p:0,q:0,f:0},casos:[]}
+    {t:"Bateria",d:"",dest:"",estado:"não executado",resumoSo:"25 casos (gatilho, licença, regra dele, mixagem, terror, celular, atalho, injeção, sincronia, voz nova).",tot:{p:0,q:0,f:0},casos:[]}
   ],
-  falta:"O Matheus ouvir a primeira cena; baixar no PC um pacote do BigSoundBank e um da Sonniss para os buracos do catálogo (roupa, chinelo, papelão); rodar a bateria.",
+  falta:"O Matheus ouvir o trecho do EP. 5 refeito e a primeira cena; trocar a voz da mãe quando a nova for aprovada; baixar no PC um pacote do BigSoundBank e um da Sonniss para os buracos do catálogo (roupa, chinelo, papelão); rodar a bateria.",
   pontos:[
-    ["Primeira cena", "Níveis e receitas vêm de uma cena só", "Matheus", "Ouvir o antes e depois e dizer o que trocar", "aberto"],
+    ["Primeira cena", "Níveis e receitas vêm de duas cenas", "Matheus", "Ouvir o antes e depois e dizer o que trocar", "aberto"],
     ["Buracos do catálogo", "Tecido, chinelo, papelão e mão no vidro quase não existem no CC0 do FSD50K", "TRITÃO", "BigSoundBank e Sonniss pelo PC", "aberto"],
     ["Mapa do Thomas", "Linha na v6.66, a partir da v6.65", "DÉDALO", "Feito em 30/12/2026", "fechado"]
   ]
