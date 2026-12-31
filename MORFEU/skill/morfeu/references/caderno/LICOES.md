@@ -208,3 +208,6 @@ As quatro abaixo são do teste de movimento que o Matheus aprovou (31/12/2026, 1
 - 2026-12-31 · todos · fala em desenho parado · nota 0/30 (sem nota)
   LIÇÃO: boca tirada da voz e redesenhada por cima, sem esticar a imagem (`HERGE/kit/boca`) -> **aprovado pelo Matheus**, regra para todo vídeo novo; o "m" do fim da palavra não fecha os lábios.
   PROVA: comparação antes e depois com dois desenhos e um boneco 2D
+- 2026-12-31 · GPT (imagem) · gesto de braço em desenho · nota 0/30 (sem nota)
+  LIÇÃO: braço recortado girando no ombro -> reprovado ("bizarramente feia"); seis desenhos do corpo inteiro, três poses-chave numa imagem só e três do meio noutra, trocados sem dissolver -> **aprovado pelo Matheus** ("Movimentação perfeita"), regra para todo vídeo novo.
+  PROVA: dois gestos refeitos no mesmo vídeo, vistos por ele antes e depois

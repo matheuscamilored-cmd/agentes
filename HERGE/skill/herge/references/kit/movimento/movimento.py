@@ -53,7 +53,7 @@ def _pe(p,j,k):
         if q<t1:
             if g>0: piv=(k['bola'],h); X=base+k['bola']-k['calc']
         elif q<t2: g=0; piv=(k['calc'],h); X=base; dedo=0
-        else: g=j['sai']*((q-t2)/(ap-t2))**1.6; piv=(k['bola'],h); X=base+k['bola']-k['calc']; dedo=min(g,j['sai']*.9)
+        else: g=j['sai']*((q-t2)/(ap-t2))**j.get('rola',1.6); piv=(k['bola'],h); X=base+k['bola']-k['calc']; dedo=min(g,j['sai']*.9)
         rx,ry=gira(*piv,g); return X-rx,-ry,g,dedo
     if p<ap: return apoio(p)
     u=(p-ap)/(1-ap); x0,y0,g0,d0=apoio(ap); x1,y1,g1,_=apoio(0.); x0+=S*ap; x1+=S          # no chao: sai de x0, chega em x1
