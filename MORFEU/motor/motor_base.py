@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Motor do DEDALO v1.0 (30/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
+"""Motor do DEDALO v1.1 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
 Dois ComfyUI ao mesmo tempo (um em cada T4), uma familia de modelo por vez em cada placa, baixa a proxima enquanto
 trabalha, apaga a que ja terminou (o disco enche) e desliga sozinho. Resultado e tempos em /kaggle/working."""
 import base64, gzip, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
@@ -14,8 +14,8 @@ W = Path(os.environ.get("MOTOR_SAIDA", "/kaggle/working"))
 COMFY = Path(os.environ.get("MOTOR_COMFY", "/workspace/ComfyUI"))
 COMMIT = "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed"  # o mesmo ComfyUI do PC (v0.50.0)
 DISCO_GB, RAM_GB = 75, 31
-RAM = {"wan": 24}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
-LIMITE_MIN = {"wan": 50, "ampliar": 12}
+RAM = {"wan": 24, "rapido": 20, "hd": 12}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
+LIMITE_MIN = {"wan": 40, "rapido": 30, "hd": 25, "ampliar": 12}
 os.environ.update(HF_XET_HIGH_PERFORMANCE="1", PIP_ROOT_USER_ACTION="ignore", PYTHONUNBUFFERED="1", HF_HUB_DISABLE_TELEMETRY="1")
 P = json.loads(gzip.decompress(base64.b64decode(PACOTE)))
 PEDIDOS, HORAS = P["pedidos"], P.get("horas", 2)
@@ -59,7 +59,7 @@ BAIXADA, TERMINADA, FALHOU = set(), set(), {}
 
 
 def arq(m):
-    return COMFY / "models" / m[0] / m[2].rsplit("/", 1)[-1]
+    return COMFY / "models" / m[0] / nome_de(m)
 
 
 def no_disco():
@@ -76,7 +76,7 @@ def baixa_arquivo(m):
     t = time.time()
     for vez in range(1, 5):
         try:
-            p = hf_hub_download(m[1], m[2], local_dir=str(COMFY.parent / ".baixando"))
+            p = hf_hub_download(m[1], m[2], local_dir=str(COMFY.parent / ".baixando" / m[1].replace("/", "_")))
             shutil.move(p, d); RESUMO["baixados"][d.name] = [round(d.stat().st_size / 1e9, 2), round(time.time() - t)]
             log(f"  baixado {d.name} ({d.stat().st_size / 1e9:.1f} GB em {time.time() - t:.0f} s)")
             return
@@ -135,6 +135,9 @@ else:
     threading.Thread(target=baixador, daemon=True).start()
 for n, b in (P.get("refs") or {}).items():
     (COMFY / "input" / n).write_bytes(base64.b64decode(b))
+for x in Path("/kaggle/input").rglob("*"):  # conjunto privado com fotos e videos de entrada
+    if x.is_file() and x.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".mp4"):
+        shutil.copyfile(x, COMFY / "input" / x.name); log("entrada: " + x.name)
 salvar()
 
 

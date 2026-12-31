@@ -27,6 +27,16 @@ MODELOS = {
             ("loras", CO + "Wan-2.2", "split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors", 1.23),
             ("text_encoders", CO + "Wan-2.1", "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", 6.74),
             ("vae", CO + "Wan-2.2", "split_files/vae/wan_2.1_vae.safetensors", .25)],
+    # video em Full HD e movimento liso: FILM dobra os quadros, RelayVSR dobra o tamanho (Apache 2.0, 1 passo)
+    "hd": [("diffusion_models", CO + "RelayVSR", "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors", 5.16),
+           ("vae", CO + "RelayVSR", "vae/relayvsr_flash_vae_x2_fp32.safetensors", .13),
+           ("frame_interpolation", CO + "frame_interpolation", "frame_interpolation/film_net_fp16.safetensors", .07)],
+    # Wan 2.2 5B em 4 passos com os LoRAs LongLive-Plug da NVIDIA (Apache 2.0): 704x1280, 24 quadros por segundo
+    "rapido": [("diffusion_models", CO + "Wan_2.2_ComfyUI_Repackaged", "split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors", 10.0),
+               ("text_encoders", CO + "Wan-2.1", "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors", 6.74),
+               ("vae", CO + "Wan_2.2_ComfyUI_Repackaged", "split_files/vae/wan2.2_vae.safetensors", 1.41),
+               ("loras", "Efficient-Large-Model/LongLive-Plug-Wan2.2-TI2V-5B-few-step", "adapter_model.safetensors", 1.29, "longlive_few_step.safetensors"),
+               ("loras", "Efficient-Large-Model/LongLive-Plug-Wan2.2-TI2V-5B-cfg", "adapter_model.safetensors", .64, "longlive_cfg.safetensors")],
 }
 NEG_WAN = ("色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，"
            "画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走")
@@ -36,8 +46,12 @@ def no(t, **e):
     return {"class_type": t, "inputs": e}
 
 
+def nome_de(m):
+    return m[4] if len(m) > 4 else m[2].rsplit("/", 1)[-1]
+
+
 def nome(r, i):
-    return MODELOS[r][i][2].rsplit("/", 1)[-1]
+    return nome_de(MODELOS[r][i])
 
 
 def carrega(r, tipo):
@@ -160,8 +174,47 @@ def wan(p):
                  model=["sb", 0], latent_image=["k1", 0], **com)
     g["d"] = no("VAEDecodeTiled", samples=["k2", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
     g["vid"] = no("CreateVideo", images=["d", 0], fps=16)
-    g["s"] = no("SaveVideo", video=["vid", 0], filename_prefix=p["id"], format="mp4", codec="h264")
+    g["s"] = salva_video(p)
     return g
 
 
-RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan)}
+def salva_video(p):
+    return no("SaveVideo", video=["vid", 0], filename_prefix=p["id"], format="mp4",
+              **{"format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": p.get("crf", 17)}, codec="h264")
+
+
+def rapido(p):
+    L, A, S, _ = base(p, 4)
+    q = int(p.get("segundos", 5) * 24) // 4 * 4 + 1
+    g = {"i": no("LoadImage", image=p["imagem"]), "m": no("UNETLoader", unet_name=nome("rapido", 0), weight_dtype="default"),
+         "c": no("CLIPLoader", clip_name=nome("rapido", 1), type="wan", device="default"), "v": no("VAELoader", vae_name=nome("rapido", 2)),
+         "l1": no("LoraLoaderModelOnly", lora_name=nome("rapido", 3), strength_model=1.0, model=["m", 0]),
+         "l2": no("LoraLoaderModelOnly", lora_name=nome("rapido", 4), strength_model=.5, model=["l1", 0]),
+         "ms": no("ModelSamplingSD3", shift=5.0, model=["l2", 0]),
+         "pos": no("CLIPTextEncode", text=p["texto"], clip=["c", 0]), "neg": no("ConditioningZeroOut", conditioning=["pos", 0]),
+         "lat": no("Wan22ImageToVideoLatent", width=L, height=A, length=q, batch_size=1, vae=["v", 0], start_image=["i", 0]),
+         "sig": no("ManualSigmas", sigmas="1.0, 0.9375, 0.8333, 0.625, 0.0"), "sam": no("KSamplerSelect", sampler_name="lcm"),
+         "k": no("SamplerCustom", model=["ms", 0], add_noise=True, noise_seed=S, cfg=1.0, positive=["pos", 0], negative=["neg", 0],
+                 sampler=["sam", 0], sigmas=["sig", 0], latent_image=["lat", 0]),
+         "d": no("VAEDecodeTiled", samples=["k", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8),
+         "vid": no("CreateVideo", images=["d", 0], fps=24)}
+    g["s"] = salva_video(p)
+    return g
+
+
+def hd(p):
+    """video pronto -> o dobro de quadros e o dobro do tamanho. p["fps"] = quadros por segundo na saida"""
+    g = {"a": no("LoadVideo", file=p["imagem"]), "q": no("GetVideoComponents", video=["a", 0]),
+         "fm": no("FrameInterpolationModelLoader", model_name=nome("hd", 2)),
+         "f": no("FrameInterpolate", interp_model=["fm", 0], images=["q", 0], multiplier=2),
+         "m": no("UNETLoader", unet_name=nome("hd", 0), weight_dtype="default"), "v": no("VAELoader", vae_name=nome("hd", 1)),
+         "r": no("RelayVSRConditioning", model=["m", 0], images=["f", 0]),
+         "k": no("KSampler", seed=p.get("semente", 42), steps=1, cfg=1, sampler_name="euler", scheduler="simple", denoise=1, model=["m", 0],
+                 positive=["r", 0], negative=["r", 0], latent_image=["r", 1]),
+         "d": no("VSRDecode", vae=["v", 0], samples=["k", 0], images=["f", 0], detail=p.get("detalhe", 1.0)),
+         "vid": no("CreateVideo", images=["d", 0], fps=p.get("fps", 32))}
+    g["s"] = salva_video(p)
+    return g
+
+
+RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan, rapido, hd)}

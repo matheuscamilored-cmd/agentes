@@ -10,6 +10,6 @@ s = (aqui / "motor_base.py").read_text().replace("#RECEITAS#", rec).replace("#PA
 o = pathlib.Path(sys.argv[2]); o.mkdir(parents=True, exist_ok=True)
 (o / "motor.py").write_text(s); compile(s, "motor.py", "exec")
 (o / "kernel-metadata.json").write_text(json.dumps({"id": "matheuscamilored/dedalo-motor", "title": "dedalo-motor", "code_file": "motor.py", "language": "python",
-    "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": True, "dataset_sources": [], "competition_sources": [],
+    "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": True, "dataset_sources": P.get("conjuntos", []), "competition_sources": [],
     "kernel_sources": [], "model_sources": []}, indent=1))
 print(len(ids), "pedidos,", round(len(s) / 1024), "KB")
