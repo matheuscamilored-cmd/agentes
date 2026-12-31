@@ -2365,7 +2365,7 @@ const AGENTS = [
 },
 {
   id:"melies", nome:"MÉLIÈS", fem:false, papel:"Vídeo por código: texto e movimento numa composição conferida, renderizada em MP4 sempre igual",
-  a1:"#FFF3B0", a2:"#DB2777", versao:"1.8", data:"30/12/2026",
+  a1:"#FFF3B0", a2:"#DB2777", versao:"1.9", data:"31/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo de texto, forma, imagem e movimento a partir de uma composição escrita e conferida, renderizado sem rede e sempre igual, com as regras de leitura e de anúncio como barreira antes do render, para o Matheus ter cartela, preço na tela, legenda queimada e versões de anúncio sem gravar e sem IA de vídeo.",
   resumo:"Escreve a composição em JSON (camadas de texto, forma, imagem e vídeo, com tempo, curva e efeito), confere antes do render (anúncio até 15 s, área segura do 9:16, até 17 caracteres por segundo, nada piscando mais de 3 vezes por segundo, contraste, letra mínima, medidas pares e quadros por segundo da lista) e renderiza com o script renderizar.mjs: servidor local sem rede, relógio e sorteio fixos, cada quadro pelo tempo e o ffmpeg em H.264. O mesmo JSON dá o mesmo MP4, conferido pelo SHA-256 e pela assinatura dos quadros; a folha de quadros mostra a peça numa imagem. A nossa versão da hyperframes da HeyGen, que foi lida e bloqueada. Desde a v1.2 também corta vídeo longo em cortes 9:16 com legenda palavra por palavra e faz a faixa dublada com a voz da casa, com o cortar.py (núcleo do PeakCut, MIT, adaptado): a IA da conversa escolhe os momentos pelas regras da casa e o script encaixa em frase inteira, confere o gancho, corta, legenda dentro da área segura e mostra a folha de cada corte.",
@@ -2389,7 +2389,8 @@ const AGENTS = [
     {v:"v1.5",d:"30/12/2026",t:"Personagem que se mexe",x:"O Matheus viu um personagem andar \"igual ao curupira\" (30/12/2026): gente anda como gente, com o kit de movimento do HERGÉ.",s:"substituída"},
     {v:"v1.6",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs). Linha nova na seção 2: O ECO entrega as faixas separadas no volume do destino; o MÉLIÈS monta e mixa.",s:"substituída"},
     {v:"v1.7",d:"30/12/2026",t:"Personagem que apresenta e fala",x:"Lições do Curso: apresentador desenhado com boca pelos sons e gesto pela frase (12.4); tutorial com tela real de celular, dedo, nome do botão e dado de exemplo (12.5, formato ainda em prova).",s:"substituída"},
-    {v:"v1.8",d:"30/12/2026",t:"TRITÃO na família",x:"Efeito, ambiente e mixagem do vídeo por código com o TRITÃO.",s:"atual"}
+    {v:"v1.8",d:"30/12/2026",t:"TRITÃO na família",x:"Efeito, ambiente e mixagem do vídeo por código com o TRITÃO.",s:"substituída"},
+    {v:"v1.9",d:"31/12/2026",t:"O gesto pose a pose quando há gente na peça",x:"Regra do Matheus: personagem desenhado faz gesto em seis desenhos do corpo inteiro, a mão chega antes da palavra e os dois braços nunca são iguais. A regra e o código são do HERGÉ.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"23/11/2026",dest:"Node, Playwright e ffmpeg, nuvem",estado:"executado",resumoSo:"node MELIES/scripts/renderizar.mjs --testar: 20 conferências, 0 falhas (barreiras, caminho preso à pasta, rede bloqueada e o mesmo vídeo duas vezes). Demonstração renderizada em 14 s: 240 quadros, SHA-256 73a6788a…; 12 renders seguidos iguais.",tot:{p:20,q:0,f:0},casos:[]},
@@ -2617,7 +2618,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.21", data:"31/12/2026",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.22", data:"31/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2654,7 +2655,8 @@ const AGENTS = [
     {v:"v1.18",d:"30/12/2026",t:"O narrador é o que o projeto diz hoje",x:"O Matheus trocou a voz do terror duas vezes no mesmo dia: a 8.7 manda ler a escolha em vigor (conversa, instruções, memória) e guarda a voz de hoje só como reserva datada. O Silas sai da narração do terror.",s:"substituída"},
     {v:"v1.19",d:"30/12/2026",t:"TRITÃO na família",x:"O som do flat passa a ser gravação de verdade, com a pista e a mixagem do TRITÃO; o horário do evento se acerta pelo quadro.",s:"substituída"},
     {v:"v1.20",d:"31/12/2026",t:"A voz é a peça mais forte do vídeo",x:"Regra do Matheus: toda fala sai do roteiro com a atuação escrita, a voz é gravada antes de animar, uma voz por personagem e a Trava da Voz: fala lida não vai a público.",s:"substituída"},
-    {v:"v1.21",d:"31/12/2026",t:"A boca que fala",x:"A boca nova, aprovada pelo Matheus, vira padrão em todo personagem que fala: entra a voz e o texto, sai a boca de cada quadro (kit/boca). Também o som de celular e as lições do final da Festa do Pijama, com a luz que fecha na hora do susto.",s:"atual"}
+    {v:"v1.21",d:"31/12/2026",t:"A boca que fala",x:"A boca nova, aprovada pelo Matheus, vira padrão em todo personagem que fala: entra a voz e o texto, sai a boca de cada quadro (kit/boca). Também o som de celular e as lições do final da Festa do Pijama, com a luz que fecha na hora do susto.",s:"substituída"},
+    {v:"v1.22",d:"31/12/2026",t:"O gesto pose a pose",x:"O movimento de braços aprovado pelo Matheus vira padrão em toda animação: cada gesto são seis desenhos do corpo inteiro, trocados no tempo certo, no lugar do braço que girava no ombro. Vem com o guia de corpo e emoção, os pedidos prontos ao gerador de imagem e a ferramenta que monta e confere (gestos.py).",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
@@ -2675,7 +2677,7 @@ const AGENTS = [
 },
 {
   id:"morfeu", nome:"MORFEU", fem:false, papel:"Vídeo com IA no estilo dos apps de efeito: câmera de cinema, efeito viral, produto que não muda e o custo em um número antes de gerar",
-  a1:"#E879F9", a2:"#22D3EE", versao:"1.10", data:"31/12/2026",
+  a1:"#E879F9", a2:"#22D3EE", versao:"1.11", data:"31/12/2026",
   estado:{t:"Primeiras receitas provadas, ainda sem nota", k:"warn"},
   missao:"Fazer tomadas geradas por IA no nível dos apps de efeito (Higgsfield e parecidos) com as ferramentas que o Matheus já tem, com a câmera pela emoção, o efeito pela receita, o modelo certo para cada tomada, o custo em um número antes de gerar e a conferência do arquivo antes de entregar.",
   resumo:"Recebe o pedido de tomada (o que a peça precisa, formato, duração, emoção), escolhe a câmera pela emoção (45 movimentos, um por tomada) e o efeito pela receita (31), escolhe o modelo pela tabela datada (rascunho barato antes do caro; OpenArt pelo MCP e o Estúdio de Vídeo), monta e confere o prompt pelo kit (trava de identidade, ordem, orçamento de palavras, blocos com tempo nos modelos de várias tomadas), soma o plano em um número e para no OK. Depois de gerar, confere o arquivo (quadro preto, congelado, corte, piscada, formato, duração, som), dá a nota de 30 e grava a lição no caderno. Nasceu não calibrado: nenhuma rodada paga ainda.",
@@ -2701,7 +2703,8 @@ const AGENTS = [
     {v:"v1.7",d:"31/12/2026",t:"Motor na placa grátis, guardado e pausado",x:"Pedido do Matheus em 31/12/2026: guardar tudo e pausar imagem e vídeo no Kaggle por causa do tempo. Seções 16.4 (motor próprio, com tempo medido), 16.5 (o traço de terror aprovado e o personagem que se repete) e 16.6 (LoRA de personagem, teste pendente); 14.3, a direção de suspense que ele pediu como regra (mostrar só um pedaço, escurecer e revelar tudo de uma vez); nove lições no caderno.",s:"substituída"},
     {v:"v1.8",d:"31/12/2026",t:"LoRA medida, referência no lugar do treino",x:"Teste pedido pelo Matheus em 31/12/2026: a LoRA curta levou 40 minutos para 416 dos 500 passos, fora dos 20 a 35 que ele queria. Nas quatro cenas do teste, o desenho de referência segurou a personagem igual ou melhor, sem treino. Seção 16.6 reescrita com o medido, item 8 novo na 16.5, motor v1.4 com o treino e três lições no caderno.",s:"substituída"},
     {v:"v1.9",d:"31/12/2026",t:"Movimento aprovado para desenho parado",x:"Pedido do Matheus em 31/12/2026, depois de aprovar o teste de 13,8 s. Seção 14.4: o movimento vem de corte entre planos, desenhos em sequência e camadas; deformar a imagem é só um recurso a mais. Seção 14.5: cena escura com luz em alguns pontos. A voz aprovada vem antes da boca, e o som segue o passo. Ferramenta nova kit/movimento.py (25 conferências) e quatro lições no caderno.",s:"substituída"},
-    {v:"v1.10",d:"31/12/2026",t:"A boca no desenho parado",x:"Regra do Matheus: personagem de desenho que fala usa a boca tirada da voz pela ferramenta do HERGÉ, sem esticar a imagem.",s:"atual"}
+    {v:"v1.10",d:"31/12/2026",t:"A boca no desenho parado",x:"Regra do Matheus: personagem de desenho que fala usa a boca tirada da voz pela ferramenta do HERGÉ, sem esticar a imagem.",s:"substituída"},
+    {v:"v1.11",d:"31/12/2026",t:"O gesto pose a pose no desenho parado",x:"Regra do Matheus: braço de personagem desenhado não gira mais no ombro. São três poses-chave e três desenhos do meio, montados pela ferramenta do HERGÉ.",s:"atual"}
   ],
   testes:[
     {t:"Kit (morfeu.py --testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"565 conferências, 0 falha: receitas (referências cruzadas), montar (ordem, trava, orçamento de palavras, blocos só em modelo de várias tomadas, recusas de 3 movimentos, modo, duração, fala sem som, anúncio acima de 15 s), plano (um número e o teto), conferir em vídeos sintéticos (quadro preto, congelado, corte, piscada, formato, som), licao, licoes e juntar. Sem rede e sem crédito.",tot:{p:565,q:0,f:0},casos:[]},

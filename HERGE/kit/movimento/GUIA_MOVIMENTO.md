@@ -3,6 +3,8 @@
 Pedido do Teus: "a caminhada do vídeo da gordura, ele está caminhando igual ao curupira... pesquisa técnicas básicas e
 avançadas de animação e implementa isso nos agentes que estão gerando os vídeos". Vale para TODO vídeo com personagem.
 
+**Braço, gesto e emoção no corpo (31/12/2026):** ler `GUIA_CORPO_E_BRACOS.md` e usar `gestos.py`. Este guia aqui é o da caminhada, do pulo e da corrida.
+
 ## O que usar
 - `movimento.py`: só usa `math`, serve em qualquer motor (Skia, SVG, Canvas). Devolve as juntas em pixels, com o chão em y=0.
 - `conferir_movimento.py`: fiscal. Rode depois de mexer em qualquer passo; ele reprova joelho ou cotovelo ao contrário, osso
