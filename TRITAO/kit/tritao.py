@@ -15,8 +15,8 @@
   quadros v.mp4 folha.png --de 9 --ate 10.5     folha com o número de cada quadro, para marcar a ação [--cada 1]
   sincronia saida.mp4 pista.json                cada som contra o quadro marcado na pista ("quadro": 290)
   somar pista.json grupo saida.wav [--aperta 8] junta as camadas do susto num som só, mais cheio e sem passar do teto
-  boca boca.json voz.wav                        encaixa cada som da fala no quadro em que a boca muda
-  trocar boca.json nova.wav boca_nova.json      voz nova, mesma frase: acha os sons dela pela fala antiga
+  boca boca.json voz.wav [folha.csv]            a boca nasce da voz: põe a voz intacta no quadro e escreve a folha da boca, quadro a quadro
+  trocar boca.json nova.wav boca_nova.json      voz nova, mesma frase: acha os sons e as pausas dela pela fala antiga
   creditos pista.json saida.md                  créditos e prova de licença de tudo que foi usado
   --testar                                      testa o kit com sons feitos na hora
 """
@@ -816,55 +816,67 @@ def somar(pista, grupo, saida, aperta=8.0):
 # ---------------------------------------------------------------- a fala na boca
 
 
-def encaixar(x, de, para):
-    """Estica e aperta a fala para cada ponto `de` (s, na fala) cair em `para` (s, na saída), sem mudar o tom (WSOLA)."""
-    w = int(0.028 * SR) // 2 * 2
-    h, busca = w // 2, int(0.008 * SR)
-    n = int((para[-1] - para[0]) * SR)
-    X = np.concatenate([np.zeros(w), x, np.zeros(2 * w)])
-    jan = np.hanning(w + 1)[:w]
-    y, peso, ant = np.zeros(n + 2 * w), np.zeros(n + 2 * w), None
-    for k in range(0, n, h):
-        a = min(int(np.interp(para[0] + k / SR, para, de) * SR) + w - h, len(X) - w - busca - 1)
-        a = max(a, busca)
-        if ant is not None and ant + h + w <= len(X):       # procura o pedaço que emenda com o anterior
-            alvo = X[ant + h:ant + h + w]
-            c = [np.dot(alvo, X[a + d:a + d + w]) / (np.linalg.norm(X[a + d:a + d + w]) + 1e-6) for d in range(-busca, busca, 2)]
-            a += range(-busca, busca, 2)[int(np.argmax(c))]
-        y[k:k + w] += X[a:a + w] * jan
-        peso[k:k + w] += jan
-        ant = a
-    y = (y / np.maximum(peso, 0.3))[:n + h]
-    e, s = int(0.006 * SR), int(0.05 * SR)
-    y[:e] *= np.linspace(0, 1, e)
-    y[-s:] *= np.linspace(1, 0, s)
-    return y, h                                             # a saída começa h amostras antes de para[0]
+BOCAS = {
+    "aberta": "a á à â ã an am é ó ai ái au áu ão",
+    "larga, dentes à mostra": "e ê i í ei éi eu êu en em in im y",
+    "redonda, pequena": "o ô u ú ou oi ói õ on om un um w",
+    "lábios fechados": "m b p",
+    "dente de cima no lábio de baixo": "f v",
+    "dentes quase juntos": "s ss z c ç ch x j t d",
+    "entreaberta, língua à vista": "l lh n nh r rr k g q gu qu",
+    "em repouso": "pausa silêncio respira",
+}
 
 
-def boca(mapa, saida):
-    """boca.json: {"fala", "video" ou "qps", "duracao", "sala", "pontos": [{"som", "na_fala", "quadro"}], "fim": {"na_fala", "quadro"}}."""
+def forma(som):
+    """A forma da boca de cada som. O "c" vale como o de "você"; o de "casa" se escreve "k"."""
+    z = unicodedata.normalize("NFC", som.strip().lower())
+    for tenta in (z, z[:2], z[:1]):
+        for nome, sons in BOCAS.items():
+            if tenta and tenta in sons.split():
+                return nome
+    return "entreaberta, língua à vista"
+
+
+def boca(mapa, saida, folha=None):
+    """A boca nasce da voz: a voz entra inteira, sem esticar nem cortar, e a folha diz a forma da boca em cada quadro.
+    boca.json: {"fala", "video" ou "qps", "quadro" (o do primeiro som), "duracao", "sala", "pontos": [{"som", "na_fala", "palavra"}], "fim": {"na_fala"}}."""
     q = Path(mapa)
     m, pasta = json.loads(q.read_text(encoding="utf-8")), q.resolve().parent
     f = m.get("qps") or qps(pasta / m["video"])
     x = ler(pasta / m["fala"])
-    x = x - x.mean()
-    adia = m.get("depois_ms", 12) / 1000                    # o som sai um triz depois de a boca abrir, como na vida
     de = [k["na_fala"] for k in m["pontos"]] + [m["fim"]["na_fala"]]
-    para = [k["quadro"] / f + adia for k in m["pontos"]] + [m["fim"]["quadro"] / f + adia]
-    if sorted(set(de)) != de or sorted(set(para)) != para:
-        raise SystemExit("os pontos da boca precisam estar em ordem, na fala e no vídeo")
-    fatores = [round((para[i + 1] - para[i]) / (de[i + 1] - de[i]), 2) for i in range(len(de) - 1)]
-    folga = 0.025                                           # o arzinho antes do primeiro som
-    y, h = encaixar(x, [max(0, de[0] - folga)] + de, [para[0] - folga] + para)
-    y = reverberar(np.stack([y, y], 1), m.get("sala", "seca"), 0).mean(1)
-    v = np.zeros(int(round(m["duracao"] * SR)))
-    i = max(0, int((para[0] - folga) * SR) - h)
-    y = y[:len(v) - i]
+    if sorted(set(de)) != de:
+        raise SystemExit("os sons da fala precisam estar em ordem")
+    comeca = m.get("quadro", m["pontos"][0].get("quadro"))
+    if comeca is None:
+        raise SystemExit('falta "quadro": o quadro em que ela começa a falar')
+    t0 = comeca / f + m.get("depois_ms", 6) / 1000 - de[0]   # o som sai um triz depois de a boca abrir, como na vida
+    if t0 < 0:
+        raise SystemExit("a fala começa antes do vídeo: escolha um quadro mais para a frente")
+    avisos = []
+    if t0 + de[-1] > m["duracao"]:
+        avisos.append(f"a fala passa {t0 + de[-1] - m['duracao']:.2f} s do fim da cena: alongue a cena, nunca a fala")
+    y = np.stack([x, x], 1)
+    if m.get("sala", "seca") != "seca":
+        y = reverberar(y, m["sala"], 0)
+    v, i = np.zeros(int(round(m["duracao"] * SR))), int(round(t0 * SR))
+    y = y.mean(1)[:max(0, len(v) - i)]
     v[i:i + len(y)] += y
     gravar(v, saida)
-    fora = [k["som"] for k, r in zip(m["pontos"], fatores) if not 0.75 <= r <= 1.35]
-    avisos = [f"esticada demais em {', '.join(fora)} (o bom é de 0,75 a 1,35): peça a fala com {para[-1] - para[0]:.1f} s, ou mude os quadros da boca"] if fora else []
-    return {"fala_de": round(para[0], 3), "ate": round(para[-1], 3), "esticada": dict(zip((k["som"] for k in m["pontos"]), fatores)), "avisos": avisos}
+    no = [int((t0 + d) * f + 1e-6) for d in de]
+    sons = [{"som": k["som"], "boca": forma(k["som"]), "quadro": a, "ate": max(a, b - 1)} for k, a, b in zip(m["pontos"], no, no[1:])]
+    curtos = [z["som"] for z, a, b in zip(sons, no, no[1:]) if b == a]
+    if curtos:
+        avisos.append(f"dura menos de um quadro: {', '.join(curtos)}; desenhe só o vizinho mais forte")
+    folha = Path(folha) if folha else Path(saida).with_name("folha_da_boca.csv")
+    with open(folha, "w", encoding="utf-8", newline="") as arq:
+        c = csv.writer(arq)
+        c.writerow(["quadro", "segundo", "som", "boca"])
+        for z, b in zip(sons, no[1:]):
+            c.writerows([n, f"{n / f:.3f}", z["som"], z["boca"]] for n in range(z["quadro"], b))
+        c.writerow([no[-1], f"{no[-1] / f:.3f}", "fim", "em repouso"])
+    return {"fala_de": round(t0 + de[0], 3), "ate": round(t0 + de[-1], 3), "voz": "intacta", "folha": str(folha), "boca": sons, "avisos": avisos}
 
 
 def _tracos(x, passo=0.005):
@@ -882,8 +894,22 @@ def _tracos(x, passo=0.005):
     return (d - d[vivo].mean(0)) / (d[vivo].std(0) + 1e-6)
 
 
+def _pausas(x, a, b):
+    """Silêncios de mais de 0,12 s no meio da fala, entre a e b."""
+    t, v = curva(x, 0.02, 0.005)
+    mudo, saida, k = (v < v.max() - 32) & (t > a) & (t < b), [], 0
+    while k < len(t):
+        n = k
+        while n < len(t) and mudo[n]:
+            n += 1
+        if n > k and t[n - 1] - t[k] > 0.12 and t[k] > a + 0.06 and t[n - 1] < b - 0.06:
+            saida.append((round(float(t[k]), 3), round(float(t[n - 1]), 3)))
+        k = max(n, k + 1)
+    return saida
+
+
 def trocar(mapa, nova, saida):
-    """Voz nova com a mesma frase: alinha com a fala antiga e escreve o boca.json novo, com os mesmos quadros."""
+    """Voz nova com a mesma frase: acha os sons dela pela fala antiga, e as pausas. A boca é refeita depois, com `boca`; a voz não muda."""
     q = Path(mapa)
     m = json.loads(q.read_text(encoding="utf-8"))
     a, b = ler(q.resolve().parent / m["fala"]), ler(nova)
@@ -892,8 +918,16 @@ def trocar(mapa, nova, saida):
         t, v = curva(x, 0.03, 0.005)
         soa = t[v > v.max() - 35]
         return max(0.0, float(soa[0]) - 0.05), float(soa[-1]) + 0.05
+
+    def junta(x, ini, fim, pausas):                         # a fala sem as pausas, e a volta de cada tempo para a fala inteira
+        t = np.arange(int(ini * SR), int(fim * SR))
+        for u, v in pausas:
+            t = t[(t < u * SR) | (t >= v * SR)]
+        return x[np.minimum(t, len(x) - 1)], t / SR
     (a0, a1), (b0, b1) = pontas(a), pontas(b)
-    A, B = _tracos(a[int(a0 * SR):int(a1 * SR)]), _tracos(b[int(b0 * SR):int(b1 * SR)])
+    pa, pb = _pausas(a, a0, a1), _pausas(b, b0, b1)
+    (xa, ta), (xb, tb) = junta(a, a0, a1, pa), junta(b, b0, b1, pb)
+    A, B = _tracos(xa), _tracos(xb)
     d = np.sqrt(((A[:, None] - B[None]) ** 2).mean(2))
     n, k = d.shape
     c = np.full((n + 1, k + 1), np.inf)
@@ -905,15 +939,31 @@ def trocar(mapa, nova, saida):
     while i and j:
         par.setdefault(i - 1, []).append(j - 1)
         i, j = min(((i - 1, j - 1), (i - 1, j), (i, j - 1)), key=lambda z: c[z])
-    onde = lambda t: round(b0 + float(np.mean(par[min(n - 1, max(0, int(round((t - a0) / 0.005))))])) * 0.005, 3)
-    novo = {**m, "fala": os.path.relpath(Path(nova).resolve(), Path(saida).resolve().parent),
-            "pontos": [{**z, "na_fala": onde(z["na_fala"])} for z in m["pontos"]], "fim": {**m["fim"], "na_fala": round(b1 - 0.03, 3)}}
-    if m.get("video"):
-        novo["video"] = os.path.relpath((q.resolve().parent / m["video"]), Path(saida).resolve().parent)
-    for u, z in zip(novo["pontos"], novo["pontos"][1:]):
+
+    def onde(t):
+        na = np.searchsorted(ta, t) / SR
+        u = float(np.mean(par[min(n - 1, max(0, int(round(na / 0.005))))])) * 0.005
+        z = float(tb[min(len(tb) - 1, int(u * SR))])
+        for p, r in pb:                                     # som que caiu colado na pausa começa depois dela
+            if p - 0.05 < z < p:
+                z = r
+        return round(z, 3)
+    pontos = [{k: v for k, v in z.items() if k != "quadro"} | {"na_fala": onde(z["na_fala"])} for z in m["pontos"] if forma(z["som"]) != "em repouso"]
+    for p, r in pb:                                         # com "palavra" nos pontos, a pausa cai entre duas palavras
+        viradas = [i for i in range(1, len(pontos)) if pontos[i].get("palavra") != pontos[i - 1].get("palavra")]
+        if viradas:
+            i = min(viradas, key=lambda i: min(abs(pontos[i]["na_fala"] - p), abs(pontos[i]["na_fala"] - r)))
+            for z in pontos[i:]:
+                z["na_fala"] = max(z["na_fala"], r)
+    for u, z in zip(pontos, pontos[1:]):
         z["na_fala"] = round(max(z["na_fala"], u["na_fala"] + 0.02), 3)
+    pontos = sorted(pontos + [{"som": "pausa", "na_fala": p} for p, _ in pb], key=lambda z: z["na_fala"])
+    volta = lambda arq: os.path.relpath(Path(arq).resolve(), Path(saida).resolve().parent)
+    novo = {**m, "fala": volta(nova), "quadro": m.get("quadro", m["pontos"][0].get("quadro")), "pontos": pontos, "fim": {"na_fala": round(b1 - 0.03, 3)}}
+    if m.get("video"):
+        novo["video"] = volta(q.resolve().parent / m["video"])
     Path(saida).write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {z["som"]: z["na_fala"] for z in novo["pontos"]}
+    return {"sons": [[z["som"], z["na_fala"]] for z in pontos], "pausas": pb, "depois": "confira com `ver --regua`, rode `boca` e refaça a boca pela folha nova"}
 
 
 def ver(arq, png, regua=False):
@@ -1047,26 +1097,40 @@ def testar():
         som("estalo.wav", seco)
         m = mixar(pista(sons=base["sons"] + [{"t": 4.0, "acao": "a madeira estala", "arquivo": "sons/estalo.wav", "nivel": 6, "de": 0}]), w / "e.mp4", forcar=True)
         t(f'estalo seco não passa do pico no MP4 (deu {m["pico"]})', m["pico"] <= -1)
-        # a fala na boca
+        # a boca nasce da voz
         sil = [(0.10, 700), (0.35, 2500), (0.60, 1300)]
         x = np.zeros(SR)
         for a, hz in sil:
             x[int(a * SR):int(a * SR) + SR // 5] += seno(hz, 0.2) * np.hanning(SR // 5) ** 0.3
         gravar(x, w / "frase.wav")
-        mapa = {"fala": "frase.wav", "video": "v.mp4", "duracao": 6.0, "sala": "seca", "depois_ms": 0,
-                "pontos": [{"som": n, "na_fala": a, "quadro": z} for n, (a, _), z in zip("abc", sil, (60, 69, 75))], "fim": {"na_fala": 0.82, "quadro": 82}}
+        mapa = {"fala": "frase.wav", "video": "v.mp4", "quadro": 60, "duracao": 6.0, "sala": "seca", "depois_ms": 0,
+                "pontos": [{"som": n, "na_fala": a} for n, (a, _) in zip(("a", "v", "o"), sil)], "fim": {"na_fala": 0.82}}
         (w / "boca.json").write_text(json.dumps(mapa))
         b = boca(w / "boca.json", w / "nova.wav")
-        y = ler(w / "nova.wav")
-        acha = lambda y, hz, lim=0.05: np.argmax(np.abs(passa_alta(passa_baixa(y, hz * 1.15, 6), hz / 1.15, 6)) > lim) / SR
-        dif = [1000 * (acha(y, hz) - z / 30) for (_, hz), z in zip(sil, (60, 69, 75))]
-        t(f"cada som da fala no quadro da boca ({', '.join(f'{z:+.0f}' for z in dif)} ms)", max(map(abs, dif)) < 15)
+        y, z0 = ler(w / "nova.wav"), int(round((60 / 30 - 0.10) * SR))
+        t("a voz entra intacta, sem esticar nem cortar", np.abs(y[z0:z0 + SR] - ler(w / "frase.wav")).max() < 1e-3)
+        quando = [z["quadro"] for z in b["boca"]]
+        t(f"a boca segue a voz, no quadro de cada som ({quando})", quando == [60, 67, 75])
+        linhas = list(csv.DictReader(open(b["folha"], encoding="utf-8")))
+        t("folha da boca: um quadro por linha, do começo ao fim", [int(z["quadro"]) for z in linhas] == list(range(60, 82)) and linhas[8]["boca"].startswith("dente de cima"))
+        t("cada som tem a sua boca", [forma(z)[:6] for z in ("A", "ch", "ei", "pausa", "v", "ô", "c", "ê", "m", "nh")]
+          == ["aberta", "dentes", "larga,", "em rep", "dente ", "redond", "dentes", "larga,", "lábios", "entrea"])
+        (w / "boca3.json").write_text(json.dumps({**mapa, "duracao": 2.3}))
+        t("fala maior que a cena: avisa para alongar a cena", "alongue a cena" in " ".join(boca(w / "boca3.json", w / "n3.wav", w / "f3.csv")["avisos"]))
         x2 = np.zeros(SR)
         for a, hz in ((0.20, 720), (0.38, 2600), (0.70, 1350)):
             x2[int(a * SR):int(a * SR) + int(0.17 * SR)] += seno(hz, 0.17) * np.hanning(int(0.17 * SR)) ** 0.3
+        x2[int(0.55 * SR):int(0.70 * SR)] += seno(2600, 0.15) * 0.5
         gravar(x2, w / "outra.wav")
-        k = list(trocar(w / "boca.json", w / "outra.wav", w / "boca2.json").values())
-        t(f"voz nova: acha os sons dela ({k})", max(abs(u - v) for u, v in zip(k, (0.20, 0.38, 0.70))) < 0.045)
+        k = [z for _, z in trocar(w / "boca.json", w / "outra.wav", w / "boca2.json")["sons"]]
+        t(f"voz nova: acha os sons dela ({k})", len(k) == 3 and max(abs(u - v) for u, v in zip(k, (0.20, 0.38, 0.70))) < 0.045)
+        gravar(np.concatenate([x2[:int(0.70 * SR)], np.zeros(int(0.3 * SR)), x2[int(0.70 * SR):]]), w / "pausa.wav")
+        k = dict(trocar(w / "boca.json", w / "pausa.wav", w / "boca4.json")["sons"])
+        mapa["pontos"] = [{**z, "palavra": p} for z, p in zip(mapa["pontos"], (1, 2, 2))]
+        (w / "boca5.json").write_text(json.dumps(mapa))
+        z = dict(trocar(w / "boca5.json", w / "pausa.wav", w / "boca6.json")["sons"])
+        t(f"a pausa cai entre as palavras ({z})", z["a"] < z["pausa"] < z["v"] < z["o"])
+        t(f"voz nova com pausa: a boca espera a pausa ({k})", abs(k.get("pausa", 9) - 0.70) < 0.03 and abs(k["o"] - 1.0) < 0.045)
         t("créditos com licença e link", "CC0 1.0" in creditos(pista()) and "https://exemplo.org/1" in creditos(w / "p.json"))
         a, _ = tratar({"arquivo": "sons/toque.wav", "sala": "casa vazia", "longe": 0.8}, w)
         b, _ = tratar({"arquivo": "sons/toque.wav", "sala": "seca"}, w)
@@ -1128,7 +1192,7 @@ def main():
     elif a.cmd == "somar":
         mostra(somar(*a.args[:3], aperta=8 if a.aperta is None else a.aperta))
     elif a.cmd == "boca":
-        mostra(boca(*a.args[:2]))
+        mostra(boca(*a.args[:3]))
     elif a.cmd == "trocar":
         mostra(trocar(*a.args[:3]))
     elif a.cmd == "sincronia":

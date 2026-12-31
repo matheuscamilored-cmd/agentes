@@ -11,4 +11,5 @@
 - **Não pode:** (grito, sangue, som alto...)
 - **Quem vê:** (idade; criança muda tudo)
 - **Suspense:** o pedaço que aparece antes · a pergunta que a pessoa faz · o quadro da revelação
-- **Fala na tela:** o quadro em que a boca abre e fecha, ou a montagem aberta para mexer nos quadros · a voz ainda pode mudar?
+- **Fala na tela:** a voz já foi aprovada? · em que quadro ela começa? · quem faz a boca pela folha (HERGÉ, MÉLIÈS, MORFEU)? A imagem do rosto que fala vem depois da voz
+- **Andar e gesto:** o movimento está contínuo, na velocidade natural, sem quadro segurado?

@@ -1,8 +1,40 @@
-# TRITÃO v1.1 · Ficha, manifesto, mudanças e pontos em aberto
+# TRITÃO v1.2 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.1 (2026-12-31).** É a ficha da v1.0 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.2 (2026-12-31).** É a ficha da v1.1 copiada inteira (que já trazia a da v1.0), mais esta seção 00 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.0 para a v1.1 (2026-12-31), manifesto e pontos
+## 00. O que mudou da v1.1 para a v1.2 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026, 14h03, ao ver o trecho do EP. 5 com a voz nova da mãe: *"É bom sempre fazer o contrário, sempre criar o movimento da boca para a voz, não a voz para o movimento da boca, senão a gente vai ter sempre esse problema, tá? E ela andando e parando cada passo para fazer o som também não ficou bom. O som tem que acompanhar o passo, não o passo acompanhar o som."* E logo depois: *"não precisa refazer nada disso, só coloca isso dentro do agente, sobe para ele e já era."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Título e nota de calibragem | Versão 1.2 e a reprovação do trecho, com as palavras dele. |
+| 2, 3 | Quem faz a boca e o movimento; a regra de quem segue quem. |
+| 4 | **Inegociável 7 reescrito** (a voz nunca é esticada: volta atrás do que a v1.1 permitia) e inegociável 13 novo. |
+| 6, 7.1, 7.2 | A voz e a folha da boca antes da imagem; segurar ou repetir quadro para casar com som passa a ser proibido; o andar contínuo, passo a passo. |
+| 13.1 | Os pés andam sem travar; o som vai em cada pisada. |
+| 16.1, 16.3 | A boca nasce da voz, refeita inteira; voz nova é boca nova. |
+| 17, 19, 22, 24, 25, 27, 28, 29 | Falhas, comandos, conferência, atalho e regra final no mesmo sentido. |
+| `kit/tritao.py` | `boca` deixa a voz intacta e escreve a folha da boca (a forma em cada quadro); `trocar` acha as pausas da voz nova e, com o número da palavra, as põe entre as palavras; saiu a função que esticava a voz. `--testar`: 65 conferências, 0 falha (eram 59). |
+| `caderno/`, `modelos/`, `kit/LEIA-ME.md`, `exemplos/moca-do-teto-ep5/` | Duas lições, o campo da fala no pedido, o `boca.json` no formato novo e o aviso de que a montagem desse trecho foi reprovada. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py`: 30 linhas reescritas de propósito (título, nota da família, inegociável 7, passo 1 do ciclo, 7.1, dois passos do 13.1, o 16.1 inteiro, o 16.3, a falha da boca, número de testes e os dois comandos, autorrevisão, confiança média, inicialização, referências, regra final e fim); nenhuma outra linha perdida. Reciprocidade: 0 lacunas. Estrutura: 0 erros.
+
+**Manifesto.** `TRITAO/TRITAO_v1_2.md` (49644 bytes, 572 linhas, SHA-256 `21861cb293b8c7b9`), feita a partir de `TRITAO/TRITAO_v1_1.md` (44074 bytes, SHA-256 `f491d74cc1e06de1`); nada apagado do histórico.
+
+**Prova.** O `trocar` e a `boca` novos rodaram na voz aprovada da mãe: os oito sons e a pausa caíram a até 20 ms do que se vê no desenho do som, e a voz saiu sem esticar. A regra em si não foi provada numa cena: o trecho não foi refeito, a pedido dele.
+
+- *Hipótese desta versão:* com a boca feita a partir da voz e o andar contínuo, ele aprova a próxima cena com fala sem reclamar da boca nem do passo.
+- *Como vamos saber:* a primeira cena com fala na tela feita depois desta versão.
+- *Resultado:* sem dado ainda (31/12/2026).
+
+**Pontos em aberto.** 1. A primeira cena feita pela folha da boca. 2. O MORFEU 16.D ainda diz para casar a fala com a boca que já existe: é o caso de filmagem pronta, e precisa citar esta regra (avisado ao dono dele). 3. A bateria não foi executada nos destinos.
+
+**Estado.** Em calibragem.
+
+---
+
+## 0. (v1.1) O que mudou da v1.0 para a v1.1 (2026-12-31), manifesto e pontos
 
 **Pedido.** O Matheus, em 31/12/2026, depois de ouvir o trecho do EP. 5 de "A Moça do Teto": *"só pedir quadro a quadro, eu quero que você torne isso uma regra, tá? Essa criação desse suspense, essa edição, essa diretoria do vídeo, tem que pensar nisso (...)"*. O som e a sincronia ficam aqui; a direção da cena fica no MORFEU (14.3).
 

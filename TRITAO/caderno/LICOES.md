@@ -10,11 +10,13 @@ Uma linha por lição: data · peça · causa -> efeito · correção. Lido no p
 - 30/12/2026 · A Moça do Teto · "Eu quero efeitos sonoros mais realistas" -> nasceu este agente.
 - 31/12/2026 · A Moça do Teto EP. 5 · passos, rangidos, som da abertura e do lugar -> **aprovados**: "a sonoplastia tá boa, os sons entregam" · manter esse tipo de gravação.
 - 31/12/2026 · A Moça do Teto EP. 5 · som marcado pelo segundo -> "não estão batendo na hora certa" · quadro a quadro, com o número do quadro na pista (vira regra a pedido dele).
-- 31/12/2026 · A Moça do Teto EP. 5 · fala inteira solta em cima da boca -> "nem bateu com a boca dela" · cada som da fala no quadro da boca.
+- 31/12/2026 · A Moça do Teto EP. 5 · fala inteira solta em cima da boca -> "nem bateu com a boca dela" · a boca precisa ser feita para a voz (regra completa logo abaixo).
 - 31/12/2026 · A Moça do Teto EP. 5 · respiração do menino repetida -> "faz uma vez só (...) depois tampando a boca" · uma por cena, e silêncio.
 - 31/12/2026 · A Moça do Teto EP. 5 · som em todo canto -> "pode acabar prejudicando todo o suspense" · tirar.
 - 31/12/2026 · A Moça do Teto EP. 5 · a mulher inteira antes da hora -> "mostrar só os pés dela, porque aí o suspense ia ser maior" · o pedaço, a mão, o escuro e então tudo.
 - 31/12/2026 · A Moça do Teto EP. 5 · voz da mãe -> vai mudar (as vozes dos vídeos serão refeitas) · entregar a fala separada, com o `boca.json`.
+- 31/12/2026 · A Moça do Teto EP. 5 · boca de outro clipe remontada em volta da voz nova, com erro menor que um quadro -> **reprovado**: "sempre criar o movimento da boca para a voz, não a voz para o movimento da boca" · voz aprovada, folha da boca, e só então a imagem do rosto.
+- 31/12/2026 · A Moça do Teto EP. 5 · quadros segurados em cada pisada para o som bater -> **reprovado**: "O som tem que acompanhar o passo, não o passo acompanhar o som" · andar contínuo, som em cada pisada.
 
 ## Lições provadas na casa (medidas; o ouvido dele ainda vai dizer)
 
@@ -29,6 +31,7 @@ Uma linha por lição: data · peça · causa -> efeito · correção. Lido no p
 - 31/12/2026 · A Moça do Teto EP. 5 · passo marcado quando o pé começa a descer -> o som chega antes de o pé encostar · marcar o quadro em que o pé para.
 - 31/12/2026 · A Moça do Teto EP. 5 · subir o nível do susto -> não ficou mais forte que a fala, o limitador devolve · somar as camadas num som só, apertado 8 dB (`somar`).
 - 31/12/2026 · A Moça do Teto EP. 5 · estalo seco no AAC padrão do ffmpeg -> pico de +1,8 dB no MP4 · codificador `fast` e medir o arquivo pronto (o `mixar` já faz).
-- 31/12/2026 · A Moça do Teto EP. 5 · fala com 1,0 s para uma boca de 1,4 s -> precisa esticar 1,5 a 1,8 vez · pedir ao ECO a fala no tamanho da boca.
+- 31/12/2026 · A Moça do Teto EP. 5 · fala com 1,0 s para uma boca de 1,4 s -> precisava esticar 1,5 a 1,8 vez · *(corrigida na v1.2: a voz não se adapta; a boca é que é feita para ela).*
 - 31/12/2026 · A Moça do Teto EP. 5 · o arranhar das unhas começa baixo na gravação -> só se ouvia 128 ms depois do quadro · cortar o começo fraco (51 ms).
 - 31/12/2026 · pasta do projeto na nuvem · põe metadado nos arquivos -> a prova de licença dava "o arquivo mudou" · ficha com a digital do som (`digital`).
+- 31/12/2026 · kit · a voz nova tinha uma pausa de 0,24 s entre as palavras e o `trocar` jogava o "v" para dentro dela -> achar as pausas e pôr entre as palavras (`palavra` no `boca.json`).
