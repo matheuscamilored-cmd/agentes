@@ -1,0 +1,120 @@
+{
+ "rodada": "rodada-2",
+ "horas": 1.5,
+ "conjuntos": [
+  "matheuscamilored/dedalo-motor-entradas"
+ ],
+ "pedidos": [
+  {
+   "id": "passos_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same woman from image 1, with the same face, messy bun, gray skin and dark purple V-neck dress, is now far away from us, at the back of the long attic. She stands barefoot on the wide floorboards, full body visible, small in the center of the frame, head tilted to one side, arms hanging too long at her sides with long fingers, grinning in our direction. We see her from inside a dark hiding place, through the wide vertical gap between two almost black wooden boards at the left and right edges of the frame. Nobody is touching the boards. The attic recedes in deep perspective, with slanted beams, old trunks and boxes covered with cloth on the sides, and the amber lamp hanging halfway between us and her, so her long shadow stretches over the floorboards toward us. Dust floats in the light. No text.",
+   "semente": 11
+  },
+  {
+   "id": "passos_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same woman from image 1, with the same face, messy bun, gray skin and dark purple V-neck dress, is now far away from us, at the back of the long attic. She stands barefoot on the wide floorboards, full body visible, small in the center of the frame, head tilted to one side, arms hanging too long at her sides with long fingers, grinning in our direction. We see her from inside a dark hiding place, through the wide vertical gap between two almost black wooden boards at the left and right edges of the frame. Nobody is touching the boards. The attic recedes in deep perspective, with slanted beams, old trunks and boxes covered with cloth on the sides, and the amber lamp hanging halfway between us and her, so her long shadow stretches over the floorboards toward us. Dust floats in the light. No text.",
+   "semente": 22
+  },
+  {
+   "id": "passos_3",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same woman from image 1, with the same face, messy bun, gray skin and dark purple V-neck dress, is now far away from us, at the back of the long attic. She stands barefoot on the wide floorboards, full body visible, small in the center of the frame, head tilted to one side, arms hanging too long at her sides with long fingers, grinning in our direction. We see her from inside a dark hiding place, through the wide vertical gap between two almost black wooden boards at the left and right edges of the frame. Nobody is touching the boards. The attic recedes in deep perspective, with slanted beams, old trunks and boxes covered with cloth on the sides, and the amber lamp hanging halfway between us and her, so her long shadow stretches over the floorboards toward us. Dust floats in the light. No text.",
+   "semente": 33
+  },
+  {
+   "id": "fresta_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same attic hiding place from image 1, seen from inside, but now the two thick wooden boards are almost closed. They fill nearly the whole frame, almost black, with visible painted wood grain, knots and nail heads. Between them there is only one narrow vertical gap in the center, one tenth of the picture wide, where intense amber light comes in with floating dust and draws a thin bright line on the wood. The woman is not visible. Only the tips of four long gray fingers with purple-gray pointed nails come through the gap at mid height and curl around the edge of the right board. The composition is still, dark and tense, with the bright gap as the only light. No face, no text.",
+   "semente": 11
+  },
+  {
+   "id": "fresta_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same attic hiding place from image 1, seen from inside, but now the two thick wooden boards are almost closed. They fill nearly the whole frame, almost black, with visible painted wood grain, knots and nail heads. Between them there is only one narrow vertical gap in the center, one tenth of the picture wide, where intense amber light comes in with floating dust and draws a thin bright line on the wood. The woman is not visible. Only the tips of four long gray fingers with purple-gray pointed nails come through the gap at mid height and curl around the edge of the right board. The composition is still, dark and tense, with the bright gap as the only light. No face, no text.",
+   "semente": 22
+  },
+  {
+   "id": "fresta_3",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The same attic hiding place from image 1, seen from inside, but now the two thick wooden boards are almost closed. They fill nearly the whole frame, almost black, with visible painted wood grain, knots and nail heads. Between them there is only one narrow vertical gap in the center, one tenth of the picture wide, where intense amber light comes in with floating dust and draws a thin bright line on the wood. The woman is not visible. Only the tips of four long gray fingers with purple-gray pointed nails come through the gap at mid height and curl around the edge of the right board. The composition is still, dark and tense, with the bright gap as the only light. No face, no text.",
+   "semente": 33
+  },
+  {
+   "id": "theo_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The woman from image 1 is not in this picture. A small seven-year-old boy with short brown hair and light brown skin, wearing long-sleeved dark blue pajamas, is hiding in a cramped dark space behind the attic boards. He sits on the floor with his knees pulled up, framed from the knees up in the center, facing us, both hands pressed over his mouth, eyebrows raised, large frightened eyes looking to the right side of the frame, toward the light. A narrow vertical stripe of amber light coming from a gap on the right crosses his face and hands, and everything else around him falls into deep violet darkness, with old boards and a cobweb barely visible behind him. Emotional, tense, family-safe scene. No text.",
+   "semente": 11
+  },
+  {
+   "id": "theo_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The woman from image 1 is not in this picture. A small seven-year-old boy with short brown hair and light brown skin, wearing long-sleeved dark blue pajamas, is hiding in a cramped dark space behind the attic boards. He sits on the floor with his knees pulled up, framed from the knees up in the center, facing us, both hands pressed over his mouth, eyebrows raised, large frightened eyes looking to the right side of the frame, toward the light. A narrow vertical stripe of amber light coming from a gap on the right crosses his face and hands, and everything else around him falls into deep violet darkness, with old boards and a cobweb barely visible behind him. Emotional, tense, family-safe scene. No text.",
+   "semente": 22
+  },
+  {
+   "id": "theo_3",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png"
+   ],
+   "texto": "Full-color 2D animated film still, vertical frame, exactly the same drawing style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows. The woman from image 1 is not in this picture. A small seven-year-old boy with short brown hair and light brown skin, wearing long-sleeved dark blue pajamas, is hiding in a cramped dark space behind the attic boards. He sits on the floor with his knees pulled up, framed from the knees up in the center, facing us, both hands pressed over his mouth, eyebrows raised, large frightened eyes looking to the right side of the frame, toward the light. A narrow vertical stripe of amber light coming from a gap on the right crosses his face and hands, and everything else around him falls into deep violet darkness, with old boards and a cobweb barely visible behind him. Emotional, tense, family-safe scene. No text.",
+   "semente": 33
+  },
+  {
+   "id": "hd_desenho",
+   "receita": "hd",
+   "imagem": "video_desenho.mp4"
+  },
+  {
+   "id": "hd_terror",
+   "receita": "hd",
+   "imagem": "video_terror.mp4"
+  },
+  {
+   "id": "rapido_desenho",
+   "receita": "rapido",
+   "imagem": "desenho_flux3.png",
+   "larg": 704,
+   "alt": 1280,
+   "segundos": 5,
+   "semente": 31,
+   "texto": "2D animated horror film with ink outlines and cel shading. Her fingers tighten on the wooden board and slowly drag it aside, letting more amber light in. She leans closer to the camera, her head tilts slightly, her eyes widen and the grin stretches further. Loose hair strands sway, dust drifts through the light, the hanging lamp swings gently and the shadows move with it. The camera holds still with a slight handheld breathing. The drawing style, outlines, teeth and colors stay the same."
+  },
+  {
+   "id": "rapido_terror",
+   "receita": "rapido",
+   "imagem": "terror2_flux3.png",
+   "larg": 704,
+   "alt": 1280,
+   "segundos": 5,
+   "semente": 31,
+   "texto": "Live-action cinematic horror film. Her fingers tighten on the wooden board and slowly drag it aside, letting more amber light in. She leans closer to the camera, her head tilts slightly, her eyes widen and the grin stretches further. Loose hair strands sway, dust drifts through the light, the hanging lamp swings gently and the shadows move with it. The camera holds still with a slight handheld breathing. Realistic skin and lighting."
+  }
+ ]
+}

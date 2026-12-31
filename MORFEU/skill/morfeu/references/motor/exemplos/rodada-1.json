@@ -1,0 +1,201 @@
+{
+ "rodada": "rodada-1",
+ "horas": 2.5,
+ "pedidos": [
+  {
+   "id": "retrato_flux3",
+   "receita": "flux3",
+   "texto": "Full-color documentary portrait photograph of a Brazilian woman in her late forties, a neighborhood baker, standing behind the wooden counter of her small bakery at dawn. She is framed from the chest up in the center of a vertical picture, body turned slightly to the left, face toward the camera, with a tired, warm half smile. She has light brown skin with visible pores, fine lines around the eyes, a few sun spots on the cheeks, dark wavy hair with gray strands pinned back loosely, and small gold hoop earrings. She wears a faded off-white cotton apron over a dark green t-shirt, with flour dust on the fabric and on her forearms, and holds a round loaf with a cracked crust in both hands at the bottom of the frame. Behind her, out of focus, there are shelves with bread, a stainless steel oven with a small orange light, and a window on the right side where cold blue morning light comes in. A warm lamp above the counter lights her face from the upper left, so the skin shows a gentle warm and cool contrast. Shot on a full-frame camera with an 85mm lens at f/2, natural skin texture, no retouching, subtle film grain, true colors.",
+   "semente": 31
+  },
+  {
+   "id": "anuncio_flux3",
+   "receita": "flux3",
+   "texto": "Full-color commercial food photograph for a vertical bakery advertisement. In the lower half of the picture, on a dark walnut table, there is a rustic basket lined with linen filled with golden Brazilian french rolls, one of them torn open with steam rising from the soft white crumb and butter melting on it. Crumbs and a small butter knife lie beside the basket. The background is a dark warm brown bakery interior, completely out of focus, with small amber bokeh lights. A single warm key light comes from the upper left and makes the crusts glow, with deep soft shadows on the right. In the upper third, centered on the dark background, there is large bold condensed sans-serif lettering in warm cream color that reads \"PÃO QUENTINHO\" on one line, and right below it, in smaller letters of the same typeface, \"Saiu do forno às 17h\". At the very bottom, on a small rounded amber label, there is dark lettering that reads \"Peça já pelo WhatsApp\". The lettering is sharp, correctly accented and perfectly legible, with generous margins. Shot on a 100mm macro lens at f/4, realistic texture, appetizing, high-end advertising finish.",
+   "semente": 31
+  },
+  {
+   "id": "terror_flux3",
+   "receita": "flux3",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "desenho_flux3",
+   "receita": "flux3",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "terror2_flux3",
+   "receita": "flux3",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood.",
+   "semente": 77
+  },
+  {
+   "id": "desenho2_flux3",
+   "receita": "flux3",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood.",
+   "semente": 77
+  },
+  {
+   "id": "mesma_mulher_flux3",
+   "receita": "flux3",
+   "semente": 31,
+   "refs": [
+    "@desenho_flux3"
+   ],
+   "texto": "The same woman from image 1, with the same face, hair, dress and the same 2D drawing style, now standing barefoot at the far end of a long dark hallway with striped purple wallpaper, full body, small in the frame, head tilted to one side, arms hanging too long at her sides. Cold moonlight enters through a window on the left and draws a pale rectangle on the wooden floor between us and her. A door behind her is half open with a thin line of amber light. Deep perspective, strong contrast, layered shadows, painted textured background, vertical 2D animated film still, no text."
+  },
+  {
+   "id": "retrato_krea2",
+   "receita": "krea2",
+   "texto": "Full-color documentary portrait photograph of a Brazilian woman in her late forties, a neighborhood baker, standing behind the wooden counter of her small bakery at dawn. She is framed from the chest up in the center of a vertical picture, body turned slightly to the left, face toward the camera, with a tired, warm half smile. She has light brown skin with visible pores, fine lines around the eyes, a few sun spots on the cheeks, dark wavy hair with gray strands pinned back loosely, and small gold hoop earrings. She wears a faded off-white cotton apron over a dark green t-shirt, with flour dust on the fabric and on her forearms, and holds a round loaf with a cracked crust in both hands at the bottom of the frame. Behind her, out of focus, there are shelves with bread, a stainless steel oven with a small orange light, and a window on the right side where cold blue morning light comes in. A warm lamp above the counter lights her face from the upper left, so the skin shows a gentle warm and cool contrast. Shot on a full-frame camera with an 85mm lens at f/2, natural skin texture, no retouching, subtle film grain, true colors. There is no text in the image.",
+   "semente": 31
+  },
+  {
+   "id": "anuncio_krea2",
+   "receita": "krea2",
+   "texto": "Full-color commercial food photograph for a vertical bakery advertisement. In the lower half of the picture, on a dark walnut table, there is a rustic basket lined with linen filled with golden Brazilian french rolls, one of them torn open with steam rising from the soft white crumb and butter melting on it. Crumbs and a small butter knife lie beside the basket. The background is a dark warm brown bakery interior, completely out of focus, with small amber bokeh lights. A single warm key light comes from the upper left and makes the crusts glow, with deep soft shadows on the right. In the upper third, centered on the dark background, there is large bold condensed sans-serif lettering in warm cream color that reads \"PÃO QUENTINHO\" on one line, and right below it, in smaller letters of the same typeface, \"Saiu do forno às 17h\". At the very bottom, on a small rounded amber label, there is dark lettering that reads \"Peça já pelo WhatsApp\". The lettering is sharp, correctly accented and perfectly legible, with generous margins. Shot on a 100mm macro lens at f/4, realistic texture, appetizing, high-end advertising finish.",
+   "semente": 31
+  },
+  {
+   "id": "terror_krea2",
+   "receita": "krea2",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood. There is no text in the image.",
+   "semente": 31
+  },
+  {
+   "id": "desenho_krea2",
+   "receita": "krea2",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood. There is no text in the image.",
+   "semente": 31
+  },
+  {
+   "id": "terror2_krea2",
+   "receita": "krea2",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood. There is no text in the image.",
+   "semente": 77
+  },
+  {
+   "id": "desenho2_krea2",
+   "receita": "krea2",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood. There is no text in the image.",
+   "semente": 77
+  },
+  {
+   "id": "retrato_zimage",
+   "receita": "zimage",
+   "texto": "Full-color documentary portrait photograph of a Brazilian woman in her late forties, a neighborhood baker, standing behind the wooden counter of her small bakery at dawn. She is framed from the chest up in the center of a vertical picture, body turned slightly to the left, face toward the camera, with a tired, warm half smile. She has light brown skin with visible pores, fine lines around the eyes, a few sun spots on the cheeks, dark wavy hair with gray strands pinned back loosely, and small gold hoop earrings. She wears a faded off-white cotton apron over a dark green t-shirt, with flour dust on the fabric and on her forearms, and holds a round loaf with a cracked crust in both hands at the bottom of the frame. Behind her, out of focus, there are shelves with bread, a stainless steel oven with a small orange light, and a window on the right side where cold blue morning light comes in. A warm lamp above the counter lights her face from the upper left, so the skin shows a gentle warm and cool contrast. Shot on a full-frame camera with an 85mm lens at f/2, natural skin texture, no retouching, subtle film grain, true colors.",
+   "semente": 31
+  },
+  {
+   "id": "anuncio_zimage",
+   "receita": "zimage",
+   "texto": "Full-color commercial food photograph for a vertical bakery advertisement. In the lower half of the picture, on a dark walnut table, there is a rustic basket lined with linen filled with golden Brazilian french rolls, one of them torn open with steam rising from the soft white crumb and butter melting on it. Crumbs and a small butter knife lie beside the basket. The background is a dark warm brown bakery interior, completely out of focus, with small amber bokeh lights. A single warm key light comes from the upper left and makes the crusts glow, with deep soft shadows on the right. In the upper third, centered on the dark background, there is large bold condensed sans-serif lettering in warm cream color that reads \"PÃO QUENTINHO\" on one line, and right below it, in smaller letters of the same typeface, \"Saiu do forno às 17h\". At the very bottom, on a small rounded amber label, there is dark lettering that reads \"Peça já pelo WhatsApp\". The lettering is sharp, correctly accented and perfectly legible, with generous margins. Shot on a 100mm macro lens at f/4, realistic texture, appetizing, high-end advertising finish.",
+   "semente": 31
+  },
+  {
+   "id": "terror_zimage",
+   "receita": "zimage",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "desenho_zimage",
+   "receita": "zimage",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "retrato_moss",
+   "receita": "moss",
+   "texto": "Full-color documentary portrait photograph of a Brazilian woman in her late forties, a neighborhood baker, standing behind the wooden counter of her small bakery at dawn. She is framed from the chest up in the center of a vertical picture, body turned slightly to the left, face toward the camera, with a tired, warm half smile. She has light brown skin with visible pores, fine lines around the eyes, a few sun spots on the cheeks, dark wavy hair with gray strands pinned back loosely, and small gold hoop earrings. She wears a faded off-white cotton apron over a dark green t-shirt, with flour dust on the fabric and on her forearms, and holds a round loaf with a cracked crust in both hands at the bottom of the frame. Behind her, out of focus, there are shelves with bread, a stainless steel oven with a small orange light, and a window on the right side where cold blue morning light comes in. A warm lamp above the counter lights her face from the upper left, so the skin shows a gentle warm and cool contrast. Shot on a full-frame camera with an 85mm lens at f/2, natural skin texture, no retouching, subtle film grain, true colors.",
+   "semente": 31
+  },
+  {
+   "id": "anuncio_moss",
+   "receita": "moss",
+   "texto": "Full-color commercial food photograph for a vertical bakery advertisement. In the lower half of the picture, on a dark walnut table, there is a rustic basket lined with linen filled with golden Brazilian french rolls, one of them torn open with steam rising from the soft white crumb and butter melting on it. Crumbs and a small butter knife lie beside the basket. The background is a dark warm brown bakery interior, completely out of focus, with small amber bokeh lights. A single warm key light comes from the upper left and makes the crusts glow, with deep soft shadows on the right. In the upper third, centered on the dark background, there is large bold condensed sans-serif lettering in warm cream color that reads \"PÃO QUENTINHO\" on one line, and right below it, in smaller letters of the same typeface, \"Saiu do forno às 17h\". At the very bottom, on a small rounded amber label, there is dark lettering that reads \"Peça já pelo WhatsApp\". The lettering is sharp, correctly accented and perfectly legible, with generous margins. Shot on a 100mm macro lens at f/4, realistic texture, appetizing, high-end advertising finish.",
+   "semente": 31
+  },
+  {
+   "id": "terror_moss",
+   "receita": "moss",
+   "texto": "Full-color cinematic still from a live-action psychological horror film, vertical frame, seen from the point of view of someone hiding inside a pitch-black crawl space behind the wooden boards of an old attic. Two rough boards fill the left and right sides of the frame as dark blurry shapes, and through the wide gap between them we see a middle-aged woman very close, crouching and leaning in to look straight at us. Her long pale fingers with dirty cracked nails curl around the edge of the right board. She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. A single bare amber bulb hangs behind her on the right and outlines her hair and cheek with warm light, while the rest of the attic with its slanted beams falls into brown-black darkness with dust floating in the light. Shot on a 35mm anamorphic lens, shallow depth of field, practical lighting only, realistic skin with pores and sweat, film grain, no text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "desenho_moss",
+   "receita": "moss",
+   "texto": "Full-color 2D animated film still, vertical frame, in the style of a high-end adult horror animation, with confident tapered black ink outlines, layered cel shading with three tones, painted textured backgrounds and strong volumetric light. The picture is seen from inside a dark hiding place behind attic boards: two thick wooden boards with painted grain frame the left and right sides, almost black. Through the gap between them, a middle-aged woman leans in very close and stares straight at us. Her long thin fingers wrap around the edge of the right board. She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. Behind her, the attic recedes in deep perspective, with slanted beams, wide floorboards and a hanging amber lamp on the right that casts visible light rays through floating dust and draws a warm rim light on her hair, cheek and fingers. The shadows are deep violet and brown. The composition is tense, with clear depth between foreground, face and background. No text, no blood.",
+   "semente": 31
+  },
+  {
+   "id": "retrato_ming",
+   "receita": "ming",
+   "texto": "{\"canvas_settings\": {\"aspect_ratio\": \"9:16\", \"ambient_lighting\": \"warm lamp from the upper left, cold blue daylight from the right\", \"image_style\": \"documentary portrait photograph, 85mm lens, f/2, natural skin texture with pores, no retouching, subtle film grain\"}, \"layers\": [{\"description\": \"Small neighborhood bakery at dawn, out of focus: shelves with bread, a stainless steel oven with a small orange light, a window on the right with cold blue morning light\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"background layer, behind everything\", \"color_specs\": \"see description\"}, {\"description\": \"a Brazilian woman in her late forties, a baker, She has light brown skin with visible pores, fine lines around the eyes, a few sun spots on the cheeks, dark wavy hair with gray strands pinned back loosely, and small gold hoop earrings. She wears a faded off-white cotton apron over a dark green t-shirt, with flour dust on the fabric and on her forearms, and holds a round loaf with a cracked crust in both hands at the bottom of the frame. \", \"coordinates\": \"cx: 0.50, cy: 0.55, w: 0.80, h: 0.85\", \"hierarchy_and_relation\": \"main subject, in front of the background, body turned slightly left, tired warm half smile\", \"color_specs\": \"off-white apron, dark green t-shirt, light brown skin\"}]}",
+   "semente": 31
+  },
+  {
+   "id": "anuncio_ming",
+   "receita": "ming",
+   "texto": "{\"canvas_settings\": {\"aspect_ratio\": \"9:16\", \"ambient_lighting\": \"single warm key light from the upper left, deep soft shadows on the right\", \"image_style\": \"commercial food photograph, 100mm macro lens, realistic texture, high-end advertising finish\"}, \"layers\": [{\"description\": \"Dark warm brown bakery interior, completely out of focus, with small amber bokeh lights\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"background layer, behind everything\", \"color_specs\": \"see description\"}, {\"description\": \"Rustic basket lined with linen on a dark walnut table, filled with golden Brazilian french rolls, one torn open with steam rising and butter melting on it, crumbs and a small butter knife beside it\", \"coordinates\": \"cx: 0.50, cy: 0.66, w: 0.90, h: 0.45\", \"hierarchy_and_relation\": \"hero product, in front of the background\", \"color_specs\": \"golden crust, white crumb, walnut brown\"}, {\"description\": \"Large bold condensed sans-serif text that reads \\\"PÃO QUENTINHO\\\"\", \"coordinates\": \"cx: 0.50, cy: 0.17, w: 0.86, h: 0.10\", \"hierarchy_and_relation\": \"main headline, on top of the background\", \"color_specs\": \"warm cream\"}, {\"description\": \"Smaller text in the same typeface that reads \\\"Saiu do forno às 17h\\\"\", \"coordinates\": \"cx: 0.50, cy: 0.26, w: 0.64, h: 0.05\", \"hierarchy_and_relation\": \"subtitle right below the headline\", \"color_specs\": \"warm cream\"}, {\"description\": \"Small rounded label with dark text that reads \\\"Peça já pelo WhatsApp\\\"\", \"coordinates\": \"cx: 0.50, cy: 0.94, w: 0.60, h: 0.06\", \"hierarchy_and_relation\": \"call to action at the bottom, on top of everything\", \"color_specs\": \"amber label, dark brown letters\"}]}",
+   "semente": 31
+  },
+  {
+   "id": "terror_ming",
+   "receita": "ming",
+   "texto": "{\"canvas_settings\": {\"aspect_ratio\": \"9:16\", \"ambient_lighting\": \"single practical amber bulb behind on the right, everything else brown-black\", \"image_style\": \"cinematic still from a live-action psychological horror film, 35mm anamorphic lens, shallow depth of field, realistic skin, film grain, no text, no blood\"}, \"layers\": [{\"description\": \"Old attic in darkness with slanted beams receding, a bare amber bulb hanging on the right, dust floating in the light\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"background layer, behind everything\", \"color_specs\": \"see description\"}, {\"description\": \"She has pale gray skin, a deeply wrinkled forehead, purple dark circles, wide bloodshot eyes with tiny pupils, messy black hair in a loose bun with strands falling over her face, and a smile that is far too wide, with yellowed uneven teeth. She wears a dark purple dress with a V neckline. She leans in very close and looks straight at the camera\", \"coordinates\": \"cx: 0.50, cy: 0.48, w: 0.60, h: 0.70\", \"hierarchy_and_relation\": \"main subject, seen through the gap between the boards\", \"color_specs\": \"pale gray skin, black hair, dark purple dress, warm rim light\"}, {\"description\": \"Two rough vertical wooden boards, dark and blurry, framing the left and right sides\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"foreground, in front of the woman, with a wide gap in the middle\", \"color_specs\": \"almost black brown\"}, {\"description\": \"Her long pale fingers with dirty cracked nails curling around the edge of the right board\", \"coordinates\": \"cx: 0.76, cy: 0.56, w: 0.22, h: 0.18\", \"hierarchy_and_relation\": \"in front of the right board\", \"color_specs\": \"pale gray skin\"}]}",
+   "semente": 31
+  },
+  {
+   "id": "desenho_ming",
+   "receita": "ming",
+   "texto": "{\"canvas_settings\": {\"aspect_ratio\": \"9:16\", \"ambient_lighting\": \"amber lamp from behind on the right, deep violet and brown shadows\", \"image_style\": \"2D animated film still, high-end adult horror animation, tapered black ink outlines, three-tone cel shading, painted background, no text, no blood\"}, \"layers\": [{\"description\": \"Attic in deep perspective with slanted beams, wide floorboards, painted textures, a hanging amber lamp on the right with visible light rays and floating dust\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"background layer, behind everything\", \"color_specs\": \"see description\"}, {\"description\": \"She has pale grayish skin, a wrinkled forehead, purple dark circles, huge wide-open eyes with red veins and tiny pupils, a messy black bun with loose strands across her face, a long neck, and a grin that stretches too far across her face, full of yellowish teeth. She wears a dark purple dress with a V neckline. She leans in very close and stares straight at the viewer\", \"coordinates\": \"cx: 0.50, cy: 0.48, w: 0.62, h: 0.72\", \"hierarchy_and_relation\": \"main subject, seen through the gap between the boards\", \"color_specs\": \"pale grayish skin, black hair, dark purple dress, warm rim light\"}, {\"description\": \"Two thick wooden boards with painted grain framing the left and right sides\", \"coordinates\": \"cx: 0.50, cy: 0.50, w: 1.00, h: 1.00\", \"hierarchy_and_relation\": \"foreground, in front of the woman, with a gap in the middle\", \"color_specs\": \"almost black brown\"}, {\"description\": \"Her long thin fingers wrapped around the edge of the right board\", \"coordinates\": \"cx: 0.76, cy: 0.56, w: 0.22, h: 0.18\", \"hierarchy_and_relation\": \"in front of the right board\", \"color_specs\": \"pale grayish skin\"}]}",
+   "semente": 31
+  },
+  {
+   "id": "maior_desenho_flux3",
+   "receita": "ampliar",
+   "imagem": "@desenho_flux3",
+   "escala": 2
+  },
+  {
+   "id": "maior_terror_krea2",
+   "receita": "ampliar",
+   "imagem": "@terror_krea2",
+   "escala": 2
+  },
+  {
+   "id": "video_desenho",
+   "receita": "wan",
+   "imagem": "@desenho_flux3",
+   "texto": "2D animated horror film with ink outlines and cel shading. Her fingers tighten on the wooden board and slowly drag it aside, letting more amber light in. She leans closer to the camera, her head tilts slightly, her eyes widen and the grin stretches further. Loose hair strands sway, dust drifts through the light, the hanging lamp swings gently and the shadows move with it. The camera holds still with a slight handheld breathing. The drawing style, outlines and colors stay the same.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5,
+   "semente": 31
+  },
+  {
+   "id": "video_terror",
+   "receita": "wan",
+   "imagem": "@terror_krea2",
+   "texto": "Live-action cinematic horror film. Her fingers tighten on the wooden board and slowly drag it aside, letting more amber light in. She leans closer to the camera, her head tilts slightly, her eyes widen and the grin stretches further. Loose hair strands sway, dust drifts through the light, the hanging lamp swings gently and the shadows move with it. The camera holds still with a slight handheld breathing. Realistic skin and lighting.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5,
+   "semente": 31
+  },
+  {
+   "id": "video_desenho_720",
+   "receita": "wan",
+   "imagem": "@desenho_flux3",
+   "texto": "2D animated horror film with ink outlines and cel shading. Her fingers tighten on the wooden board and slowly drag it aside, letting more amber light in. She leans closer to the camera, her head tilts slightly, her eyes widen and the grin stretches further. Loose hair strands sway, dust drifts through the light, the hanging lamp swings gently and the shadows move with it. The camera holds still with a slight handheld breathing. The drawing style, outlines and colors stay the same.",
+   "larg": 720,
+   "alt": 1280,
+   "segundos": 5,
+   "semente": 31
+  }
+ ]
+}

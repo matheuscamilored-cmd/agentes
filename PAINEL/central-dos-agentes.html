@@ -2672,14 +2672,14 @@ const AGENTS = [
 },
 {
   id:"morfeu", nome:"MORFEU", fem:false, papel:"Vídeo com IA no estilo dos apps de efeito: câmera de cinema, efeito viral, produto que não muda e o custo em um número antes de gerar",
-  a1:"#E879F9", a2:"#22D3EE", versao:"1.6", data:"30/12/2026",
+  a1:"#E879F9", a2:"#22D3EE", versao:"1.7", data:"31/12/2026",
   estado:{t:"Primeiras receitas provadas, ainda sem nota", k:"warn"},
   missao:"Fazer tomadas geradas por IA no nível dos apps de efeito (Higgsfield e parecidos) com as ferramentas que o Matheus já tem, com a câmera pela emoção, o efeito pela receita, o modelo certo para cada tomada, o custo em um número antes de gerar e a conferência do arquivo antes de entregar.",
   resumo:"Recebe o pedido de tomada (o que a peça precisa, formato, duração, emoção), escolhe a câmera pela emoção (45 movimentos, um por tomada) e o efeito pela receita (31), escolhe o modelo pela tabela datada (rascunho barato antes do caro; OpenArt pelo MCP e o Estúdio de Vídeo), monta e confere o prompt pelo kit (trava de identidade, ordem, orçamento de palavras, blocos com tempo nos modelos de várias tomadas), soma o plano em um número e para no OK. Depois de gerar, confere o arquivo (quadro preto, congelado, corte, piscada, formato, duração, som), dá a nota de 30 e grava a lição no caderno. Nasceu não calibrado: nenhuma rodada paga ainda.",
   quando:"Faz um vídeo tipo Higgsfield; câmera orbitando o produto; efeito de transformação; produto girando para anúncio; personagem falando; qual modelo de vídeo usar; quanto custa gerar esse vídeo; confere esse vídeo gerado.",
   pasta:"MORFEU/", espelho:"agentes/morfeu-video-ia",
   promptRe:/^MORFEU_v(\d+)_(\d+)\.md$/, extrasRe:[/^MORFEU_base_(\d{4})_(\d{2})_(\d{2})\.md$/,/^MORFEU_v(\d+)_(\d+)_bateria\.md$/,/^MORFEU_v(\d+)_(\d+)_ficha\.md$/],
-  tamanho:"56.937 bytes · 558 linhas · 29 seções · base viva de 30/12/2026", hash:"48010333edf92829", bateria:"22 casos (4 com estrela, rodar 3 vezes), não executado nos destinos.",
+  tamanho:"66.181 bytes · 623 linhas · 29 seções · base viva de 30/12/2026", hash:"4ff990b51a4f1952", bateria:"22 casos (4 com estrela, rodar 3 vezes), não executado nos destinos.",
   ferramentas:"Kit da casa em MORFEU/kit/morfeu.py (Python 3 + ffmpeg, sem rede): receitas, ver, sugerir, montar (prompt conferido), plano (custo em UM número e o teto), conferir (arquivo e folha de contato), licao e licoes (caderno), juntar (tomadas com trilha a -14 LUFS); --testar com 567 conferências. Receitas em MORFEU/receitas/ (camera, efeitos, emocoes, modelos com os preços de 21/12/2026). Geração pelo OpenArt (MCP conectado) ou pelo Estúdio de Vídeo; o MCP oficial do Higgsfield só com plano pago e decisão do Matheus.",
   persona:{
     tom:"Diretor de fotografia de efeitos: escolhe a câmera pela emoção, mostra o custo antes e só entrega o que passou na conferência.",
@@ -2694,7 +2694,8 @@ const AGENTS = [
     {v:"v1.3",d:"30/12/2026",t:"Demonstração em laço",x:"Seção 12.1: vídeo de exercício que emenda (posição inicial igual à final, repetições inteiras, bloco LOOP), três falhas novas e cinco lições no caderno.",s:"substituída"},
     {v:"v1.4",d:"30/12/2026",t:"Anúncio de Natal pela ElevenLabs",x:"O anúncio de Natal da MACAJU (24/11/2026) vira caminho provado (16.2), com o passo a passo e o custo medido, e quatro lições no caderno, sem nota.",s:"substituída"},
     {v:"v1.5",d:"30/12/2026",t:"Mais lições da casa",x:"Varredura dos projetos pedida em 30/12/2026. Seção 14.2 e caderno; 16.3 com Canva, Kaggle e placa alugada; o kit passou a achar corte entre cenas parecidas (567 conferências).",s:"substituída"},
-    {v:"v1.6",d:"30/12/2026",t:"TRITÃO na família",x:"O som do clipe gerado sai de gravação de verdade.",s:"atual"}
+    {v:"v1.6",d:"30/12/2026",t:"TRITÃO na família",x:"O som do clipe gerado sai de gravação de verdade.",s:"substituída"},
+    {v:"v1.7",d:"31/12/2026",t:"Motor na placa grátis, guardado e pausado",x:"Pedido do Matheus em 31/12/2026: guardar tudo e pausar imagem e vídeo no Kaggle por causa do tempo. Seções 16.4 (motor próprio, com tempo medido), 16.5 (o traço de terror aprovado e o personagem que se repete) e 16.6 (LoRA de personagem, teste pendente); 14.3, a direção de suspense que ele pediu como regra (mostrar só um pedaço, escurecer e revelar tudo de uma vez); nove lições no caderno.",s:"atual"}
   ],
   testes:[
     {t:"Kit (morfeu.py --testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"565 conferências, 0 falha: receitas (referências cruzadas), montar (ordem, trava, orçamento de palavras, blocos só em modelo de várias tomadas, recusas de 3 movimentos, modo, duração, fala sem som, anúncio acima de 15 s), plano (um número e o teto), conferir em vídeos sintéticos (quadro preto, congelado, corte, piscada, formato, som), licao, licoes e juntar. Sem rede e sem crédito.",tot:{p:565,q:0,f:0},casos:[]},
