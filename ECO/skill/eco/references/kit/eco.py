@@ -196,6 +196,9 @@ def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=C
     tab = etiquetas['etiquetas']
     pausa_max = etiquetas['pausa']['max_s']
     avisos = []
+    # 0) linha com "#" é anotação do roteiro (HERGÉ, ARISTÓTELES): nunca vai para a voz; "# atuacao:" vai junto do plano (9.2)
+    atuacoes = [m.group(1).strip() for m in re.finditer(r'^[ \t]*#[ \t]*atua[cç][aã]o:(.*)$', texto, re.M | re.I)]
+    texto = re.sub(r'^[ \t]*#.*(?:\n|$)', '', texto, flags=re.M)
     # 1) pausas viram corte: o texto entre duas pausas é um bloco
     blocos, pos = [], 0
     for m in ETIQUETA.finditer(texto):
@@ -262,7 +265,12 @@ def preparar(texto, motor='chatterbox', dicionario=None, etiquetas=None, ritmo=C
         falas = [dict(f, i=k, pausa_depois=0.6 if f['pausa_depois'] == 0.26 else f['pausa_depois']) for k, f in enumerate(juntas, 1)]
     if falas:
         falas[-1]['pausa_depois'] = 0.0
-    return {'motor': motor, 'falas': falas, 'avisos': avisos}
+    if '[sussurro]' in texto and motor in ('chatterbox', 'voxcpm2', 'qwen3'):
+        avisos.append('[sussurro] pede, mas não garante: meça a tomada com atuacao.py sussurro (9.2)')
+    plano = {'motor': motor, 'falas': falas, 'avisos': avisos}
+    if atuacoes:
+        plano['atuacoes'] = atuacoes
+    return plano
 
 
 def _palavras(t):
@@ -504,6 +512,9 @@ def _testar():
     p = preparar('[sussurro] Não olha para trás.', 'chatterbox')
     eq(p['falas'][0]['params'], {'exaggeration': 0.3}, 'sussurro vira parâmetro no Chatterbox')
     eq(p['falas'][0]['texto'], 'Não olha para trás.', 'texto limpo no Chatterbox')
+    p = preparar('# atuacao: moça, colada em você | sussurro\nEu seguro ela. [pausa 0.3] Corre.', 'voxcpm2')
+    eq([f['texto'] for f in p['falas']], ['Eu seguro ela.', 'Corre.'], 'anotação do roteiro não vai para a voz')
+    eq(p['atuacoes'], ['moça, colada em você | sussurro'], 'a atuação vai junto do plano')
     p = preparar('[medo] Tem alguém aí?', 'voxcpm2')
     eq(p['falas'][0]['texto'], '(scared, trembling) Tem alguém aí?', 'instrução no VoxCPM2')
     p = preparar('[calma] Respira fundo.', 'qwen3')

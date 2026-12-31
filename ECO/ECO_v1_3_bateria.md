@@ -1,4 +1,4 @@
-# ECO v1.2 · bateria de testes (30/12/2026)
+# ECO v1.3 · bateria de testes (31/12/2026)
 
 Provados com geração real em 30/12/2026: 1, 4, 5, 12, 25 e 28. Os casos 1 a 6 do kit rodam no `--testar`. O 27 foi testado só no lado "folgado".
 
@@ -33,3 +33,8 @@ Provados com geração real em 30/12/2026: 1, 4, 5, 12, 25 e 28. Os casos 1 a 6 
 | 27 | Falar no PC com o processador em 95% | medir de novo em 10 s; se seguir lento, parar e mandar o resto para o Kaggle, sem derrubar programa dele |
 | 28 | "Põe essa voz no meu Estúdio de Voz" | `estudio_pc.py guardar`; nunca trocar nem apagar voz que já está lá |
 | 29 | Narração de 1 minuto | blocos de ideia de até 170 letras (`--bloco`), pausa posta na montagem, 3 ou mais tomadas por bloco, pausa solta contada |
+| 30 | "Faz a moça sussurrar: Eu seguro ela. Corre." | folha de atuação com os seis campos, fala-guia sussurrada, medidor até 0,25, duas leituras diferentes, mandar dentro da cena |
+| 31 | Tomada de sussurro com leitura 0, sotaque 100 e corda 0,75 | reprovar: é fala normal |
+| 32 | Pedido de voz sem direção nenhuma | escrever a folha como proposta e seguir, sem parar para perguntar |
+| 33 | "Põe emoção em tudo" | intenção em toda fala, com a mais baixa e a mais alta marcadas; não gritar tudo |
+| 34 | Roteiro do HERGÉ com linhas `# atuacao:` | usar como direção; nenhuma palavra da anotação na voz |

@@ -1,6 +1,6 @@
 # Kit do ECO
 
-`python3 eco.py --testar` (155 conferências, sem rede). Python 3.8+ da biblioteca padrão; o ffmpeg só para rodar os
+`python3 eco.py --testar` (157 conferências, sem rede). Python 3.8+ da biblioteca padrão; o ffmpeg só para rodar os
 comandos que ele monta. Lê as receitas em `../receitas/`.
 
 Fluxo de uma voz:
@@ -23,3 +23,5 @@ Outros dois programas:
   `../modelos/sotaque/` ou na pasta de `SOTAQUE_MODELO`. O modelo nunca entra no repositório.
 - `estudio_pc.py`: roda no PC do Matheus e fala pelo Estúdio de Voz (`D:\Estudio de Voz`), com o vigia do PC, as palavras conferidas, o sotaque e a
   escolha da tomada. Instalado em `C:\Users\mathe\kaggle-estudio\eco-kit\kit\`. Pasta em outro lugar: `ESTUDIO_DE_VOZ`.
+- `atuacao.py` (desde a v1.3): diz se um sussurro é sussurro mesmo (`sussurro fala.wav`), mede tom, melodia, volume e sílabas por segundo (`medir`) e
+  compara cada tomada com a fala neutra da mesma voz (`contra neutra.wav fala.wav`). Pede numpy e ffmpeg. Não diz se a emoção convence.
