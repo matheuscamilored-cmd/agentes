@@ -1,0 +1,129 @@
+{
+ "rodada": "rodada-4",
+ "horas": 0.9,
+ "conjuntos": [
+  "matheuscamilored/dedalo-motor-entradas"
+ ],
+ "pedidos": [
+  {
+   "id": "ficha_mae_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_mae.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in a dark attic, of the mother, a gaunt woman about sixty years old with ash gray skin, deep wrinkles across her forehead and cheeks, very long thin neck, dark hair in a high messy bun with loose strands, round staring eyes with small pupils, dark circles, a plain dark purple caregiver uniform top with a modest V neck and a small teal ID badge clipped on the chest, extremely long bony fingers with yellowish pointed nails. Her thin mouth is stretched into an impossibly wide, closed-tight grin with a long row of small teeth, one hand raised with the long fingers spread near her chest. No text.",
+   "semente": 11
+  },
+  {
+   "id": "ficha_mae_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_mae.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in a dark attic, of the mother, a gaunt woman about sixty years old with ash gray skin, deep wrinkles across her forehead and cheeks, very long thin neck, dark hair in a high messy bun with loose strands, round staring eyes with small pupils, dark circles, a plain dark purple caregiver uniform top with a modest V neck and a small teal ID badge clipped on the chest, extremely long bony fingers with yellowish pointed nails. Her thin mouth is stretched into an impossibly wide, closed-tight grin with a long row of small teeth, one hand raised with the long fingers spread near her chest. No text.",
+   "semente": 47
+  },
+  {
+   "id": "ficha_moca_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the knees up, facing us in front of attic boards, of the girl with long black hair from image 2: a pale young woman with ash gray skin, very long straight black hair that falls like a curtain past her waist and frames her thin face, sad round eyes with dark circles, a loose black long-sleeved blouse and a long pale lilac pleated skirt. Her shoulders are tense, her hands are held together in front of her, her expression is scared and gentle. No text.",
+   "semente": 11
+  },
+  {
+   "id": "ficha_moca_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the knees up, facing us in front of attic boards, of the girl with long black hair from image 2: a pale young woman with ash gray skin, very long straight black hair that falls like a curtain past her waist and frames her thin face, sad round eyes with dark circles, a loose black long-sleeved blouse and a long pale lilac pleated skirt. Her shoulders are tense, her hands are held together in front of her, her expression is scared and gentle. No text.",
+   "semente": 47
+  },
+  {
+   "id": "ficha_voce_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in front of attic boards, of the person in the yellow sweater from image 2: a frightened young man about nineteen years old with short curly dark auburn hair, tan skin and a thick mustard yellow ribbed turtleneck sweater. Mouth slightly open, eyebrows raised, a drop of sweat on his temple. No text.",
+   "semente": 11
+  },
+  {
+   "id": "ficha_voce_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in front of attic boards, of the person in the yellow sweater from image 2: a frightened young man about nineteen years old with short curly dark auburn hair, tan skin and a thick mustard yellow ribbed turtleneck sweater. Mouth slightly open, eyebrows raised, a drop of sweat on his temple. No text.",
+   "semente": 47
+  },
+  {
+   "id": "ficha_theo_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in front of attic boards, of the little boy from image 2: a small boy about six years old with very short dark brown hair, tan skin and a green long-sleeved pajama shirt. Worried big eyes looking up to one side, holding the hem of his shirt with both hands. No text.",
+   "semente": 11
+  },
+  {
+   "id": "ficha_theo_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Portrait from the waist up, facing us in front of attic boards, of the little boy from image 2: a small boy about six years old with very short dark brown hair, tan skin and a green long-sleeved pajama shirt. Worried big eyes looking up to one side, holding the hem of his shirt with both hands. No text.",
+   "semente": 47
+  },
+  {
+   "id": "trio_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. The three characters of image 2 hide close together behind the attic boards, in the same positions as in image 2. On the left, a pale young woman with ash gray skin, very long straight black hair that falls like a curtain past her waist and frames her thin face, sad round eyes with dark circles, a loose black long-sleeved blouse and a long pale lilac pleated skirt. On the right, a frightened young man about nineteen years old with short curly dark auburn hair, tan skin and a thick mustard yellow ribbed turtleneck sweater, with one arm around the little boy in front of him: a small boy about six years old with very short dark brown hair, tan skin and a green long-sleeved pajama shirt. All three hold their breath and stare at a thin line of amber light that crosses their faces from the gap between the boards. No text.",
+   "semente": 11
+  },
+  {
+   "id": "trio_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_trio.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. The three characters of image 2 hide close together behind the attic boards, in the same positions as in image 2. On the left, a pale young woman with ash gray skin, very long straight black hair that falls like a curtain past her waist and frames her thin face, sad round eyes with dark circles, a loose black long-sleeved blouse and a long pale lilac pleated skirt. On the right, a frightened young man about nineteen years old with short curly dark auburn hair, tan skin and a thick mustard yellow ribbed turtleneck sweater, with one arm around the little boy in front of him: a small boy about six years old with very short dark brown hair, tan skin and a green long-sleeved pajama shirt. All three hold their breath and stare at a thin line of amber light that crosses their faces from the gap between the boards. No text.",
+   "semente": 47
+  },
+  {
+   "id": "mae_corre_1",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_mae.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Wide shot down a long dark attic corridor in deep perspective, seen from a hiding place between two almost black boards. The mother, a gaunt woman about sixty years old with ash gray skin, deep wrinkles across her forehead and cheeks, very long thin neck, dark hair in a high messy bun with loose strands, round staring eyes with small pupils, dark circles, a plain dark purple caregiver uniform top with a modest v neck and a small teal id badge clipped on the chest, extremely long bony fingers with yellowish pointed nails, full body with a long dark purple skirt and bare feet, runs straight toward us, leaning forward, one long arm stretched to the camera with spread fingers, loose hair flying, grinning. The amber lamp swings behind her and throws her long shadow over the floorboards toward us. Dynamic, terrifying. No text.",
+   "semente": 11
+  },
+  {
+   "id": "mae_corre_2",
+   "receita": "flux3",
+   "refs": [
+    "desenho_flux3.png",
+    "ref_mae.png"
+   ],
+   "texto": "Full-color 2D animated horror film still, vertical frame, drawn in exactly the same style as image 1: tapered black ink outlines, layered cel shading, painted textured wood, warm amber lamp light against deep violet and brown shadows, detailed expressive face. Image 2 only shows the design of the character in a simpler flat drawing: keep the same character, hair, clothes and colors, but redraw everything with the richer style, anatomy and lighting of image 1. Only one character in the picture. Wide shot down a long dark attic corridor in deep perspective, seen from a hiding place between two almost black boards. The mother, a gaunt woman about sixty years old with ash gray skin, deep wrinkles across her forehead and cheeks, very long thin neck, dark hair in a high messy bun with loose strands, round staring eyes with small pupils, dark circles, a plain dark purple caregiver uniform top with a modest v neck and a small teal id badge clipped on the chest, extremely long bony fingers with yellowish pointed nails, full body with a long dark purple skirt and bare feet, runs straight toward us, leaning forward, one long arm stretched to the camera with spread fingers, loose hair flying, grinning. The amber lamp swings behind her and throws her long shadow over the floorboards toward us. Dynamic, terrifying. No text.",
+   "semente": 47
+  }
+ ]
+}

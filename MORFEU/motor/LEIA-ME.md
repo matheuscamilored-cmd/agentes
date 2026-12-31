@@ -3,6 +3,9 @@
 Gera imagem e vídeo nas duas T4 grátis do Kaggle sem abrir o ComfyUI na tela. Baixa os modelos, trabalha a lista de
 pedidos, guarda tudo em `imagens/` com um `resumo.json` e desliga sozinho.
 
+**Pausado para imagem e vídeo em 31/12/2026**, por causa do tempo de vídeo (12 min por 5 s). O porquê e quando voltar estão
+na seção 16.4 do `MORFEU_v1_7.md`. A divisão da lista entre as duas placas (v1.3) só passou no ensaio sem placa.
+
 ## Usar
 
 1. Escrever um `pedidos.json` (modelos em `exemplos/`): `rodada`, `horas`, `conjuntos` (fotos de entrada num conjunto

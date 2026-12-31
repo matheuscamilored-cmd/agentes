@@ -1,0 +1,198 @@
+{
+ "rodada": "rodada-3",
+ "horas": 2.8,
+ "conjuntos": [
+  "matheuscamilored/dedalo-motor-entradas"
+ ],
+ "pedidos": [
+  {
+   "id": "theo1_t",
+   "receita": "wan_t",
+   "imagem": "theo_2.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The boy hides behind the boards and tries not to make any noise. His shoulders rise and fall with fast, nervous breathing behind his hands, his fingers press tighter over his mouth. His eyes dart to the light on the right, then down, then back to the light. A shadow slowly passes in front of the gap and the stripe of amber light on his face dims and comes back, and he shrinks back a little. Dust floats in the light and the cobweb trembles. The camera pushes in very slowly. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "passos1_t",
+   "receita": "wan_t",
+   "imagem": "passos_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The woman stands still at the back of the attic, grinning. Her head slowly tilts to the other side with a small jerk, then she starts to walk toward the camera with slow, stiff, uneven steps on the floorboards, arms hanging, fingers twitching, getting closer and bigger in the frame. She never stops grinning and staring at the camera. The hanging lamp swings gently and her long shadow moves over the floor. Dust floats in the light. The camera is locked, seen from the dark hiding place between the two boards. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "fresta1_t",
+   "receita": "wan_t",
+   "imagem": "fresta_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The long gray fingers move slowly on the edge of the wooden board, one after the other, tapping and curling, the pointed nails scraping the wood. Then the hand grips the board and slowly pulls it, and the gap of amber light becomes a little wider. The light flickers, dust floats in the bright gap. The boards stay dark. The camera is still. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "theo2_t",
+   "receita": "wan_t",
+   "imagem": "theo_2.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The boy hides behind the boards and tries not to make any noise. His shoulders rise and fall with fast, nervous breathing behind his hands, his fingers press tighter over his mouth. His eyes dart to the light on the right, then down, then back to the light. A shadow slowly passes in front of the gap and the stripe of amber light on his face dims and comes back, and he shrinks back a little. Dust floats in the light and the cobweb trembles. The camera pushes in very slowly. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "passos2_t",
+   "receita": "wan_t",
+   "imagem": "passos_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The woman stands still at the back of the attic, grinning. Her head slowly tilts to the other side with a small jerk, then she starts to walk toward the camera with slow, stiff, uneven steps on the floorboards, arms hanging, fingers twitching, getting closer and bigger in the frame. She never stops grinning and staring at the camera. The hanging lamp swings gently and her long shadow moves over the floor. Dust floats in the light. The camera is locked, seen from the dark hiding place between the two boards. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "fresta2_t",
+   "receita": "wan_t",
+   "imagem": "fresta_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The long gray fingers move slowly on the edge of the wooden board, one after the other, tapping and curling, the pointed nails scraping the wood. Then the hand grips the board and slowly pulls it, and the gap of amber light becomes a little wider. The light flickers, dust floats in the bright gap. The boards stay dark. The camera is still. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "theo1_a",
+   "receita": "wan_a",
+   "cond": "@theo1_t",
+   "semente": 31
+  },
+  {
+   "id": "passos1_a",
+   "receita": "wan_a",
+   "cond": "@passos1_t",
+   "semente": 31
+  },
+  {
+   "id": "fresta1_a",
+   "receita": "wan_a",
+   "cond": "@fresta1_t",
+   "semente": 31
+  },
+  {
+   "id": "theo2_a",
+   "receita": "wan_a",
+   "cond": "@theo2_t",
+   "semente": 58
+  },
+  {
+   "id": "passos2_a",
+   "receita": "wan_a",
+   "cond": "@passos2_t",
+   "semente": 58
+  },
+  {
+   "id": "fresta2_a",
+   "receita": "wan_a",
+   "cond": "@fresta2_t",
+   "semente": 58
+  },
+  {
+   "id": "theo1_b",
+   "receita": "wan_b",
+   "cond": "@theo1_t",
+   "latente": "@theo1_a"
+  },
+  {
+   "id": "passos1_b",
+   "receita": "wan_b",
+   "cond": "@passos1_t",
+   "latente": "@passos1_a"
+  },
+  {
+   "id": "fresta1_b",
+   "receita": "wan_b",
+   "cond": "@fresta1_t",
+   "latente": "@fresta1_a"
+  },
+  {
+   "id": "theo2_b",
+   "receita": "wan_b",
+   "cond": "@theo2_t",
+   "latente": "@theo2_a"
+  },
+  {
+   "id": "passos2_b",
+   "receita": "wan_b",
+   "cond": "@passos2_t",
+   "latente": "@passos2_a"
+  },
+  {
+   "id": "fresta2_b",
+   "receita": "wan_b",
+   "cond": "@fresta2_t",
+   "latente": "@fresta2_a"
+  },
+  {
+   "id": "theo1",
+   "receita": "wan",
+   "imagem": "theo_2.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The boy hides behind the boards and tries not to make any noise. His shoulders rise and fall with fast, nervous breathing behind his hands, his fingers press tighter over his mouth. His eyes dart to the light on the right, then down, then back to the light. A shadow slowly passes in front of the gap and the stripe of amber light on his face dims and comes back, and he shrinks back a little. Dust floats in the light and the cobweb trembles. The camera pushes in very slowly. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "semente": 31,
+   "reserva_de": "theo1_b",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "passos1",
+   "receita": "wan",
+   "imagem": "passos_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The woman stands still at the back of the attic, grinning. Her head slowly tilts to the other side with a small jerk, then she starts to walk toward the camera with slow, stiff, uneven steps on the floorboards, arms hanging, fingers twitching, getting closer and bigger in the frame. She never stops grinning and staring at the camera. The hanging lamp swings gently and her long shadow moves over the floor. Dust floats in the light. The camera is locked, seen from the dark hiding place between the two boards. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "semente": 31,
+   "reserva_de": "passos1_b",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "fresta1",
+   "receita": "wan",
+   "imagem": "fresta_1.png",
+   "texto": "2D animated horror film, tapered ink outlines, cel shading, painted wood, amber lamp light and violet shadows. The long gray fingers move slowly on the edge of the wooden board, one after the other, tapping and curling, the pointed nails scraping the wood. Then the hand grips the board and slowly pulls it, and the gap of amber light becomes a little wider. The light flickers, dust floats in the bright gap. The boards stay dark. The camera is still. The drawing style, the outlines, the face and the colors stay exactly the same during the whole shot. Fluid, natural animation.",
+   "semente": 31,
+   "reserva_de": "fresta1_b",
+   "larg": 544,
+   "alt": 960,
+   "segundos": 5
+  },
+  {
+   "id": "hd_theo1",
+   "receita": "hd",
+   "imagem": "@theo1"
+  },
+  {
+   "id": "hd_passos1",
+   "receita": "hd",
+   "imagem": "@passos1"
+  },
+  {
+   "id": "hd_fresta1",
+   "receita": "hd",
+   "imagem": "@fresta1"
+  },
+  {
+   "id": "hd_theo2",
+   "receita": "hd",
+   "imagem": "@theo2_b"
+  },
+  {
+   "id": "hd_passos2",
+   "receita": "hd",
+   "imagem": "@passos2_b"
+  },
+  {
+   "id": "hd_fresta2",
+   "receita": "hd",
+   "imagem": "@fresta2_b"
+  }
+ ]
+}

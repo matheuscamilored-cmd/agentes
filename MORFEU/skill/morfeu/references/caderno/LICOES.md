@@ -151,3 +151,30 @@ em 30/12/2026 (o script exige nota). Não contam como calibragem.
 - 2026-12-29 · lora · personagem · nota 0/30 (sem nota)
   LIÇÃO: traço único descrito em texto (pinta) -> se espalha; o traço vem da foto. E não treinar com foto feita pela própria LoRA.
   PROVA: personagem adulta criada por IA, 2.800 passos
+
+As oito abaixo são do motor na placa grátis (30 e 31/12/2026, 16.4 a 16.6 do prompt), sem a nota de 30.
+
+- 2026-12-31 · flux3-klein · imagem · nota 0/30 (sem nota)
+  LIÇÃO: duas referências sem dizer o papel -> o traço e o personagem se misturam; escrever que a imagem 1 é só o traço e a imagem 2 é só o personagem.
+  PROVA: motor/exemplos/rodada-4.json
+- 2026-12-31 · wan2.2 · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: o texto cita um rosto que não está na imagem -> aparece outra pessoa no meio do clipe; descrever só o que já se vê.
+  PROVA: rodada 3, cena da fresta
+- 2026-12-31 · wan2.2 · imagem2video · nota 0/30 (sem nota)
+  LIÇÃO: cena de 5 s que começa com o rosto visível e tem uma ação só -> personagem firme até o fim.
+  PROVA: rodada 3, quatro clipes do trecho do EP. 5
+- 2026-12-31 · wan2.2-5b+longlive · video rapido · nota 0/30 (sem nota)
+  LIÇÃO: modelo pequeno em 4 passos para ganhar tempo -> o rosto borra depois de 1 s; não vale a economia.
+  PROVA: rodada 2
+- 2026-12-31 · wan2.2 · tempo · nota 0/30 (sem nota)
+  LIÇÃO: os dois modelos do Wan numa placa só -> troca de modelo a cada cena, 21 min; um em cada placa, 12 min.
+  PROVA: rodadas 1 e 3, resumo.json
+- 2026-12-31 · filmvfi+relayvsr · acabamento · nota 0/30 (sem nota)
+  LIÇÃO: gerar em 544x960 e ampliar -> Full HD nítido em 2 min; gerar direto em 720x1280 passa de 50 min na T4.
+  PROVA: rodadas 1 e 2
+- 2026-12-31 · todos · personagem · nota 0/30 (sem nota)
+  LIÇÃO: desenhar antes de conferir o roteiro -> o nome da personagem saiu trocado; ler o roteiro e ver o episódio oficial primeiro.
+  PROVA: EP. 5, corrigido em 31/12/2026
+- 2026-12-31 · todos · custo · nota 0/30 (sem nota)
+  LIÇÃO: qualidade alta com 12 min por cena -> o Matheus pausou; dizer o tempo por minuto de vídeo pronto antes de montar o motor.
+  PROVA: decisão dele em 31/12/2026
