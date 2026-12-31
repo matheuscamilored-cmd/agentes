@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Motor do DEDALO v1.2 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
+"""Motor do DEDALO v1.3 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
 Dois ComfyUI ao mesmo tempo (um em cada T4), uma familia de modelo por vez em cada placa, baixa a proxima enquanto
 trabalha, apaga a que ja terminou (o disco enche) e desliga sozinho. Resultado e tempos em /kaggle/working."""
 import base64, gzip, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
@@ -297,7 +297,7 @@ def hd(p):
 
 RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan, wan_t, wan_a, wan_b, rapido, hd)}
 
-PACOTE = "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"
+PACOTE = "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"
 
 T0 = time.time()
 ENSAIO = os.environ.get("MOTOR_ENSAIO") == "1"
@@ -307,6 +307,7 @@ COMMIT = "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed"  # o mesmo ComfyUI do PC (v0
 DISCO_GB, RAM_GB = 75, 31
 RAM = {"wan": 24, "wan_t": 8, "wan_a": 15, "wan_b": 15, "rapido": 20, "hd": 12}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
 ESTEIRA = {"wan_b"}  # comeca com o primeiro pedido pronto e espera os outros, um por um
+DUPLA = {"flux3", "hd"}  # cabe nas duas placas ao mesmo tempo: dividem a mesma lista
 LIMITE_MIN = {"wan": 40, "wan_a": 30, "wan_b": 30, "rapido": 30, "hd": 25, "ampliar": 12}
 os.environ.update(HF_XET_HIGH_PERFORMANCE="1", PIP_ROOT_USER_ACTION="ignore", PYTHONUNBUFFERED="1", HF_HUB_DISABLE_TELEMETRY="1")
 P = json.loads(gzip.decompress(base64.b64decode(PACOTE)))
@@ -442,6 +443,7 @@ def pede(url, corpo=None, timeout=60):
         return json.loads(r.read() or b"{}")
 
 
+COMECOU = set()
 FEITO, RODANDO = {}, {}  # id -> caminho do arquivo pronto (ou None se falhou); placa -> familia
 FIM_SESSAO = T0 + HORAS * 3600
 
@@ -454,10 +456,18 @@ def precisa(p):
     return [x[1:] for x in [p.get(k, "") for k in ("imagem", "cond", "latente")] + list(p.get("refs", [])) if x.startswith("@")]
 
 
+def proximo(f):
+    """o proximo pedido da familia que ninguem pegou ainda"""
+    with TRAVA:
+        for p in PEDIDOS:
+            if p["receita"] == f and p["id"] not in COMECOU:
+                COMECOU.add(p["id"]); return p
+
+
 def escolhe(placa):
     """a proxima familia que ja baixou, tem o que precisa pronto e cabe na memoria; None = acabou; '' = espera"""
     with TRAVA:
-        faltam = [f for f in FAMILIAS if f not in TERMINADA and f not in RODANDO.values()]
+        faltam = [f for f in FAMILIAS if f not in TERMINADA and (f not in RODANDO.values() or (f in DUPLA and any(p["receita"] == f and p["id"] not in COMECOU for p in PEDIDOS)))]
         for f in list(faltam):
             if f in FALHOU:
                 for p in PEDIDOS:
@@ -559,7 +569,7 @@ class Trabalhador(threading.Thread):
             log(f"placa {s.i}: {f}"); falhas = 0
             if not s.liga():
                 log(f"placa {s.i}: o ComfyUI nao ligou"); falhas = 9
-            for p in [x for x in PEDIDOS if x["receita"] == f]:
+            while (p := proximo(f)):
                 if falhas >= 2 or time.time() > FIM_SESSAO - 60:
                     r = {"estado": "pulado"}
                 else:
@@ -574,7 +584,9 @@ class Trabalhador(threading.Thread):
                 log(f"  placa {s.i} {p['id']}: {r['estado']} em {r.get('segundos', 0)} s (pico {r.get('vram_pico_mb', 0)} MB) {str(r.get('erro', ''))[:300]}")
             s.desliga()
             with TRAVA:
-                TERMINADA.add(f); RODANDO.pop(s.i, None); apagar(f)
+                RODANDO.pop(s.i, None)
+                if f not in RODANDO.values():
+                    TERMINADA.add(f); apagar(f)
         s.desliga()
 
 

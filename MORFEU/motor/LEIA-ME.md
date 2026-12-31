@@ -1,4 +1,4 @@
-# Motor da placa grátis · v1.2 (31/12/2026)
+# Motor da placa grátis · v1.3 (31/12/2026)
 
 Gera imagem e vídeo nas duas T4 grátis do Kaggle sem abrir o ComfyUI na tela. Baixa os modelos, trabalha a lista de
 pedidos, guarda tudo em `imagens/` com um `resumo.json` e desliga sozinho.

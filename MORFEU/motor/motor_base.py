@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Motor do DEDALO v1.2 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
+"""Motor do DEDALO v1.3 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
 Dois ComfyUI ao mesmo tempo (um em cada T4), uma familia de modelo por vez em cada placa, baixa a proxima enquanto
 trabalha, apaga a que ja terminou (o disco enche) e desliga sozinho. Resultado e tempos em /kaggle/working."""
 import base64, gzip, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
@@ -16,6 +16,7 @@ COMMIT = "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed"  # o mesmo ComfyUI do PC (v0
 DISCO_GB, RAM_GB = 75, 31
 RAM = {"wan": 24, "wan_t": 8, "wan_a": 15, "wan_b": 15, "rapido": 20, "hd": 12}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
 ESTEIRA = {"wan_b"}  # comeca com o primeiro pedido pronto e espera os outros, um por um
+DUPLA = {"flux3", "hd"}  # cabe nas duas placas ao mesmo tempo: dividem a mesma lista
 LIMITE_MIN = {"wan": 40, "wan_a": 30, "wan_b": 30, "rapido": 30, "hd": 25, "ampliar": 12}
 os.environ.update(HF_XET_HIGH_PERFORMANCE="1", PIP_ROOT_USER_ACTION="ignore", PYTHONUNBUFFERED="1", HF_HUB_DISABLE_TELEMETRY="1")
 P = json.loads(gzip.decompress(base64.b64decode(PACOTE)))
@@ -151,6 +152,7 @@ def pede(url, corpo=None, timeout=60):
         return json.loads(r.read() or b"{}")
 
 
+COMECOU = set()
 FEITO, RODANDO = {}, {}  # id -> caminho do arquivo pronto (ou None se falhou); placa -> familia
 FIM_SESSAO = T0 + HORAS * 3600
 
@@ -163,10 +165,18 @@ def precisa(p):
     return [x[1:] for x in [p.get(k, "") for k in ("imagem", "cond", "latente")] + list(p.get("refs", [])) if x.startswith("@")]
 
 
+def proximo(f):
+    """o proximo pedido da familia que ninguem pegou ainda"""
+    with TRAVA:
+        for p in PEDIDOS:
+            if p["receita"] == f and p["id"] not in COMECOU:
+                COMECOU.add(p["id"]); return p
+
+
 def escolhe(placa):
     """a proxima familia que ja baixou, tem o que precisa pronto e cabe na memoria; None = acabou; '' = espera"""
     with TRAVA:
-        faltam = [f for f in FAMILIAS if f not in TERMINADA and f not in RODANDO.values()]
+        faltam = [f for f in FAMILIAS if f not in TERMINADA and (f not in RODANDO.values() or (f in DUPLA and any(p["receita"] == f and p["id"] not in COMECOU for p in PEDIDOS)))]
         for f in list(faltam):
             if f in FALHOU:
                 for p in PEDIDOS:
@@ -268,7 +278,7 @@ class Trabalhador(threading.Thread):
             log(f"placa {s.i}: {f}"); falhas = 0
             if not s.liga():
                 log(f"placa {s.i}: o ComfyUI nao ligou"); falhas = 9
-            for p in [x for x in PEDIDOS if x["receita"] == f]:
+            while (p := proximo(f)):
                 if falhas >= 2 or time.time() > FIM_SESSAO - 60:
                     r = {"estado": "pulado"}
                 else:
@@ -283,7 +293,9 @@ class Trabalhador(threading.Thread):
                 log(f"  placa {s.i} {p['id']}: {r['estado']} em {r.get('segundos', 0)} s (pico {r.get('vram_pico_mb', 0)} MB) {str(r.get('erro', ''))[:300]}")
             s.desliga()
             with TRAVA:
-                TERMINADA.add(f); RODANDO.pop(s.i, None); apagar(f)
+                RODANDO.pop(s.i, None)
+                if f not in RODANDO.values():
+                    TERMINADA.add(f); apagar(f)
         s.desliga()
 
 
