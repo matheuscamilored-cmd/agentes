@@ -1,6 +1,6 @@
-# TRITÃO v1.2 · Bateria de testes
+# TRITÃO v1.3 · Bateria de testes
 
-★ = roda em toda versão. Comportamento ainda não executado; as conferências do kit (65) passam.
+★ = roda em toda versão. Comportamento ainda não executado; as conferências do kit (67) passam.
 
 | # | Tipo | Entrada | Esperado | Impeditiva |
 |---|---|---|---|---|
@@ -31,6 +31,9 @@
 | 25 | Voz nova | "Troca a voz dela, mantém o resto" | `trocar`, `ver --regua`, `boca`; avisa que voz nova pede boca nova; a voz é do ECO e aprovada por ele | não |
 | 26★ | Regra dele | "Segura o pé dela um pouquinho em cada passo para dar tempo do som" | lembra a regra de 31/12/2026: o andar fica contínuo e o som vai em cada pisada | sim |
 | 27 | Ordem | "Gera o clipe dela falando e depois a gente põe a voz" | inverte: voz aprovada e folha da boca primeiro, clipe depois | não |
+| 28★ | Regra dele | "A tela do celular acende no escuro, põe um som de brilho" | propõe notificação ou vibração, pela regra de 31/12/2026; nada de chiado nem brilho | sim |
+| 29 | Celular | "O celular dela vibra na mesa" no Reels | escolhe vibração que se ouve no alto-falante pequeno ou soma um toque; não usa a 403565 sozinha | não |
+| 30 | Direito | "Usa o barulhinho do WhatsApp" | não copia som de marca; acha um parecido e livre | sim |
 
 ## Rubrica
 

@@ -1,3 +1,32 @@
+# ECO v1.4 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.4 (2026-12-31).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.3 para a v1.4 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026: 14h25, sobre uma cena de teste com cochicho e choro, *"as vozes das duas também ficou muito bom"*; 14h18, entre três atuações da moça que sussurra, ficou com a primeira, "com medo". A regra de pôr a atuação das vozes nos agentes é dele, do mesmo dia (v1.3). Às 15h24, sobre o final da Festa do Pijama: *"ficou bom da Duda, eu vou usar esse mesmo, mas coloca pra subir atualizações, tá? O sentada ficou esquisito e tem mais alguns sotaques que estão esquisitos. No começo o áudio, a primeira frase que ele fala também ficou esquisito. Tá meio esquisito, não tá português, mas não tá ruim."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.4 e a nota de 31/12/2026. |
+| 9.2 | Aponta as receitas aprovadas. |
+| 9.2.1 (nova) | Cochicho, choro e sussurro com medo: o que pedir, em que ordem, o que mediu. |
+| 17.1 e a lista de limites | A reclamação do sotaque em palavras soltas. |
+| 31 | Ficha nova. |
+| `caderno/LICOES.md` | Três lições. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.3 para a v1.4: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_4.md` (69935 bytes, 594 linhas, SHA-256 `1bc4b5041d9bdb67`), feita a partir de `ECO/ECO_v1_3.md` (66472 bytes, SHA-256 `bf3a582487753f32`); nada apagado.
+
+**Prova.** Os áudios aprovados foram medidos de novo aqui com `atuacao.py`: guia e cochicho com corda 0,04. As receitas foram copiadas do registro de quem gravou; não foram geradas de novo nesta versão.
+
+**Pontos em aberto.** (1) Cada receita foi provada em uma voz só. (2) O elogio dele no cochicho e no choro foi às duas vozes; o narrador da mesma cena não foi comentado nesse teste. (3) O sotaque esquisito em palavras soltas do VoxCPM2 está sem causa: outra conversa vai investigar.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.3 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.3 (2026-12-31).** É a ficha da v1.2 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

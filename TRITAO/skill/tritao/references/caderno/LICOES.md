@@ -17,6 +17,9 @@ Uma linha por lição: data · peça · causa -> efeito · correção. Lido no p
 - 31/12/2026 · A Moça do Teto EP. 5 · voz da mãe -> vai mudar (as vozes dos vídeos serão refeitas) · entregar a fala separada, com o `boca.json`.
 - 31/12/2026 · A Moça do Teto EP. 5 · boca de outro clipe remontada em volta da voz nova, com erro menor que um quadro -> **reprovado**: "sempre criar o movimento da boca para a voz, não a voz para o movimento da boca" · voz aprovada, folha da boca, e só então a imagem do rosto.
 - 31/12/2026 · A Moça do Teto EP. 5 · quadros segurados em cada pisada para o som bater -> **reprovado**: "O som tem que acompanhar o passo, não o passo acompanhar o som" · andar contínuo, som em cada pisada.
+- 31/12/2026 · A Moça do Teto EP. 5 · chiado quando a tela do celular acende -> **reprovado**: "não faz esse chiado, faz um barulho de notificação" · o som que a pessoa já lembra daquele objeto (9.1).
+- 31/12/2026 · A Moça do Teto EP. 5 · chiado quando a tela do celular acende -> **reprovado**: "não faz esse chiado, faz um barulho de notificação" · o som que a pessoa já lembra daquele objeto (9.1).
+- 31/12/2026 · A Moça do Teto EP. 5 · chiado quando a tela do celular acende -> **reprovado**: "não faz esse chiado, faz um barulho de notificação" · o som que a pessoa já lembra daquele objeto (9.1).
 
 ## Lições provadas na casa (medidas; o ouvido dele ainda vai dizer)
 
@@ -35,3 +38,18 @@ Uma linha por lição: data · peça · causa -> efeito · correção. Lido no p
 - 31/12/2026 · A Moça do Teto EP. 5 · o arranhar das unhas começa baixo na gravação -> só se ouvia 128 ms depois do quadro · cortar o começo fraco (51 ms).
 - 31/12/2026 · pasta do projeto na nuvem · põe metadado nos arquivos -> a prova de licença dava "o arquivo mudou" · ficha com a digital do som (`digital`).
 - 31/12/2026 · kit · a voz nova tinha uma pausa de 0,24 s entre as palavras e o `trocar` jogava o "v" para dentro dela -> achar as pausas e pôr entre as palavras (`palavra` no `boca.json`).
+- 31/12/2026 · vibração de celular · 403565 e outras quatro -> perdem de 11 a 42 dB no alto-falante pequeno · 393465 ou 341870 (4 e 6 dB), ou um toque junto.
+- 31/12/2026 · busca · "notificação" -> trazia sino de vento, porque o verbete pedia sino · verbete por rótulo de toque.
+- 31/12/2026 · ouvido de máquina · `tokenizers` 1.0 -> parou de abrir · instalar `"tokenizers<1"`.
+- 31/12/2026 · boca · sons marcados à mão no espectro -> `HERGE/kit/boca/` acha sozinho, e a boca foi **aprovada** · 16.1.
+- 31/12/2026 · boca · "m" do fim (vem, tem, alguém) fechando os lábios -> errado no português do Brasil · só fecha o "m" que começa sílaba.
+- 31/12/2026 · vibração de celular · 403565 e outras quatro -> perdem de 11 a 42 dB no alto-falante pequeno · 393465 ou 341870 (4 e 6 dB), ou um toque junto.
+- 31/12/2026 · busca · "notificação" -> trazia sino de vento, porque o verbete pedia sino · verbete por rótulo de toque.
+- 31/12/2026 · ouvido de máquina · `tokenizers` 1.0 -> parou de abrir · instalar `"tokenizers<1"`.
+- 31/12/2026 · boca · sons marcados à mão no espectro -> `HERGE/kit/boca/` acha sozinho, e a boca foi **aprovada** · 16.1.
+- 31/12/2026 · boca · "m" do fim (vem, tem, alguém) fechando os lábios -> errado no português do Brasil · só fecha o "m" que começa sílaba.
+- 31/12/2026 · vibração de celular · 403565 e outras quatro -> perdem de 11 a 42 dB no alto-falante pequeno · 393465 ou 341870 (4 e 6 dB), ou um toque junto.
+- 31/12/2026 · busca · "notificação" -> trazia sino de vento, porque o verbete pedia sino · verbete por rótulo de toque.
+- 31/12/2026 · ouvido de máquina · `tokenizers` 1.0 -> parou de abrir · instalar `"tokenizers<1"`.
+- 31/12/2026 · boca · sons marcados à mão no espectro -> `HERGE/kit/boca/` acha sozinho, e a boca foi **aprovada** · 16.1.
+- 31/12/2026 · boca · "m" do fim (vem, tem, alguém) fechando os lábios -> errado no português do Brasil · só fecha o "m" que começa sílaba.

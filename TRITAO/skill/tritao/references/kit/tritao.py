@@ -471,6 +471,12 @@ def falas_da(p):
     return [f for f in saida if f[1] - f[0] > 0.15]
 
 
+CELULAR = re.compile(r"(celular|telefone|smartphone|whats)\w*.*\b(acend|toc[ao]|tocando|vibr|lig[ao]|ligando|cham|notific|mensag|receb|brilh|ilumin)|"
+                     r"(acend|toc[ao]|tocando|vibr|chega|cham|notific|mensag|receb)\w*.*\b(celular|telefone|smartphone|whats)|notifica[cç][aã]o|"
+                     r"mensagem (nova|cheg)|(chega|nova|recebe)\w* (uma |a )?mensagem")
+SOM_DE_FONE = re.compile(r"phone|ring|vibrat|notif|messag|sms|text tone|dial")
+
+
 def conferir_pista(pista):
     p = carregar(pista)
     err, avi, dur, sons = [], [], p["duracao"], p["sons"]
@@ -553,6 +559,9 @@ def conferir_pista(pista):
     for quem, u in ar.items():
         if len(u) > 1 and max(u.values()) - min(u.values()) < 60:
             avi.append(f"{quem} respira {len(u)} vezes: uma vez só, com medo, e depois silêncio (regra de 31/12/2026)")
+    for s in efe:                                             # o som que a memória reconhece (9.1)
+        if CELULAR.search(s.get("acao", "").lower()) and not SOM_DE_FONE.search(s.get("frase", "").lower()):
+            avi.append(f't={s["t"]:.2f}: na tela é celular ({s["acao"][:40]}) e o som não é de telefone: use notificação, toque ou vibração, e diga na "frase" (regra de 31/12/2026)')
     if len(pontos) > max(1, dur / 30):
         avi.append(f"{len(pontos)} sustos em {dur:.0f} s: o público acostuma e para de se assustar")
     return {"erros": err, "avisos": avi, "sons": len(sons), "acoes": unidades, "por_segundo": round(dens, 2)}
@@ -1067,6 +1076,9 @@ def testar():
         t("avisa susto sem o pedaço e a pergunta", any("suspense" in x for x in conferir_pista(pista(suspense={}))["avisos"]))
         ar = [{"t": z, "acao": "o menino respira com medo", "arquivo": "sons/toque.wav", "tom": z} for z in (0.4, 5.6)]
         t("avisa respiração repetida", any("respira 2 vezes" in x for x in conferir_pista(pista(sons=base["sons"] + ar))["avisos"]))
+        fone = lambda acao, frase: any("é celular" in x for x in conferir_pista(com({"t": 5.6, "acao": acao, "arquivo": "sons/toque.wav", "tom": 3, "frase": frase}))["avisos"])
+        t("avisa celular que acende com chiado", fone("o celular acende na mão", "a soft electric hiss") and fone("chega mensagem nova da irmã", ""))
+        t("aceita celular com som de celular", not fone("o celular acende na mão", "a phone notification sound") and not fone("o celular cai no chão", "a thud"))
         c = json.loads((w / "sons" / "creditos.json").read_text())["toque.wav"]
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(w / "sons" / "toque.wav"), "-c", "copy", "-metadata", "title=marca da nuvem", str(w / "marca.wav")], check=True)
         t("metadado novo no arquivo não derruba a prova", mesmo_som(w / "marca.wav", c) and not mesmo_som(w / "sons" / "susto.wav", c))

@@ -44,3 +44,7 @@ Quarta rodada: as vozes novas de um episódio de terror, 31/12/2026 (ECO v1.3, r
 - 31/12/2026 · VoxCPM2 · grito · referência de fala calma -> não grita · gerar pela direção, sem referência (tom 16 semitons acima da amostra calma; antes, 8).
 - 31/12/2026 · leitor do Edge · mulher, moça e irmã na mesma voz, com distorção no grito e no sussurro -> ninguém sabe quem fala, naturalidade de 3,8 para 1,3 · uma voz por personagem e nenhum filtro para fazer emoção.
 - 31/12/2026 · Chatterbox · narração de saúde · 4,4 a 4,8 sílabas por segundo -> "puxada, arrastada e robótica" · as aprovadas ficaram em 5,6 e 6,8.
+- 31/12/2026 · VoxCPM2 · cochicho · guia gravada só com o som da voz e direção de cochicho, e a fala em continuação dela -> corda 0,04, **aprovado pelo Matheus** · primeira receita da 9.2.1 (ECO v1.4).
+- 31/12/2026 · VoxCPM2 · choro · só o som da voz, sem o texto, com a direção -> **aprovado** · 9.2.1.
+- 31/12/2026 · VoxCPM2 · sussurro com medo · dez tomadas ficaram em 0,45 a 0,75 -> direção em chinês e a corda vocal tirada com o WORLD: até 0,01, **escolhido por ele** · 9.2.1.
+- 31/12/2026 · VoxCPM2 · narrador do terror, final da Festa do Pijama · "sentada", a primeira frase e mais algumas palavras -> "esquisito (...) mas não tá ruim"; o vídeo foi aprovado · causa não provada; ouvir a primeira frase separada.

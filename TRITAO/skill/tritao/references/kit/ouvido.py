@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ouvido de máquina do TRITÃO: diz quanto um som parece com uma frase (CLAP, LAION, Apache-2.0).
 
-Opcional. O tritao.py funciona sem ele. Precisa de `pip install onnxruntime tokenizers` e do modelo
+Opcional. O tritao.py funciona sem ele. Precisa de `pip install onnxruntime "tokenizers<1"` e do modelo
 (244 MB, grátis, de huggingface.co/Xenova/clap-htsat-unfused), que `python3 ouvido.py baixar` busca uma vez.
 Não substitui o ouvido de gente: serve para jogar fora o arquivo trocado e ordenar os candidatos.
 
@@ -78,6 +78,8 @@ def _sessao():
         _s["a"] = ort.InferenceSession(str(PASTA / ARQ[1]), o)
         _s["t"] = ort.InferenceSession(str(PASTA / ARQ[2]), o)
         _s["k"] = Tokenizer.from_file(str(PASTA / ARQ[0]))
+        if not hasattr(_s["k"], "encode"):                  # a versão 1.0 do tokenizers tirou o encode (31/12/2026)
+            raise SystemExit('tokenizers novo demais: pip install "tokenizers<1"')
     return _s
 
 
