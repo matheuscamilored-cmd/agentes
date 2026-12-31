@@ -13,3 +13,4 @@
 - **Suspense:** o pedaço que aparece antes · a pergunta que a pessoa faz · o quadro da revelação
 - **Fala na tela:** a voz já foi aprovada? · em que quadro ela começa? · quem faz a boca pela folha (HERGÉ, MÉLIÈS, MORFEU)? A imagem do rosto que fala vem depois da voz
 - **Andar e gesto:** o movimento está contínuo, na velocidade natural, sem quadro segurado?
+- **Celular ou telefone na cena:** (acende, chega mensagem, toca, vibra ou desliga? · está no silencioso? · é o mesmo aparelho de outro episódio?)

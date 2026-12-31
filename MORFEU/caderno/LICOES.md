@@ -205,3 +205,6 @@ As quatro abaixo são do teste de movimento que o Matheus aprovou (31/12/2026, 1
 - 2026-12-31 · kit · conferência · nota 0/30 (sem nota)
   LIÇÃO: medir quadro preto só pela média -> cena escura com o rosto aceso reprovada; olhar também se sobra algum ponto claro.
   PROVA: `morfeu.py conferir` no teste aprovado
+- 2026-12-31 · todos · fala em desenho parado · nota 0/30 (sem nota)
+  LIÇÃO: boca tirada da voz e redesenhada por cima, sem esticar a imagem (`HERGE/kit/boca`) -> **aprovado pelo Matheus**, regra para todo vídeo novo; o "m" do fim da palavra não fecha os lábios.
+  PROVA: comparação antes e depois com dois desenhos e um boneco 2D

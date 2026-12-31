@@ -1,3 +1,34 @@
+# TRITÃO v1.3 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.3 (2026-12-31).** É a ficha da v1.2 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.2 para a v1.3 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026, 15h16, vendo a prévia do EP. 5 de "A Moça do Teto": *"quando o celular acende não faz esse chiado, faz um barulho de notificação. Coloca só, inclusive, nas regras dos agentes. Quando a gente estiver desenvolvendo alguma coisa e que se [remeta a] celular, toque de telefone, algo do gênero, você coloca um toque de telefone, você coloca um toque de vibração, um toque de celular, alguma de notificação, alguma coisa do gênero. Para [remeter] e associar a memória a isso."* (o ditado escreveu "arremeta" e "arremeter".) No mesmo dia, 15h20, vendo a boca nova dos personagens: *"Nossa, as bocas ficaram ótimas. Show."* e *"Sobe isso nos conhecimentos dos nossos agentes. De agora em diante eu quero tudo assim."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.3 e a nota de 31/12/2026. |
+| 3, 4 | A regra no perfil e o inegociável 14. |
+| 9.1 (nova) | O som que a memória reconhece, a tabela do celular e oito regras. |
+| 11, 17, 19, 22, 25 | Busca, falha, kit, auto-revisão e atalho. |
+| 16.1 | A boca automática e aprovada, com a correção do "m" final. |
+| `kit/tritao.py` | A `pista` avisa celular sem som de celular (67 conferências). |
+| `kit/ouvido.py`, `kit/LEIA-ME.md` | `tokenizers<1`, com a mensagem certa quando a versão é nova demais. |
+| `receitas/glossario.json`, `receitas/camadas.md`, `caderno/LICOES.md`, `modelos/pedido_de_som.md`, `TRITAO_v1_3_bateria.md` | Acompanham. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.2 para a v1.3: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_3.md` (56494 bytes, 622 linhas, SHA-256 `5636c3419c2df8a8`), feita a partir de `TRITAO/TRITAO_v1_2.md` (49644 bytes, SHA-256 `21861cb293b8c7b9`); nada apagado.
+
+**Prova.** `tritao.py --testar`: 67 de 67. 26 sons de telefone do catálogo passaram pelo ouvido de máquina e pela medida de quanto se perde abaixo de 450 Hz (o que o alto-falante do celular não toca). `conferir_perda.py`: só a linha da versão e a de fim saíram.
+
+**Pontos em aberto.** (1) Nenhum dos sons da tabela passou pelo ouvido do Matheus. (2) A corte de 450 Hz é uma aproximação do alto-falante do celular. (3) A lista de outros objetos no fim da 9.1 é leitura da casa. (4) A v1.2 foi feita em outra conversa no mesmo dia; esta parte da v1.2 da main.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.2 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.2 (2026-12-31).** É a ficha da v1.1 copiada inteira (que já trazia a da v1.0), mais esta seção 00 do topo. O que valia antes continua valendo, salvo o que ela disser.

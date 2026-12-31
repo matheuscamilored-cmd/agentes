@@ -1,6 +1,6 @@
 # Kit do TRITÃO
 
-**Precisa:** Python 3.10 ou mais novo, `numpy` e `ffmpeg` no PATH. O ouvido de máquina é opcional: `pip install onnxruntime tokenizers` e `python3 ouvido.py baixar` (244 MB, uma vez, em `~/.tritao/ouvido`; outra pasta pela variável `TRITAO_OUVIDO`).
+**Precisa:** Python 3.10 ou mais novo, `numpy` e `ffmpeg` no PATH. O ouvido de máquina é opcional: `pip install onnxruntime "tokenizers<1"` e `python3 ouvido.py baixar` (244 MB, uma vez, em `~/.tritao/ouvido`; outra pasta pela variável `TRITAO_OUVIDO`).
 
 ```
 python3 tritao.py --testar
@@ -34,3 +34,4 @@ python3 tritao.py trocar boca.json nova.wav boca_nova.json
 - `mixar` para se a pista tiver erro (`--forcar` só para teste, nunca para entregar).
 - `--indice arquivo.csv` busca em outra biblioteca: colunas nome, categoria, duração, autor, licença, link.
 - Os arquivos de som ficam na pasta do projeto, nunca no repositório.
+- `pista` avisa quando a ação é de celular (acende, toca, vibra, liga, chega mensagem) e a `frase` do som não é de telefone (v1.3, regra do Matheus). Nesses sons, preencha a `frase`.

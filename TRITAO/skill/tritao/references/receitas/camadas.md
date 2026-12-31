@@ -15,6 +15,9 @@ Números do catálogo CC0 (`baixar <número>`), já usados e conferidos na prime
 | **Alívio** | 351160 (suspiro) · de 1,02 s · `limpa` · −2 | 0,53 |
 | **Relógio das 23h** | 219047 (sino) · 2,4 s · `longe 0.55`, sai 1,2 s · −9 | 0,52 |
 | **Celular na mão** | 403565 · 1 s · `agudos_de 180` · −9 | 0,31 |
+| **Celular acende, mensagem chega** (v1.3, no lugar de chiado) | 413691 · de 0,03 s, 0,6 s · na pausa · −5 | 0,35 (sem tratar), ouvir |
+| **Celular vibra e se ouve no celular** (v1.3) | 393465 · 1 s · ou 341870 · 0,6 s · −6. A 403565 acima perde 32 dB no alto-falante pequeno | 0,48 e 0,53 (sem tratar), ouvir |
+| **Alguém liga** (v1.3) | 178377 · de 0,1 s, 1,2 s por toque, repetindo · −6 | 0,49 (sem tratar), ouvir |
 | **Chamada cai** | 361153 · de 0,66 a 1,96 s · −5 | 0,29 |
 | **Voto um, dois** | 268500 (batida na porta) · uma batida para cada · `longe 0.2` · −5 | 0,22 a 0,30 |
 | **Fôlego de medo de criança** (uma vez só) | 235586 · de 1,12 s, 0,96 s · tom +1, `limpa`, `graves_ate 6000` · −5 | 0,54 a 0,61 |

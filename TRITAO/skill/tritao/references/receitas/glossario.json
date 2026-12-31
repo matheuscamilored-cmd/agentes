@@ -96,5 +96,8 @@
  "martelo": {"en": "hammer hit nail", "rot": ["Hammer"], "frase": "a hammer hitting a nail"},
  "acender vela": {"en": "match lighter candle", "rot": [], "frase": "a match being lit"},
  "pop": {"en": "pop cork mouth bubble", "rot": [], "frase": "a short pop"},
- "notificação": {"en": "notification bell ding chime alert", "rot": ["Chime", "Bell"], "frase": "a short notification bell"}
+ "notificação": {"en": "notification notify message text sms alert phone", "rot": ["Ringtone"], "frase": "a phone notification sound"},
+ "mensagem chegando": {"en": "notification message text sms alert phone", "rot": ["Ringtone"], "frase": "a phone notification sound"},
+ "celular tocando": {"en": "ringtone cellphone smartphone digital phone ring ringer", "rot": ["Ringtone"], "frase": "a mobile phone ringtone"},
+ "sininho": {"en": "bell ding chime ting", "rot": ["Chime", "Bell"], "frase": "a short bell"}
 }
