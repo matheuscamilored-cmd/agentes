@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Motor do DEDALO v1.3 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
+"""Motor do DEDALO v1.4 (31/12/2026): gera imagem e video na placa gratis do Kaggle, sem tela nenhuma.
 Dois ComfyUI ao mesmo tempo (um em cada T4), uma familia de modelo por vez em cada placa, baixa a proxima enquanto
 trabalha, apaga a que ja terminou (o disco enche) e desliga sozinho. Resultado e tempos em /kaggle/working."""
 import base64, gzip, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
@@ -14,10 +14,10 @@ W = Path(os.environ.get("MOTOR_SAIDA", "/kaggle/working"))
 COMFY = Path(os.environ.get("MOTOR_COMFY", "/workspace/ComfyUI"))
 COMMIT = "3640a9fa3db75e9cfc47a5f6f80e20f0ed6008ed"  # o mesmo ComfyUI do PC (v0.50.0)
 DISCO_GB, RAM_GB = 75, 31
-RAM = {"wan": 24, "wan_t": 8, "wan_a": 15, "wan_b": 15, "rapido": 20, "hd": 12}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
+RAM = {"wan": 24, "wan_t": 8, "wan_a": 15, "wan_b": 15, "rapido": 20, "hd": 12, "treina_flux3": 11}  # os dois pesos do Wan nao ficam na memoria ao mesmo tempo
 ESTEIRA = {"wan_b"}  # comeca com o primeiro pedido pronto e espera os outros, um por um
-DUPLA = {"flux3", "hd"}  # cabe nas duas placas ao mesmo tempo: dividem a mesma lista
-LIMITE_MIN = {"wan": 40, "wan_a": 30, "wan_b": 30, "rapido": 30, "hd": 25, "ampliar": 12}
+DUPLA = {"flux3", "hd", "treina_flux3"}  # cabe nas duas placas ao mesmo tempo: dividem a mesma lista
+LIMITE_MIN = {"wan": 40, "wan_a": 30, "wan_b": 30, "rapido": 30, "hd": 25, "ampliar": 12, "treina_flux3": 60}
 os.environ.update(HF_XET_HIGH_PERFORMANCE="1", PIP_ROOT_USER_ACTION="ignore", PYTHONUNBUFFERED="1", HF_HUB_DISABLE_TELEMETRY="1")
 P = json.loads(gzip.decompress(base64.b64decode(PACOTE)))
 PEDIDOS, HORAS = P["pedidos"], P.get("horas", 2)
@@ -136,6 +136,7 @@ if not ENSAIO:
 else:
     threading.Thread(target=baixador, daemon=True).start()
 (COMFY / "custom_nodes" / "dedalo_nos.py").write_text(NO_DEDALO)
+if NO_TREINO: (COMFY / "custom_nodes" / "dedalo_treino.py").write_text(NO_TREINO)
 MEIO = COMFY.parent / "meio"; MEIO.mkdir(exist_ok=True)  # condicionamento e latente entre as etapas do video, nao sai na entrega
 for n, b in (P.get("refs") or {}).items():
     (COMFY / "input" / n).write_bytes(base64.b64decode(b))
@@ -162,7 +163,7 @@ def ram(f):
 
 
 def precisa(p):
-    return [x[1:] for x in [p.get(k, "") for k in ("imagem", "cond", "latente")] + list(p.get("refs", [])) if x.startswith("@")]
+    return [x[1:] for x in [p.get(k, "") for k in ("imagem", "cond", "latente", "lora")] + list(p.get("refs", [])) if x.startswith("@")]
 
 
 def proximo(f):
@@ -234,8 +235,9 @@ class Trabalhador(threading.Thread):
                 time.sleep(2)
             if not FEITO.get(d):
                 return {"estado": f"nao rodou: dependia de {d}"}
-            n = d + Path(FEITO[d]).suffix; shutil.copy(FEITO[d], COMFY / "input" / n)
-            for k in ("imagem", "cond", "latente"):
+            n = d + Path(FEITO[d]).suffix; onde = COMFY / ("models/loras" if n.endswith(".safetensors") else "input") / n; onde.parent.mkdir(parents=True, exist_ok=True)
+            if not onde.exists(): shutil.copy(FEITO[d], str(onde) + f".{s.i}"); os.replace(str(onde) + f".{s.i}", onde)
+            for k in ("imagem", "cond", "latente", "lora"):
                 if p.get(k) == "@" + d: p[k] = n
             p["refs"] = [n if r == "@" + d else r for r in p.get("refs", [])]
         g = RECEITAS[p["receita"]](p)
@@ -261,9 +263,15 @@ class Trabalhador(threading.Thread):
         if st.get("status_str") != "success":
             e = [m[1] for m in st.get("messages", []) if m and m[0] == "execution_error"]
             r.update(estado="erro", erro=[f"{x.get('node_type')}: {str(x.get('exception_message'))[:500]}" for x in e]); return r
-        novos = sorted(x for x in s.out.rglob("*") if x.is_file() and x not in antes and x.suffix in (".png", ".mp4", ".webm", ".pt") and x.name.startswith(p["id"]))
+        novos = sorted(x for x in s.out.rglob("*") if x.is_file() and x not in antes and x.suffix in (".png", ".mp4", ".webm", ".pt", ".safetensors") and x.name.startswith(p["id"]))
         if not novos:
             r["estado"] = "terminou sem arquivo"; return r
+        if novos[0].suffix == ".safetensors":  # treino: a LoRA pronta, as do meio do caminho e o relatorio
+            (W / "loras").mkdir(exist_ok=True)
+            for x in novos:
+                d = W / "loras" / x.name; shutil.move(str(x), d); FEITO[x.stem] = str(d)
+            rel = s.out / (p["id"] + ".json"); r.update(estado="pronto", arquivo=p["id"] + ".safetensors", treino=json.loads(rel.read_text()) if rel.exists() else {})
+            return r
         d = (MEIO if novos[0].suffix == ".pt" else W / "imagens") / (p["id"] + novos[0].suffix); shutil.move(str(novos[0]), d); FEITO[p["id"]] = str(d)
         r.update(estado="pronto", arquivo=d.name)
         return r
@@ -288,7 +296,7 @@ class Trabalhador(threading.Thread):
                     except Exception as e:
                         r = {"estado": "erro do motor", "erro": repr(e)[:500]}
                 if r["estado"] not in ("pronto", "nao precisou"):
-                    FEITO.setdefault(p["id"], None); falhas += not r["estado"].startswith("nao rodou")
+                    FEITO.setdefault(p["id"], None); [FEITO.setdefault(f'{p["id"]}_p{x}', None) for x in p.get("pontos", [])]; falhas += not r["estado"].startswith("nao rodou")
                 r["receita"] = f; RESUMO["pedidos"][p["id"]] = r; salvar()
                 log(f"  placa {s.i} {p['id']}: {r['estado']} em {r.get('segundos', 0)} s (pico {r.get('vram_pico_mb', 0)} MB) {str(r.get('erro', ''))[:300]}")
             s.desliga()

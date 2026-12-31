@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
 """Receitas do Motor do DEDALO: cada funcao devolve o pedido pronto do ComfyUI (sem tela) para um modelo.
 MODELOS[receita] = arquivos que ela usa: (pasta, repo do Hugging Face, caminho no repo, GB)."""
+import json
 HF = {}
 CO = "Comfy-Org/"
 MODELOS = {
     "flux3": [("diffusion_models", "ml-resources/flux-3-image-klein-comfy", "diffusion_models/flux3-image-klein-int8-convrot.safetensors", 5.83),
               ("text_encoders", "ml-resources/flux-3-image-klein-comfy", "text_encoders/qwen3vl_4b_int8_convrot.safetensors", 4.86),
               ("vae", "ml-resources/flux-3-image-klein-comfy", "vae/flux2-vae.safetensors", .34)],
+    # treino da LoRA de um personagem: o modelo base (nao o destilado); a LoRA pronta vai no "flux3" pelo campo lora
+    "treina_flux3": [("diffusion_models", "ml-resources/flux-3-image-klein-comfy", "diffusion_models/flux3-image-klein-base-int8-convrot.safetensors", 5.81),
+                     ("text_encoders", "ml-resources/flux-3-image-klein-comfy", "text_encoders/qwen3vl_4b_int8_convrot.safetensors", 4.86),
+                     ("vae", "ml-resources/flux-3-image-klein-comfy", "vae/flux2-vae.safetensors", .34)],
     "krea2": [("diffusion_models", CO + "Krea-2", "diffusion_models/krea2_turbo_int8_convrot.safetensors", 13.49),
               ("text_encoders", CO + "Krea-2", "text_encoders/qwen3vl_4b_fp8_scaled.safetensors", 5.24),
               ("vae", CO + "Krea-2", "vae/qwen_image_vae.safetensors", .25)],
@@ -81,6 +86,8 @@ def flux3(p):
     L, A, S, N = base(p, 16)
     g = carrega("flux3", "flux3")
     g["pos"] = no("CLIPTextEncode", text=p["texto"], clip=["c", 0])
+    if p.get("lora"):
+        g["l"] = no("LoraLoaderModelOnly", lora_name=p["lora"], strength_model=p.get("forca", 1.0), model=["m", 0])
     pos, neg, lat = ["pos", 0], ["neg", 0], ["lat", 0]
     g["lat"] = no("EmptyFlux2LatentImage", width=L, height=A, batch_size=1)
     g["neg"] = no("ConditioningZeroOut", conditioning=["pos", 0])
@@ -90,9 +97,16 @@ def flux3(p):
             g[f"img{i}"] = no("LoadImage", image=r)
             g["ref"]["inputs"][f"images.image{i}"] = [f"img{i}", 0]
         pos, neg = ["ref", 0], ["ref", 1]
-    g["k"] = no("KSampler", seed=S, steps=N, cfg=1, sampler_name="euler", scheduler="simple", denoise=1, model=["m", 0],
+    g["k"] = no("KSampler", seed=S, steps=N, cfg=1, sampler_name="euler", scheduler="simple", denoise=1, model=["l" if p.get("lora") else "m", 0],
                 positive=pos, negative=neg, latent_image=lat)
     return fecha(g, p, ["k", 0])
+
+
+def treina_flux3(p):
+    """p["conjunto"] = [{"img": nome, "legenda": texto}]. Campos: passos, lado (512 ou 768), rank, taxa, pontos (salva no meio), minutos (teto)"""
+    r = {k: p[k] for k in ("conjunto", "passos", "lado", "rank", "taxa", "semente", "pontos", "minutos", "aquece", "sonda") if k in p}
+    return {"s": no("DedaloTreina", modelo=nome("treina_flux3", 0), texto=nome("treina_flux3", 1), vae=nome("treina_flux3", 2),
+                    receita=json.dumps(r, ensure_ascii=False), filename_prefix=p["id"])}
 
 
 def krea2(p):
@@ -290,4 +304,4 @@ def hd(p):
     return g
 
 
-RECEITAS = {f.__name__: f for f in (flux3, krea2, zimage, moss, ming, ampliar, wan, wan_t, wan_a, wan_b, rapido, hd)}
+RECEITAS = {f.__name__: f for f in (flux3, treina_flux3, krea2, zimage, moss, ming, ampliar, wan, wan_t, wan_a, wan_b, rapido, hd)}
