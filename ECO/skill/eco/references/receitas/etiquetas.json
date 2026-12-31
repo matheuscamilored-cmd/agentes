@@ -14,6 +14,7 @@
     "grito":     {"elevenlabs": "[shouts]",    "voxcpm2": "(shouting)",          "qwen3": "shouting",            "chatterbox": "exaggeration=1.0", "kokoro": "sem"},
     "pigarro":   {"elevenlabs": "[clears throat]", "voxcpm2": "sem",             "qwen3": "sem",                 "chatterbox": "sem", "kokoro": "sem"}
   },
+  "_atuacao": "Etiqueta sozinha não é atuação (ECO v1.3, 9.2). No VoxCPM2 a direção na própria fala já trocou palavra (31/12/2026): prefira a fala-guia atuada e continue dela. [sussurro] no Chatterbox só baixa a intensidade: meça com kit/atuacao.py.",
   "pausa": {"_sobre": "[pausa 0.6] = silêncio de 0,6 s. Nunca vai para o motor: o kit corta a frase ali e põe o silêncio na junção (funciona em todos).", "max_s": 3.0},
   "teto_por_frase": {"_sobre": "No máximo 2 etiquetas de emoção por frase (mais que isso o motor mistura). Regra da casa, tirada das dicas do ElevenLabs v3/v4 e do VoxCPM2 (1 a 3 tomadas)."}
 }

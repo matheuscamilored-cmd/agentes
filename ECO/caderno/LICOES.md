@@ -36,3 +36,11 @@ Segunda e terceira rodadas: três vozes novas no Kaggle e no PC, 30/12/2026 (ECO
 - 30/12/2026 · VoxCPM2 · narrador do terror · o Matheus trocou o Silas (amostra do Qwen) pelo "homem vilão" criado no VoxCPM2 · voz de personagem nasce no VoxCPM2; o Silas fica na biblioteca.
 - 30/12/2026 · Chatterbox no PC · blocos de ideia · escolher tomada sem conferir as palavras pegou 1 de 9 blocos com palavra comida · conferir as palavras em toda tomada, também no PC, e medir o sotaque da fala já montada.
 - 30/12/2026 · faster-whisper no Python 3.14 do PC · o PyAV novo quebra a leitura do arquivo ("metadata_errors") · entregar o áudio já em 16 kHz (`onda16k`).
+
+Quarta rodada: as vozes novas de um episódio de terror, 31/12/2026 (ECO v1.3, relato e áudios do projeto "Imagens e videos").
+
+- 31/12/2026 · VoxCPM2 · p-sussurro · voz criada com o nome e a descrição de sussurro -> corda vocal em 0,75, "parece alguém falando normal" · medir a referência com `atuacao.py` antes de usar; fala-guia sussurrada de verdade.
+- 31/12/2026 · VoxCPM2 · f1-suspense · direção entre parênteses na própria fala -> "Achei" virou "Aqui" · direção só na fala-guia, e as falas em continuação dela: lenta, grave, sem trocar palavra, aprovada pelo Matheus.
+- 31/12/2026 · VoxCPM2 · grito · referência de fala calma -> não grita · gerar pela direção, sem referência (tom 16 semitons acima da amostra calma; antes, 8).
+- 31/12/2026 · leitor do Edge · mulher, moça e irmã na mesma voz, com distorção no grito e no sussurro -> ninguém sabe quem fala, naturalidade de 3,8 para 1,3 · uma voz por personagem e nenhum filtro para fazer emoção.
+- 31/12/2026 · Chatterbox · narração de saúde · 4,4 a 4,8 sílabas por segundo -> "puxada, arrastada e robótica" · as aprovadas ficaram em 5,6 e 6,8.

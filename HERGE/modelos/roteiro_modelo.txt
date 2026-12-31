@@ -15,6 +15,9 @@
 # # votacao: sim
 # # voto_anterior: o que venceu no episódio anterior
 # # proximo: amanhã 18h
+# Atuação (HERGÉ 8.31, v1.20), em cima de cada fala: quem, com quem e a que distância | o que quer que o outro faça |
+# o que sente e o que esconde | palavra que pesa, onde sobe e cai | ritmo e pausa | sussurro, baixo, normal, projetado ou grito
+# atuacao: narrador, perto, como quem mostra um segredo | fazer você chegar o olho | curiosidade, segurando o riso | peso em "listras", que cai | devagar até "perto", respiro antes de "vai ver" | baixo
 Se você olhar de perto uma peça impressa, vai ver listras.
 Parece defeito, mas cada listra é uma camada.
 Então o bico desenhou uma por uma. Da próxima vez, lembra:

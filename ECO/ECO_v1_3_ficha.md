@@ -1,3 +1,34 @@
+# ECO v1.3 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.3 (2026-12-31).** É a ficha da v1.2 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.2 para a v1.3 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026, ouvindo as vozes novas de um episódio de terror: *"não parece alguém sussurrando (...) parece alguém falando normal. Não tem nenhuma tensão na voz dela. E coloca isso nos nossos agentes, tá? As vozes precisam demonstrar a [tensão] do momento. A principal ferramenta que o telespectador tem para poder entender o que está acontecendo é a narração. (...) elas têm que transpassar as emoções, elas têm que atuar por tudo, entendeu? Elas têm que ser a coisa mais poderosa do vídeo."* E, um minuto depois: *"de agora em diante eu quero que você coloque entonação, coloque ritmo e coloque o sentimento da pessoa na voz. A intenção também."* (o ditado escreveu "atenção"; li "tensão".)
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.3 e a nota de 31/12/2026. |
+| 1, 4, 6 | A atuação é de toda fala; inegociável 9; a folha e a fala-guia no ciclo. |
+| 9.2 (nova) | A voz atua: folha de seis campos, fala-guia, leituras diferentes, medida, arco do vídeo, ouvir na cena. |
+| 17, 17.1 | Medida de atuação e três falhas. |
+| 20, 24, 25, 28, 31 | Kit, entrega, auto-revisão, atalho e referências. |
+| `kit/atuacao.py` (novo) | Sussurro de verdade, tom, melodia, volume e ritmo. |
+| `kit/eco.py` | Anotação `#` nunca vai para a voz; `atuacoes` no plano; aviso no `[sussurro]`. 157 conferências. |
+| `modelos/pedido_de_voz.md`, `receitas/etiquetas.json`, `kit/LEIA-ME.md`, `caderno/LICOES.md`, `ECO_v1_3_bateria.md` | Acompanham. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.2 para a v1.3: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_3.md` (66472 bytes, 575 linhas, SHA-256 `bf3a582487753f32`), feita a partir de `ECO/ECO_v1_2.md` (57409 bytes, SHA-256 `09b58a07751520c7`); nada apagado.
+
+**Prova.** `atuacao.py --testar` e `eco.py --testar` com 0 falhas. Medido em 31/12/2026: 16 sussurros de gente (banco CC0): 13 até 0,25, máximo 0,41; 33 áudios gerados: 32 com 0,45 ou mais, um grito com 0,38; a fala reprovada, 0,75. A fala-guia foi provada em outra conversa do projeto "Imagens e videos" (a voz da mulher, escolhida pelo Matheus). `conferir_perda.py`: só a linha da versão e a linha de fim saíram.
+
+**Pontos em aberto.** (1) Nenhuma receita de sussurro foi aprovada de ouvido ainda. (2) O medidor não diz se a emoção convence. (3) Os pisos saíram de poucos áudios; sussurro com um pouco de voz fica na faixa de dúvida.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.2 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.2 (2026-12-30).** É a ficha da v1.1 inteira, com a tabela de ferramentas atualizada, mais esta seção do topo.

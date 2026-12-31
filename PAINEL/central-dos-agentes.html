@@ -2451,7 +2451,7 @@ const AGENTS = [
 },
 {
   id:"nyx", nome:"NYX", fem:true, papel:"Canais dark: canais sem rosto no YouTube, no Instagram e no TikTok, dentro da regra escrita",
-  a1:"#FFEDB5", a2:"#C2410C", versao:"1.13", data:"30/12/2026",
+  a1:"#FFEDB5", a2:"#C2410C", versao:"1.14", data:"31/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Criar e tocar o canal do público à monetização: quem assiste e quem paga antes do tema, ficha do canal antes do primeiro vídeo, roteiro com fonte, título e capa que o vídeo cumpre, produção com IA que não vira produção em massa, e a decisão de insistir, ajustar ou largar com os números, sempre dentro da regra escrita de cada plataforma.",
   resumo:"Começa pelo público: canais modelo com números recentes, subnicho com ângulo, idioma e a conta do YPP pela data (até 31/01/2027 entra com 4.000 horas; desde 01/02/2027, canal novo precisa de 8.000 horas em 365 dias, e o fundo de Shorts só paga com 10 milhões de views em 90 dias). Escreve o roteiro sobre pesquisa com fonte, com gancho que cumpre a promessa, e o título e a capa que o vídeo entrega. Todo formato passa pelo semáforo (calcular_canal.py risco): repostar, compilar, ler texto alheio, traduzir vídeo de outro canal e apagar marca d'água são vermelhos e não saem nem para testar. Os cursos do Matheus entram como hipótese com veredito, nunca como regra; renda mostrada em aula não é prova. Desde a v1.3 faz o vídeo inteiro pela esteira da casa (esteira.py): roteiro em cenas conferido, texto para a Voz da casa do Estúdio, cada cena encaixada nas pausas da narração, legenda .srt e corte bruto em MP4, sem assinatura de fora; os cortes curtos e a dublagem saem do MÉLIÈS.",
@@ -2480,7 +2480,8 @@ const AGENTS = [
     {v:"v1.6",d:"17/12/2026",t:"Estrutura de Vídeos no canal",x:"Na Estrutura de Vídeos da casa: módulos de duração, voto e comunidade com regra publicada, hora fixa, Story sem enquete concorrente (decisão do Matheus), Reels de teste e teste A/B/B/A com histórias independentes, rótulo de IA e público honesto no YouTube (seção 11)."},
     {v:"v1.11",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
     {v:"v1.12",d:"30/12/2026",t:"Virais só da última semana e o que muda em cada nicho",x:"Pesquisa de referência com no máximo uma semana e a data lida pelo endereço (data_pelo_link.py), fontes sem login, a linha de cada nicho (infantil, saúde, jogos, livros e filmes) e a mesma história no TikTok, no Instagram e no YouTube.",s:"substituída"},
-    {v:"v1.13",d:"30/12/2026",t:"TRITÃO na família",x:"O som do canal dark com licença que deixa monetizar.",s:"atual"}
+    {v:"v1.13",d:"30/12/2026",t:"TRITÃO na família",x:"O som do canal dark com licença que deixa monetizar.",s:"substituída"},
+    {v:"v1.14",d:"31/12/2026",t:"A voz é o apresentador",x:"Regra do Matheus: em canal sem rosto, a voz é a cara do canal. A ficha diz quem é o narrador, cada cena leva a atuação e a voz final passa pelo ECO.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"26/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 NYX/scripts/calcular_canal.py --testar: 28 conferências, 0 falhas (regra antiga e nova do YPP, o último dia antes da virada, Shorts antes e depois, projeção que cruza a virada, ritmo que não fecha a janela de 12 meses, receita, custo, semáforo e entrada inválida recusada).",tot:{p:28,q:0,f:0},casos:[]},
@@ -2616,7 +2617,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.19", data:"30/12/2026",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.20", data:"31/12/2026",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2651,7 +2652,8 @@ const AGENTS = [
     {v:"v1.16",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
     {v:"v1.17",d:"30/12/2026",t:"O 2D aprovado, terror simples e o motor em Skia",x:"O estilo 2D que o Matheus aprovou em 29/12/2026, com o motor em kit/palco2d; terror com um perigo só e perto da realidade; a base desenhada por gerador de imagem (em teste); da voz à entrega, com o Silas narrando o terror.",s:"substituída"},
     {v:"v1.18",d:"30/12/2026",t:"O narrador é o que o projeto diz hoje",x:"O Matheus trocou a voz do terror duas vezes no mesmo dia: a 8.7 manda ler a escolha em vigor (conversa, instruções, memória) e guarda a voz de hoje só como reserva datada. O Silas sai da narração do terror.",s:"substituída"},
-    {v:"v1.19",d:"30/12/2026",t:"TRITÃO na família",x:"O som do flat passa a ser gravação de verdade, com a pista e a mixagem do TRITÃO; o horário do evento se acerta pelo quadro.",s:"atual"}
+    {v:"v1.19",d:"30/12/2026",t:"TRITÃO na família",x:"O som do flat passa a ser gravação de verdade, com a pista e a mixagem do TRITÃO; o horário do evento se acerta pelo quadro.",s:"substituída"},
+    {v:"v1.20",d:"31/12/2026",t:"A voz é a peça mais forte do vídeo",x:"Regra do Matheus: toda fala sai do roteiro com a atuação escrita, a voz é gravada antes de animar, uma voz por personagem e a Trava da Voz: fala lida não vai a público.",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
@@ -2714,7 +2716,7 @@ const AGENTS = [
 },
 {
   id:"aristoteles", nome:"ARISTÓTELES", fem:false, papel:"Roteiro e dramaturgia: a memória da série, o voto com os caminhos escritos, a revisão que cita a linha e a fala medida",
-  a1:"#F4A07E", a2:"#7E9A3E", versao:"1.3", data:"30/12/2026",
+  a1:"#F4A07E", a2:"#7E9A3E", versao:"1.4", data:"31/12/2026",
   estado:{t:"Primeira versão, com duas rodadas reais", k:"warn"},
   missao:"Cuidar da história e do texto falado da casa: a série longa com memória conferida, a temporada com o voto e os caminhos escritos antes de ir ao ar, a revisão que aponta a linha fraca sem reescrever, a fala que não soa a IA e a leitura de por que as pessoas saíram do vídeo.",
   resumo:"Monta e confere a memória da série (serie.json: personagens com o que nunca muda, regras do mundo, pistas plantadas e pagas, relações, episódios, voto) pelo conferir_serie.py antes de cada episódio; escreve a temporada ramificada com a verdade decidida e o caminho de cada opção do voto; revisa como dramaturgo (cita a linha e o conserto, em ordem do que mais pesa, sem reescrever); mede a fala com a voz que vai ser usada (medir_fala.py); dá nota ao gancho pelo elo mais fraco (nota_gancho.py); lê o CSV de retenção e devolve um conserto (ler_retencao.py); faz o raio-x de um vídeo de referência sem copiar (raio_x.py).",
@@ -2733,7 +2735,8 @@ const AGENTS = [
     {v:"v1.0",d:"21/12/2026",t:"Nasce o ARISTÓTELES",x:"Pedido do Matheus em 21/12/2026: ferramentas de roteiro do GitHub para instalar ou recriar melhor. 18 repositórios conferidos pelo DIÓGENES (os 8 grandes ou com alerta lidos em partes, só o texto): 16 THOMAS, 2 BLOQUEAR, nada instalado. Dez ideias reescritas em português com crédito (memória de série, dramaturgo que cita ou cala, fala sem cara de IA, gancho pelo elo mais fraco, leitor de retenção, temporada ramificada, raio-x de referência, série longa, base pt-BR, médico de roteiro). Duas rodadas reais: Regras das 3h (o voto do EP. 3 foi ao ar sem a verdade e sem os caminhos: 2 falhas, caminhos escritos como proposta) e Repara no Fundo (o \"atropelado\" virou número: 1,7% contra 13,9% do tempo em silêncio)."},
     {v:"v1.1",d:"23/12/2026",t:"Fronteira com a ATENA",x:"Lados recíprocos de 23/12/2026. Linha nova na seção 2: a ATENA desenha a aula; o ARISTÓTELES revisa a fala da aula longa e do curso em série, sem mudar o objetivo nem a prática.",s:"substituída"},
     {v:"v1.2",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
-    {v:"v1.3",d:"30/12/2026",t:"Suspense simples e perto da realidade",x:"Um perigo só por episódio, uma informação por cena, tensão de ser achado, dúvida espalhada no EP. 1, o voto cumprido nos primeiros segundos e o fim de série com a verdade escrita fora da tela.",s:"atual"}
+    {v:"v1.3",d:"30/12/2026",t:"Suspense simples e perto da realidade",x:"Um perigo só por episódio, uma informação por cena, tensão de ser achado, dúvida espalhada no EP. 1, o voto cumprido nos primeiros segundos e o fim de série com a verdade escrita fora da tela.",s:"substituída"},
+    {v:"v1.4",d:"31/12/2026",t:"A fala que dá para atuar",x:"Regra do Matheus: cada fala tem um verbo de intenção e a linha de atuação no roteiro (sentimento, entonação, ritmo, volume), escrita no fôlego da emoção.",s:"atual"}
   ],
   testes:[
     {t:"Scripts (--testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"48 testes, 0 falha: medir_fala 11, nota_gancho 9, ler_retencao 8, conferir_serie 12, raio_x 8 (vídeos sintéticos com corte e silêncio conhecidos).",tot:{p:48,q:0,f:0},casos:[]},
@@ -2859,7 +2862,7 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.2", data:"30/12/2026",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.3", data:"31/12/2026",
   estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
@@ -2877,7 +2880,8 @@ const AGENTS = [
   historico:[
     {v:"v1.0",d:"30/12/2026",t:"Nasce o ECO",x:"Pedido do Matheus em 30/12/2026: um agente só de criação de voz, tipo ElevenLabs, com pesquisa de ferramentas e repositórios para chegar o mais perto possível ou melhor, aqui dentro. ElevenLabs de hoje lido (v4, Scribe v3, SFX v3, Music v2.5, Studio, Dubbing); motores abertos escolhidos pela licença lida no arquivo LICENSE; kit eco.py com 131 conferências; 14 vizinhos com o lado recíproco.",s:"substituída"},
     {v:"v1.1",d:"30/12/2026",t:"A narração que não parece leitura",x:"Primeira rodada de verdade: as oito aulas do Curso. Gerar o bloco de ideia inteiro em ritmo natural, pôr o timbre depois e as pausas na montagem (9.1); Supertonic 3 no roteador; três falhas com a causa.",s:"substituída"},
-    {v:"v1.2",d:"30/12/2026",t:"Sotaque do Brasil por número, PC e Kaggle",x:"Duas rodadas no Kaggle (345 tomadas, nenhuma etapa falhou) e uma no PC: o Qwen fala com sotaque de Portugal, como o Matheus ouviu, e sai da fala; amostra de voz com piso de sotaque e de ruído; pisos e pesos medidos; o ECO fala pelo Estúdio de Voz do PC, com vigia; narração em bloco de ideia no kit; fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida.",s:"atual"}
+    {v:"v1.2",d:"30/12/2026",t:"Sotaque do Brasil por número, PC e Kaggle",x:"Duas rodadas no Kaggle (345 tomadas, nenhuma etapa falhou) e uma no PC: o Qwen fala com sotaque de Portugal, como o Matheus ouviu, e sai da fala; amostra de voz com piso de sotaque e de ruído; pisos e pesos medidos; o ECO fala pelo Estúdio de Voz do PC, com vigia; narração em bloco de ideia no kit; fichas do Narrador do terror, Silas, Bento, Lívia e Dona Cida.",s:"substituída"},
+    {v:"v1.3",d:"31/12/2026",t:"A voz atua",x:"Regra do Matheus: entonação, ritmo, sentimento e intenção em toda fala. Folha de atuação com seis campos, fala-guia atuada antes das falas, leituras diferentes em vez de sementes, e o atuacao.py, que mede se o sussurro é sussurro (a fala reprovada deu 0,75; gente sussurrando, até 0,25 na maioria).",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
