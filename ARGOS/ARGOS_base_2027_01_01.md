@@ -1,4 +1,8 @@
-# ARGOS · Base viva de 30/12/2026
+# ARGOS · Base viva de 01/01/2027
+
+**Base de 01/01/2027 (ARGOS v1.19, a partir da `ARGOS_base_2026_12_30.md` inteira).** Entrou o que o painel mostrou em 31/12/2026 e 01/01/2027: A3.15 a A3.19 (Oferta Relâmpago da Loja e cupom) e D24 a D28. `D17` corrigido por D24 só no que diz da Rig. **Não houve pesquisa nova na web:** as outras datas de conferência continuam as de antes, e a parte G (boletim) ganhou um aviso.
+
+Título da base anterior: ARGOS · Base viva de 30/12/2026
 
 **Base de 30/12/2026 (ARGOS v1.17, a partir da `ARGOS_base_2026_10_30.md` inteira).** Traz o que o projeto das lojas viu **no painel, no extrato e nos relatórios** entre 03/11 e 30/12/2026: A2.48 a A2.53 (Assistente de Ads, custo real, mínimos do painel), A1.31 (a taxa de 5% da AGELUX tem nome) e D17 a D23 (as lojas). `SUBSTITUÍDO`: D8 e D9 (por D17). **Não houve pesquisa nova na web nesta data:** os itens de plataforma continuam com a data de conferência de antes, e os que passaram da data de reconferir contam como vencidos na abertura (seção 7.1 do prompt), como as tendências (B5, 19/12/2026). O texto abaixo é o da base anterior, inteiro.
 
@@ -156,6 +160,11 @@ Base de conhecimento datada do ARGOS (prompt `ARGOS_v1_1.md`, seções 7 e 29). 
 | A3.12 | **Melhor Oferta (A3.6), Otimizador de IA e Produto Padronizado Shopee continuam sem regra pública** na busca de 20/10/2026. Única pista: a Shopee da Malásia lançou o "Product AI Optimiser", que melhora o anúncio a partir dos dados estruturados do produto; pode ser a mesma ferramenta do menu brasileiro, não confirmado. **Leilão:** nada achado com esse nome na Central de Marketing do Brasil. **Combo e cupom:** nada novo além de A3.1, A3.3 e A3.7 a A3.9 | bigseller.pro (Malásia); busca de 20/10/2026 | busca (trecho) `[CONFERIR no painel]` | 20/10/2026 | na próxima completa |
 | A3.13 | **Cashback e Moedas:** o cashback que o comprador vê em outubro de 2026 (cupons de 25% a 60% com teto de R$ 10 a R$ 20, muitas vezes só em lojas oficiais) é da Shopee, pago em Moedas; as Moedas usadas no checkout só voltam ao comprador se o **vendedor** cancelar (devolução ou cancelamento pelo comprador não devolve). Nas Filipinas existe programa de cupom de cashback pago pela Shopee ao vendedor participante, com selo no produto; no Brasil o equivalente mais próximo é o Cupom Inteligente do GMV Max (A2.8) | shopee.com.br/blog/moedas-shopee; Pelando (posts de ago a out/2026); Duoke (Filipinas); busca de 20/10/2026 | oficial (blog da Shopee, só as Moedas) + busca (trecho) | 20/10/2026 | 18/01/2027 |
 | A3.14 | **Campanhas de data dupla em 2026** (guia de setembro de 2026): entrar exige inscrever os produtos no prazo, desconto real sobre um preço de referência estável (a Shopee compara com o histórico do anúncio) e a margem calculada já descontando comissão, taxa fixa, cupom e Ads. Confirma A3.4 e a conta da seção 9 do prompt; não traz prazo de inscrição | GoSmarter (`?p=14672`, set/2026); busca de 20/10/2026 | busca (trecho) | 20/10/2026 | 12/12/2026 |
+| A3.15 | **Oferta Relâmpago da Loja, painel:** até 20 produtos por oferta; abre cerca de 10 dias à frente; não abre para o mesmo dia; data e estoque não se editam depois de criada | Painel de quatro lojas | painel | 31/12/2026 | 31/03/2027 |
+| A3.16 | **"Duplicar" traz todos os produtos desligados** e com estoque cheio; confirmar assim cria oferta com 0 produtos | Painel; duas ofertas vazias criadas em 30/12/2026 | painel | 31/12/2026 | 31/03/2027 |
+| A3.17 | **A mesma lista de produtos entrou todos os dias seguidos** sem bloqueio; o intervalo de 2 dias que o guia cita não apareceu na Oferta da Loja | Ofertas de 01 a 07/01/2027 aceitas em quatro lojas | painel | 31/12/2026 | 31/03/2027 |
+| A3.18 | **Cupom da loja de R$ 1:** aceito com mínimo de R$ 5, todos os produtos, 200.000 usos e 3 meses de validade (31/12/2026 a 30/03/2027) | Painel de quatro lojas | painel | 31/12/2026 | 15/03/2027 |
+| A3.19 | **API oficial (v2):** existem chamadas de Oferta Relâmpago da Loja, cupom, desconto e produto. Pede conta de desenvolvedor empresa (CNPJ), app próprio, autorização de cada loja (até 365 dias) e troca da chave a cada 180 dias | Documentação e SDK público, lidos em 31/12/2026; **não testado em loja real** | busca `[CONFERIR na primeira simulação]` | 31/12/2026 | 31/03/2027 |
 
 ### A4. Reputação, penalidades e selo
 
@@ -436,6 +445,11 @@ Endereço: `https://ads.shopee.com.br/learn/faq/<seção>/<artigo>`. Nenhum traz
 | D21 | Contini | Loja nova: 4 anúncios em lance automático com orçamento **ilimitado** gastaram R$ 256 para ROAS **2,3**; passaram para meta 7,8 em 18/12. Conta "Precisa Melhorar": envio atrasado 100%, preparação 2,67 dias, resposta 25%. Loja nova não começa em orçamento ilimitado | Painel | 18/12/2026 |
 | D22 | Shopee (AGELUX, Escudeiro e Hygge) | **Devoluções abertas em novembro/2026:** 149, 56 por culpa da loja (cor 15, faltou peça 12, trocado 8, quebra 5, parafuso 3); tamanho é o maior motivo geral (51). Atraso: 47 pedidos com prazo em 01/12, a segunda onda da Black Friday | Retornos e lista de pedidos | 08/12/2026 |
 | D23 | Shopee (três lojas) | **Pedidos válidos por dia em novembro/2026:** AGELUX 44,5; Escudeiro 43,7; Hygge 3,4 | Lista de pedidos | 08/12/2026 |
+| D24 | Hygge | **"Rig" na voz é a Hygge** (`hygge_ilumini`): os pedidos do arquivo chamado "rig" de novembro batem no centavo com o painel da Hygge. Corrige D17 | Lista de pedidos e painel | 31/12/2026 |
+| D25 | Hygge | **Loja nova vive do Ads:** de 01 a 05/12/2026, com o crédito do Ads zerado, as vendas caíram para cerca de R$ 15 por dia; com Ads de volta, perto de R$ 380 por dia. Em 18/12 a meta subiu de 6,9 para 7,8 e o gasto e a venda caíram depois; causa provável, junto com o fim do Natal `[ESTIMATIVA]`. ROAS do mês 3,75 | Dados Gerais do Ads e painel | 31/12/2026 |
+| D26 | AGELUX | **Oferta Relâmpago em dezembro/2026:** 387 pedidos de 01 a 30/12, mas só 13 de 24 a 30/12, queda bem maior que a da loja. A oferta de 31/12 estava vazia (A3.16) | Painel de Marketing | 31/12/2026 |
+| D27 | Escudeiro 3D | **Oferta Relâmpago em dezembro/2026:** 967 pedidos de 01 a 30/12, 76 de 24 a 30/12, com oferta todos os dias | Painel de Marketing | 31/12/2026 |
+| D28 | Todas | **Estado em 01/01/2027:** ofertas de 01 a 07/01 criadas nas quatro lojas; a partir de 08/01 falta criar. Cupom de R$ 1 no ar até 30/03/2027. Contini com 13 anúncios ativos e zero violação | Painéis | 01/01/2027 |
 
 **Pedir na próxima conversa:** custo real por anúncio (a Central usa 25% do preço como estimativa), o regime de imposto de cada loja (Simples ou não, A8.2), se as lojas usam Full ou frete por API (A5.2), e os números de Agelux Iluminação, Escudero 3D e Capsuli.
 
@@ -472,6 +486,7 @@ Endereço: `https://ads.shopee.com.br/learn/faq/<seção>/<artigo>`. Nenhum traz
 | 24/10/2026 | Conferência de fatos com rede (DÉDALO, grupo SHOPEE) | 36 chamadas no total, divididas com a base do MIDAS (27 leituras: 13 com texto, 4 só com esqueleto ou menu, 10 recusadas pelo limite de leituras por hora; 9 buscas) | A8.7 virou SUBSTITUÍDO por A8.8 (Lei 15.502/2026, lida no Planalto); entraram A1.19, A2.46, A7.12, A8.8 e D12; A1.9, A1.13, A1.16, A2.23 e A2.36 reescritos com a conferência (Full+ com os 40% oficiais e a validade até dez/2026; R$ 4,50 com duas matérias lidas e nenhuma página oficial; crédito comprado: as duas páginas oficiais lidas e ainda divergentes). Vencidos: 1 (A4.6). Parte G: base, data, Full+, importados e fonte da tarifa | DÉDALO (revisão de 24/10/2026) |
 | 30/10/2026 | Taxas da Shopee a fundo (pedido do Matheus, ARGOS v1.8) | 11 páginas oficiais abertas pelo Edge do computador do Matheus (mais 1 vazia), 5 imagens de tabela, 2 fontes de fora para conferir, 15 extratos de pedido mandados pelo Matheus e a planilha "Custo 3d" pelo Google Drive | **R$ 4,50 oficial** (A1.13 e A1.20); divisão 18,6% + 1,4% e base depois do cupom da loja (A1.21); limite de R$ 9 (A1.22, A1.5 substituído); tarifa por unidade (A1.23); cupom da Shopee devolvido (A1.24); **5% de serviço adicional só na Decoração** (A1.25); CPF (A1.26); Pix (A1.27); Central v1.51.0 ainda com R$ 4 (A1.28, A1.15 substituído); não confirmados (A1.29); pagamento (A1.30); A2.47, A5.14 a A5.17, A7.13, D13 a D16. Vencidos: 1 (A4.6). Parte G: tarifa oficial, item da Decoração, pedido novo ao Thomas, meta do 12.12. Saídas: `Calculadora_Taxas_Shopee_v1_0.xlsx` e `Calculadora_Preco_Shopee_v1_0.html` | ARGOS v1.8 (sessão do DÉDALO) |
 | 30/12/2026 | O que o projeto das lojas viu no painel (ARGOS v1.17) | 0 buscas; painel, extrato do Ads e relatórios de 03/11 a 30/12/2026 | Entraram A1.31, A2.48 a A2.53 e D17 a D23; D8 e D9 substituídos por D17; na parte G saíram os avisos com data vencida e entrou o do Assistente de Ads | ARGOS v1.17 |
+| 01/01/2027 | Ofertas, cupons e loja Hygge (ARGOS v1.19) | 0 buscas; painéis das quatro lojas em 31/12/2026 e 01/01/2027 | Entraram A3.15 a A3.19 e D24 a D28; D17 corrigido por D24 (Rig = Hygge); boletim com o aviso da oferta vazia | ARGOS v1.19 |
 
 ---
 
@@ -482,9 +497,20 @@ Lido pela tela pedida em `ARGOS_v1_1_pedido_central.md` (o de número maior na p
 <!-- boletim-central:inicio -->
 ```json
 {
-  "base": "2026-12-30",
-  "gerado_em": "2026-12-30T18:00:00-03:00",
+  "base": "2027-01-01",
+  "gerado_em": "2027-01-01T15:00:00-03:00",
   "itens": [
+    {
+      "nivel": "critico",
+      "titulo": "Oferta Relâmpago duplicada nasce vazia",
+      "texto": "Ao duplicar uma Oferta Relâmpago da Loja, os produtos vêm desligados. Se confirmar assim, a oferta entra no ar com 0 produtos.",
+      "acao": "Habilitar os produtos antes de confirmar e conferir na lista se aparece Habilitar 20. Renovar toda semana, porque a Shopee abre cerca de 10 dias à frente.",
+      "fonte": "Painel da Oferta Relâmpago da Loja (31/12/2026)",
+      "url": "https://seller.shopee.com.br/portal/marketing/shop-flash-sale/list?type=0",
+      "data_fonte": "2026-12-31",
+      "reconferir_ate": "2027-03-31",
+      "lojas": []
+    },
     {
       "nivel": "critico",
       "titulo": "O Assistente de Ads muda a meta sozinho",
