@@ -1,9 +1,11 @@
 """limpa.py: deixa a voz com som de estúdio (ECO, seção 15; regra do som limpo do Matheus, 01/01/2027).
 Tira (1) o chiado que o gerador deixa ATRÁS da vogal e no fim das palavras, (2) os estalinhos, (3) o S que espirra mais alto que a vogal.
-Não muda melodia, ritmo nem duração. Medido, ainda NÃO aprovado de ouvido. Não use em sussurro: o ar é a voz, e a ferramenta para.
+Não muda melodia, ritmo nem duração. USO CERTO (aprovado pelo Matheus em 01/01/2027): limpar a AMOSTRA uma vez e gravar a partir dela; a fala nasce
+limpa e sai sem filtro. Filtrar a fala pronta é reserva. Em sussurro o ar é a voz: sem --sussurro a ferramenta para.
 
   python3 limpa.py medir fala.wav [outra.wav ...]     só mede
   python3 limpa.py fala.wav fala_limpa.wav            mede, limpa e mede de novo (a original fica)
+  python3 limpa.py sussurro.wav saida.wav --sussurro  tira só estalo, grave e agudo extremos
   python3 limpa.py --testar
 
 Precisa de numpy, scipy e soundfile. Uma fala por vez, antes de mixar.
@@ -24,7 +26,8 @@ def estalos(y,sr,conserta=True):
         for k in g:
             p,q=max(k[0]-40,0),min(k[-1]+40,len(y)); d=np.clip(r[max(p-480,0)]/(np.abs(hi[p:q]).max()+1e-9)*2.2,0,1); w=1-(1-d)*np.hanning(q-p+2)[1:-1]**.5; o[p:q]=lo[p:q]+hi[p:q]*w
     return o,len(g)
-def limpa(y,sr=48000,alvo=ALVO,esse=ESSE):
+def limpa(y,sr=48000,alvo=ALVO,esse=ESSE,ar=False):
+    if ar: alvo=[99]*5; esse=99                             # sussurro: o ar é a voz
     for _ in range(3):
         y,n=estalos(y,sr)
         if n==0: break
@@ -34,7 +37,7 @@ def limpa(y,sr=48000,alvo=ALVO,esse=ESSE):
     resto=(1-voz)*_sig((pk-26-ag)/1.8)                       # cauda de chiado: nem vogal nem S
     s=np.clip(1-voz-resto,0,1); k=int(.018/dt)|1; gs=[]
     for (a,b),T in zip(FX,alvo):
-        x=F(a,b); g=voz*np.minimum(0,T-(x-lo))+resto*np.clip(T+lo-x,-28,-14)+s*np.clip(vog+esse-ag,-18,0); gs.append(_liso(g,k))
+        x=F(a,b); g=voz*np.minimum(0,T-(x-lo))+resto*(0 if ar else np.clip(T+lo-x,-28,-14))+s*np.clip(vog+esse-ag,-18,0); gs.append(_liso(g,k))
     lf=np.log(np.maximum(f,1)); cen=[np.log(2600)]+[np.log((a*b)**.5) for a,b in FX]; gs=np.array(gs); G=np.stack([np.interp(lf,cen,np.r_[0,gs[:,j]]) for j in range(len(t))],1)
     tot=10*np.log10(p.sum(0)); q=np.clip((np.percentile(tot,92)-40-tot)/12,0,1)*-24; G+=_liso(q,int(.05/dt)|1)
     _,o=S.istft(Z*10**(G/20),sr,nperseg=2048,noverlap=1536); o=np.pad(o[:len(y)],(0,max(0,len(y)-len(o))))
@@ -60,13 +63,14 @@ def testar():
     print(f,'falha(s)',a,b); return f
 def _le(p): y,sr=sf.read(p); return (y.mean(1) if y.ndim>1 else y),sr
 if __name__=='__main__':
-    A=[x for x in sys.argv[1:] if x!='--forcar']
+    A=[x for x in sys.argv[1:] if x not in('--forcar','--sussurro')]
     if A==['--testar']: sys.exit(1 if testar() else 0)
     if len(A)>1 and A[0]=='medir':
         for p in A[1:]: print(os.path.basename(p),medida(*_le(p)))
     elif len(A)==2:
         if os.path.abspath(A[0])==os.path.abspath(A[1]): sys.exit('a original fica: escolha outro nome para a saída')
         y,sr=_le(A[0])
-        if sussurro(y,sr) and '--forcar' not in sys.argv: sys.exit('isto é sussurro: o ar é a voz, e a limpeza tiraria a maior parte dele. Não limpei.')
-        o=limpa(y,sr); sf.write(A[1],o,sr); print(medida(y,sr),'\n->',medida(o,sr))
+        ar='--sussurro' in sys.argv
+        if not ar and '--forcar' not in sys.argv and sussurro(y,sr): sys.exit('isto é sussurro: o ar é a voz, e a limpeza normal tiraria a maior parte dele. Não limpei; use --sussurro.')
+        o=limpa(y,sr,ar=ar); sf.write(A[1],o,sr); print(medida(y,sr),'\n->',medida(o,sr))
     else: sys.exit(__doc__)

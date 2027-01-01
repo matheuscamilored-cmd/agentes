@@ -1,3 +1,27 @@
+# TRITÃO v1.6 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.6 (2027-01-01).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.5 para a v1.6 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, às 13h54, depois de ouvir a mesma fala do narrador do terror em três versões (1, com o chiado; 2, limpa por filtro; 3, gravada a partir da amostra limpa, sem filtro na fala): *"Acho que a 3 tá melhor mesmo (...) pra gente usar assim todos os que a gente fizer. Sem esse chiado, só se a gente for amador."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.6 e a nota de 01/01/2027. |
+| 9.2 | A ordem aprovada, na regra 6. |
+| 22 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.5 para a v1.6: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_6.md` (62053 bytes, 656 linhas, SHA-256 `805a90776be1fcb7`), feita a partir de `TRITAO/TRITAO_v1_5.md` (61136 bytes, SHA-256 `2e0b7736fcbf23e7`); nada apagado.
+
+**Bateria.** Segue a `TRITAO_v1_3_bateria.md`.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.5 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.5 (2027-01-01).** É a ficha da v1.4 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
