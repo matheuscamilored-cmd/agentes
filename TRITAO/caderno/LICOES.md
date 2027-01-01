@@ -54,3 +54,6 @@ Uma linha por lição: data · peça · causa -> efeito · correção. Lido no p
 - 31/12/2026 · boca · sons marcados à mão no espectro -> `HERGE/kit/boca/` acha sozinho, e a boca foi **aprovada** · 16.1.
 - 31/12/2026 · boca · "m" do fim (vem, tem, alguém) fechando os lábios -> errado no português do Brasil · só fecha o "m" que começa sílaba.
 - 01/01/2027 · mixagem · vídeo de terror pronto · fundo sujo -> "Tem um chiado por trás do áudio. Um craquelar" · som limpo vira regra (9.2, v1.4); causa em busca, o que limpar entra aqui.
+- 01/01/2027 · mixagem · o chiado do vídeo de terror · procurar na pausa -> não achava: estava por baixo das vogais, dentro da voz · medir atrás da vogal (9.2, v1.5); medido, falta o ouvido dele.
+- 01/01/2027 · efeitos · `pagerustle`, `indoor-stairway-footsteps` e `opening-old` -> fundo sujo que soava como craquelado · não usar; `evil-exhale`, só filtrado.
+- 01/01/2027 · ffmpeg · mono para estéreo com `-ac 2` -> 3 dB a menos e o limitador puxando o chiado · `pan=stereo|c0=c0|c1=c0`.
