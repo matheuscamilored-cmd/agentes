@@ -9,14 +9,14 @@
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.26 e a nota de 01/01/2027. |
-| 12.1 | Item Gancho de gameplay, em teste; a regra completa fica na NYX. |
+| 11.3 | Item Gancho de gameplay, em teste; a regra completa fica na NYX. |
 | Auto-revisão | Item 24. |
 
 **O que não entrou do relatório.** Postar todo dia como obrigação e "alto volume" como meta. Gancho de 1 a 3 s, legenda com curiosidade, série e nada de introdução longa já estavam aqui.
 
 **Conferência.** `conferir_perda.py`: só a linha da versão saiu. `reciprocidade.py`: 0 lacunas. `avaliar.py estrutura`: 0 erros.
 
-**Manifesto.** `PARKER/PARKER_v1_26.md` (214995 bytes, 1070 linhas, SHA-256 `595c9515de009af2`), feita a partir de `PARKER/PARKER_v1_25.md` (213577 bytes, SHA-256 `43617547e5dd997b`). Nenhum arquivo de versão anterior apagado.
+**Manifesto.** `PARKER/PARKER_v1_26.md` (214995 bytes, 1070 linhas, SHA-256 `719b6f1d1de22a67`), feita a partir de `PARKER/PARKER_v1_25.md` (213577 bytes, SHA-256 `43617547e5dd997b`). Nenhum arquivo de versão anterior apagado.
 
 **Estado.** Estável, não validada: a bateria não rodou de novo, e a regra nova está em teste.
 

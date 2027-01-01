@@ -62,7 +62,7 @@
 
 > **Nota de calibragem (v1.25, 2026-12-30):** pedido do Matheus: *"Revisa tudo que a gente já fez aqui, vê o que é interessante subir para os agentes e sobe para os agentes."* (30/12/2026, projeto Macaju). Na bio da MACAJU, listar os sabores da coleção de estreia foi reprovado por ele: *"Tá direcionando muito para um público só"*. Mudança: seção 9, item 4 (a bio diz a promessa larga; o que é de temporada vai para o destaque e o fixado).
 
-> **Nota de calibragem (v1.26, 2027-01-01):** O Matheus mandou o final de um relatório do Grok sobre Reels (três Reels que não vieram junto) e perguntou se havia algo para os agentes. Quase tudo já estava aqui; faltava o gancho de vídeo de jogo. Ele aprovou: *"pode acrescentar"* (01/01/2027). Mudança: (1) 12.1, item Gancho de gameplay, em teste; a regra completa fica na NYX; (2) Auto-revisão, item 24. Fica em teste até os números da página confirmarem. Nada saiu.
+> **Nota de calibragem (v1.26, 2027-01-01):** O Matheus mandou o final de um relatório do Grok sobre Reels (três Reels que não vieram junto) e perguntou se havia algo para os agentes. Quase tudo já estava aqui; faltava o gancho de vídeo de jogo. Ele aprovou: *"pode acrescentar"* (01/01/2027). Mudança: (1) 11.3, item Gancho de gameplay, em teste; a regra completa fica na NYX; (2) Auto-revisão, item 24. Fica em teste até os números da página confirmarem. Nada saiu.
 
 ---
 
