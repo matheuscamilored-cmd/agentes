@@ -1,3 +1,33 @@
+# ECO v1.5 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.5 (2026-12-31).** É a ficha da v1.4 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.4 para a v1.5 (2026-12-31), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026, às 15h49: *"Quando for usar amostra, só usa amostra de pessoas falando em português. Ou se usa amostra de pessoas falando em inglês e faz um bom tratamento para não ter sotaque."* E, em seguida: *"Anota nos agentes, tá?"*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.5 e a nota de 31/12/2026. |
+| 10.1 (nova) | Amostra de banco livre: língua conferida antes, outra língua só com tratamento provado, licença, triagem e as seis aprovadas. |
+| 17 | Piso novo: língua da amostra. |
+| 17.1 | Falha nova: parece estrangeiro com sotaque medido em 100. |
+| Conferência final | Pergunta da língua da amostra. |
+| 31 | Ficha nova e a pasta da rodada. |
+| `caderno/LICOES.md` | Três lições. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.4 para a v1.5: só a linha da versão e a do fim saiu.
+
+**Manifesto.** `ECO/ECO_v1_5.md` (73625 bytes, 613 linhas, SHA-256 `f9d6d6b3b5009483`), feita a partir de `ECO/ECO_v1_4.md` (69935 bytes, SHA-256 `1bc4b5041d9bdb67`); nada apagado.
+
+**Prova.** Língua lida pelo Whisper (tamanho `small`) nas amostras originais: 31 de 31 do banco que ficou deram português; 11 de 11 do banco cortado deram inglês (10) ou espanhol (1). Doze vozes ouvidas pelo Matheus em 31/12/2026: 6 aprovadas, 6 reprovadas.
+
+**Pontos em aberto.** (1) Não há tratamento provado para amostra em outra língua. (2) A medida de consoante errou uma das doze (deu boa, ele reprovou). (3) Os roteiros da triagem estão na pasta do projeto, ainda não no `kit/`.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.4 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.4 (2026-12-31).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
