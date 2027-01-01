@@ -1,3 +1,28 @@
+# ECO v1.6 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.6 (2027-01-01).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.5 para a v1.6 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, ouvindo um vídeo de terror pronto: *"Tem um chiado por trás do áudio. Um craquelar, uma coisa assim. É mal visto, deixa só um pouco mais limpo."* E: *"Entenda, o som desses vídeos precisa parecer real, não amador."* E: *"Tem que ser um som limpo, muito bem gravado, mas com uma voz real, não precisa ser amadora. Chiado de fundo é só para vídeo amador, só para vídeo gravado de forma amadora, não esses, tá? Adicionar isso no conhecimento dos nossos agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.6 e a nota de 01/01/2027. |
+| 4 | Inegociável 10. |
+| 15 | Som limpo em toda fala: cinco regras. |
+| 17.1, 25, 28 | Falha, auto-revisão e atalho. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.5 para a v1.6: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_6.md` (75940 bytes, 626 linhas, SHA-256 `c7983a4edf4b1318`), feita a partir de `ECO/ECO_v1_5.md` (73625 bytes, SHA-256 `f9d6d6b3b5009483`); nada apagado.
+
+**Em aberto.** A causa do chiado no vídeo que ele reprovou ainda está sendo procurada no projeto; o que limpar de verdade entra no caderno de lições, com o que ele disser ao ouvir. Nenhum piso novo de medida foi criado: os números de antes seguem.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.5 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.5 (2026-12-31).** É a ficha da v1.4 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

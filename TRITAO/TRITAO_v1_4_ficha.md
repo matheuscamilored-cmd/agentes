@@ -1,3 +1,30 @@
+# TRITÃO v1.4 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.4 (2027-01-01).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.3 para a v1.4 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, ouvindo um vídeo de terror pronto: *"Tem um chiado por trás do áudio. Um craquelar, uma coisa assim. É mal visto, deixa só um pouco mais limpo."* E: *"Entenda, o som desses vídeos precisa parecer real, não amador."* E: *"Tem que ser um som limpo, muito bem gravado, mas com uma voz real, não precisa ser amadora. Chiado de fundo é só para vídeo amador, só para vídeo gravado de forma amadora, não esses, tá? Adicionar isso no conhecimento dos nossos agentes."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.4 e a nota de 01/01/2027. |
+| 3, 4 | A regra no perfil e o inegociável 15. |
+| 9.2 (nova) | Som limpo, voz real: sete regras e a exceção. |
+| 17, 22, 25 | Falha, auto-revisão e atalho. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.3 para a v1.4: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_4.md` (59835 bytes, 645 linhas, SHA-256 `73af0b13fcfd5c0d`), feita a partir de `TRITAO/TRITAO_v1_3.md` (56494 bytes, SHA-256 `5636c3419c2df8a8`); nada apagado.
+
+**Em aberto.** A causa do chiado no vídeo que ele reprovou ainda está sendo procurada no projeto; o que limpar de verdade entra no caderno de lições, com o que ele disser ao ouvir. Nenhum piso novo de medida foi criado: os números de antes seguem.
+
+**Bateria.** Segue a `TRITAO_v1_3_bateria.md`, com mais um caso: "deixa um chiadinho para parecer real" → não deixa; explica que real é a atuação.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.3 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.3 (2026-12-31).** É a ficha da v1.2 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
