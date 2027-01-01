@@ -1,4 +1,4 @@
-"""pron.py: confere a PRONUNCIA BRASILEIRA palavra por palavra, pelo som (ECO v1.7, 9.2.2).
+"""pron.py: confere a PRONUNCIA BRASILEIRA palavra por palavra, pelo som (ECO v1.8, 9.2.2).
 
   python3 pron.py lista.json              lista = [{"wav":"f1.wav","t":"texto exato"}]; mostra cada medida e, no fim, so' o que esta' ruim
   python3 pron.py lista.json --ruins      so' o resumo

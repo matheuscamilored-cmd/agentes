@@ -1,31 +1,58 @@
+# ECO v1.8 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.8 (2027-01-01).** É a ficha da v1.7 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.7 para a v1.8 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 31/12/2026: 19h37, *"É rede, não red"*; 19h42, *"O sussurrar tá péssimo ainda (...) deixa o sussurrar perfeito"*; 19h43, *"tá pronunciando a forma errada. Pesquisa sobre pronúncia e implementa isso"*. Depois de ouvir as regravações: 20h11 e 20h12, *"ficou boa"* e *"ficou muito bom, segue aquele mesmo ritmo ali"*; 20h39, *"O melhor sussurro é o A, tá?"*. Sobre o narrador do terror, 19h45: *"Tem que usar a entonação animada em alguns momentos só (...) De modo geral, eu quero trazer a sensação de medo. Ou suspense."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.8 e a nota de 01/01/2027. |
+| 3 | O ouvido dele sobre pronúncia, ritmo e o narrador do terror. |
+| 9.2, 9.2.1 | A direção em inglês fica só para criar a guia; a ordem das receitas de sussurro. |
+| 9.2.2 (nova) | A causa do sotaque, a receita sem direção, o ritmo aprovado e o que não prova pronúncia. |
+| 9.2.3 (nova) | O sussurro A, padrão da casa. |
+| 17, 17.1, 27 | Medida, falhas e limites. |
+| 20, 25, 28, 31 | Kit, auto-revisão, atalho e referências. |
+| `kit/pronuncia/` | Nove arquivos novos e o LEIA-ME. |
+| `caderno/LICOES.md` | Quatro lições. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.7 para a v1.8: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_8.md` (87319 bytes, 700 linhas, SHA-256 `1d79d159f49d3520`), feita a partir de `ECO/ECO_v1_7.md` (78076 bytes, SHA-256 `1989ba474a438755`); nada apagado.
+
+**Prova.** O kit foi rodado aqui, na versão que está no repositório. Nas duas falas reclamadas, o `pron.py` apontou "rede" sem o chiado numa e "rede" sem a vogal final na outra; nas regravações aprovadas, nenhuma palavra ruim nas mesmas duas falas. O sussurro aprovado mediu corda 0,05 e está mais perto do de gente que a fala normal (0,55 contra 1,04). `sopro2.py`, `acaba.py`, `corta.py`, `palavras.py` e `s_limpo.py` rodaram; `pron.py --testar`, `atuacao.py --testar` e `eco.py --testar` sem falha.
+
+**Pontos em aberto.** (1) "Roblox" no narrador jovem continua em teste. (2) A receita foi ouvida por ele em uma voz inteira (a narradora) e em trechos do narrador jovem e do narrador do terror. (3) O sussurro A foi ouvido em uma voz. (4) Os pisos do `pron.py` saíram de duas vozes de controle. (5) Nenhum áudio está aqui: são do projeto dele, e este repositório é público. (6) Esta versão parte da v1.7 (som limpo): a pronúncia e o sussurro foram escritos antes dela, e nada das duas se perdeu.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.7 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.7 (2027-01-01).** É a ficha da v1.6 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
 ## 0. O que mudou da v1.6 para a v1.7 (2027-01-01), manifesto e pontos
 
-**Pedido.** O Matheus, em 31/12/2026: 19h37, *"É rede, não red"*; 19h42, *"O sussurrar tá péssimo ainda (...) deixa o sussurrar perfeito"*; 19h43, *"tá pronunciando a forma errada. Pesquisa sobre pronúncia e implementa isso"*. Depois de ouvir as regravações: 20h11 e 20h12, *"ficou boa"* e *"ficou muito bom, segue aquele mesmo ritmo ali"*; 20h39, *"O melhor sussurro é o A, tá?"*. Sobre o narrador do terror, 19h45: *"Tem que usar a entonação animada em alguns momentos só (...) De modo geral, eu quero trazer a sensação de medo. Ou suspense."*
+**Pedido.** O Matheus, em 01/01/2027, às 13h54, depois de ouvir a mesma fala do narrador do terror em três versões (1, com o chiado; 2, limpa por filtro; 3, gravada a partir da amostra limpa, sem filtro na fala): *"Acho que a 3 tá melhor mesmo (...) pra gente usar assim todos os que a gente fizer. Sem esse chiado, só se a gente for amador."*
 
 | Seção | Mudança |
 | :---- | :---- |
 | Linha 3 e nota de calibragem | Versão 1.7 e a nota de 01/01/2027. |
-| 3 | O ouvido dele sobre pronúncia, ritmo e o narrador do terror. |
-| 9.2, 9.2.1 | A direção em inglês fica só para criar a guia; a ordem das receitas de sussurro. |
-| 9.2.2 (nova) | A causa do sotaque, a receita sem direção, o ritmo aprovado e o que não prova pronúncia. |
-| 9.2.3 (nova) | O sussurro A, padrão da casa. |
-| 15 | Som limpo: medir atrás da vogal e quando limpar (`kit/limpeza/`, do #129). |
-| 17, 17.1, 27 | Medida, falhas e limites. |
-| 20, 25, 28, 31 | Kit, auto-revisão, atalho e referências. |
-| `kit/pronuncia/` | Nove arquivos novos e o LEIA-ME. |
-| `caderno/LICOES.md` | Quatro lições. |
+| 15 | O padrão aprovado, duas correções e quando o filtro entra. |
+| 17, 25, 31 | Medida, auto-revisão e referências. |
+| `kit/limpeza/` | O padrão no LEIA-ME; `--sussurro` no `limpa.py`. |
+| `vozes/narrador-terror.json` | Onde está a amostra limpa. |
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.6 para a v1.7: só a linha da versão saiu.
 
-**Manifesto.** `ECO/ECO_v1_7.md` (85745 bytes, 691 linhas, SHA-256 `9e89b52a43448665`), feita a partir de `ECO/ECO_v1_6.md` (75940 bytes, SHA-256 `c7983a4edf4b1318`); nada apagado.
+**Manifesto.** `ECO/ECO_v1_7.md` (78076 bytes, 636 linhas, SHA-256 `1989ba474a438755`), feita a partir de `ECO/ECO_v1_6.md` (75940 bytes, SHA-256 `c7983a4edf4b1318`); nada apagado.
 
-**Prova.** O kit foi rodado aqui, na versão que está no repositório. Nas duas falas reclamadas, o `pron.py` apontou "rede" sem o chiado numa e "rede" sem a vogal final na outra; nas regravações aprovadas, nenhuma palavra ruim nas mesmas duas falas. O sussurro aprovado mediu corda 0,05 e está mais perto do de gente que a fala normal (0,55 contra 1,04). `sopro2.py`, `acaba.py`, `corta.py`, `palavras.py` e `s_limpo.py` rodaram; `pron.py --testar`, `atuacao.py --testar` e `eco.py --testar` sem falha.
+**Prova.** Três medidas da mesma fala com `limpa.py medir`: atrás da vogal, −12,8 dB na que tinha chiado, −33,0 na filtrada e −37,3 na gravada limpa.
 
-**Pontos em aberto.** (1) "Roblox" no narrador jovem continua em teste. (2) A receita foi ouvida por ele em uma voz inteira (a narradora) e em trechos do narrador jovem e do narrador do terror. (3) O sussurro A foi ouvido em uma voz. (4) Os pisos do `pron.py` saíram de duas vozes de controle. (5) Nenhum áudio está aqui: são do projeto dele, e este repositório é público. (6) Esta versão parte da v1.6 (som limpo): a pronúncia e o sussurro foram escritos antes dela, e nada das duas se perdeu.
+**Em aberto.** Ele ouviu uma fala, de uma voz. Não disse o que achou da filtrada.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

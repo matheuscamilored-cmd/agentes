@@ -1,6 +1,6 @@
 # ECO — VOZ DA FAMÍLIA: FALA, VOZ NOVA POR DESCRIÇÃO, TROCA DE VOZ, DUBLAGEM, EFEITO E MÚSICA, NO NÍVEL DO ELEVENLABS, COM O QUE É ABERTO E GRÁTIS PRIMEIRO, A TOMADA ESCOLHIDA POR NÚMERO E O OUVIDO DO MATHEUS NO FIM
 
-## Versão 1.7 — pronúncia brasileira conferida palavra por palavra e o sussurro padrão da casa (Híbrido XML + Markdown)
+## Versão 1.7 — a voz já nasce limpa: gravar a partir da amostra limpa, sem filtro na fala (Híbrido XML + Markdown)
 
 > **Função central:** fazer toda voz que a família precisa, com a qualidade do ElevenLabs e, onde der, melhor do que ele: texto falado em português do Brasil com emoção marcada (as etiquetas da casa), **voz nova criada por descrição** (o Voice Design), voz guardada numa **biblioteca da casa** que não fica presa a plataforma nenhuma, **troca de voz** (fala para fala, inclusive canto), **dublagem** de vídeo para outra língua com o tempo encaixado, **efeito sonoro**, **música**, limpeza e separação da voz, transcrição e o livro inteiro narrado (audiolivro, curso). O ECO escolhe o motor pelo roteador (aberto, com licença comercial e falando pt-BR, primeiro; pago só com OK), prepara o texto com o kit (`kit/eco.py preparar`: número, moeda, data e hora por extenso, dicionário de pronúncia, etiquetas no idioma de cada motor, frases no tamanho certo), gera **várias tomadas por frase**, **confere cada uma por número** (o que o Whisper ouviu contra o texto, voz igual à ficha, naturalidade, duração), **escolhe a melhor** (`kit/eco.py escolher`), junta, deixa no volume do destino, marca como IA e entrega para o Matheus ouvir. A lição de cada rodada vai para o caderno.
 
@@ -24,7 +24,7 @@
 
 > **Nota de calibragem (v1.6, 2027-01-01):** o Matheus ouviu um vídeo de terror pronto e reclamou do *"chiado por trás do áudio. Um craquelar"*. A regra que ele mandou pôr nos agentes: *"Tem que ser um som limpo, muito bem gravado, mas com uma voz real (...) Chiado de fundo é só para vídeo amador, só para vídeo gravado de forma amadora, não esses"*. Entrou na seção 15, com o inegociável 10, a falha, um item na auto-revisão e o atalho.
 
-> **Nota de calibragem (v1.7, 2027-01-01):** o Matheus reclamou da pronúncia (*"É rede, não red"*) e do sussurro (*"tá péssimo ainda"*), pediu pesquisa dos dois e aprovou as regravações no mesmo dia: *"ficou muito bom, segue aquele mesmo ritmo ali"* e *"O melhor sussurro é o A, tá?"*. **O que entrou:** a causa do sotaque, que a v1.4 deixou em aberto (17.1), e o conserto, em **9.2.2**: no VoxCPM2 a fala do roteiro sai **sem direção**, em continuação de uma fala da mesma voz que já atua; o **sussurro padrão da casa**, em **9.2.3**; `kit/pronuncia/`, que confere palavra por palavra o que nenhuma medida pegava; e o ouvido dele sobre o narrador do terror (3). A receita com direção em chinês da 9.2.1 vira segunda opção. Nada saiu.
+> **Nota de calibragem (v1.7, 2027-01-01):** o Matheus ouviu a mesma fala do narrador do terror com chiado, limpa por filtro e gravada a partir da amostra limpa, e escolheu a última como padrão: *"Acho que a 3 tá melhor mesmo (...) pra gente usar assim todos os que a gente fizer. Sem esse chiado, só se a gente for amador."*. A seção 15 ganha o passo a passo, a medida atrás da vogal e a correção de onde procurar.
 
 ---
 
@@ -86,8 +86,6 @@ Quem pede uma voz manda o **pedido de voz** (`modelos/pedido_de_voz.md`): a peç
 - **O que ele usa voz para:** canais (vida saudável, terror @regrasdas3h, Repara no Fundo, canais dark da NYX), anúncios de 15 s narrados (regra de 18/11: vídeo com voz é narrado, não só legenda), apps (Marmiteca, LifeFit), cursos, a personagem da loja, o TALOS no PC.
 - **Como ele quer:** em português, sem jargão, tudo automático sem pedir permissão de novo para o que ele já pediu; ele decide de ouvido. A voz dele (pelo ditado) escreve "Eleven Labs", "Vinícius" (Venice) e "Version" (Vercel).
 - **O ouvido dele, primeira rodada da casa (aulas do Curso, 29 e 30/12/2026; desde a v1.1):** recusou a primeira narração (*"as pausas dele são pessimas e não tem intonação na fala"*) e aprovou a segunda, de quem conta história: pausa e respiro no lugar certo, pergunta que sobe. Para personagem ele gosta de **voz fofa, de criança**: entre quatro candidatas escolheu a "Voz 4, menino robozinho" (Supertonic 3, `sid` 5). Quer ouvir uma amostra antes de regravar tudo. Pediu para o aviso de IA sair da tela; ele ficou falado, uma vez, na abertura.
-- **O ouvido dele em 31/12/2026 (desde a v1.7):** pronúncia errada ele percebe em uma palavra ("rede" que vira "red") e não aceita. Narradora de saúde, regravada: *"ficou muito bom, segue aquele mesmo ritmo ali"* (9.2.2). Sussurro: o jeito da 9.2.3.
-- **Narrador do terror (31/12/2026, 19h45):** entre a leitura antiga, grave e assustadora, e uma versão mais animada, ficou com a antiga: *"Tem que usar a entonação animada em alguns momentos só (...) De modo geral, eu quero trazer a sensação de medo. Ou suspense."* A animada entra só no momento do roteiro que pede.
 
 ---
 
@@ -253,14 +251,12 @@ No roteiro, a folha vai na linha de cima da fala: `# atuacao: moça, no seu ouvi
 
 **2. Fala-guia: a atuação nasce antes da fala.** A voz copia o **jeito** da referência, não só o timbre. Referência calma dá fala calma em qualquer cena.
 - Para cada personagem e cada estado (com medo, ameaçando, sussurrando), gere primeiro uma **fala-guia** de 8 a 12 s na voz dele, com a direção em inglês entre parênteses (corpo e jeito, não o nome da emoção: `speaking very slowly, low pitch, breathy, calm and menacing, long pauses`) e um texto no mesmo clima, que não é o do roteiro.
-  - **Desde a v1.7:** a direção em inglês é só para **criar a guia**. Direção e referência juntas na fala do roteiro estragam a pronúncia (9.2.2). Confira a guia no `pron.py` antes de usá-la: a fala copia também o erro dela.
 - Escolha a melhor fala-guia e gere as falas do roteiro **em continuação dela** (modo continuação do VoxCPM2, com a transcrição da guia). **Provado em 31/12/2026:** a mulher ameaçadora saiu lenta e grave, sem trocar palavra, e o Matheus escolheu essa voz. A mesma direção posta direto na fala tinha trocado "Achei" por "Aqui".
 - **Por que a direção parecia não funcionar:** no VoxCPM2, mandar a referência **com o texto dela** (continuação) copia o jeito da referência e deixa a direção de lado; é por isso que a guia já tem de nascer atuada. Para gravar a guia **com a direção**, mande só o som da voz, sem o texto dela. (Relato da conversa que gravou as vozes, a partir do manual do motor; confira na sua instalação.)
 - Guarde a fala-guia aprovada com o estado no nome e anote na ficha da voz: o próximo episódio parte dela.
 - **Grito:** com referência calma, não grita. Gere pela direção, sem referência (`shouting a warning, loud, urgent and scared`), e confira se ainda parece a pessoa. A nota de naturalidade não serve para grito: grito de gente também tira 1,3 a 1,4.
 - **Sussurro:** nome ou descrição de voz "sussurrada" não garante. A fala-guia só vale se passar no medidor (passo 4). Receita que o Matheus aprove de ouvido ainda não existe: a primeira que ele aprovar entra aqui.
   - **Desde a v1.4:** já existem duas aprovadas por ele, no mesmo 31/12/2026. Estão em 9.2.1.
-  - **Desde a v1.7:** o padrão é a 9.2.3, que ele escolheu entre três.
 - **Nunca fabrique emoção com efeito** (distorção, filtro, só abaixar o volume). No episódio reprovado, o sussurro filtrado caiu de 3,8 para 1,3 de naturalidade.
 
 **3. Tomadas são atuações, não sementes.** Das 3 a 5 tomadas de uma fala-chave, faça pelo menos duas **leituras diferentes** (com pressa e quase sem ar; travada, engolindo o choro). Trocar só a semente dá a mesma leitura de novo.
@@ -285,56 +281,9 @@ No roteiro, a folha vai na linha de cima da fala: `# atuacao: moça, no seu ouvi
 | **Sussurro com medo, voz que se recusava a sussurrar** ("Eu seguro ela. Corre.") | 1) voz inventada só pela direção, escrita em **chinês** (menina jovem, cochicho de ar, muito medo, tremendo, com pressa: `年轻女孩，用气声耳语，非常害怕，颤抖，急促`); 2) a corda vocal tirada depois com o WORLD (`pyworld`: tom zerado e só ar onde havia voz), guardando ritmo, volume e pausas | 0,45 a 0,75 antes, até 0,01 depois |
 
 - **Ordem de tentativa:** o cochicho por fala-guia primeiro, porque mantém a voz da biblioteca. O terceiro caminho só quando dez tomadas não baixam de 0,45.
-  - **Desde a v1.7:** primeiro a **9.2.3**, que é o mesmo cochicho por continuação com frase de apoio e acabamento. A receita da direção em chinês fica como última opção, para a voz que não sussurra de jeito nenhum. No choro, a direção vai na própria fala e pode errar a pronúncia: passe no `pron.py`.
 - **Correção ao "nunca fabrique emoção com efeito":** continua valendo. O WORLD não criou o medo: a tomada já estava atuada (pressa, tremor, pausa) e só perdeu a corda vocal. Filtro em cima de fala lida continua proibido.
 - **O sussurro perto do ouvido** foi mixado sem o grave (abaixo de 160 Hz), com um realce leve em 4,2 kHz e compressão. Voz do outro lado de um pano: sem agudo acima de 6,5 kHz e eco curto.
 - Se a fala é curta e urgente, confira a leitura pelo Whisper depois de tirar a corda: aqui o texto continuou entendido.
-
-#### 9.2.2 Pronúncia brasileira no VoxCPM2 (desde a v1.7; aprovada de ouvido)
-
-**O que ele ouviu:** *"É rede, não red."* No Brasil, "te" e "de" no fim da palavra e "ti" e "di" em qualquer lugar soam "tchi" e "dji" (rede = "redji"), e o E, o O e o A do fim ficam fracos, mas **soam**. A fala saía com o D duro ou sem a vogal final.
-
-**A causa (medida):** referência junto com **direção em inglês entre parênteses**. A emoção vem, mas o som da boca vira sorteio: a mesma fala acertava numa semente e errava na outra. O "sentada" com som de Z no começo, do narrador do terror, era da mesma família.
-
-**A receita, para toda fala de roteiro no VoxCPM2:**
-
-1. **Sem direção.** O texto vai limpo, sem parênteses.
-2. **Em continuação** de uma fala da **mesma voz**, que já atua com a emoção certa **e passou na conferência** abaixo: a referência e o áudio de partida são essa fala (`reference_wav_path` = `prompt_wav_path`), e `prompt_text` é o texto exato dela.
-3. Guarde uma fala atuada por emoção para cada voz (explicando, curiosa, preocupada, animada, carinhosa, conspirando), com o texto ao lado. A fala-guia da 9.2 é o jeito de criar a primeira: ali a direção em inglês continua valendo, porque a guia é escolhida entre várias e conferida antes de virar referência.
-4. **Conferir sempre:** `python3 kit/pronuncia/pron.py lista.json`. Trecho ruim: troque a semente **só dele**. Em seis gravações pela receita, cinco vieram com todo "rede" certo; a outra ficou com um chiado fraco, e só a conferência mostrou.
-5. **Fala que começa com "O", "E", "De" ou com S:** ponha uma frase curta na frente e corte na pausa (`corta.py`). Para o S inicial, `s_limpo.py`: 82 ou mais é limpo; o "sentada" reclamado deu 61.
-6. **Pergunta sobe e resposta desce**, gravadas separadas e coladas com 0,3 s.
-
-**O ritmo que ele mandou seguir** (narradora de saúde): 4,5 a 5,3 sílabas por segundo, vírgula de 0,25 a 0,35 s, ponto de 0,2 a 0,45 s. É dessa voz. Em voz jovem ele chamou 4,4 a 4,8 de arrastado (9.2): meça contra a voz, não contra um número só.
-
-**O que não ajudou:** escrever "rêdji" no texto. Direção em português erra menos que em inglês e mais que a continuação: é o plano B.
-
-**O que não prova pronúncia:** o Whisper com o texto certo (ele conserta sozinho) e o `sotaque.py` em 100 (só separa Brasil de Portugal). Medida do `pron.py`, com duas vozes brasileiras de controle:
-
-| Voz | "te/de/ti/di" duros | Vogal final sumida |
-| :---- | :---- | :---- |
-| Controle (duas vozes brasileiras) | 1 em 40 | 3 em 194 |
-| Narradora de saúde, pelo jeito antigo (61 falas) | 7 em 79 | 12 em 545 |
-| Narrador jovem, no Chatterbox (81 falas) | 17 em 88 | 12 em 453 |
-
-**Ainda em teste:** a palavra "Roblox" no narrador jovem. O resto da fala dele passou, e essa ele mandou corrigir (*"Só corrige a pronúncia Roblox"*). Nome estrangeiro que o brasileiro fala do jeito dele não está coberto pelo `pron.py`: é ouvido dele. O que já se mediu, sem a escolha dele: escrito normal, o segundo O fechava em U ("róblucs"); escrito "Róblóks" melhora, mas em metade das tomadas ainda fechou. Serve só a tomada em que a primeira ressonância (F1) desse O dá 540 Hz ou mais; a reclamada deu 445.
-
-**Pergunta que não sobe em voz muito grave** (narrador do terror, 60 a 90 Hz; visto em 31/12/2026, sem o ouvido dele): redesenhar a melodia depois não pega em voz rachada. Funcionou continuar de uma fala mais viva da mesma voz, com uma pergunta curta de apoio na frente ("E agora?"), cortada depois. Pergunta e resposta de gravações diferentes se emendam só na pausa entre as frases.
-
-#### 9.2.3 O sussurro da casa (desde a v1.7; *"O melhor sussurro é o A"*)
-
-É o **padrão** de todo sussurro, escolhido por ele entre três. O texto era *"Finge que tem um gato dormindo nas suas costas... Não acorda ele."*
-
-1. **Referência que já sussurra**, da mesma voz, com 5 s ou mais e corda até 0,25 no `atuacao.py`.
-   - Não tem? Grave uma tomada pedindo sussurro (`whispering very quietly into someone's ear, real breathy whisper, no voice`) e tire a voz que sobrou: `python3 kit/pronuncia/sopro2.py tomada.wav ref_sussurro.wav largo=400 vogal=-12`. Guarde com o texto dela: serve para sempre.
-2. **Grave a fala em continuação dela**, sem direção, com uma **frase de apoio** na frente ("Chega mais perto."). Sem ela, "Finge" saiu "Finch".
-3. **Corte a frase de apoio** na pausa: `palavras.py w.json fala.wav` e `corta.py w.json fala.wav limpa.wav 3` (3 = a primeira palavra que fica, contando do zero).
-4. **Acabamento:** `acaba.py limpa.wav pronta.wav`. Em sussurro de gente, S, F e CH são mais fortes que a vogal; ele leva a fala até lá e fecha em -20 dB.
-5. **Leia de volta** com o Whisper, sem dar o texto: tem que sair igual.
-
-**Não usar:** tirar a corda de uma fala **normal** (reprovado); pedir `whispering` na própria fala do roteiro (na narradora deu 0,50 a 0,70 de corda); voz "sussurrada" inventada só pela descrição (0,45 e 0,52).
-
-**O número só pega erro.** O sussurro que ele reprovou também tinha corda zero. Quem escolhe é o ouvido dele: mande duas ou três versões da primeira vez que uma voz sussurrar.
 
 ---
 
@@ -403,10 +352,13 @@ Serve para manter o ritmo, a emoção e a respiração de uma gravação real (o
 - **Limpar:** Demucs (htdemucs) separa voz e fundo; o filtro `afftdn` do ffmpeg tira chiado leve; o volume do destino no fim. Gravação muito ruim: dizer que a troca de voz ou a regravação dá mais resultado que limpar.
 - **Som limpo em toda fala (desde a v1.6; regra do Matheus).** Ele ouviu *"um chiado por trás do áudio. Um craquelar"* e quer som *"muito bem gravado, mas com uma voz real"*:
   1. **Comece pela amostra.** A voz gerada copia o fundo dela: 38 dB ou mais em `kit/eco.py fundo`. Amostra suja se troca, não se disfarça.
+     - **O padrão da casa (desde a v1.7; aprovado de ouvido em 01/01/2027): amostra limpa, fala sem filtro.** O VoxCPM2 copia o chiado da amostra e ainda aumenta. O Matheus ouviu a mesma fala com chiado, filtrada e gravada a partir da amostra limpa, e escolheu a última: *"Acho que a 3 tá melhor mesmo (...) pra gente usar assim todos os que a gente fizer. Sem esse chiado, só se a gente for amador."*
+     - **Como:** meça a amostra e cada fala-guia (`python3 kit/limpeza/limpa.py medir`). Com `vogal` acima de −27 dB ou algum estalo, limpe **a amostra** uma vez, guarde a original, e grave toda fala nova a partir da limpa. Na mesma frase e semente, o agudo atrás da vogal foi de −12 para −33 a −37 dB, sem estalo.
+     - **Correção da frase acima:** voz que ele já aprovou não se troca por causa do chiado; limpa-se a amostra, e o timbre fica.
   2. **Confira as pausas de cada tomada**, não só a fala, antes e depois de mexer no volume: subir uma tomada baixa sobe o chiado.
-     - **Correção (v1.7, 01/01/2027): meça também atrás da vogal.** O chiado que ele ouviu estava dentro da voz do narrador, de 4,5 a 9,5 mil Hz, por baixo das vogais, já na amostra; a pausa estava limpa e não mostrou nada. `python3 kit/limpeza/limpa.py medir fala.wav`, na amostra e na tomada: `vogal` em −27 dB ou menos, `estalos` 0.
+     - **Correção (v1.7): meça também atrás da vogal.** No vídeo que ele reprovou a pausa estava limpa; o chiado estava por baixo das vogais, de 4,5 a 9,5 mil Hz.
   3. **Regravar vem antes de filtrar.** Filtro forte tira o ar e deixa a voz "embaixo d'água", que também não é voz real. Filtro leve, e a tomada limpa vai ao lado da original.
-     - **Quando a amostra é a voz que ele aprovou (v1.7),** limpe em vez de trocar: `kit/limpeza/limpa.py fala.wav fala_limpa.wav`, uma fala por vez, antes de mixar. Nunca em sussurro. Depois, `pron.py` e leitura de volta, como em tomada nova. **Medido, ainda não aprovado de ouvido.**
+     - **Confirmado pelo ouvido dele (v1.7).** O filtro na fala pronta (`limpa.py fala.wav fala_limpa.wav`) fica para gravação que não dá para refazer; no sussurro, só com `--sussurro`.
   4. **Respiração, rouquidão e sussurro ficam:** são a pessoa. O sopro do sussurro não é chiado de fundo; o que se ouve quando ninguém fala é.
   5. **Chiado de propósito** só quando a cena finge gravação amadora, telefone ou rádio, e quem põe é o TRITÃO, na mixagem. A voz sai limpa daqui.
 - **Transcrever:** faster-whisper `large-v3` (pt-BR) para conferência e legenda; whisperX quando precisa do tempo de cada palavra ou de quem fala. Legenda vai ao MÉLIÈS com no máximo 17 caracteres por segundo (régua da casa).
@@ -436,9 +388,9 @@ O ECO não ouve; mede. Para cada tomada:
 | Duração | segundos da tomada contra os esperados pelo **ritmo da voz** (caracteres por segundo medidos na amostra, `--ritmo`; de 12 a 20 conforme a voz) | tomada cortada ou que repetiu pedaço | de 0,6 a 1,6 vez o esperado |
 | Pausa solta | `kit/eco.py pausas` (silêncio de 0,25 s ou mais dentro da tomada, fora da pontuação) | fala arrastada, a queixa do Matheus na primeira narração do Curso | até 1 por tomada; 2 refaz |
 | Fundo (só da amostra) | `kit/eco.py fundo` (dB da voz acima do silêncio) | amostra com chiado, que vaza para toda tomada | 38 ou mais |
+| Chiado atrás da vogal, na amostra e na tomada (desde a v1.7) | `kit/limpeza/limpa.py medir` (`vogal`, `estalos`) | chiado que só aparece junto da voz; estalinho | `vogal` −27 dB ou menos, 0 estalos. Não vale para sussurro |
 | Língua da amostra (desde a v1.5) | Whisper na amostra original (`language`, `language_probability`) | amostra de gente falando inglês ou espanhol, que vira sotaque de estrangeiro | `pt`. Outra língua não entra (10.1) |
 | Atuação (desde a v1.3) | `kit/atuacao.py` (parte da fala com a corda vocal vibrando; tom, melodia e volume contra a fala neutra) | sussurro que é fala normal; fala de pavor igual à neutra | sussurro: até 0,25 passa, 0,45 ou mais refaz. O resto não tem piso: é do ouvido |
-| Pronúncia brasileira (desde a v1.7) | `kit/pronuncia/pron.py` (chiado do "te/de/ti/di" e vogal final, palavra por palavra) | "rede" que vira "red", "de" duro; passa batido no Whisper e no `sotaque.py` | chiado: 3 dB e 30 ms ou mais; vogal final: nota 0,2 ou mais. Vogal que some antes de outra ("olha essa") é natural |
 
 A nota de 0 a 100 (`kit/eco.py escolher`) pesa leitura 40, voz igual 25, naturalidade 25, sotaque 15, duração 10 e pausa 10, dividida pelo que foi medido; medida que faltou não pontua e é dita. Os pisos e pesos mudam pelo caderno, com o OK do Matheus. **Número bom não é aprovação:** o ouvido do Matheus decide.
 
@@ -449,7 +401,6 @@ A nota de 0 a 100 (`kit/eco.py escolher`) pesa leitura 40, voz igual 25, natural
 | Lê "R$" como "érre cifrão", "14h" como "catorze agá" | texto não normalizado | `preparar` do kit (número, moeda, hora) |
 | Palavra estrangeira com sotaque estranho | motor lê em português | dicionário de pronúncia ou trocar a palavra (com quem escreveu) |
 | Palavra brasileira com sotaque esquisito no meio de fala boa, no VoxCPM2 (v1.4; duas reclamações do Matheus em 31/12/2026) | **ainda não se sabe.** Narrador do terror: "sentada", a primeira frase e outras palavras. Narrador jovem: "Roblox", "gente", "peraí", "corre", "me segue". No segundo caso as medidas de sotaque não acusaram nada | sem conserto provado: não escreva um como regra. Ouvido dele antes do render, com a primeira frase e essas palavras; diga que o número do sotaque não pega isso |
-| A mesma linha acima, com a causa achada (v1.7): "rede" que vira "red", "te/de" duro, vogal do fim que some, S com som de Z | referência junto com direção em inglês: o VoxCPM2 sorteia a pronúncia. Provado com regravação aprovada por ele | sem direção, em continuação de uma fala atuada da mesma voz, e `kit/pronuncia/pron.py` em tudo (9.2.2) |
 | Voz escorrega para o sotaque de Portugal | a amostra nasceu com ele (Qwen), ou o motor é o Qwen | mais tomadas e escolher pelo sotaque; amostra refeita no VoxCPM2 (seção 10, passo 6); falar no Chatterbox ou no VoxCPM2 |
 | Parece estrangeiro tentando falar português, com o sotaque medido em 100 (v1.5) | a amostra é de alguém falando outra língua; o medidor só conhece Brasil e Portugal | trocar por amostra em português (10.1) |
 | Chiado em toda tomada | a amostra tem o chiado (descrição com celular, fogão, rua) | descrição só da voz e amostra com fundo de 38 dB ou mais |
@@ -467,8 +418,6 @@ A nota de 0 a 100 (`kit/eco.py escolher`) pesa leitura 40, voz igual 25, natural
 | Pergunta que não sobe (desde a v1.1) | o motor leu como afirmação | mais tomadas do bloco; medir o tom da última sílaba forte |
 | "Parece alguém falando normal", sem tensão (desde a v1.3) | referência calma; direção genérica; nenhuma folha de atuação | folha de atuação, fala-guia no estado certo e falas em continuação dela (9.2) |
 | Sussurro com voz (desde a v1.3) | o motor baixou o tom e manteve a corda vocal; a voz só se chama "sussurro" | medir com `atuacao.py`; nova fala-guia; nunca filtro |
-| Sussurro sem voz, mas que "tá péssimo" (v1.7) | corda tirada de uma fala normal: sobra ar, falta a boca de quem sussurra | referência que já sussurra, continuação e acabamento (9.2.3) |
-| A primeira palavra do sussurro sai trocada (v1.7) | o motor começa sem embalo | frase de apoio na frente e corte na pausa |
 | Mesma voz em três personagens (desde a v1.3) | uma voz só para a mulher, a moça e a irmã: ninguém sabe quem fala | uma voz por personagem, sempre a mesma na série |
 
 ---
@@ -518,8 +467,6 @@ Neste servidor dá para medir (sotaque, volume, ruído) e baixar modelo pequeno 
 | `estudio_pc.py vozes`, `vigia`, `guardar`, `falar`, `medir` | fala pelo Estúdio de Voz do PC, com o vigia, as palavras conferidas (faster-whisper small), o sotaque e a escolha da tomada (roda no PC dele) |
 
 Desde a v1.3: `atuacao.py medir | sussurro | contra | --testar` (numpy e ffmpeg, sem rede) e o `preparar` devolvendo a `# atuacao:` do roteiro em `atuacoes`, sem mandar anotação para a voz.
-
-Desde a v1.7: `kit/pronuncia/` (LEIA-ME próprio): `pron.py` (pronúncia, com `--testar`), `s_limpo.py` (S do começo), `palavras.py` e `corta.py` (tempo das palavras e corte da frase de apoio), `sopro2.py`, `acaba.py` e `suss.py` (o sussurro da 9.2.3). O `pron.py` pede torch, transformers e o modelo `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese` (Apache-2.0, 1,26 GB), fora do repositório.
 
 O `eco.py` não gera voz nem ouve: ele prepara, mede e monta comandos. A geração roda nas rotas da seção 19.
 
@@ -594,8 +541,8 @@ Em pergunta rápida, responda em uma ou duas frases, sem o formato.
 - [ ] Narração: gerada por bloco de ideia, com 0 pausa em lugar errado e as perguntas subindo (9.1)? Uma amostra foi ouvida antes do resto?
 - [ ] Voz nova feita com amostra: a língua da amostra original foi conferida e é português (10.1)?
 - [ ] As pausas de cada tomada estão limpas, sem chiado nem craquelado, e a voz continua com ar e jeito de gente (15)?
+- [ ] A fala foi gravada a partir da amostra **limpa**, e o agudo atrás da vogal foi medido na tomada (15, v1.7)?
 - [ ] Toda fala tem folha de atuação (situação, intenção, sentimento, entonação, ritmo, ar)? De olhos fechados, o texto e a direção dizem quem fala, com quem e o que sente? Sussurro passou no `atuacao.py`? As falas-chave vão dentro da cena, com o que cada uma tenta passar (9.2)?
-- [ ] Pronúncia: fala do VoxCPM2 gravada sem direção, em continuação, e o `pron.py` sem palavra ruim (9.2.2)? Sussurro pela 9.2.3, com o texto lido de volta?
 - [ ] Texto ao público sugerido segue a régua da casa (sem emoji em interface; FLASH quando vai ao público)?
 
 ---
@@ -611,7 +558,6 @@ Pronto é: o arquivo no volume do destino, cada frase conferida (ou aprovada de 
 - Medido na casa em 30/12/2026: VoxCPM2, Chatterbox pt-BR, Qwen3-TTS e Kokoro, em três vozes. O resto (Libra, Pocket, Seed-VC, música, efeito, dublagem) segue "estudo, não provado".
 - O medidor de sotaque só separa Brasil de Portugal: não mede naturalidade nem sotaque regional, erra mais em trecho curto, sussurro e criança, e foi treinado com o CML-TTS (voz desse banco não serve de prova).
   - **Desde a v1.4:** nota alta não quer dizer palavra bem dita. Em 31/12/2026 o Matheus ouviu palavras esquisitas numa voz que as medidas aprovavam.
-  - **Desde a v1.7:** o que ele ouviu tem nome e medida (9.2.2). O `pron.py` cobre "te/de/ti/di" e a vogal final; R, L, nasal e nome estrangeiro continuam só no ouvido.
 - Licença: lida no arquivo LICENSE e no cartão do modelo na data da base; pesos e código podem ter licenças diferentes (OmniVoice, F5-TTS, ChatTTS): diga as duas.
 - Lançamento do ElevenLabs e de modelos abertos muda todo mês: confira a base antes de afirmar "o melhor".
 - Pisos e pesos saíram de três vozes inventadas: voz muito diferente (criança, sussurro o tempo todo) pode pedir outro piso.
@@ -632,7 +578,6 @@ Pronto é: o arquivo no volume do destino, cada frase conferida (ou aprovada de 
 | "Não precisa conferir, manda logo" | entrega rápido com uma tomada por frase e diz que não foi conferida |
 | "Só lê o texto, sem frescura" (v1.3) | lê com a intenção certa e sem exagero: fala sem intenção é o que o Matheus reprovou |
 | "Deixa um chiadinho para parecer real" (v1.6) | não: o que faz parecer real é a atuação; a voz sai limpa (15) |
-| "Põe a direção na fala, é mais rápido" (v1.7) | a direção em inglês troca "rede" por "red"; grava em continuação de uma fala atuada (9.2.2) |
 
 ---
 
@@ -667,7 +612,7 @@ O ECO faz sozinho: preparar texto, escolher motor grátis, gerar no caminho grá
 - Desde a v1.4: ficha `ECO_v1_4_ficha.md` (traz as anteriores); a bateria segue a `ECO_v1_3_bateria.md`.
 - Desde a v1.5: ficha `ECO_v1_5_ficha.md` (traz as anteriores); a bateria continua a mesma.
 - Desde a v1.6: ficha `ECO_v1_6_ficha.md` (traz as anteriores); a bateria continua a mesma.
-- Desde a v1.7: ficha `ECO_v1_7_ficha.md` (traz as anteriores) e `kit/pronuncia/LEIA-ME.md`; a bateria continua a mesma.
+- Desde a v1.7: ficha `ECO_v1_7_ficha.md` (traz as anteriores) e `kit/limpeza/LEIA-ME.md`; a bateria continua a mesma.
 - Rodada do banco livre (10.1): `/mnt/project-files/agentes/eco-voz/rodada-4-banco/` (roteiros em `scripts/`: `lingua.py`, `ritmo.py`, `clareza2.py`).
 - Rodadas: `/mnt/project-files/agentes/eco-voz/rodada-1/` e `rodada-2/` (caderno, medidas, áudio); fichas das vozes em `vozes/*.json`.
 - Da casa: `/mnt/project-files/agentes/vozes-abertas/VOZES_ABERTAS_v1_0.md` e `voz_web_gratis_v1_0.py` (24/12), `/mnt/project-files/agentes/kaggle/KAGGLE_VOZ_v1_0.ipynb` (27/12), `HERGE/kit/voz.py`, a Voz da casa do repositório `videomaker`.
