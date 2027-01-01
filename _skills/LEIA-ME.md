@@ -12,3 +12,12 @@ Cada agente tem a sua skill em `<PASTA>/skill/<slug>/`: `SKILL.md` (nome, descri
 2. `python3 _skills/gerar_skill.py <slug>`.
 3. Compacte a pasta `<PASTA>/skill/<slug>/` como `<slug>_vX_Y_skill.zip` (o zip não vai para o GitHub) e deixe no computador do Matheus, em `Projetos ativos\Skills dos agentes`.
 4. Ele envia em Configurações > Recursos > Skills > Enviar skill (substitui a anterior).
+
+## Skills do GPT (desde 01/01/2027)
+
+`python3 _skills/gerar_skill_gpt.py <saída> [slug ...]` gera, a partir de cada `<PASTA>/skill/<slug>/`, a versão para o ChatGPT e o Codex, com um zip por agente (`<slug>_vX_Y_gpt.zip`). As pastas geradas não vão para o GitHub.
+
+- O Codex corta o `SKILL.md` acima de 8.000 bytes. Por isso ele é só a porta de entrada (diz o que ler sempre, o que ler por assunto e o que ler antes de entregar) e o prompt vai inteiro, em partes de até 24 KB, em `references/agente/`. Uma linha única maior que isso fica inteira. O script só termina se as partes juntas derem byte a byte o texto original.
+- `gpt/adaptacao.md`: o que usar no GPT onde o texto cita ferramenta do Claude. Cada skill leva a tabela e a lista dos trechos dela.
+- `gpt/curtas.json`: a frase curta (25 a 64 caracteres) que aparece na lista do ChatGPT. **Agente novo ganha uma linha aqui**, senão o script para.
+- A descrição não pode ter `<` nem `>` (regra do validador do Codex); o script troca ` > ` por vírgula.
