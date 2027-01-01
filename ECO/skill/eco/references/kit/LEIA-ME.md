@@ -26,3 +26,4 @@ Outros dois programas:
 - `atuacao.py` (desde a v1.3): diz se um sussurro é sussurro mesmo (`sussurro fala.wav`), mede tom, melodia, volume e sílabas por segundo (`medir`) e
   compara cada tomada com a fala neutra da mesma voz (`contra neutra.wav fala.wav`). Pede numpy e ffmpeg. Não diz se a emoção convence.
 - `pronuncia/` (desde a v1.7): confere a pronúncia brasileira palavra por palavra e faz o sussurro padrão da casa. Uso e o que instalar no `LEIA-ME.md` de lá.
+- `limpeza/` (desde 01/01/2027): `limpa.py` mede e tira o chiado de trás da vogal, o estalinho e o S que espirra. Não serve para sussurro. Medido, ainda não aprovado de ouvido; uso no `LEIA-ME.md` de lá.

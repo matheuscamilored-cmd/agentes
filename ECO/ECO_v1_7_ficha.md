@@ -13,6 +13,7 @@
 | 9.2, 9.2.1 | A direção em inglês fica só para criar a guia; a ordem das receitas de sussurro. |
 | 9.2.2 (nova) | A causa do sotaque, a receita sem direção, o ritmo aprovado e o que não prova pronúncia. |
 | 9.2.3 (nova) | O sussurro A, padrão da casa. |
+| 15 | Som limpo: medir atrás da vogal e quando limpar (`kit/limpeza/`, do #129). |
 | 17, 17.1, 27 | Medida, falhas e limites. |
 | 20, 25, 28, 31 | Kit, auto-revisão, atalho e referências. |
 | `kit/pronuncia/` | Nove arquivos novos e o LEIA-ME. |
@@ -20,7 +21,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.6 para a v1.7: só a linha da versão saiu.
 
-**Manifesto.** `ECO/ECO_v1_7.md` (85112 bytes, 689 linhas, SHA-256 `610666df0124af85`), feita a partir de `ECO/ECO_v1_6.md` (75940 bytes, SHA-256 `c7983a4edf4b1318`); nada apagado.
+**Manifesto.** `ECO/ECO_v1_7.md` (85745 bytes, 691 linhas, SHA-256 `9e89b52a43448665`), feita a partir de `ECO/ECO_v1_6.md` (75940 bytes, SHA-256 `c7983a4edf4b1318`); nada apagado.
 
 **Prova.** O kit foi rodado aqui, na versão que está no repositório. Nas duas falas reclamadas, o `pron.py` apontou "rede" sem o chiado numa e "rede" sem a vogal final na outra; nas regravações aprovadas, nenhuma palavra ruim nas mesmas duas falas. O sussurro aprovado mediu corda 0,05 e está mais perto do de gente que a fala normal (0,55 contra 1,04). `sopro2.py`, `acaba.py`, `corta.py`, `palavras.py` e `s_limpo.py` rodaram; `pron.py --testar`, `atuacao.py --testar` e `eco.py --testar` sem falha.
 

@@ -404,7 +404,9 @@ Serve para manter o ritmo, a emoção e a respiração de uma gravação real (o
 - **Som limpo em toda fala (desde a v1.6; regra do Matheus).** Ele ouviu *"um chiado por trás do áudio. Um craquelar"* e quer som *"muito bem gravado, mas com uma voz real"*:
   1. **Comece pela amostra.** A voz gerada copia o fundo dela: 38 dB ou mais em `kit/eco.py fundo`. Amostra suja se troca, não se disfarça.
   2. **Confira as pausas de cada tomada**, não só a fala, antes e depois de mexer no volume: subir uma tomada baixa sobe o chiado.
+     - **Correção (v1.7, 01/01/2027): meça também atrás da vogal.** O chiado que ele ouviu estava dentro da voz do narrador, de 4,5 a 9,5 mil Hz, por baixo das vogais, já na amostra; a pausa estava limpa e não mostrou nada. `python3 kit/limpeza/limpa.py medir fala.wav`, na amostra e na tomada: `vogal` em −27 dB ou menos, `estalos` 0.
   3. **Regravar vem antes de filtrar.** Filtro forte tira o ar e deixa a voz "embaixo d'água", que também não é voz real. Filtro leve, e a tomada limpa vai ao lado da original.
+     - **Quando a amostra é a voz que ele aprovou (v1.7),** limpe em vez de trocar: `kit/limpeza/limpa.py fala.wav fala_limpa.wav`, uma fala por vez, antes de mixar. Nunca em sussurro. Depois, `pron.py` e leitura de volta, como em tomada nova. **Medido, ainda não aprovado de ouvido.**
   4. **Respiração, rouquidão e sussurro ficam:** são a pessoa. O sopro do sussurro não é chiado de fundo; o que se ouve quando ninguém fala é.
   5. **Chiado de propósito** só quando a cena finge gravação amadora, telefone ou rádio, e quem põe é o TRITÃO, na mixagem. A voz sai limpa daqui.
 - **Transcrever:** faster-whisper `large-v3` (pt-BR) para conferência e legenda; whisperX quando precisa do tempo de cada palavra ou de quem fala. Legenda vai ao MÉLIÈS com no máximo 17 caracteres por segundo (régua da casa).

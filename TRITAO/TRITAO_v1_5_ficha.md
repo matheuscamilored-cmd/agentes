@@ -1,3 +1,29 @@
+# TRITÃO v1.5 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.5 (2027-01-01).** É a ficha da v1.4 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.4 para a v1.5 (2027-01-01), manifesto e pontos
+
+**Pedido.** O mesmo da v1.4: o Matheus quer *"um som limpo, muito bem gravado, mas com uma voz real"*. Esta versão corrige onde procurar, com o que o conserto do vídeo reprovado mostrou.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.5 e a nota de 01/01/2027. |
+| 9.2 | Correção na regra 2; mono para estéreo na 3; a causa do craquelado e a ferramenta na 6. |
+| 22 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.4 para a v1.5: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_5.md` (61136 bytes, 652 linhas, SHA-256 `2e0b7736fcbf23e7`), feita a partir de `TRITAO/TRITAO_v1_4.md` (59835 bytes, SHA-256 `73af0b13fcfd5c0d`); nada apagado.
+
+**Em aberto.** O Matheus ainda não ouviu o vídeo limpo. Se achar a voz abafada, o ajuste está no `ECO/kit/limpeza/LEIA-ME.md`.
+
+**Bateria.** Segue a `TRITAO_v1_3_bateria.md`.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.4 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.4 (2027-01-01).** É a ficha da v1.3 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

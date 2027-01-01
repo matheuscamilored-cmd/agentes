@@ -57,3 +57,5 @@ Quarta rodada: as vozes novas de um episódio de terror, 31/12/2026 (ECO v1.3, r
 - 31/12/2026 · VoxCPM2 · sussurro · corda tirada de fala normal -> "tá péssimo"; continuação de uma referência que já sussurra, com frase de apoio e acabamento -> **"O melhor sussurro é o A"** · padrão, 9.2.3.
 - 31/12/2026 · VoxCPM2 · narrador do terror · entonação animada em tudo -> ele preferiu a antiga: medo ou suspense no geral, animada só em alguns momentos.
 - 01/01/2027 · narração de terror · chiado e craquelado por trás da voz pronta -> "Tem que ser um som limpo, muito bem gravado, mas com uma voz real" · regra na seção 15 (v1.6); falta saber se veio da voz ou da mixagem.
+- 01/01/2027 · VoxCPM2 · narrador do terror · chiado de 4,5 a 9,5 mil Hz por baixo das vogais, já na amostra, mais 53 estalinhos em 30 falas -> veio da voz, não da mixagem; conferir só a pausa não acha · `kit/limpeza/limpa.py medir` na amostra e na tomada, e limpar antes de mixar; medido, falta o ouvido dele.
+- 01/01/2027 · limpeza · sussurro aprovado passado no `limpa.py` -> perderia até 18 dB de ar, que ali é a voz · a ferramenta reconhece sussurro e para.
