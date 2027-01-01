@@ -1,3 +1,33 @@
+# ECO v1.9 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.9 (2027-01-01).** É a ficha da v1.8 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.8 para a v1.9 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, às 18h28, depois de ouvir o mesmo trecho do narrador do terror antes e depois de o roteiro ganhar marcas de voz: *"Aquela voz depois (...) ficou muito boa, viu? Acrescenta o conhecimento dela dentro dos agentes pra gente não ter mais esse problema."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.9 e a nota de 01/01/2027. |
+| 2.1, 9 e 9.2 | O pedido pode vir marcado; a etiqueta ganha intenção; a velocidade aprovada no suspense. |
+| 9.3 | Nova: as marcas, o ciclo, o que ajudou e o limite. |
+| 17, 20, 25, 28, 31 | Medida, kit, auto-revisão, atalho e referências. |
+| `kit/partitura/` | Novo: `partitura.py`, `grava.py`, `escolhe.py`, `monta.py`, `lingua.py`, o molde das vozes e o exemplo. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.8 para a v1.9: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_9.md` (92748 bytes, 742 linhas, SHA-256 `6ed82772afeec43e`), feita a partir de `ECO/ECO_v1_8.md` (87319 bytes, SHA-256 `1d79d159f49d3520`); nada apagado.
+
+**Prova.** `--testar` sem falha nos três programas. No áudio do trecho que ele ouviu, o `escolhe.py` deu à versão aprovada nota maior que à antiga nas 6 tomadas do narrador (91 a 100 contra 65 a 86); de 8 a 13 pontos da diferença são do chiado da antiga. O `grava.py` **não foi rodado aqui** (este servidor não tem o VoxCPM2): a chamada é a mesma da conversa que gravou as vozes.
+
+**Em aberto.** Um trecho, uma voz. "homem" continua mais fraco que na gravação antiga.
+
+**De fora.** As vozes de pessoas reais da biblioteca não entram no repositório, nem no molde.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.8 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.8 (2027-01-01).** É a ficha da v1.7 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
