@@ -1,0 +1,14 @@
+# serie: O Técnico · ep 2 (trecho do narrador que o Matheus aprovou de ouvido em 01/01/2027)
+# vozes: narrador=narrador-terror
+# atuacao: o narrador, perto de você | fazer você olhar | sabe mais do que diz, e não conta | o marcado | sem pressa | baixo
+[suspense: fingir que está tudo normal] Mas o técnico passa o *dedo* nela.
+[pausa 1.2]
+# virada: a câmera já estava lá
+[suspense: contar o pior bem baixinho] Ele não veio *instalar*. // (devagar) Ele veio... *buscar*.
+[pausa 0.8]
+[suspense: olhar em volta sem se mexer] Na estante, / a *vela* apagou. E o porta-retrato / tá virado pra *parede*.
+[suspense: criar coragem] Você *desvira*. // É a foto de *sempre*. Seu pai, / sorrindo.
+[suspense: ver o que não devia estar ali] Mas hoje você olha o *fundo*.
+[pausa 1.4]
+# virada: o homem está na foto
+[medo: reconhecer] Tem um *homem* de boné. // (devagar) Sorrindo *também*.

@@ -1,0 +1,13 @@
+{
+ "_leia": "MOLDE. Copie para a pasta do projeto e passe com --vozes. Cada emoção aponta para uma gravação da MESMA voz que já atua assim (amostra limpa, seção 15) e o texto exato dela; o caminho conta a partir deste arquivo. 'padrao' vale quando a fala não traz emoção; 'pergunta' entra sozinha em pergunta de sim ou não. Áudio nunca entra no repositório. As guias do narrador do terror estão na pasta da voz, no projeto 'Imagens e videos'.",
+ "narrador-terror": {
+  "padrao": "suspense",
+  "suspense": ["refs_limpas/seria_calma.wav", "texto exato da gravação"],
+  "medo": ["refs_limpas/seria_calma.wav", "texto exato da gravação"],
+  "misterio": ["refs_limpas/seria_calma.wav", "texto exato da gravação"],
+  "seria": ["refs_limpas/seria.wav", "texto exato da gravação"],
+  "pergunta": ["refs_limpas/viva.wav", "texto exato da gravação"],
+  "revelacao": ["refs_limpas/viva.wav", "texto exato da gravação"],
+  "sussurro": ["ref_sussurro.wav", "texto exato da gravação"]
+ }
+}
