@@ -10,6 +10,8 @@ gesto.json: {"folhas":["manda.png","manda_b.png"], "roteiro":[[0,0],[0.4,3],[0.5
 roteiro = [(t0, i, forca, 1)]: a partir de t0 mostra o desenho i (0,1,2 = 1a folha; 3,4,5 = 2a); forca = graus que o corpo passa do ponto ao chegar (0 = nada);
 o 4o item liga o rastro de 1 quadro, so' no golpe rapido.
 Dentro de uma cena em Skia:  figura(c, folhas, roteiro, x, chao, alt, t)
+Personagem que fala:  figura(..., sobre=(i, imagem, na_folha(folhas, i, x, y, k))) poe a boca por cima do desenho i, so' enquanto ele esta' na tela; x,y = canto do
+retalho em pixels da folha, k = quantos pixels do retalho valem 1 da folha. Com a boca do kit/boca: sobre=boca_na_pose(folhas, i, B, B(**canais)).
 Precisa de: numpy, opencv-python-headless, skia-python (o ambiente do kit/boca/instala.sh ja' tem os tres) e ffmpeg para gravar."""
 import numpy as np, cv2, math, hashlib, os, sys, json, subprocess
 from functools import lru_cache
@@ -40,20 +42,29 @@ def _liga(a,b,y0=.52):
 def desenhos(folhas):
     """folhas: tupla de nomes. Devolve [(imagem, x do quadril, y da base)] com tudo na escala e no lugar do 1o desenho"""
     k=hashlib.md5(('|'.join(folhas)+'|'.join(str(os.path.getmtime(arq(n))) for n in folhas)+open(__file__).read().split('def pose')[0]).encode()).hexdigest()[:12]; f=f'{CACHE}/gesto_{k}.npz'
-    if not os.path.exists(f):
-        F=[x for n in folhas for x in _corta(n)]; b=F[0]; H,W=b.shape[:2]; pad=int(W*.12); o=[]
+    if not os.path.exists(f) or 'A' not in np.load(f).files:                # guardado de versao antiga: refaz
+        F=[x for n in folhas for x in _corta(n)]; b=F[0]; H,W=b.shape[:2]; o=[]; MA=[]
         xs=np.where(b[int(H*.97)][...,3]>60)[0]; qx=xs.mean()
         for i,r in enumerate(F):
             A,n=(np.float32([[1,0,0],[0,1,0]]),0) if i==0 else _liga(b,r)
             g=0 if A is None else abs(math.degrees(math.atan2(A[1,0],A[0,0])))
             if i and (A is None or n<12 or g>2.5 or abs(math.hypot(A[0,0],A[1,0])-1)>.06): x2=np.where(r[int(H*.97)][...,3]>60)[0].mean(); A=np.float32([[1,0,qx-x2],[0,1,0]])
-            A=np.float64(A); esc=math.hypot(A[0,0],A[1,0]); print(i,'pontos',n,'escala %.3f giro %.1f'%(esc,math.degrees(math.atan2(A[1,0],A[0,0]))),flush=True); A[:,2]+=(W*.5-qx,0)
+            A=np.float64(A); esc=math.hypot(A[0,0],A[1,0]); print(i,'pontos',n,'escala %.3f giro %.1f'%(esc,math.degrees(math.atan2(A[1,0],A[0,0]))),flush=True); A[:,2]+=(W*.5-qx,0); MA.append(A)
             p=np.dstack([(r[...,:3]*(r[...,3:4]/255.)).astype(np.float32),r[...,3].astype(np.float32)]); o.append(np.clip(cv2.warpAffine(p,A,(W,H),flags=cv2.INTER_LANCZOS4)+.5,0,255).astype(np.uint8))
-        u=np.max([x[...,3] for x in o],0); xx=np.where(u.max(0)>30)[0]; x0,x1=max(0,xx.min()-4),min(W,xx.max()+5); np.savez(f,q=np.stack([x[:,x0:x1] for x in o]),x=W*.5-x0)
-    z=np.load(f); return [_img(q) for q in z['q']],float(z['x'])
+        u=np.max([x[...,3] for x in o],0); xx=np.where(u.max(0)>30)[0]; x0,x1=max(0,xx.min()-4),min(W,xx.max()+5); np.savez(f,q=np.stack([x[:,x0:x1] for x in o]),x=W*.5-x0,A=np.stack(MA),x0=x0)
+    z=np.load(f); MATS[tuple(folhas)]=(z['A'],float(z['x0'])); return [_img(q) for q in z['q']],float(z['x'])
+MATS={}
+def na_folha(folhas,i,x,y,k=1.):
+    """matriz que leva um retalho (k pixels por pixel da folha, canto em x,y da folha) para o lugar certo do desenho i"""
+    desenhos(tuple(folhas)); A,x0=MATS[tuple(folhas)]; A=A[i]; return skia.Matrix.MakeAll(A[0,0]/k,A[0,1]/k,A[0,0]*x+A[0,1]*y+A[0,2]-x0,A[1,0]/k,A[1,1]/k,A[1,0]*x+A[1,1]*y+A[1,2],0,0,1)
+@lru_cache(None)
+def _alfa(n): return _rgba(n)[...,3:]
+def boca_na_pose(folhas,i,B,quadro):
+    """o sobre= da boca que fala: B = BocaDesenho marcado na FOLHA (nao num recorte dela), quadro = B(abre=..., largo=...)"""
+    r=slice(B.y0,B.y1),slice(B.x0,B.x1); a=_alfa(folhas[i//3])[r]; return i,_img(np.dstack([(quadro[r]*(a/255.)).astype(np.uint8),a])),na_folha(folhas,i,B.x0,B.y0)
 def pose(t,R):
     k=max([j for j,r in enumerate(R) if t>=r[0]-1e-6] or [0]); return R[k][1],t-R[k][0],(R[k-1][1] if k else None),(R[k][2] if len(R[k])>2 else 0.),len(R[k])>3,(R[k+1][0]-R[k][0] if k+1<len(R) else 9.)
-def figura(c,folhas,R,x,chao,alt,t,s=0,cf=None,esp=1,rastro=True,treme=0.,resp=1.):
+def figura(c,folhas,R,x,chao,alt,t,s=0,cf=None,esp=1,rastro=True,treme=0.,resp=1.,sobre=None):
     """(x,chao) = meio do quadril na base do desenho; alt = altura do desenho inteiro na tela"""
     I,qx=desenhos(tuple(folhas)); i,dt,ant,forca,rapido,dura=pose(t,R); im=I[i]; e=alt/im.height()
     g=forca*math.exp(-9*dt)*math.cos(dt*21); r=math.sin(t*2.2+s)                 # chega, passa um pouco e assenta
@@ -61,7 +72,9 @@ def figura(c,folhas,R,x,chao,alt,t,s=0,cf=None,esp=1,rastro=True,treme=0.,resp=1
     if cf: p.setColorFilter(cf)
     if rastro and rapido and ant is not None and dt<1/FPS-1e-3:                 # 1 quadro so: o desenho de antes fica por tras, borrado e claro
         q=skia.Paint(AntiAlias=True); q.setAlphaf(.26); q.setImageFilter(skia.ImageFilters.Blur(5,5)); c.drawImage(I[ant],-qx,-im.height(),SAMP,q)
-    c.drawImage(im,-qx,-im.height(),SAMP,p); c.restore()
+    c.drawImage(im,-qx,-im.height(),SAMP,p)
+    if sobre is not None and sobre[0]==i: c.save(); c.translate(-qx,-im.height()); c.concat(sobre[2]); c.drawImage(sobre[1],0,0,SAMP,p); c.restore()
+    c.restore()
 # ---------- linha de comando
 def _quadro(g,t,W=720,H=900,fundo=0xff3a3450):
     S=skia.Surface(W,H); c=S.getCanvas(); c.clear(fundo); alt=g.get('alt',H*.9); figura(c,g['folhas'],[tuple(r) for r in g['roteiro']],g.get('x',W/2),g.get('chao',H+10),alt,t); return S.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType)[...,:3].copy()
@@ -112,6 +125,14 @@ def testar():
         g=dict(folhas=[A,B],roteiro=[(0,0),(.4,3),(.5,1),(.7,4,0,1),(.77,2,1.6,1),(1.1,5,.8)]); ok(pose(.45,g['roteiro'])[0]==3 and pose(.8,g['roteiro'])[0]==2,'o desenho certo na hora certa')
         ok(np.abs(_quadro(g,.7).astype(int)-_quadro(dict(g,roteiro=[r[:3] for r in g['roteiro']]),.7)).sum()>0 and not np.abs(_quadro(g,.735).astype(int)-_quadro(dict(g,roteiro=[r[:3] for r in g['roteiro']]),.735)).sum(),'rastro dura 1 quadro so')
         ok(not avisos(g['roteiro']),'roteiro aprovado passa'); ok(len(avisos([(0,0),(.1,1),(.13,2,9)]))==4,'roteiro ruim avisa')
+        def dif(i,q,t):                                                         # um pedaco da propria folha, posto de volta: nao pode mudar o desenho
+            S=[skia.Surface(720,900) for _ in 'ab']; b=_rgba(B)[500:700,690:800].copy(); b[...,:3]=(b[...,:3]*(b[...,3:4]/255.)).astype(np.uint8); im=_img(cv2.resize(b,None,fx=2,fy=2))
+            for s,z in zip(S,(None,(i,im,na_folha((A,B),i,690+q,500,2)))): figura(s.getCanvas(),(A,B),g['roteiro'],360,910,810,t,sobre=z)
+            a,b=[s.toarray(colorType=skia.kBGRA_8888_ColorType).astype(int) for s in S]; return np.abs(a-b).mean()
+        ok(dif(4,0,.72)<.3 and dif(4,40,.72)>2*dif(4,0,.72),'retalho (boca) cai no lugar certo do desenho (%.2f; fora do lugar %.2f)'%(dif(4,0,.72),dif(4,40,.72))); ok(dif(4,0,.8)==0,'retalho so aparece no desenho dele')
+        class Boca: y0,y1,x0,x1=500,700,690,800
+        S=[skia.Surface(720,900) for _ in 'ab']; [figura(s.getCanvas(),(A,B),g['roteiro'],360,910,810,.72,sobre=z) for s,z in zip(S,(None,boca_na_pose((A,B),4,Boca,cv2.imread(B))))]
+        a,b=[s.toarray(colorType=skia.kBGRA_8888_ColorType).astype(int) for s in S]; ok(np.abs(a-b).mean()<.3,'boca_na_pose sem fala devolve o desenho igual')
     print(f'{n} falha(s)'); return n
 if __name__=='__main__':
     A=sys.argv[1:]
