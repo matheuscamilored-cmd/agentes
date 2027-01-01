@@ -44,7 +44,9 @@ def analisa(wav,texto):
         q=[i for i,r in enumerate(R) if r[0]==k]
         if not q: continue
         l=''.join(R[i][1] for i in q); prox=R[q[-1]+2][2] if q[-1]+2<len(R) else min(len(x)/SR,R[q[-1]][3]+.12)
-        vog=[i for i in q if R[i][1] in 'aeiouáàâãéêíóôõúü']; ton=max(vog[:-1] or vog,key=lambda i:db(R[i][2],R[i][3]+.02))
+        vog=[i for i in q if R[i][1] in 'aeiouáàâãéêíóôõúü']
+        if not vog: continue                                                   # palavra sem vogal (RV, TV): nada a medir; o texto devia dizer 'erre ve'
+        ton=max(vog[:-1] or vog,key=lambda i:db(R[i][2],R[i][3]+.02))
         if len(vog)>1 and l[-1] in 'eoa':
             i=q[-1]; a=R[i][2]; b=min(prox,a+.14); O.append(dict(w=w,t=round(a,2),tipo='FIM',nota=round(R[i][4],2),ms=round((prox-R[q[-2]][2])*1000),db=round(db(a,b)-db(R[ton][2],R[ton][3]+.02),1)))
         for j,i in enumerate(q[:-1]):

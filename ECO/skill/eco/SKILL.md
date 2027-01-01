@@ -327,7 +327,9 @@ No roteiro, a folha vai na linha de cima da fala: `# atuacao: moça, no seu ouvi
 | Narradora de saúde, pelo jeito antigo (61 falas) | 7 em 79 | 12 em 545 |
 | Narrador jovem, no Chatterbox (81 falas) | 17 em 88 | 12 em 453 |
 
-**Ainda em teste:** a palavra "Roblox" no narrador jovem. O resto da fala dele passou, e essa ele mandou corrigir (*"Só corrige a pronúncia Roblox"*). Nome estrangeiro que o brasileiro fala do jeito dele não está coberto pelo `pron.py`: é ouvido dele.
+**Ainda em teste:** a palavra "Roblox" no narrador jovem. O resto da fala dele passou, e essa ele mandou corrigir (*"Só corrige a pronúncia Roblox"*). Nome estrangeiro que o brasileiro fala do jeito dele não está coberto pelo `pron.py`: é ouvido dele. O que já se mediu, sem a escolha dele: escrito normal, o segundo O fechava em U ("róblucs"); escrito "Róblóks" melhora, mas em metade das tomadas ainda fechou. Serve só a tomada em que a primeira ressonância (F1) desse O dá 540 Hz ou mais; a reclamada deu 445.
+
+**Pergunta que não sobe em voz muito grave** (narrador do terror, 60 a 90 Hz; visto em 31/12/2026, sem o ouvido dele): redesenhar a melodia depois não pega em voz rachada. Funcionou continuar de uma fala mais viva da mesma voz, com uma pergunta curta de apoio na frente ("E agora?"), cortada depois. Pergunta e resposta de gravações diferentes se emendam só na pausa entre as frases.
 
 #### 9.2.3 O sussurro da casa (desde a v1.6; *"O melhor sussurro é o A"*)
 

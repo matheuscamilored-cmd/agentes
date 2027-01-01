@@ -20,7 +20,7 @@
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.5 para a v1.6: só a linha da versão saiu.
 
-**Manifesto.** `ECO/ECO_v1_6.md` (82148 bytes, 674 linhas, SHA-256 `a212e4e0fd410e3a`), feita a partir de `ECO/ECO_v1_5.md` (73625 bytes, SHA-256 `f9d6d6b3b5009483`); nada apagado.
+**Manifesto.** `ECO/ECO_v1_6.md` (82806 bytes, 676 linhas, SHA-256 `17062d2ec66113cd`), feita a partir de `ECO/ECO_v1_5.md` (73625 bytes, SHA-256 `f9d6d6b3b5009483`); nada apagado.
 
 **Prova.** O kit foi rodado aqui, na versão que está no repositório. Nas duas falas reclamadas, o `pron.py` apontou "rede" sem o chiado numa e "rede" sem a vogal final na outra; nas regravações aprovadas, nenhuma palavra ruim nas mesmas duas falas. O sussurro aprovado mediu corda 0,05 e está mais perto do de gente que a fala normal (0,55 contra 1,04). `sopro2.py`, `acaba.py`, `corta.py`, `palavras.py` e `s_limpo.py` rodaram; `pron.py --testar`, `atuacao.py --testar` e `eco.py --testar` sem falha.
 
