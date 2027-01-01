@@ -79,6 +79,16 @@ reto da mão; indireto = cotovelo guia e a mão ondula; livre = passa do ponto; 
 6. O gesto chega antes da palavra?
 7. Personagem falando: a boca nova (`../boca/`) entra por cima do desenho da pose.
 
+## O que um vídeo inteiro ensinou (31/12/2026)
+O primeiro vídeo inteiro por este método ficou pronto no mesmo dia. **O Matheus aprovou o trecho dos braços; do vídeo inteiro ainda não disse nada.** Valem como lição de quem fez:
+- **Fala em cima da pose:** marque a boca (`../boca/`) no desenho em que a pessoa fala, com os pontos em pixels da **folha**, e ponha por cima só dele: `figura(..., sobre=boca_na_pose(folhas, i, B, B(**canais)))`.
+  Ela some quando o desenho troca e acompanha o corpo. Confira um quadro a cada 0,1 s da fala.
+- **Câmera junto do gesto:** comece perto e abra de 0,1 a 0,4 s **antes** de o braço subir, para a mão nunca sair do quadro.
+- **Tamanho:** a folha do GPT veio com 1774 px de largura. Amplie 2x **antes** de marcar a boca e de fazer o que depende dela; ampliada depois, refaz tudo.
+- **Marca presa ao corpo** (círculo, seta, brilho): guarde o ponto em fração da altura da figura e calcule de novo quando a câmera muda.
+- **Braço que estica** (personagem elástico, caso raro): peça só o desenho esticado e faça os do meio com o braço crescendo pelo próprio caminho, a mão sempre na ponta. Nada gira no ombro. Código por desenho, não está no kit.
+- **Ordem:** quadros seguidos de cada gesto, depois o vídeo inteiro, e mais uma tira tirada do arquivo final.
+
 ## O que foi visto e ficou de fora
 Meta AnimatedDrawings (anima desenho por esqueleto, código aberto, parado desde set/2025): entorta o desenho, o que o Matheus já recusou. FILM e RIFE (criam quadro
 entre duas fotos): bons entre desenhos quase iguais; com braço em lugares diferentes, borram. ToonCrafter: precisa de placa forte. DragonBones, Synfig e OpenToonz: bons
