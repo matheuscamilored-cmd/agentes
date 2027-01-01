@@ -1,4 +1,8 @@
-# TALES · Base viva de 30/12/2026
+# TALES · Base viva de 01/01/2027
+
+**Base de 01/01/2027 (TALES v1.8, a partir da `TALES_base_2026_12_30.md` inteira).** Entraram A3.12 a A3.14 e A7.9a (o que o painel mostrou do Full e das promoções) e D9 a D14 (a conta da AGELUX). **Nenhuma tarifa foi pesquisada de novo:** a tabela da parte G continua a de 03/11/2026 e os prazos vencidos continuam vencidos.
+
+Título da base anterior: TALES · Base viva de 30/12/2026
 
 **Base de 30/12/2026 (TALES v1.7, a partir da `TALES_base_2026_11_03.md` inteira).** Entrou só a parte D (D3 a D8), com o que os arquivos da loja mostraram em novembro e dezembro. **Nenhuma tarifa ou regra foi pesquisada de novo:** as datas de conferência das partes A, B e C e a tabela da parte G continuam as de 03/11/2026, e os prazos que já passaram contam como vencidos na abertura (seção 7 do prompt).
 
@@ -69,6 +73,9 @@ Arquivo `TALES_base_2026_11_03.md`: a **primeira base** do TALES, feita pelo DÉ
 | A3.9 | **Full ajuda no catálogo:** na competição de catálogo, `fulfillment` é uma das vantagens que contam (com envio no mesmo dia, parcelas sem juros, frete grátis e Coleta); forma de envio em ordem de força: Mercado Envios (ME2) > ME1 > envio próprio. Na venda Full, a conversa com o comprador abre depois da entrega | Mercado Livre Developers, "Catalog competition" (sem data); Capturama 19/10/2026 | [OFICIAL] + [SECUNDÁRIA] | 03/11/2026 | 01/02/2027 |
 | A3.10 | **Full e reputação:** nenhuma fonte diz com todas as letras que problema causado pelo Full não conta; a documentação diz que o atraso no despacho mede de "pronto para enviar" a "enviado" nas vendas que o vendedor despacha (A4.4). Que o Full fica de fora do atraso é inferência, não fato | Mercado Livre Developers, "Sellers reputation" | [OFICIAL] para a definição; o resto `[CONFERIR na ajuda nova_reputacao_866]` | 03/11/2026 | 01/02/2027 |
 | A3.11 | **Liquidação de estoque do Full:** existe a promoção `UNHEALTHY_STOCK` ("liquidação de estoque do Full"), em que o Mercado Livre põe dinheiro no desconto e o estoque conta (A7.1) | Mercado Libre Developers, "Manage promotion", 16/07/2024 | [OFICIAL] | 03/11/2026 | 01/02/2027 |
+| A3.12 | **Rascunho de envio sem data vence em 60 dias**; cancelar a coleta com menos de 2 dias úteis conta como falha | Painel, Planejamento de envios | [OFICIAL] (painel) | 31/12/2026 | 31/03/2027 |
+| A3.13 | **Etiqueta do produto sai antes da data**; etiqueta das caixas, nota fiscal e autorização de entrada, só depois. Térmica (ZPL) ou folha A4 | Painel | [OFICIAL] (painel) | 31/12/2026 | 31/03/2027 |
+| A3.14 | **Limite de espaço visto na conta:** 582 unidades pequenas e médias e 100 grandes; muda conforme a venda. Alguns itens pedem código universal | Painel | [OFICIAL] (painel) | 31/12/2026 | 31/01/2027 |
 
 ### A4. Reputação e MercadoLíder
 
@@ -122,6 +129,7 @@ Arquivo `TALES_base_2026_11_03.md`: a **primeira base** do TALES, feita pelo DÉ
 | :- | :- | :- | :- | :- | :- |
 | A7.1 | **Tipos de promoção na API** (nome · preço · o Mercado Livre põe dinheiro?): `DEAL` campanha tradicional · o vendedor define · não; `MARKETPLACE_CAMPAIGN` co-participação · o vendedor aceita · **sim**; `VOLUME` desconto por quantidade · aceita · sim; `DOD` oferta do dia · aceita (o Mercado Livre sugere o preço) · não; `LIGHTNING` oferta relâmpago · define (estoque obrigatório) · não; `PRE_NEGOTIATED` pré-negociado por item · combina · sim; `SELLER_CAMPAIGN` campanha do vendedor · define · não; `SMART` co-participação automática · aceita · sim; `PRICE_MATCHING` preço competitivo · aceita · sim; `UNHEALTHY_STOCK` liquidação do Full · aceita · sim. O desconto individual (`PRICE_DISCOUNT`) fica fora da tabela, e o **cupom do vendedor só existe no Brasil** | Mercado Libre Developers, "Manage promotion", 16/07/2024 | [OFICIAL] | 03/11/2026 | 01/02/2027 |
 | A7.2 | **Desconto individual:** de **5% a 80%**, até **31 dias**; pode dar desconto maior para os melhores compradores (Mercado Pontos níveis 3 a 6): até 35% de desconto, o geral precisa ser pelo menos 5 pontos menor; acima de 35%, 10 pontos. Exige reputação verde, pelo menos 1 venda, produto novo e anúncio que não seja grátis. **Se o preço do anúncio subir, o desconto sai sozinho.** Item numa campanha tradicional só recebe o desconto individual quando ela acaba | Mercado Libre Developers, "Price discount", 10/07/2024 | [OFICIAL] | 03/11/2026 | 01/02/2027 |
+| A7.9a | **Desconto ativo não sobe de preço** no painel: é preciso sair da promoção e criar outra; máximo de 31 dias; o início vira o dia em que se salva. "PREÇO ALTO" é sugestão | Central de promoções | [OFICIAL] (painel) | 31/12/2026 | 31/03/2027 |
 | A7.3 | **Co-participação automática (`SMART`) e preço competitivo (`PRICE_MATCHING`):** "o Mercado Livre paga uma porcentagem do desconto"; o Mercado Livre escolhe os itens convidados, que mudam todo dia; `SMART` dura até 30 dias; `PRICE_MATCHING` até 10 dias e compara com "outros sites e marketplaces" (exemplos da página, não regra: SMART com Mercado Livre 2 e vendedor 8 pontos; PRICE_MATCHING 5 e 5). **Preço da mesma peça mais barato na Shopee pode puxar o convite** | Mercado Libre Developers, "Automated co-participation and competitive pricing campaign", 30/01/2024 | [OFICIAL] | 03/11/2026 | 01/02/2027 |
 | A7.4 | **Oferta do dia:** o Mercado Livre convida e sugere o preço; a API dá o menor e o maior preço permitidos; campanha de 1 dia | Mercado Libre Global Selling Developers, "Deal of the day", 08/03/2024 | [OFICIAL] | 03/11/2026 | 01/02/2027 |
 | A7.5 | **Oferta relâmpago, desconto por quantidade, campanha do vendedor e cupom do vendedor:** desconto mínimo, duração e quem paga **não achados** (as páginas em português não abriram); preço de referência ("de" riscado) e histórico de preço: regra não achada | — | `[CONFERIR na Central de Promoções do painel]` | 03/11/2026 | 01/02/2027 |
@@ -245,6 +253,12 @@ Regra de plataforma: 90 dias (01/02/2027 para tudo desta base) ou a data da pró
 | D6 | **O envio pesou mais desde março/2026:** de cerca de 5% para cerca de 20% da receita, na mesma época da tabela nova (A1.8, A2.3) | Excel de 12 meses (16/11/2025 a 16/11/2026) | [OFICIAL] (arquivo da conta) | 17/11/2026 |
 | D7 | **Mercado Ads:** ROAS de 5,6 em agosto para 3,4 em novembro/2026 (ACOS de 18% para 29%), com o Ads perto de 17% da receita em novembro. Havia anúncio gastando 90 dias sem venda | Relatório Anúncios patrocinados | [OFICIAL] (arquivo da conta) | 17/11/2026 |
 | D8 | **Onde compram:** 25% das vendas de novembro/2026 foram para o Sul; Santa Catarina foi o segundo estado. Prazo médio do Full no Sul, 3,2 dias; em São Paulo, 1,8 | Excel de vendas | [OFICIAL] (arquivo da conta) | 07/12/2026 |
+| D9 | **A queda começou em 18/11/2026**, não em dezembro: o kit de 3 suportes (10007) acabou no Full em 17 e 18/11 e não foi reposto; respondeu por 46% da queda. Ao mesmo tempo o preço dele foi de R$ 25,99 para R$ 64,99. O Matheus entende que a causa é o Full, não o preço; em outubro, a R$ 64,99 e com estoque, vendeu perto de 1 por dia, contra cerca de 10 por dia a R$ 34 em setembro `[CONFERIR com a reposição]` | Excel de vendas e painel | [OFICIAL] (arquivo da conta) | 31/12/2026 |
+| D10 | **Filamento PETG parou de vender** quando o preço foi de cerca de R$ 69 a R$ 75 para R$ 129,90, com estoque parado. Não se sabe quem mudou | Excel de vendas e anúncio | [OFICIAL] (arquivo da conta) | 31/12/2026 |
+| D11 | **Dezembro de 2025 foi quase todo luz de Natal** (cerca de 97% da venda do mês). Comparar dezembro com dezembro só sem essa linha | Excel de vendas | [OFICIAL] (arquivo da conta) | 31/12/2026 |
+| D12 | **Mercado Ads:** ROAS de 3,05 (02/11 a 01/12) para 2,12 (02 a 31/12); empate perto de 4,4 `[ESTIMATIVA]`. O orçamento não era o limite | Painel do Mercado Ads | [OFICIAL] (painel) | 31/12/2026 |
+| D13 | **Reputação verde em 31/12/2026;** reclamações em 1,83% (limite de 2%): folga pequena. "Reputação Protegida" ligada, com reserva em dinheiro; cai com vendas com problema. Queixa principal do kit 10007: plástico trincado | Painel | [OFICIAL] (painel) | 31/12/2026 |
+| D14 | **Envio de 582 unidades ao Full** aprovado pelo Matheus em 31/12/2026 e salvo sem data: falta a expedição dizer o dia. 171 anúncios, 33 com desconto ativo, nenhum cupom | Painel | [OFICIAL] (painel) | 31/12/2026 |
 
 ---
 
@@ -262,6 +276,7 @@ Regra de plataforma: 90 dias (01/02/2027 para tudo desta base) ou a data da pró
 | Data | Tipo | Quem | O que mudou | Buscas e leituras |
 | :- | :- | :- | :- | :- |
 | 03/11/2026 | Criação (completa) | DÉDALO v1.19, na criação do TALES v1.0 | Base inteira, partes A a G; pesquisa em `pesquisa_2026-11-03/` | 45 buscas e 70 leituras (dois grupos de 35); a ajuda e a Central de Vendedores não abriram e não foram contornadas |
+| 01/01/2027 | O que o painel mostrou (só partes A3, A7 e D) | TALES v1.8 | A3.12 a A3.14, A7.9a, D9 a D14 | 0 buscas; painel e Excel da conta |
 
 ---
 

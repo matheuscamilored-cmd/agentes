@@ -1,10 +1,10 @@
 # Thomas como skill do Claude
 
-A pasta `thomas/` é o Thomas v6.67 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_67_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, e, desde a v6.65, o catálogo e a varredura da casa, e, desde a v6.67, o catálogo dos gatilhos e o kit `vigia/`; cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
+A pasta `thomas/` é o Thomas v6.68 no formato de skill do Claude: `SKILL.md` (nome, descrição de quando usar e o documento principal inteiro), `references/THOMAS_v6_68_biblioteca.md` (a biblioteca inteira) e, desde a v6.46, `references/auditoria/` (a auditoria completa da Cloudflare, MIT, e, desde a v6.65, o catálogo e a varredura da casa, e, desde a v6.68, o catálogo dos gatilhos e o kit `vigia/`; cópia de `THOMAS/auditoria/`). É cópia palavra por palavra dos arquivos da pasta `THOMAS/`; só entrou um cabeçalho curto no começo do `SKILL.md`.
 
 ## Como instalar
 
-- **claude.ai e app do Claude:** claude.ai/plugins > Adicionar > Enviar plugin, e escolha o `thomas_v6_67_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
+- **claude.ai e app do Claude:** claude.ai/plugins > Adicionar > Enviar plugin, e escolha o `thomas_v6_68_skill.zip` (o zip da pasta `thomas/`). O zip não vai para o GitHub (`.gitignore`); ele fica na pasta do projeto e na área de trabalho. Para refazer o zip: compacte a pasta `thomas/` inteira.
 - **Claude Code:** copie a pasta `thomas/` para `~/.claude/skills/` (só você) ou `.claude/skills/` de um repositório (todos que usam o repositório).
 
 ## Versão nova do Thomas
@@ -95,3 +95,5 @@ Conferência da v6.65 (30/12/2026): documento principal 1703 de 1703 linhas, bib
 Conferência da v6.66 (30/12/2026): documento principal 1709 de 1709 linhas, biblioteca 733 de 733, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.65 (TRITÃO, sonoplastia, no mapa da seção 39, na relação com os agentes e na seção 22).
 
 Conferência da v6.67 (31/12/2026): documento principal 1768 de 1768 linhas, biblioteca 735 de 735, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/` (`diff -rq` sem diferença). Feita a partir da v6.66 (saber que fomos atacados: seção 22.1, o catálogo dos gatilhos e o kit `vigia/`).
+
+Conferência da v6.68 (01/01/2027): documento principal 1786 de 1786 linhas, biblioteca 737 de 737, 0 linhas faltando; `references/auditoria/` igual a `THOMAS/auditoria/`. Feita a partir da v6.67 (robô que mexe na loja pela API oficial).
