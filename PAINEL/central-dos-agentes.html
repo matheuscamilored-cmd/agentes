@@ -2631,7 +2631,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.24", data:"01/01/2027",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.25", data:"01/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2671,7 +2671,8 @@ const AGENTS = [
     {v:"v1.21",d:"31/12/2026",t:"A boca que fala",x:"A boca nova, aprovada pelo Matheus, vira padrão em todo personagem que fala: entra a voz e o texto, sai a boca de cada quadro (kit/boca). Também o som de celular e as lições do final da Festa do Pijama, com a luz que fecha na hora do susto.",s:"substituída"},
     {v:"v1.22",d:"31/12/2026",t:"O gesto pose a pose",x:"O movimento de braços aprovado pelo Matheus vira padrão em toda animação: cada gesto são seis desenhos do corpo inteiro, trocados no tempo certo, no lugar do braço que girava no ombro. Vem com o guia de corpo e emoção, os pedidos prontos ao gerador de imagem e a ferramenta que monta e confere (gestos.py).",s:"substituída"},
     {v:"v1.23",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"substituída"},
-    {v:"v1.24",d:"01/01/2027",t:"Fala marcada para gravar",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. O roteiro do vídeo leva as marcas, e a fala volta com o tempo de cada palavra para a boca e a legenda.",s:"atual"}
+    {v:"v1.24",d:"01/01/2027",t:"Fala marcada para gravar",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. O roteiro do vídeo leva as marcas, e a fala volta com o tempo de cada palavra para a boca e a legenda.",s:"substituída"},
+    {v:"v1.25",d:"01/01/2027",t:"Monstro com cara de gente, luz espalhada",x:"O que o Matheus já tinha aprovado e faltava aqui: monstro que parece gente com um detalhe errado, luz sem cara de lanterna, corte que continua de onde parou e a caminhada do personagem do gerador.",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
