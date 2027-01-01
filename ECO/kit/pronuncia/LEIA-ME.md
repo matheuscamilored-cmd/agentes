@@ -1,4 +1,4 @@
-# Pronúncia brasileira e sussurro (ECO v1.6, seções 9.2.2 e 9.2.3)
+# Pronúncia brasileira e sussurro (ECO v1.7, seções 9.2.2 e 9.2.3)
 
 Código da casa. Nenhum áudio e nenhum modelo entram no repositório.
 

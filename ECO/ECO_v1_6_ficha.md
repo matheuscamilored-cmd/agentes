@@ -1,30 +1,23 @@
 # ECO v1.6 · Ficha, manifesto, mudanças e pontos em aberto
 
-> **Ficha consolidada da v1.6 (2026-12-31).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+> **Ficha consolidada da v1.6 (2027-01-01).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
 
-## 0. O que mudou da v1.5 para a v1.6 (2026-12-31), manifesto e pontos
+## 0. O que mudou da v1.5 para a v1.6 (2027-01-01), manifesto e pontos
 
-**Pedido.** O Matheus, em 31/12/2026: 19h37, *"É rede, não red"*; 19h42, *"O sussurrar tá péssimo ainda (...) deixa o sussurrar perfeito"*; 19h43, *"tá pronunciando a forma errada. Pesquisa sobre pronúncia e implementa isso"*. Depois de ouvir as regravações: 20h11 e 20h12, *"ficou boa"* e *"ficou muito bom, segue aquele mesmo ritmo ali"*; 20h39, *"O melhor sussurro é o A, tá?"*. Sobre o narrador do terror, 19h45: *"Tem que usar a entonação animada em alguns momentos só (...) De modo geral, eu quero trazer a sensação de medo. Ou suspense."*
+**Pedido.** O Matheus, em 01/01/2027, ouvindo um vídeo de terror pronto: *"Tem um chiado por trás do áudio. Um craquelar, uma coisa assim. É mal visto, deixa só um pouco mais limpo."* E: *"Entenda, o som desses vídeos precisa parecer real, não amador."* E: *"Tem que ser um som limpo, muito bem gravado, mas com uma voz real, não precisa ser amadora. Chiado de fundo é só para vídeo amador, só para vídeo gravado de forma amadora, não esses, tá? Adicionar isso no conhecimento dos nossos agentes."*
 
 | Seção | Mudança |
 | :---- | :---- |
-| Linha 3 e nota de calibragem | Versão 1.6 e a nota de 31/12/2026. |
-| 3 | O ouvido dele sobre pronúncia, ritmo e o narrador do terror. |
-| 9.2, 9.2.1 | A direção em inglês fica só para criar a guia; a ordem das receitas de sussurro. |
-| 9.2.2 (nova) | A causa do sotaque, a receita sem direção, o ritmo aprovado e o que não prova pronúncia. |
-| 9.2.3 (nova) | O sussurro A, padrão da casa. |
-| 17, 17.1, 27 | Medida, falhas e limites. |
-| 20, 25, 28, 31 | Kit, auto-revisão, atalho e referências. |
-| `kit/pronuncia/` | Nove arquivos novos e o LEIA-ME. |
-| `caderno/LICOES.md` | Quatro lições. |
+| Linha 3 e nota de calibragem | Versão 1.6 e a nota de 01/01/2027. |
+| 4 | Inegociável 10. |
+| 15 | Som limpo em toda fala: cinco regras. |
+| 17.1, 25, 28 | Falha, auto-revisão e atalho. |
 
 **Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.5 para a v1.6: só a linha da versão saiu.
 
-**Manifesto.** `ECO/ECO_v1_6.md` (82806 bytes, 676 linhas, SHA-256 `17062d2ec66113cd`), feita a partir de `ECO/ECO_v1_5.md` (73625 bytes, SHA-256 `f9d6d6b3b5009483`); nada apagado.
+**Manifesto.** `ECO/ECO_v1_6.md` (75940 bytes, 626 linhas, SHA-256 `c7983a4edf4b1318`), feita a partir de `ECO/ECO_v1_5.md` (73625 bytes, SHA-256 `f9d6d6b3b5009483`); nada apagado.
 
-**Prova.** O kit foi rodado aqui, na versão que está no repositório. Nas duas falas reclamadas, o `pron.py` apontou "rede" sem o chiado numa e "rede" sem a vogal final na outra; nas regravações aprovadas, nenhuma palavra ruim nas mesmas duas falas. O sussurro aprovado mediu corda 0,05 e está mais perto do de gente que a fala normal (0,55 contra 1,04). `sopro2.py`, `acaba.py`, `corta.py`, `palavras.py` e `s_limpo.py` rodaram; `pron.py --testar`, `atuacao.py --testar` e `eco.py --testar` sem falha.
-
-**Pontos em aberto.** (1) "Roblox" no narrador jovem continua em teste. (2) A receita foi ouvida por ele em uma voz inteira (a narradora) e em trechos do narrador jovem e do narrador do terror. (3) O sussurro A foi ouvido em uma voz. (4) Os pisos do `pron.py` saíram de duas vozes de controle. (5) Nenhum áudio está aqui: são do projeto dele, e este repositório é público. (6) Esta versão parte da v1.5, do PR #124.
+**Em aberto.** A causa do chiado no vídeo que ele reprovou ainda está sendo procurada no projeto; o que limpar de verdade entra no caderno de lições, com o que ele disser ao ouvir. Nenhum piso novo de medida foi criado: os números de antes seguem.
 
 **Estado.** Estável, não validada (a bateria não rodou de novo).
 

@@ -25,4 +25,4 @@ Outros dois programas:
   escolha da tomada. Instalado em `C:\Users\mathe\kaggle-estudio\eco-kit\kit\`. Pasta em outro lugar: `ESTUDIO_DE_VOZ`.
 - `atuacao.py` (desde a v1.3): diz se um sussurro é sussurro mesmo (`sussurro fala.wav`), mede tom, melodia, volume e sílabas por segundo (`medir`) e
   compara cada tomada com a fala neutra da mesma voz (`contra neutra.wav fala.wav`). Pede numpy e ffmpeg. Não diz se a emoção convence.
-- `pronuncia/` (desde a v1.6): confere a pronúncia brasileira palavra por palavra e faz o sussurro padrão da casa. Uso e o que instalar no `LEIA-ME.md` de lá.
+- `pronuncia/` (desde a v1.7): confere a pronúncia brasileira palavra por palavra e faz o sussurro padrão da casa. Uso e o que instalar no `LEIA-ME.md` de lá.

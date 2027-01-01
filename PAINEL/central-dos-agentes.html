@@ -2619,7 +2619,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.22", data:"31/12/2026",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.23", data:"01/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2657,7 +2657,8 @@ const AGENTS = [
     {v:"v1.19",d:"30/12/2026",t:"TRITÃO na família",x:"O som do flat passa a ser gravação de verdade, com a pista e a mixagem do TRITÃO; o horário do evento se acerta pelo quadro.",s:"substituída"},
     {v:"v1.20",d:"31/12/2026",t:"A voz é a peça mais forte do vídeo",x:"Regra do Matheus: toda fala sai do roteiro com a atuação escrita, a voz é gravada antes de animar, uma voz por personagem e a Trava da Voz: fala lida não vai a público.",s:"substituída"},
     {v:"v1.21",d:"31/12/2026",t:"A boca que fala",x:"A boca nova, aprovada pelo Matheus, vira padrão em todo personagem que fala: entra a voz e o texto, sai a boca de cada quadro (kit/boca). Também o som de celular e as lições do final da Festa do Pijama, com a luz que fecha na hora do susto.",s:"substituída"},
-    {v:"v1.22",d:"31/12/2026",t:"O gesto pose a pose",x:"O movimento de braços aprovado pelo Matheus vira padrão em toda animação: cada gesto são seis desenhos do corpo inteiro, trocados no tempo certo, no lugar do braço que girava no ombro. Vem com o guia de corpo e emoção, os pedidos prontos ao gerador de imagem e a ferramenta que monta e confere (gestos.py).",s:"atual"}
+    {v:"v1.22",d:"31/12/2026",t:"O gesto pose a pose",x:"O movimento de braços aprovado pelo Matheus vira padrão em toda animação: cada gesto são seis desenhos do corpo inteiro, trocados no tempo certo, no lugar do braço que girava no ombro. Vem com o guia de corpo e emoção, os pedidos prontos ao gerador de imagem e a ferramenta que monta e confere (gestos.py).",s:"substituída"},
+    {v:"v1.23",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
@@ -2678,7 +2679,7 @@ const AGENTS = [
 },
 {
   id:"morfeu", nome:"MORFEU", fem:false, papel:"Vídeo com IA no estilo dos apps de efeito: câmera de cinema, efeito viral, produto que não muda e o custo em um número antes de gerar",
-  a1:"#E879F9", a2:"#22D3EE", versao:"1.11", data:"31/12/2026",
+  a1:"#E879F9", a2:"#22D3EE", versao:"1.12", data:"01/01/2027",
   estado:{t:"Primeiras receitas provadas, ainda sem nota", k:"warn"},
   missao:"Fazer tomadas geradas por IA no nível dos apps de efeito (Higgsfield e parecidos) com as ferramentas que o Matheus já tem, com a câmera pela emoção, o efeito pela receita, o modelo certo para cada tomada, o custo em um número antes de gerar e a conferência do arquivo antes de entregar.",
   resumo:"Recebe o pedido de tomada (o que a peça precisa, formato, duração, emoção), escolhe a câmera pela emoção (45 movimentos, um por tomada) e o efeito pela receita (31), escolhe o modelo pela tabela datada (rascunho barato antes do caro; OpenArt pelo MCP e o Estúdio de Vídeo), monta e confere o prompt pelo kit (trava de identidade, ordem, orçamento de palavras, blocos com tempo nos modelos de várias tomadas), soma o plano em um número e para no OK. Depois de gerar, confere o arquivo (quadro preto, congelado, corte, piscada, formato, duração, som), dá a nota de 30 e grava a lição no caderno. Nasceu não calibrado: nenhuma rodada paga ainda.",
@@ -2705,7 +2706,8 @@ const AGENTS = [
     {v:"v1.8",d:"31/12/2026",t:"LoRA medida, referência no lugar do treino",x:"Teste pedido pelo Matheus em 31/12/2026: a LoRA curta levou 40 minutos para 416 dos 500 passos, fora dos 20 a 35 que ele queria. Nas quatro cenas do teste, o desenho de referência segurou a personagem igual ou melhor, sem treino. Seção 16.6 reescrita com o medido, item 8 novo na 16.5, motor v1.4 com o treino e três lições no caderno.",s:"substituída"},
     {v:"v1.9",d:"31/12/2026",t:"Movimento aprovado para desenho parado",x:"Pedido do Matheus em 31/12/2026, depois de aprovar o teste de 13,8 s. Seção 14.4: o movimento vem de corte entre planos, desenhos em sequência e camadas; deformar a imagem é só um recurso a mais. Seção 14.5: cena escura com luz em alguns pontos. A voz aprovada vem antes da boca, e o som segue o passo. Ferramenta nova kit/movimento.py (25 conferências) e quatro lições no caderno.",s:"substituída"},
     {v:"v1.10",d:"31/12/2026",t:"A boca no desenho parado",x:"Regra do Matheus: personagem de desenho que fala usa a boca tirada da voz pela ferramenta do HERGÉ, sem esticar a imagem.",s:"substituída"},
-    {v:"v1.11",d:"31/12/2026",t:"O gesto pose a pose no desenho parado",x:"Regra do Matheus: braço de personagem desenhado não gira mais no ombro. São três poses-chave e três desenhos do meio, montados pela ferramenta do HERGÉ.",s:"atual"}
+    {v:"v1.11",d:"31/12/2026",t:"O gesto pose a pose no desenho parado",x:"Regra do Matheus: braço de personagem desenhado não gira mais no ombro. São três poses-chave e três desenhos do meio, montados pela ferramenta do HERGÉ.",s:"substituída"},
+    {v:"v1.12",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"atual"}
   ],
   testes:[
     {t:"Kit (morfeu.py --testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"565 conferências, 0 falha: receitas (referências cruzadas), montar (ordem, trava, orçamento de palavras, blocos só em modelo de várias tomadas, recusas de 3 movimentos, modo, duração, fala sem som, anúncio acima de 15 s), plano (um número e o teto), conferir em vídeos sintéticos (quadro preto, congelado, corte, piscada, formato, som), licao, licoes e juntar. Sem rede e sem crédito.",tot:{p:565,q:0,f:0},casos:[]},
@@ -2869,7 +2871,7 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.6", data:"31/12/2026",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.7", data:"01/01/2027",
   estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
@@ -2891,7 +2893,8 @@ const AGENTS = [
     {v:"v1.3",d:"31/12/2026",t:"A voz atua",x:"Regra do Matheus: entonação, ritmo, sentimento e intenção em toda fala. Folha de atuação com seis campos, fala-guia atuada antes das falas, leituras diferentes em vez de sementes, e o atuacao.py, que mede se o sussurro é sussurro (a fala reprovada deu 0,75; gente sussurrando, até 0,25 na maioria).",s:"substituída"},
     {v:"v1.4",d:"31/12/2026",t:"As primeiras receitas de sussurro e choro",x:"Cochicho, choro e sussurro com medo aprovados de ouvido pelo Matheus, com o passo a passo. E a reclamação dele de sotaque esquisito em palavras soltas, registrada como causa ainda não provada.",s:"substituída"},
     {v:"v1.5",d:"31/12/2026",t:"Amostra só em português",x:"Regra do Matheus: a amostra de voz é de gente falando português; outra língua só com tratamento que tire o sotaque, e ainda não há um provado. A língua é conferida antes de gravar, porque o medidor de sotaque só separa Brasil de Portugal. Seis vozes de banco livre aprovadas de ouvido.",s:"substituída"},
-    {v:"v1.6",d:"31/12/2026",t:"Pronúncia brasileira e o sussurro da casa",x:"A causa do sotaque que o Matheus ouvia (rede que virava red) foi achada e consertada: a fala é gravada em continuação de outra que já atua, sem direção em inglês, e um conferidor novo mede palavra por palavra. O sussurro que ele escolheu vira o padrão, com o passo a passo.",s:"atual"}
+    {v:"v1.6",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"substituída"},
+    {v:"v1.7",d:"01/01/2027",t:"Pronúncia brasileira e o sussurro da casa",x:"A causa do sotaque que o Matheus ouvia (rede que virava red) foi achada e consertada: a fala é gravada em continuação de outra que já atua, sem direção em inglês, e um conferidor novo mede palavra por palavra. O sussurro que ele escolheu vira o padrão, com o passo a passo.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
@@ -2909,7 +2912,7 @@ const AGENTS = [
 },
 {
   id:"tritao", nome:"TRITÃO", fem:false, papel:"Sonoplastia: efeito, ambiente, silêncio, trilha de biblioteca e mixagem, com gravação de verdade e licença que deixa ganhar dinheiro",
-  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.3", data:"31/12/2026",
+  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.4", data:"01/01/2027",
   estado:{t:"Sons aprovados pelo Matheus; boca e passo com regra nova, esperando a próxima cena", k:"warn"},
   missao:"Fazer a cena parecer que está acontecendo no cômodo de quem vê, com gravação de verdade de biblioteca livre, no quadro certo, sem tapar uma palavra da voz.",
   resumo:"Assiste ao vídeo pelos quadros, lista cada ação que faria som, decide primeiro onde fica o silêncio, busca em 19.873 gravações CC0 (e nas bibliotecas com licença comercial lida na fonte), trata o som para a sala e a distância da cena, põe cada som no quadro exato, atrás do movimento, diz a forma da boca em cada quadro a partir da voz, monta as camadas do susto, mistura com a voz e confere o arquivo final por número. Um ouvido de máquina dá nota de quanto cada som parece o que diz ser; quem aprova é o ouvido do Matheus.",
@@ -2928,7 +2931,8 @@ const AGENTS = [
     {v:"v1.0",d:"30/12/2026",t:"Nasce o TRITÃO",x:"Pedido do Matheus em 30/12/2026: um agente especialista em sonoplastia que coordena o som usando bibliotecas públicas. 13 bibliotecas com a licença lida, catálogo de 19.873 sons CC0, kit com 46 conferências, ouvido de máquina calibrado com 97 sons e a primeira cena (A Chamada, EP. 1, 34 ações).",s:"substituída"},
     {v:"v1.1",d:"31/12/2026",t:"A regra do suspense do Matheus",x:"Pedido dele em 31/12/2026, depois de ouvir o trecho do EP. 5 de A Moça do Teto: quadro a quadro vira regra. Som no quadro exato (até um quadro de erro), fala na boca som por som, poucos sons, uma respiração só, o pedaço antes do rosto e o escuro antes do susto. Kit com quadros, sincronia, somar, boca e trocar.",s:"substituída"},
     {v:"v1.2",d:"31/12/2026",t:"A boca nasce da voz e o som segue o passo",x:"Regra do Matheus em 31/12/2026, ao reprovar o trecho do EP. 5: a boca é criada para a voz, nunca o contrário, e o som acompanha o passo, sem parar o andar. A voz não é mais esticada; o kit escreve a folha da boca, quadro a quadro, para quem faz a imagem.",s:"substituída"},
-    {v:"v1.3",d:"31/12/2026",t:"Celular tem som de celular, e a boca sai da voz",x:"Regra do Matheus: quando o celular acende, notificação, toque ou vibração, nunca chiado, para a pessoa lembrar do som que já conhece. Tabela com sons livres já escolhidos e aviso automático no kit. A boca de quem fala agora é tirada da voz pela ferramenta do HERGÉ, que ele aprovou.",s:"atual"}
+    {v:"v1.3",d:"31/12/2026",t:"Celular tem som de celular, e a boca sai da voz",x:"Regra do Matheus: quando o celular acende, notificação, toque ou vibração, nunca chiado, para a pessoa lembrar do som que já conhece. Tabela com sons livres já escolhidos e aviso automático no kit. A boca de quem fala agora é tirada da voz pela ferramenta do HERGÉ, que ele aprovou.",s:"substituída"},
+    {v:"v1.4",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"31/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"65 conferências, 0 falha.",tot:{p:59,q:0,f:0},casos:[]},
