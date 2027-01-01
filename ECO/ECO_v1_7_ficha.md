@@ -1,3 +1,31 @@
+# ECO v1.7 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.7 (2027-01-01).** É a ficha da v1.6 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.6 para a v1.7 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, às 13h54, depois de ouvir a mesma fala do narrador do terror em três versões (1, com o chiado; 2, limpa por filtro; 3, gravada a partir da amostra limpa, sem filtro na fala): *"Acho que a 3 tá melhor mesmo (...) pra gente usar assim todos os que a gente fizer. Sem esse chiado, só se a gente for amador."*
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.7 e a nota de 01/01/2027. |
+| 15 | O padrão aprovado, duas correções e quando o filtro entra. |
+| 17, 25, 31 | Medida, auto-revisão e referências. |
+| `kit/limpeza/` | O padrão no LEIA-ME; `--sussurro` no `limpa.py`. |
+| `vozes/narrador-terror.json` | Onde está a amostra limpa. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.6 para a v1.7: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_7.md` (78076 bytes, 636 linhas, SHA-256 `1989ba474a438755`), feita a partir de `ECO/ECO_v1_6.md` (75940 bytes, SHA-256 `c7983a4edf4b1318`); nada apagado.
+
+**Prova.** Três medidas da mesma fala com `limpa.py medir`: atrás da vogal, −12,8 dB na que tinha chiado, −33,0 na filtrada e −37,3 na gravada limpa.
+
+**Em aberto.** Ele ouviu uma fala, de uma voz. Não disse o que achou da filtrada.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.6 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.6 (2027-01-01).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
