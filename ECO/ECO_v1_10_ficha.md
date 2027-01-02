@@ -1,3 +1,27 @@
+# ECO v1.10 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.10 (2027-01-01).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.9 para a v1.10 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, 21h20: *"Dá outro nome para as capas, não estou conseguindo baixar elas, todas as capas estão com o mesmo nome. (...) Daqui pra frente sempre vem com um nome diferente."* E pediu: *"salva isso nos agentes"*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.10 e a nota de 01/01/2027. |
+| 24 | A regra do nome, depois do formato. |
+| 25 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.9 para a v1.10: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_10.md` (93733 bytes, 747 linhas, SHA-256 `2704e7fbcb91dc2d`), feita a partir de `ECO/ECO_v1_9.md` (92748 bytes, SHA-256 `6ed82772afeec43e`); nada apagado.
+
+**Em aberto.** O formato do nome é leitura da casa; o pedido dele é que nunca se repita.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.9 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.9 (2027-01-01).** É a ficha da v1.8 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

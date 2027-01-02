@@ -61,14 +61,14 @@ python3 $K/conferir.py tudo .
 ```
 # capa inteira a partir de uma cena 1080x1920 sem legenda (quadro do vídeo ou cena montada só para a capa)
 python3 $K/capa.py nova --cena cena.png --titulo "NÃO FALA SEU *NOME*" --ep 1 [--decisao 2] \
-    --serie SKINWALKER --cor "#E11D48" [--cartao "Mãe|Se alguém perguntar seu nome, mente."] --saida capa.jpg
+    --serie SKINWALKER --cor "#E11D48" [--cartao "Mãe|Se alguém perguntar seu nome, mente."] --saida skinwalker_ep1_capa_v1.jpg
 # faixa da série numa capa que já tem título, episódio e decisão
-python3 $K/capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida capa.jpg
+python3 $K/capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida skinwalker_ep1_capa_v1.jpg
 # cartão do mundo (mensagem, notificação, avaliação de app) numa capa pronta, longe do rosto
-python3 $K/capa.py cartao --entrada capa.jpg --quem "Mel" --msg "Tô presa no banheiro. Quem tá aí com vocês?" \
+python3 $K/capa.py cartao --entrada skinwalker_ep1_capa_v1.jpg --quem "Mel" --msg "Tô presa no banheiro. Quem tá aí com vocês?" \
     --app "Grupo: Festa do Pijama" --x 70 --y 800 --w 520 --saida capa2.jpg
 # capa do destaque (ícone para a página, iniciais da série na cor dela)
-python3 $K/capa.py destaque --texto "SKINWALKER" --cor "#E11D48" --icone serie --saida destaque.jpg
+python3 $K/capa.py destaque --texto "SKINWALKER" --cor "#E11D48" --icone serie --saida skinwalker_destaque.jpg
 python3 $K/capa.py teste
 ```
 

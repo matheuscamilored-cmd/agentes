@@ -1,3 +1,27 @@
+# TRITÃO v1.7 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.7 (2027-01-01).** É a ficha da v1.6 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.6 para a v1.7 (2027-01-01), manifesto e pontos
+
+**Pedido.** O Matheus, em 01/01/2027, 21h20: *"Dá outro nome para as capas, não estou conseguindo baixar elas, todas as capas estão com o mesmo nome. (...) Daqui pra frente sempre vem com um nome diferente."* E pediu: *"salva isso nos agentes"*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.7 e a nota de 01/01/2027. |
+| 21 | A regra do nome, depois do formato. |
+| 22 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.6 para a v1.7: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_7.md` (63072 bytes, 661 linhas, SHA-256 `fa3185ebdc69ec60`), feita a partir de `TRITAO/TRITAO_v1_6.md` (62053 bytes, SHA-256 `805a90776be1fcb7`); nada apagado.
+
+**Em aberto.** O formato do nome é leitura da casa; o pedido dele é que nunca se repita.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.6 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.6 (2027-01-01).** É a ficha da v1.5 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

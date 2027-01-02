@@ -25,7 +25,7 @@ As fontes saem de `../fontes/` (Lilita One e Barlow Condensed 800). Se houver `~
 5. `python3 render.py epNN` gera tudo; `python3 render.py epNN 3 7` refaz só essas cenas (`idx.py epNN s03` diz o número).
    Sai sem som. Medido numa nuvem de 4 núcleos: cerca de 10 min para 1min45. Variável `NUCLEOS` muda quantos usa.
 6. `bash tira.sh epNN tira.png "12.5:8"` mostra 12 quadros SEGUIDOS (é assim que se vê movimento errado).
-7. Som pelo `../som.py`; capa por `capa.py` (função `capa`) ou pelo `../capa.py`.
+7. Som pelo `../som.py`; capa por `capa.py` (função `capa`, com `nome='serie_ep01'` para o arquivo não se repetir) ou pelo `../capa.py`.
 
 Teste sem voz nem rede: `cd HERGE/kit/palco2d && python3 exemplo/fazer_linha.py && python3 ver.py exemplo folha.png 0.5 3.4 5.6`
 (`exemplo/folha_exemplo.jpg` mostra o que deve sair).
