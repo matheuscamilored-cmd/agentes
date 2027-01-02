@@ -41,7 +41,8 @@ def limpa(y,sr=48000,alvo=ALVO,esse=ESSE,ar=False):
     lf=np.log(np.maximum(f,1)); cen=[np.log(2600)]+[np.log((a*b)**.5) for a,b in FX]; gs=np.array(gs); G=np.stack([np.interp(lf,cen,np.r_[0,gs[:,j]]) for j in range(len(t))],1)
     tot=10*np.log10(p.sum(0)); q=np.clip((np.percentile(tot,92)-40-tot)/12,0,1)*-24; G+=_liso(q,int(.05/dt)|1)
     _,o=S.istft(Z*10**(G/20),sr,nperseg=2048,noverlap=1536); o=np.pad(o[:len(y)],(0,max(0,len(y)-len(o))))
-    o=S.sosfiltfilt(S.butter(2,65,'high',fs=sr,output='sos'),o); o=S.sosfiltfilt(S.butter(4,min(15500,.46*sr),'low',fs=sr,output='sos'),o)
+    # 25 Hz, nunca 65: o narrador do terror fala entre 57 e 86 Hz, e cortar ali deixava uma sombra em volta da fala (ECO 9.2.8, 02/01/2027)
+    o=S.sosfiltfilt(S.butter(2,25,'high',fs=sr,output='sos'),o); o=S.sosfiltfilt(S.butter(4,min(15500,.46*sr),'low',fs=sr,output='sos'),o)
     n=int(.012*sr); m=int(.06*sr); o[:n]*=np.linspace(0,1,n); o[-m:]*=np.cos(np.linspace(0,np.pi/2,m))**2; return o
 def medida(y,sr):
     """(agudo atras da vogal: mediana, pior quarto; S contra vogal; chiado na cauda das palavras; estalos)"""
@@ -58,7 +59,8 @@ def testar():
     y=v+ch; y[[30000,71000,110000]]+=.3; a=medida(y,sr); o=limpa(y,sr); b=medida(o,sr); g=lambda x:S.sosfilt(S.butter(4,[100,3000],'band',fs=sr,output='sos'),x); f=0
     lo=20*np.log10(np.std(g(o))/np.std(g(v)))
     y2=S.resample_poly(y,1,2); o2=limpa(y2,sr//2)
-    for nome,ok in (('o chiado atrás da vogal cai 8 dB ou mais',a['vogal']-b['vogal']>=8),('os estalos somem',a['estalos']>=3 and b['estalos']==0),('a duração não muda',len(o)==len(y)),('o corpo da voz fica (até 1 dB)',abs(lo)<1),('arquivo de 24 kHz também roda',len(o2)==len(y2) and np.isfinite(o2).all())):
+    gr=sum(np.sin(2*np.pi*65*k*t)/k for k in range(1,30))*.1*on; q=lambda x:20*np.log10(np.std(S.sosfiltfilt(S.butter(3,[50,80],'band',fs=sr,output='sos'),x))); perda=q(gr)-q(limpa(gr,sr))
+    for nome,ok in (('o chiado atrás da vogal cai 8 dB ou mais',a['vogal']-b['vogal']>=8),('os estalos somem',a['estalos']>=3 and b['estalos']==0),('a duração não muda',len(o)==len(y)),('o corpo da voz fica (até 1 dB)',abs(lo)<1),('voz grave de 65 Hz não perde o corpo (até 1 dB)',abs(perda)<1),('arquivo de 24 kHz também roda',len(o2)==len(y2) and np.isfinite(o2).all())):
         print('ok   ' if ok else 'FALHA',nome); f+=not ok
     print(f,'falha(s)',a,b); return f
 def _le(p): y,sr=sf.read(p); return (y.mean(1) if y.ndim>1 else y),sr

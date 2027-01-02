@@ -1,3 +1,27 @@
+# TRITÃO v1.9 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.9 (2027-01-02).** É a ficha da v1.8 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.8 para a v1.9 (2027-01-02), manifesto e pontos
+
+**Pedido.** Recado da conversa que grava as vozes, com o que o Matheus disse a ela em 02/01/2027. À 3h07, ouvindo a voz sem filtro: *"Trecho 2 e 1 ficaram bons, sendo 2 o melhor, uso 2, de agora em diante para todos os vídeos de terror."* Às 3h13, ouvindo a mesma voz com 20% da sombra: *"Ficou bom, gostei. Pode usar esse trecho 3 de terror, gostei dele. Aumente mais 10%, na verdade. E taca pau."*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.9 e a nota de 02/01/2027. |
+| 9.2 | Voz na mixagem e narrador do terror. |
+| 22 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.8 para a v1.9: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_9.md` (65130 bytes, 672 linhas, SHA-256 `d1199e99b492e4e4`), feita a partir de `TRITAO/TRITAO_v1_8.md` (64150 bytes, SHA-256 `0f7e53fd4d978545`); nada apagado.
+
+**Em aberto.** Nada novo.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.8 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.8 (2027-01-02).** É a ficha da v1.7 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

@@ -2637,7 +2637,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.28", data:"02/01/2027",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.29", data:"02/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2681,7 +2681,8 @@ const AGENTS = [
     {v:"v1.25",d:"01/01/2027",t:"Monstro com cara de gente, luz espalhada",x:"O que o Matheus já tinha aprovado e faltava aqui: monstro que parece gente com um detalhe errado, luz sem cara de lanterna, corte que continua de onde parou e a caminhada do personagem do gerador.",s:"substituída"},
     {v:"v1.26",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete. O programa das capas recusa nome igual para todas.",s:"substituída"},
     {v:"v1.27",d:"02/01/2027",t:"Vozes de emoção aprovadas",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. Sussurro só em terror, choro sem gemido, silêncio antes da virada e o crédito do sussurro na legenda.",s:"substituída"},
-    {v:"v1.28",d:"02/01/2027",t:"Zero tremor na voz",x:"O Matheus aprovou o choro forte e disse: zero nada tremendo. Choro com voz firme e forte, sem tremer. Vale também para medo e suspense.",s:"atual"}
+    {v:"v1.28",d:"02/01/2027",t:"Zero tremor na voz",x:"O Matheus aprovou o choro forte e disse: zero nada tremendo. Choro com voz firme e forte, sem tremer. Vale também para medo e suspense.",s:"substituída"},
+    {v:"v1.29",d:"02/01/2027",t:"Voz sem filtro na montagem",x:"O Matheus aprovou de ouvido a voz sem filtro e o narrador do terror. A montagem não filtra nem comprime a voz, e não repete a sombra do narrador do terror.",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
@@ -2899,7 +2900,7 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.12", data:"02/01/2027",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.13", data:"02/01/2027",
   estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
@@ -2927,7 +2928,8 @@ const AGENTS = [
     {v:"v1.9",d:"01/01/2027",t:"O roteiro já diz como se fala",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. Cada frase diz a emoção, a palavra forte, o respiro e o silêncio; o ECO grava três vezes e fica com a que mais obedeceu.",s:"substituída"},
     {v:"v1.10",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
     {v:"v1.11",d:"02/01/2027",t:"Sussurro, medo e suspense aprovados",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. As receitas entraram com os números. O sussurro novo é só para terror e pede crédito na legenda.",s:"substituída"},
-    {v:"v1.12",d:"02/01/2027",t:"Choro aprovado e zero tremor",x:"O Matheus aprovou o choro forte e disse: zero nada tremendo. O choro padrão é a voz firme que chora. Nenhuma voz treme mais, e o kit recusa receita com tremor.",s:"atual"}
+    {v:"v1.12",d:"02/01/2027",t:"Choro aprovado e zero tremor",x:"O Matheus aprovou o choro forte e disse: zero nada tremendo. O choro padrão é a voz firme que chora. Nenhuma voz treme mais, e o kit recusa receita com tremor.",s:"substituída"},
+    {v:"v1.13",d:"02/01/2027",t:"Narrador do terror aprovado",x:"O Matheus aprovou de ouvido a voz sem filtro e o narrador do terror. A voz não leva mais filtro nem compressor. O narrador do terror tem receita aprovada, com a sombra de 30% uma vez só.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
@@ -2945,7 +2947,7 @@ const AGENTS = [
 },
 {
   id:"tritao", nome:"TRITÃO", fem:false, papel:"Sonoplastia: efeito, ambiente, silêncio, trilha de biblioteca e mixagem, com gravação de verdade e licença que deixa ganhar dinheiro",
-  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.8", data:"02/01/2027",
+  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.9", data:"02/01/2027",
   estado:{t:"Sons aprovados pelo Matheus; boca e passo com regra nova, esperando a próxima cena", k:"warn"},
   missao:"Fazer a cena parecer que está acontecendo no cômodo de quem vê, com gravação de verdade de biblioteca livre, no quadro certo, sem tapar uma palavra da voz.",
   resumo:"Assiste ao vídeo pelos quadros, lista cada ação que faria som, decide primeiro onde fica o silêncio, busca em 19.873 gravações CC0 (e nas bibliotecas com licença comercial lida na fonte), trata o som para a sala e a distância da cena, põe cada som no quadro exato, atrás do movimento, diz a forma da boca em cada quadro a partir da voz, monta as camadas do susto, mistura com a voz e confere o arquivo final por número. Um ouvido de máquina dá nota de quanto cada som parece o que diz ser; quem aprova é o ouvido do Matheus.",
@@ -2969,7 +2971,8 @@ const AGENTS = [
     {v:"v1.5",d:"01/01/2027",t:"O chiado mora atrás da vogal",x:"A causa do chiado que o Matheus ouviu estava dentro da voz, por baixo das vogais, e a pausa não mostrava. Agora a medida é feita ali, com a ferramenta de limpeza do ECO. Medido; falta o ouvido dele.",s:"substituída"},
     {v:"v1.6",d:"01/01/2027",t:"Voz com chiado volta ao ECO",x:"Entre filtrar a fala e gravar de novo a partir da amostra limpa, o Matheus escolheu gravar de novo. O filtro fica de reserva.",s:"substituída"},
     {v:"v1.7",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
-    {v:"v1.8",d:"02/01/2027",t:"Não mexer no sussurro",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. No sussurro o ar é a voz: nada de limpador. O silêncio antes da virada fica vazio.",s:"atual"}
+    {v:"v1.8",d:"02/01/2027",t:"Não mexer no sussurro",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. No sussurro o ar é a voz: nada de limpador. O silêncio antes da virada fica vazio.",s:"substituída"},
+    {v:"v1.9",d:"02/01/2027",t:"Voz sem corte de grave",x:"O Matheus aprovou de ouvido a voz sem filtro e o narrador do terror. Na mixagem, a voz leva só volume fixo e limitador lento. O corte em 70 Hz deixava uma sombra em volta da fala.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"31/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"65 conferências, 0 falha.",tot:{p:59,q:0,f:0},casos:[]},

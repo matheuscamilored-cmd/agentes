@@ -6,6 +6,7 @@ Alisa só o sobe e desce RÁPIDO do tom; a melodia da frase fica. Força de 0 (n
 O choro aprovado usou 0.4. Acima de 0.7 ainda não foi ouvido por ele.
 
 Medida em semitons, na voz jovem da casa: calma 0,77; choro aprovado 0,9; choro que ele achou trêmulo demais 1,69.
+EM REVISÃO (02/01/2027): remonta a voz, e é suspeito do "eco robotizado" que ele ouviu (ECO 9.2.5). Prefira a tomada sem tremor.
 A medida só avisa: quem decide é o ouvido dele. Uma fala por vez, antes do pausa.py.
 --faixa 50 300 para narrador grave (padrão 140 750, mulher jovem).
 

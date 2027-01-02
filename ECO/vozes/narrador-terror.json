@@ -10,5 +10,6 @@
  "rotulo_ia": true,
  "aprovada_de_ouvido": "30/12/2026, às 16h45, no lugar do Silas",
  "criada": "2026-12-30",
- "amostra_limpa": "refs_limpas/, na mesma pasta: toda fala nova sai dela, sem filtro (ECO, seção 15; aprovado pelo Matheus em 01/01/2027)"
+ "amostra_limpa": "refs_limpas/, na mesma pasta: toda fala nova sai dela, sem filtro (ECO, seção 15; aprovado pelo Matheus em 01/01/2027)",
+ "padrao": "02/01/2027: em continuação da gravação aprovada, sem filtro, com 30% de sombra uma vez só (ECO, 9.2.9)"
 }

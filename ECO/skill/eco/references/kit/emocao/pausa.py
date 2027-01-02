@@ -12,7 +12,11 @@ de, ate  segundos na tomada          ritmo  abaixo de 1 = mais devagar      tom 
 ganho    dB                          pausa  silêncio depois, em segundos       some segundos do fim sumindo (padrão 0,045)
 fmin, fmax  faixa da voz: narrador grave 50 e 300; mulher jovem 140 e 750
 funga    ["fungada.wav", -11]  só no choro, uma na fala inteira: o arquivo e quantos dB em relação à voz
-Na receita: "lufs" (padrão -19) e "corta_grave" em Hz (padrão 70; no choro, 120).
+Na receita: "lufs" (padrão -19).
+
+O volume é UM ganho fixo para a fala inteira: sem corte de grave, sem compressor e sem nivelador (ECO 9.2.8). Trecho só com de, ate e pausa
+sai com o som exato da gravação.
+EM REVISÃO (02/01/2027): "ritmo" e "tom" remontam a voz, e são suspeitos do "eco robotizado" que o Matheus ouviu (ECO 9.2.7).
 
 Pede numpy, soundfile, praat-parselmouth (GPL: roda como programa separado) e o ffmpeg.
 """
@@ -81,6 +85,19 @@ def silencio(t, nivel):
     return p
 
 
+def volume(z):
+    """volume da fala em LUFS, medido pelo ffmpeg"""
+    import re
+    import numpy as np
+    import soundfile as sf
+    pico = max(1e-9, np.abs(z).max())
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(os.path.join(d, 'z.wav'), (z * .5 / pico).astype('float32'), SR, subtype='FLOAT')
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', os.path.join(d, 'z.wav'), '-af', 'ebur128', '-f', 'null', '-'],
+                           capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]) + 20 * np.log10(pico / .5)
+
+
 def montar(receita, saida):
     import numpy as np
     import soundfile as sf
@@ -95,12 +112,9 @@ def montar(receita, saida):
             raise SystemExit(f"RECUSADO: trecho {t['de']} a {t['ate']} fora da tomada ({len(voz) / SR:.2f} s)")
         partes += [trecho(voz[int(t['de'] * SR):int(t['ate'] * SR)].copy(), t), silencio(t, nivel)]
     z = np.concatenate(partes)
-    with tempfile.TemporaryDirectory() as d:
-        bruto = os.path.join(d, 'z.wav')
-        sf.write(bruto, z * .5 / max(1e-9, np.abs(z).max()), SR, subtype='FLOAT')
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', bruto, '-af',
-                        f"highpass=f={receita.get('corta_grave', 70)},loudnorm=I={receita.get('lufs', -19)}:TP=-1.5:LRA=20",
-                        '-ar', str(SR), '-c:a', 'pcm_s16le', saida], check=True)
+    z = z * 10 ** ((receita.get('lufs', -19) - volume(z)) / 20)
+    z *= min(1, .89 / max(1e-9, np.abs(z).max()))
+    sf.write(saida, z, SR, subtype='PCM_24')
     return len(z) / SR
 
 
@@ -133,7 +147,13 @@ def testar():
             except SystemExit:
                 continue
             raise AssertionError(f'devia recusar {ruim}')
-    print('pausa.py: 7 de 7 conferências passaram')
+        g = sum(np.sin(2 * np.pi * 65 * k * t) / k for k in range(1, 30)) * .1
+        sf.write(e, g, SR, subtype='FLOAT')
+        montar({'voz': e, 'trechos': [{'de': 0, 'ate': 2, 'pausa': 0}]}, s)
+        y, _ = sf.read(s)
+        m = slice(SR // 2, SR)
+        assert np.corrcoef(y[m], g[m])[0, 1] > .99999, 'só a pausa não pode mudar o som da voz'
+    print('pausa.py: 8 de 8 conferências passaram')
 
 
 if __name__ == '__main__':
