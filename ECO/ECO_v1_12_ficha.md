@@ -1,3 +1,33 @@
+# ECO v1.12 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.12 (2027-01-02).** É a ficha da v1.11 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.11 para a v1.12 (2027-01-02), manifesto e pontos
+
+**Pedido.** O Matheus, em 02/01/2027, à 1h52, ouvindo o choro refeito e o medo: *"para de tremer a voz, zero nada tremendo, a mais forte ficou perfeita, o baixar a voz do eu vi tá bugado, ele trava"*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.12 e a nota de 02/01/2027. |
+| 9.2.5 | O "assustada" sem tremor e sem corte no "eu vi", em teste. |
+| 9.2.1 | O choro padrão passa a ser o da 9.2.7. |
+| 9.2.7 | Reescrita: a receita aprovada. |
+| 20 e `kit/emocao/` | `firme.py` e `choro_forte.json`; `pausa.py` recusa tremor. |
+| `receitas/etiquetas.json` | `[medo]` deixa de pedir voz tremendo; o texto novo ainda não foi ouvido. |
+| 25 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.11 para a v1.12: saíram a linha da versão e as linhas trocadas de propósito, listadas abaixo.
+
+**Manifesto.** `ECO/ECO_v1_12.md` (103356 bytes, 830 linhas, SHA-256 `9cbcccbc1d0514ef`), feita a partir de `ECO/ECO_v1_11.md` (101220 bytes, SHA-256 `e9315420909e78ae`).
+
+**O que saiu, de propósito.** As linhas da v1.11 que mandavam pôr tremor leve (9.2.5 e 9.2.7), porque a regra nova as desmente. Continuam na v1.11.
+
+**Em aberto.** O medo "assustada" novo, a etiqueta `[medo]` nova e o grito de ação esperam o ouvido dele.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.11 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.11 (2027-01-02).** É a ficha da v1.10 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

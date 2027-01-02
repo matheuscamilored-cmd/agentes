@@ -516,7 +516,7 @@ def _testar():
     eq([f['texto'] for f in p['falas']], ['Eu seguro ela.', 'Corre.'], 'anotação do roteiro não vai para a voz')
     eq(p['atuacoes'], ['moça, colada em você | sussurro'], 'a atuação vai junto do plano')
     p = preparar('[medo] Tem alguém aí?', 'voxcpm2')
-    eq(p['falas'][0]['texto'], '(scared, trembling) Tem alguém aí?', 'instrução no VoxCPM2')
+    eq(p['falas'][0]['texto'], '(scared, tense, steady voice) Tem alguém aí?', 'instrução no VoxCPM2')
     p = preparar('[calma] Respira fundo.', 'qwen3')
     eq(p['falas'][0]['instrucao'], 'calm and slow', 'instrução no Qwen3')
     p = preparar('[riso] Que bom.', 'kokoro')
