@@ -3,9 +3,9 @@
 
 Uso:
   python3 capa.py nova --cena cena.png --titulo "NÃO FALA SEU *NOME*" --ep 1 [--decisao 2] \
-      --serie SKINWALKER --cor "#E11D48" --saida capa.jpg
-  python3 capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida capa_v2.jpg
-  python3 capa.py destaque --texto "COMECE AQUI" --cor "#E11D48" [--icone play|lista|voto|serie] --saida destaque.jpg
+      --serie SKINWALKER --cor "#E11D48" --saida skinwalker_ep1_capa_v1.jpg
+  python3 capa.py faixa --entrada capa_v1.jpg --serie SKINWALKER --cor "#E11D48" --saida skinwalker_ep1_capa_v2.jpg
+  python3 capa.py destaque --texto "COMECE AQUI" --cor "#E11D48" [--icone play|lista|voto|serie] --saida comece-aqui_destaque.jpg
   python3 capa.py cartao --entrada capa.jpg --quem "Seu Valdir (Portaria)" --msg "Não abram a porta pra ninguém hoje." \
       [--app "Grupo do prédio"] [--y 980] [--x 90] [--w 760] --saida capa_com_cartao.jpg
   python3 capa.py teste
@@ -376,7 +376,24 @@ def teste():
         raise AssertionError('devia recusar cartão em cima da faixa')
     except ValueError:
         ok += 1
-    print(f'capa.py: {ok} de 13 conferências passaram')
+    for ruim in ('capa.jpg', 'ep01/capa_v2.jpg', 'ep01_capa.jpg', 'destaque.jpg'):
+        try:
+            nome_de_entrega(ruim)
+        except ValueError:
+            continue
+        raise AssertionError(f'devia recusar o nome {ruim}')
+    nome_de_entrega('skinwalker_ep1_capa_v1.jpg')
+    ok += 1
+    print(f'capa.py: {ok} de 14 conferências passaram')
+
+
+def nome_de_entrega(saida):
+    """Recusa nome que se repete de um vídeo para outro (capa.jpg, ep01_capa.jpg): ele não consegue baixar duas iguais."""
+    partes = [x for x in re.split(r'[^a-z0-9]+', os.path.splitext(os.path.basename(saida))[0].lower()) if x]
+    comuns = {'capa', 'capas', 'destaque', 'cover', 'thumb', 'feed', 'final', 'nova', 'saida', 'video', 'ep', 'episodio', 'celular'}
+    if all(x in comuns or re.fullmatch(r'(v|ep)?\d+', x) for x in partes):
+        raise ValueError(f'nome de arquivo genérico ("{os.path.basename(saida)}"): ponha o nome do vídeo, ex.: nao-fala-seu-nome_ep1_capa_v1.jpg')
+    return saida
 
 
 def main(argv=None):
@@ -415,6 +432,8 @@ def main(argv=None):
     sub.add_parser('teste', help='conferências do próprio script')
     a = p.parse_args(argv)
     try:
+        if a.cmd != 'teste':
+            nome_de_entrega(a.saida)
         if a.cmd == 'nova':
             print(nova(a.cena, a.titulo, a.ep, a.decisao, a.serie, cor_hex(a.cor), a.saida, a.cartao, a.cartao_app, a.cartao_y))
         elif a.cmd == 'cartao':
