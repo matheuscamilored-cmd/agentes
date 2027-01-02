@@ -1,3 +1,27 @@
+# TRITÃO v1.8 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.8 (2027-01-02).** É a ficha da v1.7 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.7 para a v1.8 (2027-01-02), manifesto e pontos
+
+**Pedido.** O Matheus, em 02/01/2027, à 0h56, ouvindo o sussurro novo: *"o sussurro ficou otimo"*. À 0h57, ouvindo choro, medo e suspense: *"ficou bom todas menos o segurando choro e deixa a voz de chorar mais forte um pouco menos trêmula, tem que ser algo sutil, o resto sobe pros agentes"*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.8 e a nota de 01/01/2027. |
+| 9.2 | Sussurro, suspense e choro na mixagem. |
+| 22 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.7 para a v1.8: só a linha da versão saiu.
+
+**Manifesto.** `TRITAO/TRITAO_v1_8.md` (64150 bytes, 667 linhas, SHA-256 `0f7e53fd4d978545`), feita a partir de `TRITAO/TRITAO_v1_7.md` (63072 bytes, SHA-256 `fa3185ebdc69ec60`); nada apagado.
+
+**Em aberto.** O choro mais forte está em ajuste e só entra depois do ouvido dele.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # TRITÃO v1.7 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.7 (2027-01-01).** É a ficha da v1.6 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

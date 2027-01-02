@@ -1,0 +1,8 @@
+{"voz": "tomada.wav", "lufs": -19, "trechos": [
+  {"fmin": 140, "fmax": 750, "de": 0.67, "ate": 1.31, "ritmo": 1.0, "treme": 0.3, "pausa": 0.35},
+  {"fmin": 140, "fmax": 750, "de": 2.27, "ate": 3.62, "ritmo": 1.08, "treme": 0.2, "ganho": 1, "pausa": 0.5},
+  {"fmin": 140, "fmax": 750, "de": 4.31, "ate": 5.24, "ritmo": 1.0, "treme": 0.4, "ganho": -1.5, "pausa": 0.4},
+  {"fmin": 140, "fmax": 750, "de": 5.27, "ate": 5.86, "ritmo": 0.93, "treme": 0.5, "ganho": -2.5, "pausa": 0.7},
+  {"fmin": 140, "fmax": 750, "de": 6.32, "ate": 7.84, "ritmo": 1.03, "treme": 0.3, "pausa": 0.35},
+  {"fmin": 140, "fmax": 750, "de": 8.32, "ate": 8.77, "ritmo": 1.05, "ganho": 3, "pausa": 0.12},
+  {"fmin": 140, "fmax": 750, "de": 8.78, "ate": 9.69, "ritmo": 1.12, "ganho": 2, "pausa": 0.15}]}
