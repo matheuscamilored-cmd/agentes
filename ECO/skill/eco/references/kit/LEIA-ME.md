@@ -28,3 +28,4 @@ Outros dois programas:
 - `pronuncia/` (desde a v1.8): confere a pronúncia brasileira palavra por palavra e faz o sussurro padrão da casa. Uso e o que instalar no `LEIA-ME.md` de lá.
 - `limpeza/` (desde 01/01/2027): `limpa.py` mede e tira o chiado de trás da vogal, o estalinho e o S que espirra. O padrão aprovado é limpar a **amostra** e gravar a partir dela; filtrar a fala pronta é reserva. Passo a passo no `LEIA-ME.md` de lá.
 - `partitura/` (desde a v1.9): o roteiro marcado (emoção, palavra forte, respiro, silêncio) vira gravação. `partitura.py` confere o roteiro e monta a lista, `grava.py` grava no VoxCPM2, `escolhe.py` mede e escolhe, `monta.py` junta com as pausas escritas. Passo a passo no `LEIA-ME.md` de lá.
+- `emocao/` (desde a v1.11): `pausa.py` refaz pausa, ritmo, tom e volume por trecho (medo e suspense aprovados) e `brilho.py` dá o acabamento do sussurro. Receitas em JSON e uso no `LEIA-ME.md` de lá.

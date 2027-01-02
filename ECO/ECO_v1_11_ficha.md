@@ -1,3 +1,30 @@
+# ECO v1.11 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.11 (2027-01-02).** É a ficha da v1.10 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.10 para a v1.11 (2027-01-02), manifesto e pontos
+
+**Pedido.** O Matheus, em 02/01/2027, à 0h56, ouvindo o sussurro novo: *"o sussurro ficou otimo"*. À 0h57, ouvindo choro, medo e suspense: *"ficou bom todas menos o segurando choro e deixa a voz de chorar mais forte um pouco menos trêmula, tem que ser algo sutil, o resto sobe pros agentes"*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.11 e a nota de 01/01/2027. |
+| 8 | O Higgs TTS 3 entra, só para sussurro de terror em canal próprio. |
+| 9.2, 9.2.1, 9.2.3 | Correções ao lado: o sussurro padrão passa a ser a 9.2.4. |
+| 9.2.4 a 9.2.7 | Novas: sussurro, medo, suspense e a regra do choro. |
+| 20 e `kit/emocao/` | `pausa.py`, `brilho.py` e quatro receitas. |
+| 25 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.10 para a v1.11: só a linha da versão saiu.
+
+**Manifesto.** `ECO/ECO_v1_11.md` (101220 bytes, 816 linhas, SHA-256 `1427dea6d3dc2a9c`), feita a partir de `ECO/ECO_v1_10.md` (93733 bytes, SHA-256 `2704e7fbcb91dc2d`); nada apagado.
+
+**Em aberto.** O choro mais forte está em ajuste e só entra depois do ouvido dele.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.10 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.10 (2027-01-01).** É a ficha da v1.9 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.

@@ -36,6 +36,8 @@ Vogal final que some antes de outra vogal ("olha essa", "abre a") é natural no 
 
 ## Fazer um sussurro
 
+**Desde a v1.11 este jeito é a reserva.** O padrão no terror é o da seção 9.2.4, com o acabamento em `../emocao/brilho.py`.
+
 ```
 python3 sopro2.py tomada_sussurrada.wav ref_sussurro.wav largo=400 vogal=-12     # uma vez por voz
 python3 ../atuacao.py sussurro ref_sussurro.wav                                   # até 0,25

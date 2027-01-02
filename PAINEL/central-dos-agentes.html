@@ -645,7 +645,7 @@ const AGENTS = [
 },
 {
   id:"parker", nome:"PARKER", papel:"Instagram comercial: crescimento da página e conteúdo que vende",
-  a1:"#FDBA74", a2:"#C2410C", versao:"1.27", data:"01/01/2027",
+  a1:"#FDBA74", a2:"#C2410C", versao:"1.28", data:"02/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Receber uma página de Instagram, ou só o conceito dela, e devolver tudo o que precisa ser feito para ela crescer com o público certo e vender: perfil, posts prontos, Direct, metas de seguidores com o investimento e quais posts turbinar.",
   resumo:"Estrategista de Instagram comercial, expert em orgânico e em turbinado. Diagnostica o perfil, define posicionamento e linha editorial, entrega posts prontos (roteiro, legenda, texto alternativo, chamada), cuida da comunidade e da captação no Direct, projeta seguidores mês a mês em três cenários com quanto investir em cada linha, escolhe quais posts turbinar no app, com quanto e quando parar, e liga cada seguidor à venda. A campanha no Gerenciador fica com o HERMES; oferta e preço, com o MIDAS.",
@@ -688,7 +688,8 @@ const AGENTS = [
     {v:"v1.24",d:"30/12/2026",t:"Página de contos e o comentário fixado que pede para seguir",x:"Os três fixados com o papel de cada um (proposta), bio que só promete o que a página cumpre, poucas séries por vez; o comentário fixado sempre pede para seguir (regra do Matheus, com `legenda --fixado` no kit), 3 hashtags, rótulo de IA pelo anúncio de 02/12/2026 e a premissa na primeira linha.",s:"substituída"},
     {v:"v1.25",d:"30/12/2026",t:"Bio que não estreita o público",x:"A bio fala da marca; a coleção do momento vai para o destaque e o fixado.",s:"substituída"},
     {v:"v1.26",d:"01/01/2027",t:"Gancho de gameplay, em teste",x:"Vídeo de jogo abre no momento mais forte, com um texto grande que cria uma pergunta, e nunca com o jogo rolando sem contexto. Fica em teste até os números da página confirmarem.",s:"substituída"},
-    {v:"v1.27",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"atual"}
+    {v:"v1.27",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
+    {v:"v1.28",d:"02/01/2027",t:"Crédito da voz na legenda",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. Vídeo com o sussurro novo leva uma linha de crédito visível na legenda, antes das hashtags.",s:"atual"}
   ],
   testes:[
     {t:"Execução 1 · v1.0",d:"20/10/2026",dest:"Claude (subagente), 1 repetição, sem busca e sem acesso ao Instagram",estado:"simulado, 1 repetição",
@@ -2466,7 +2467,7 @@ const AGENTS = [
 },
 {
   id:"nyx", nome:"NYX", fem:true, papel:"Canais dark: canais sem rosto no YouTube, no Instagram e no TikTok, dentro da regra escrita",
-  a1:"#FFEDB5", a2:"#C2410C", versao:"1.17", data:"01/01/2027",
+  a1:"#FFEDB5", a2:"#C2410C", versao:"1.18", data:"02/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Criar e tocar o canal do público à monetização: quem assiste e quem paga antes do tema, ficha do canal antes do primeiro vídeo, roteiro com fonte, título e capa que o vídeo cumpre, produção com IA que não vira produção em massa, e a decisão de insistir, ajustar ou largar com os números, sempre dentro da regra escrita de cada plataforma.",
   resumo:"Começa pelo público: canais modelo com números recentes, subnicho com ângulo, idioma e a conta do YPP pela data (até 31/01/2027 entra com 4.000 horas; desde 01/02/2027, canal novo precisa de 8.000 horas em 365 dias, e o fundo de Shorts só paga com 10 milhões de views em 90 dias). Escreve o roteiro sobre pesquisa com fonte, com gancho que cumpre a promessa, e o título e a capa que o vídeo entrega. Todo formato passa pelo semáforo (calcular_canal.py risco): repostar, compilar, ler texto alheio, traduzir vídeo de outro canal e apagar marca d'água são vermelhos e não saem nem para testar. Os cursos do Matheus entram como hipótese com veredito, nunca como regra; renda mostrada em aula não é prova. Desde a v1.3 faz o vídeo inteiro pela esteira da casa (esteira.py): roteiro em cenas conferido, texto para a Voz da casa do Estúdio, cada cena encaixada nas pausas da narração, legenda .srt e corte bruto em MP4, sem assinatura de fora; os cortes curtos e a dublagem saem do MÉLIÈS.",
@@ -2499,7 +2500,8 @@ const AGENTS = [
     {v:"v1.14",d:"31/12/2026",t:"A voz é o apresentador",x:"Regra do Matheus: em canal sem rosto, a voz é a cara do canal. A ficha diz quem é o narrador, cada cena leva a atuação e a voz final passa pelo ECO.",s:"substituída"},
     {v:"v1.15",d:"01/01/2027",t:"Gancho de gameplay, em teste",x:"Vídeo de jogo abre no momento mais forte, com um texto grande que cria uma pergunta, e nunca com o jogo rolando sem contexto. Fica em teste até os números da página confirmarem.",s:"substituída"},
     {v:"v1.16",d:"01/01/2027",t:"Roteiro marcado para a voz",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. A narração do canal sai com emoção, palavra forte, pausa e silêncio escritos.",s:"substituída"},
-    {v:"v1.17",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"atual"}
+    {v:"v1.17",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
+    {v:"v1.18",d:"02/01/2027",t:"Vozes de emoção aprovadas",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. O canal de terror ganha sussurro, medo e suspense aprovados, com o crédito na descrição.",s:"atual"}
   ],
   testes:[
     {t:"Script",d:"26/11/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"python3 NYX/scripts/calcular_canal.py --testar: 28 conferências, 0 falhas (regra antiga e nova do YPP, o último dia antes da virada, Shorts antes e depois, projeção que cruza a virada, ritmo que não fecha a janela de 12 meses, receita, custo, semáforo e entrada inválida recusada).",tot:{p:28,q:0,f:0},casos:[]},
@@ -2635,7 +2637,7 @@ const AGENTS = [
 },
 {
   id:"herge", nome:"HERGÉ", fem:false, papel:"Vídeo flat: do canal ao último quadro, com bíblia visual, elenco que não muda de cara, história que prende e som que conta",
-  a1:"#F6C445", a2:"#F26B5B", versao:"1.26", data:"01/01/2027",
+  a1:"#F6C445", a2:"#F26B5B", versao:"1.27", data:"02/01/2027",
   estado:{t:"Estável, não validada", k:"warn"},
   missao:"Fazer vídeo curto no estilo flat (9:16) que prende do primeiro quadro ao laço, pelo processo de 14 passos testado em cinco rodadas, com conferência por número antes de entregar.",
   resumo:"Começa pelo canal ou pela série (promessa, público, formato), escreve a bíblia visual (paleta com sentido, traço, letra, legenda, câmera) antes do primeiro quadro, faz o elenco com molde e folha de modelo em fundo claro (teste do rótulo coberto), escreve o roteiro com o assunto no quadro 0 e o laço, decupa plano a plano, cronometra com a voz-guia grátis, anima no kit da casa, põe um som para cada ação, mixa a -14 LUFS e confere tudo por número (conferir.py) com a nota de 45. Voz final e IA paga só com o OK e o custo exato.",
@@ -2677,7 +2679,8 @@ const AGENTS = [
     {v:"v1.23",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"substituída"},
     {v:"v1.24",d:"01/01/2027",t:"Fala marcada para gravar",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. O roteiro do vídeo leva as marcas, e a fala volta com o tempo de cada palavra para a boca e a legenda.",s:"substituída"},
     {v:"v1.25",d:"01/01/2027",t:"Monstro com cara de gente, luz espalhada",x:"O que o Matheus já tinha aprovado e faltava aqui: monstro que parece gente com um detalhe errado, luz sem cara de lanterna, corte que continua de onde parou e a caminhada do personagem do gerador.",s:"substituída"},
-    {v:"v1.26",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete. O programa das capas recusa nome igual para todas.",s:"atual"}
+    {v:"v1.26",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete. O programa das capas recusa nome igual para todas.",s:"substituída"},
+    {v:"v1.27",d:"02/01/2027",t:"Vozes de emoção aprovadas",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. Sussurro só em terror, choro sem gemido, silêncio antes da virada e o crédito do sussurro na legenda.",s:"atual"}
   ],
   testes:[
     {t:"Scripts do kit (1.5)",d:"17/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"conferir.py 1.5 --testar: 42 conferências, 0 falha (7 novas: 1º quadro preto, promessa vazia, lista de pedidos). Nos episódios reais do @regrasdas3h: o 1º quadro reprova o EP. 1 (5 quadros pretos) e o EP. 2 (11); o roteiro do EP. 3 passa com 0 falha e 0 aviso."},
@@ -2745,7 +2748,7 @@ const AGENTS = [
 },
 {
   id:"aristoteles", nome:"ARISTÓTELES", fem:false, papel:"Roteiro e dramaturgia: a memória da série, o voto com os caminhos escritos, a revisão que cita a linha e a fala medida",
-  a1:"#F4A07E", a2:"#7E9A3E", versao:"1.5", data:"01/01/2027",
+  a1:"#F4A07E", a2:"#7E9A3E", versao:"1.6", data:"02/01/2027",
   estado:{t:"Primeira versão, com duas rodadas reais", k:"warn"},
   missao:"Cuidar da história e do texto falado da casa: a série longa com memória conferida, a temporada com o voto e os caminhos escritos antes de ir ao ar, a revisão que aponta a linha fraca sem reescrever, a fala que não soa a IA e a leitura de por que as pessoas saíram do vídeo.",
   resumo:"Monta e confere a memória da série (serie.json: personagens com o que nunca muda, regras do mundo, pistas plantadas e pagas, relações, episódios, voto) pelo conferir_serie.py antes de cada episódio; escreve a temporada ramificada com a verdade decidida e o caminho de cada opção do voto; revisa como dramaturgo (cita a linha e o conserto, em ordem do que mais pesa, sem reescrever); mede a fala com a voz que vai ser usada (medir_fala.py); dá nota ao gancho pelo elo mais fraco (nota_gancho.py); lê o CSV de retenção e devolve um conserto (ler_retencao.py); faz o raio-x de um vídeo de referência sem copiar (raio_x.py).",
@@ -2766,7 +2769,8 @@ const AGENTS = [
     {v:"v1.2",d:"30/12/2026",t:"Fronteira com o ECO",x:"Lados recíprocos de 30/12/2026 (nasceu o ECO, agente 50, voz do nosso jeito, tipo ElevenLabs).",s:"substituída"},
     {v:"v1.3",d:"30/12/2026",t:"Suspense simples e perto da realidade",x:"Um perigo só por episódio, uma informação por cena, tensão de ser achado, dúvida espalhada no EP. 1, o voto cumprido nos primeiros segundos e o fim de série com a verdade escrita fora da tela.",s:"substituída"},
     {v:"v1.4",d:"31/12/2026",t:"A fala que dá para atuar",x:"Regra do Matheus: cada fala tem um verbo de intenção e a linha de atuação no roteiro (sentimento, entonação, ritmo, volume), escrita no fôlego da emoção.",s:"substituída"},
-    {v:"v1.5",d:"01/01/2027",t:"Roteiro marcado para a voz",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. A marca nasce no roteiro: quem escreve sabe qual palavra importa e onde calar.",s:"atual"}
+    {v:"v1.5",d:"01/01/2027",t:"Roteiro marcado para a voz",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. A marca nasce no roteiro: quem escreve sabe qual palavra importa e onde calar.",s:"substituída"},
+    {v:"v1.6",d:"02/01/2027",t:"Como escrever para cada emoção",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. Sussurro só em terror, susto em uma palavra na ação, e a virada do suspense sozinha depois do silêncio.",s:"atual"}
   ],
   testes:[
     {t:"Scripts (--testar)",d:"21/12/2026",dest:"Python 3 + ffmpeg, nuvem",estado:"executado",resumoSo:"48 testes, 0 falha: medir_fala 11, nota_gancho 9, ler_retencao 8, conferir_serie 12, raio_x 8 (vídeos sintéticos com corte e silêncio conhecidos).",tot:{p:48,q:0,f:0},casos:[]},
@@ -2894,7 +2898,7 @@ const AGENTS = [
 },
 {
   id:"eco", nome:"ECO", fem:false, papel:"Voz do nosso jeito, tipo ElevenLabs: voz nova por descrição, narração com emoção, clone com consentimento, troca de voz, dublagem, efeito, trilha e livro em áudio",
-  a1:"#5EEAD4", a2:"#6366F1", versao:"1.10", data:"01/01/2027",
+  a1:"#5EEAD4", a2:"#6366F1", versao:"1.11", data:"02/01/2027",
   estado:{t:"Calibrado em três rodadas reais; esperando o ouvido dele nas vozes novas", k:"warn"},
   missao:"Fazer a voz que a pessoa ouve até o fim e acredita, em pt-BR natural, com a emoção no lugar certo, a pronúncia certa e o volume do destino, chegando o mais perto possível do ElevenLabs (ou melhor) com motores abertos de licença comercial, e usando o pago só quando o aberto não chega e com o número aprovado.",
   resumo:"Cria voz nova por descrição (VoxCPM2, Qwen3-TTS VoiceDesign), narra com as etiquetas de emoção da casa (riso, sussurro, suspiro, animada, calma, triste, medo, brava, mistério, grito), clona voz só com a autorização por escrito (MÍSTICA e MURDOCK), troca a voz de uma gravação (Seed-VC, Applio), dubla vídeo (faster-whisper, whisperX, pyVideoTrans), faz efeito e trilha (ACE-Step, Stable Audio Open), limpa e transcreve (Demucs) e faz livro em áudio no padrão ACX. O roteador escolhe o motor por regras; o kit eco.py prepara o texto (números por extenso, pronúncia, etiquetas do motor), confere cada tomada (WER, parecença, nota), junta, acerta o volume e orça.",
@@ -2920,7 +2924,8 @@ const AGENTS = [
     {v:"v1.7",d:"01/01/2027",t:"A voz já nasce limpa",x:"O Matheus ouviu três versões da mesma fala e escolheu a gravada a partir da amostra limpa, sem filtro. Virou o padrão: limpar a amostra uma vez por voz e medir o chiado atrás da vogal.",s:"substituída"},
     {v:"v1.8",d:"01/01/2027",t:"Pronúncia brasileira e o sussurro da casa",x:"A causa do sotaque que o Matheus ouvia (rede que virava red) foi achada e consertada: a fala é gravada em continuação de outra que já atua, sem direção em inglês, e um conferidor novo mede palavra por palavra. O sussurro que ele escolheu vira o padrão, com o passo a passo.",s:"substituída"},
     {v:"v1.9",d:"01/01/2027",t:"O roteiro já diz como se fala",x:"O Matheus ouviu o mesmo trecho com e sem marcas de voz e aprovou o marcado. Cada frase diz a emoção, a palavra forte, o respiro e o silêncio; o ECO grava três vezes e fica com a que mais obedeceu.",s:"substituída"},
-    {v:"v1.10",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"atual"}
+    {v:"v1.10",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
+    {v:"v1.11",d:"02/01/2027",t:"Sussurro, medo e suspense aprovados",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. As receitas entraram com os números. O sussurro novo é só para terror e pede crédito na legenda.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"30/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"155 conferências, 0 falha (números por extenso, normalizar, preparar, bloco de ideia, conferir, sotaque, pausa solta, fundo, escolher, juntar, volume, orçar).",tot:{p:155,q:0,f:0},casos:[]},
@@ -2938,7 +2943,7 @@ const AGENTS = [
 },
 {
   id:"tritao", nome:"TRITÃO", fem:false, papel:"Sonoplastia: efeito, ambiente, silêncio, trilha de biblioteca e mixagem, com gravação de verdade e licença que deixa ganhar dinheiro",
-  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.7", data:"01/01/2027",
+  a1:"#FFE1D0", a2:"#0E9AA7", versao:"1.8", data:"02/01/2027",
   estado:{t:"Sons aprovados pelo Matheus; boca e passo com regra nova, esperando a próxima cena", k:"warn"},
   missao:"Fazer a cena parecer que está acontecendo no cômodo de quem vê, com gravação de verdade de biblioteca livre, no quadro certo, sem tapar uma palavra da voz.",
   resumo:"Assiste ao vídeo pelos quadros, lista cada ação que faria som, decide primeiro onde fica o silêncio, busca em 19.873 gravações CC0 (e nas bibliotecas com licença comercial lida na fonte), trata o som para a sala e a distância da cena, põe cada som no quadro exato, atrás do movimento, diz a forma da boca em cada quadro a partir da voz, monta as camadas do susto, mistura com a voz e confere o arquivo final por número. Um ouvido de máquina dá nota de quanto cada som parece o que diz ser; quem aprova é o ouvido do Matheus.",
@@ -2961,7 +2966,8 @@ const AGENTS = [
     {v:"v1.4",d:"01/01/2027",t:"Som limpo, voz real",x:"Regra do Matheus: som muito bem gravado, sem chiado nem craquelado por trás, com a voz continuando de gente. Chiado só quando a cena finge uma gravação amadora.",s:"substituída"},
     {v:"v1.5",d:"01/01/2027",t:"O chiado mora atrás da vogal",x:"A causa do chiado que o Matheus ouviu estava dentro da voz, por baixo das vogais, e a pausa não mostrava. Agora a medida é feita ali, com a ferramenta de limpeza do ECO. Medido; falta o ouvido dele.",s:"substituída"},
     {v:"v1.6",d:"01/01/2027",t:"Voz com chiado volta ao ECO",x:"Entre filtrar a fala e gravar de novo a partir da amostra limpa, o Matheus escolheu gravar de novo. O filtro fica de reserva.",s:"substituída"},
-    {v:"v1.7",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"atual"}
+    {v:"v1.7",d:"01/01/2027",t:"Nome diferente em cada arquivo",x:"O Matheus não conseguiu baixar as capas porque todas tinham o mesmo nome. Agora cada arquivo entregue leva o nome da peça e nunca se repete.",s:"substituída"},
+    {v:"v1.8",d:"02/01/2027",t:"Não mexer no sussurro",x:"O Matheus aprovou de ouvido o sussurro novo, o medo e o suspense. No sussurro o ar é a voz: nada de limpador. O silêncio antes da virada fica vazio.",s:"atual"}
   ],
   testes:[
     {t:"Kit (--testar)",d:"31/12/2026",dest:"Python 3, nuvem",estado:"executado",resumoSo:"65 conferências, 0 falha.",tot:{p:59,q:0,f:0},casos:[]},
