@@ -1,4 +1,4 @@
-{"voz": "tomada.wav", "lufs": -19, "corta_grave": 120, "trechos": [
+{"voz": "tomada.wav", "lufs": -19, "trechos": [
   {"fmin": 140, "fmax": 700, "de": 0, "ate": 1.44, "tom": -1, "ganho": -1, "pausa": 0.45, "some": 0.1, "funga": ["fungada.wav", -11]},
   {"fmin": 140, "fmax": 700, "de": 1.48, "ate": 2.8, "tom": -0.5, "ganho": 1.5, "pausa": 0.5, "some": 0.1},
   {"fmin": 140, "fmax": 700, "de": 2.98, "ate": 4.44, "tom": -1.2, "ganho": -1, "pausa": 0.2, "some": 0.1}]}

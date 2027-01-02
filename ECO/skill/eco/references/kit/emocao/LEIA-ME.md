@@ -7,6 +7,7 @@ pip install numpy soundfile praat-parselmouth      # e o ffmpeg
 python3 pausa.py --testar
 python3 firme.py --testar
 python3 brilho.py --testar
+python3 sombra.py --testar
 ```
 
 O `praat-parselmouth` é GPL: estes programas rodam separados, não entram dentro de software da casa.
@@ -15,9 +16,14 @@ O `praat-parselmouth` é GPL: estes programas rodam separados, não entram dentr
 |---|---|
 | `pausa.py receita.json saida.wav` | medo, suspense e choro: refaz pausa, ritmo, tom e volume de cada trecho da fala. Recusa receita com tremor |
 | `firme.py fala.wav firme.wav 0.4` | tira o tremor que o gerador já trouxe, sem mexer na melodia. `medir` só mede |
+| `sombra.py fala.wav saida.wav 0.3` | só o narrador do terror (9.2.9): 30% da sombra aprovada, uma vez só |
 | `brilho.py fala.wav pronta.wav` | acabamento do sussurro: ar de boca perto do microfone, sem limpar nada |
 | `choro_forte.json`, `medo_panico.json`, `suspense_narrador.json`, `suspense_jovem.json` | as receitas que passaram no ouvido do Matheus, como modelo |
 | `medo_assustada.json` | **em teste:** sem tremor e com "eu vi" na mesma frase. A de antes travava; esta ele ainda não ouviu |
+
+**Sem filtro (desde a v1.13).** O `pausa.py` não corta o grave nem comprime: põe um volume fixo. Trecho só com `de`, `ate` e `pausa` sai com o som exato da gravação.
+
+**Em revisão:** o Matheus ouviu *"um eco robotizado"* no choro, no medo e no suspense. São suspeitos o `firme.py` e o `ritmo` e o `tom` do `pausa.py`. Até ele ouvir de novo, mexa só em pausa e volume.
 
 **Zero tremor (desde a v1.12).** Ele disse: *"zero nada tremendo"*. Nenhum programa daqui põe tremor na voz.
 

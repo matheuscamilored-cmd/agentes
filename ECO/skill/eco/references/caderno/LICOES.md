@@ -69,3 +69,7 @@ Quarta rodada: as vozes novas de um episódio de terror, 31/12/2026 (ECO v1.3, r
 - 02/01/2027 · VoxCPM2 · choro com voz firme e forte, alisado no `firme.py` -> **"a mais forte ficou perfeita"** · choro padrão (9.2.7).
 - 02/01/2027 · tremor na voz -> **"para de tremer a voz, zero nada tremendo"** · corrige as linhas de cima que falam em tremor leve: agora é zero, por programa ou por direção.
 - 02/01/2027 · medo assustado com o "eu vi" recortado e mais baixo -> **"tá bugado, ele trava"** · não recortar no meio da frase para mudar o volume (9.2.5). Versão nova em teste.
+- 02/01/2027 · narrador do terror · corte de grave em 65 a 70 Hz e compressor -> ele ouviu uma **"sombra"** em volta da fala · sem filtro, aprovou · voz nunca leva corte acima de 30 Hz nem compressor (9.2.8).
+- 02/01/2027 · narrador do terror · sem filtro, com 20% da sombra -> **"Ficou bom, gostei (...) Aumente mais 10%"** · padrão com 30%, uma vez só (9.2.9).
+- 02/01/2027 · voz jovem · grito curto de susto em ação -> **"ficou muito bom os audios dos gritos"** · continuação de amostra que já se assusta (9.2.5).
+- 02/01/2027 · choro, medo e suspense depois do `firme.py` e do `pausa.py` -> **"um eco robotizado"** · suspeita: remontar a voz por programa. Falta o ouvido dele na versão sem isso.

@@ -1,3 +1,33 @@
+# ECO v1.13 · Ficha, manifesto, mudanças e pontos em aberto
+
+> **Ficha consolidada da v1.13 (2027-01-02).** É a ficha da v1.12 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
+
+## 0. O que mudou da v1.12 para a v1.13 (2027-01-02), manifesto e pontos
+
+**Pedido.** Recado da conversa que grava as vozes, com o que o Matheus disse a ela em 02/01/2027. À 3h07, ouvindo a voz sem filtro: *"Trecho 2 e 1 ficaram bons, sendo 2 o melhor, uso 2, de agora em diante para todos os vídeos de terror."* Às 3h13, ouvindo a mesma voz com 20% da sombra: *"Ficou bom, gostei. Pode usar esse trecho 3 de terror, gostei dele. Aumente mais 10%, na verdade. E taca pau."*.
+
+| Seção | Mudança |
+| :---- | :---- |
+| Linha 3 e nota de calibragem | Versão 1.13 e a nota de 02/01/2027. |
+| 8 | Linha do narrador do terror. |
+| 9.2.5 a 9.2.7 | Aviso de revisão (eco robotizado); grito de ação aprovado. |
+| 9.2.8 | Nova: a voz inteira, sem filtro. |
+| 9.2.9 | Nova: o narrador do terror. |
+| 20 e `kit/` | `sombra.py` novo; `pausa.py` com volume fixo e sem corte de grave; `limpa.py` corta em 25 Hz, não em 65. |
+| 25 | Um item. |
+
+**Conferência.** `DEDALO/scripts/conferir_perda.py` da v1.12 para a v1.13: só a linha da versão e a linha trocada de propósito, listada abaixo, saíram.
+
+**Manifesto.** `ECO/ECO_v1_13.md` (107800 bytes, 867 linhas, SHA-256 `5f4ad74dcbb74a67`), feita a partir de `ECO/ECO_v1_12.md` (103356 bytes, SHA-256 `9cbcccbc1d0514ef`); nada apagado.
+
+**O que saiu, de propósito.** A linha que dizia que o grito de ação ainda não tinha sido ouvido.
+
+**Em aberto.** O "eco robotizado" que ele ouviu no choro, no medo e no suspense: a causa é suspeita, não confirmada. A amostra do narrador fica fora do repositório.
+
+**Estado.** Estável, não validada (a bateria não rodou de novo).
+
+---
+
 # ECO v1.12 · Ficha, manifesto, mudanças e pontos em aberto
 
 > **Ficha consolidada da v1.12 (2027-01-02).** É a ficha da v1.11 copiada inteira, mais esta seção 0 do topo. O que valia antes continua valendo, salvo o que ela disser.
