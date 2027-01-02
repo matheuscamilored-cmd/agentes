@@ -8,7 +8,7 @@
     "animada":   {"elevenlabs": "[excited]",   "voxcpm2": "(excited, faster)",   "qwen3": "excited and energetic", "chatterbox": "exaggeration=0.8", "kokoro": "sem"},
     "calma":     {"elevenlabs": "[calm]",      "voxcpm2": "(calm, slow)",        "qwen3": "calm and slow",       "chatterbox": "exaggeration=0.4", "kokoro": "sem"},
     "triste":    {"elevenlabs": "[sad]",       "voxcpm2": "(sad, low voice)",    "qwen3": "sad, low voice",      "chatterbox": "exaggeration=0.45", "kokoro": "sem"},
-    "medo":      {"elevenlabs": "[nervous]",   "voxcpm2": "(scared, trembling)", "qwen3": "scared, trembling voice", "chatterbox": "exaggeration=0.7", "kokoro": "sem"},
+    "medo":      {"elevenlabs": "[nervous]",   "voxcpm2": "(scared, tense, steady voice)", "qwen3": "scared, tense, steady voice", "chatterbox": "exaggeration=0.7", "kokoro": "sem"},
     "brava":     {"elevenlabs": "[angry]",     "voxcpm2": "(angry)",             "qwen3": "angry",               "chatterbox": "exaggeration=0.9", "kokoro": "sem"},
     "misterio":  {"elevenlabs": "[mysterious]","voxcpm2": "(mysterious, low)",   "qwen3": "mysterious, low and slow", "chatterbox": "exaggeration=0.5", "kokoro": "sem"},
     "grito":     {"elevenlabs": "[shouts]",    "voxcpm2": "(shouting)",          "qwen3": "shouting",            "chatterbox": "exaggeration=1.0", "kokoro": "sem"},

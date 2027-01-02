@@ -66,3 +66,6 @@ Quarta rodada: as vozes novas de um episódio de terror, 31/12/2026 (ECO v1.3, r
 - 02/01/2027 · VoxCPM2 · medo assustado, medo em pânico e suspense (narrador e voz jovem) -> **"ficou bom todas"** · gravar em continuação de uma fala já atuada e refazer pausa, ritmo e tom por trecho (9.2.5 e 9.2.6; `kit/emocao/pausa.py`).
 - 01 e 02/01/2027 · VoxCPM2 · choro com soluço e suspiro colados -> **"parece um gemido de outras coisas"**; choro segurado, trêmulo do começo ao fim -> reprovado, **"tem que ser algo sutil"** · nenhum som fora das palavras e tremor leve (9.2.7).
 - 01/01/2027 · troca de voz · gravação atuada com a voz trocada, para medo e suspense -> reprovado · a troca tirou o sotaque e levou a atuação; gerar na própria voz.
+- 02/01/2027 · VoxCPM2 · choro com voz firme e forte, alisado no `firme.py` -> **"a mais forte ficou perfeita"** · choro padrão (9.2.7).
+- 02/01/2027 · tremor na voz -> **"para de tremer a voz, zero nada tremendo"** · corrige as linhas de cima que falam em tremor leve: agora é zero, por programa ou por direção.
+- 02/01/2027 · medo assustado com o "eu vi" recortado e mais baixo -> **"tá bugado, ele trava"** · não recortar no meio da frase para mudar o volume (9.2.5). Versão nova em teste.
